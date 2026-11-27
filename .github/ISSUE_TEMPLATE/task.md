@@ -1,3 +1,8 @@
+---
+name: Tarefa técnica
+about: Especificar uma entrega delimitada com critérios de aceitação e validações.
+---
+
 ## Contexto
 
 Descreva o problema, motivação e referências relevantes.
