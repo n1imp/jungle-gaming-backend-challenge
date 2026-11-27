@@ -13,9 +13,9 @@ Um repositório e uma unidade de código versionada formam um monólito modular,
 ```mermaid
 flowchart LR
   HTTP[Cliente HTTP] --> H[Adapter HTTP financeiro]
-  SQS[SQS] --> MI[Adapter SQS inbound]
+  CQ[Command queue / SQS] --> MI[Adapter SQS inbound]
   REF[Agendador de referência] --> RW[Entrypoint reference-worker]
-  OP[Entrypoint outbox-publisher] --> MP[Adapter SQS outbound]
+  OP[Entrypoint outbox-publisher] --> MA[messaging / application]
   H --> FA[financial / application]
   MI --> MA[messaging / application]
   RW --> FA
@@ -23,18 +23,19 @@ flowchart LR
   FA --> FD[financial / domain]
   FA -. usa ports .-> P[Ports junto aos consumidores]
   MA -. usa ports .-> P
-  P -. implementadas por .-> PA[platform / persistence e adapters]
+  PA -. implementa ports .-> P
   PA --> DB[(PostgreSQL único)]
-  MP --> SQS
-  OP --> MA
+  MA -->|PublishPendingOutboxEvents| MP
+  MP -->|IntegrationEventPublisher| ED[Destino de eventos: pendente Q-08 / ARC-005]
   B[bootstrap / composition roots] -. compõe .-> H
   B -. compõe .-> MI
   B -. compõe .-> RW
   B -. compõe .-> OP
   B -. injeta adapters .-> PA
+  B -. injeta adapters .-> MP
 ```
 
-Linhas contínuas representam chamadas/fluxos. Setas pontilhadas mostram composição ou dependência de código. São conceitos diferentes: uma porta é declarada pelo módulo que a consome; o bootstrap liga essa porta ao adapter concreto. Não há HTTP/RPC entre módulos, nem serviços Nest mutuamente dependentes.
+Linhas contínuas representam chamadas/fluxos de execução; setas pontilhadas representam dependências de código e composição. A implementação/adaptador depende da port declarada pelo consumidor; bootstrap compõe as implementações com os consumidores. O destino de eventos é logicamente distinto da fila de comandos e continua em aberto em Q-08/ARC-005. Não há HTTP/RPC entre módulos, nem serviços Nest mutuamente dependentes.
 
 | Módulo | Responsabilidade e propriedade | Limite |
 |---|---|---|
@@ -56,7 +57,7 @@ flowchart TD
   BOOT[Bootstrap] -. compõe .-> IN
   BOOT -. injeta .-> OUT
   OUT --> DB[(PostgreSQL)]
-  OUT --> BROKER[SQS]
+  OUT --> DEST[Destino de eventos: pendente Q-08 / ARC-005]
 ```
 
 Adapters inbound chamam application; application usa domain e ports; adapters outbound implementam ports declaradas junto aos consumidores. A seta de implementação aponta do adapter à port; ela não indica que application importa o adapter. Bootstrap conhece ambos e compõe a aplicação. Domain não depende de application. Application usa contratos TypeScript sem Nest, ORM ou SDK; Nest provider factories/tokens ficam na composição. Não exigir interface para cada classe, generic repository, base entity genérica nem framework próprio: introduzir abstrações apenas em fronteiras úteis.
@@ -67,8 +68,10 @@ Uma operação coordenada passa por uma UoW conceitual via port no nível do use
 
 | Entrada | Caso de uso conceitual | Observação |
 |---|---|---|
-| HTTP financeiro | `OpenWallet`, `GetWallet`, `ListWalletLedger`, `ProcessWagerTransaction`, `GetWagerTransaction`, `GetProviderWagerTransaction`, `ReconcileWallet`, `ReprocessPendingReference` | `ProcessWagerTransaction` é o ingresso comum de HTTP e SQS após validação de transporte. `OPENING` só ocorre em `OpenWallet`; não existe comando público de wagering para ele. Reprocessamento continua a transação existente, revalida as regras e compartilha o núcleo protegido do comando, sem reiniciar o ingresso idempotente. |
-| Mensageria | `ConsumeWagerTransactionRequested`, `PublishPendingOutboxEvents` | Nomes conceituais. Consumidor invoca a entrada financeira; publisher entrega registros duráveis. |
+| HTTP financeiro | `OpenWallet`, `GetWallet`, `ListWalletLedger`, `ProcessWagerTransaction`, `GetWagerTransaction`, `GetProviderWagerTransaction`, `ReconcileWallet` | `ProcessWagerTransaction` é o ingresso comum de HTTP e SQS após validação de transporte. `OPENING` só ocorre em `OpenWallet`; não existe comando público de wagering para ele. |
+| SQS inbound | `ConsumeWagerTransactionRequested` → `ProcessWagerTransaction` | Consumidor valida envelope e invoca a entrada financeira com contexto de transporte; a aplicação coordena inbox e efeitos aplicáveis na única UoW. |
+| `reference-worker` interno | `ReprocessPendingReference` | Sem endpoint HTTP público extra. Continua a transação existente, revalida as regras e compartilha o núcleo protegido do comando, sem reiniciar o ingresso idempotente. |
+| Outbox publisher | `PublishPendingOutboxEvents` | Orquestra leitura/coordenação de registros duráveis e usa `IntegrationEventPublisher` para o destino de eventos ainda pendente em Q-08/ARC-005. |
 | Plataforma | Health live/ready | Abertos e sem autenticação; readiness considera PostgreSQL e SQS alcançáveis conforme baseline. |
 
 Ports outbound conceituais, a dividir/nomear em ARC-002–006 conforme necessidade: `UnitOfWork`/`TransactionContext`, `WalletRepository`, `WagerTransactionRepository` (identidade, referências, reversões e resultados duráveis sem fixar storage), `LedgerRepository`, `InboxStore`, `OutboxWriter`, `OutboxDeliveryStore`, `MessageReceiver`/`Acknowledger`, `IntegrationEventPublisher`, `Clock`/`IdGenerator`, read ports e futura `ProviderIdentityPort`. Não são assinaturas finais nem prescrição de classes concretas.
@@ -87,8 +90,9 @@ sequenceDiagram
   H->>H: validar transporte e mapear DTO
   H->>A: comando validado
   A->>U: iniciar UoW
-  A->>U: verificar identidade, wallet/escopo, referência, elegibilidade e invariantes
-  U-->>A: estado persistente e resultado aplicável
+  A->>U: carregar estado persistido necessário
+  U-->>A: estado persistido
+  A->>A: domain/application avaliam identidade, escopo, referência, elegibilidade e invariantes
   A->>U: persistir snapshot/resultado, efeitos, ledger e outbox aplicáveis
   A->>U: commit
   U-->>A: commit confirmado
@@ -103,21 +107,75 @@ Replay de identidade e conflito não criam novo efeito. Uma falha ou commit de r
 ```mermaid
 sequenceDiagram
   participant Q as SQS
-  participant M as Consumer / inbox
+  participant M as Consumer
   participant A as Aplicação financeira
   participant U as UoW / PostgreSQL
   Q->>M: mensagem e envelope
   M->>M: validar transporte
-  M->>U: iniciar UoW e registrar inbox
   M->>A: ProcessWagerTransaction + contexto de transporte
-  A->>U: aplicar resultado e registros financeiros/outbox
-  U-->>M: commit concluído
+  A->>U: iniciar única UoW SQL
+  A->>U: registrar inbox e carregar estado persistido
+  U-->>A: estado persistido
+  A->>A: domain/application avaliam regras e classificam resultado
+  A->>U: persistir inbox, resultado e registros financeiros/outbox aplicáveis
+  A->>U: commit
+  U-->>A: commit confirmado
+  A-->>M: resultado durável / classificação
   M->>Q: ack conforme classificação
 ```
 
-Inbox e efeitos aplicáveis compartilham a UoW; identidade de transporte não substitui idempotência de negócio. Rejeição terminal não move saldo; falha transitória não recebe ack prematuro. Política de ack para `PENDING_REFERENCE`, retry, DLQ e classificação permanece Q-08/Q-12. Não se presume ack universal para pendência.
+Inbox e efeitos aplicáveis compartilham a única UoW coordenada pela aplicação; o consumidor não inicia transação nem faz commit próprio. Identidade de transporte não substitui idempotência de negócio. Rejeição terminal não move saldo; falha transitória não recebe ack prematuro. Política de ack para `PENDING_REFERENCE`, retry, DLQ e classificação permanece Q-08/Q-12. Não se presume ack universal para pendência.
 
-`OpenWallet` persiste wallet e `OPENING` positivo, ledger e eventos aplicáveis atomicamente. Saldo inicial zero não cria `OPENING`, ledger ou evento correspondente; a versão inicial é 1 (BR-09). O worker de referência seleciona pendências duráveis elegíveis e chama `ReprocessPendingReference`; revalida regra e concorrência e grava o resultado na UoW. Não cria uma nova transação financeira por retry. TTL, claim e backoff permanecem Q-08/Q-12.
+### Abertura de wallet
+
+```mermaid
+sequenceDiagram
+  participant C as Cliente HTTP
+  participant H as Adapter HTTP
+  participant A as OpenWallet
+  participant D as Domain
+  participant U as UoW / PostgreSQL
+  C->>H: comando de abertura
+  H->>A: comando validado
+  A->>U: iniciar UoW e carregar estado necessário
+  U-->>A: estado persistido
+  A->>D: avaliar abertura e saldo inicial
+  D-->>A: wallet e resultado de abertura
+  alt saldo inicial positivo
+    A->>U: persistir wallet v1, OPENING, ledger e eventos aplicáveis
+  else saldo inicial zero
+    A->>U: persistir wallet v1 sem OPENING, ledger ou evento correspondente
+  end
+  A->>U: commit
+  U-->>A: commit confirmado
+  A-->>H: resultado durável
+  H-->>C: resposta
+```
+
+Wallet e todos os registros aplicáveis são atômicos. Saldo inicial zero não cria `OPENING`, ledger ou evento correspondente; a versão inicial é 1 (BR-09).
+
+### Reprocessamento de referência
+
+```mermaid
+sequenceDiagram
+  participant W as reference-worker
+  participant A as Aplicação financeira
+  participant U as UoW / PostgreSQL
+  W->>U: selecionar referências pendentes duráveis elegíveis
+  U-->>W: transações existentes elegíveis
+  loop para cada transação selecionada
+    W->>A: ReprocessPendingReference (identidade existente)
+    A->>U: iniciar única UoW SQL e carregar transação/estado necessário
+    U-->>A: estado persistido
+    A->>A: revalidar regra e concorrência
+    A->>U: persistir resultado e registros aplicáveis da mesma transação
+    A->>U: commit
+    U-->>A: commit confirmado
+    A-->>W: resultado durável / classificação
+  end
+```
+
+O worker continua a transação existente; não cria uma nova transação financeira por retry. TTL, claim e backoff permanecem Q-08/Q-12.
 
 ### Outbox e reconciliação
 
@@ -126,19 +184,45 @@ sequenceDiagram
   participant F as Aplicação financeira
   participant DB as PostgreSQL / outbox
   participant P as Outbox publisher
-  participant B as Broker
+  participant E as IntegrationEventPublisher / adapter outbound
+  participant D as Destino de eventos (pendente Q-08 / ARC-005)
   F->>DB: gravar estado financeiro + evento pendente na mesma UoW
   F->>DB: commit
   P->>DB: ler/coordenar registro durável
-  P->>B: publicar após commit
-  B-->>P: confirmação
+  DB-->>P: registro de evento e metadados de entrega
+  P->>E: publicar contrato serializável
+  E->>D: entregar após commit
+  D-->>E: confirmação
+  E-->>P: confirmação de publicação
   P->>DB: marcar entrega
   Note over P,DB: Crash após publicar e antes de marcar pode redeliver
 ```
 
-Publisher não chama mutações de wallet. Crash após publish e antes da marcação pode redeliver; `eventId` estável permite deduplicação do consumidor, sem promessa de exactly-once. Claim, destino, ordering e retry são Q-08. Não publicar externamente dentro da transação financeira.
+Publisher invoca a orquestração de entrega, que coordena a leitura do registro durável e usa `IntegrationEventPublisher`; não publica por atalho antes da leitura/coordenação. Não chama mutações de wallet. O destino é logicamente distinto da fila de comandos e permanece genérico, pendente Q-08/ARC-005. Crash após publish e antes da marcação pode redeliver; `eventId` estável permite deduplicação do consumidor, sem promessa de exactly-once. Claim, destino, ordering e retry são Q-08. Não publicar externamente dentro da transação financeira.
 
-Reconciliação lê saldo e ledger de modo consistente, retorna a diferença explicitamente, registra log/métrica e não muta dados. Isolamento e cursor ficam em Q-09.
+### Reconciliação de wallet
+
+```mermaid
+sequenceDiagram
+  participant C as Cliente HTTP
+  participant H as Adapter HTTP
+  participant A as ReconcileWallet
+  participant R as Read ports / PostgreSQL
+  participant O as Observabilidade
+  C->>H: solicitação de reconciliação
+  H->>A: consulta validada
+  A->>R: ler saldo e ledger de modo consistente
+  R-->>A: saldo e ledger
+  A->>A: calcular e representar diferença explicitamente
+  opt diferença divergente
+    A->>O: registrar log e métrica
+  end
+  A-->>H: reconciliação e diferença
+  H-->>C: resposta
+  Note over A,R: fluxo somente de leitura; não muta dados
+```
+
+Reconciliação lê saldo e ledger de modo consistente, retorna a diferença explicitamente, registra log/métrica quando divergente e não muta dados. Isolamento e cursor ficam em Q-09.
 
 ## Topologia e execução
 
@@ -156,8 +240,8 @@ flowchart LR
   CON --> PG
   REF --> PG
   PUB --> PG
-  CON <--> Q[SQS / emulador local]
-  PUB --> Q
+  CON --> CQ[Fila de comandos / SQS]
+  PUB --> ED[Destino de eventos (genérico; Q-08 / ARC-005)]
 ```
 
 | Role | Trabalho |
@@ -184,7 +268,7 @@ src/
     adapters/in/http/        # financial HTTP adapter
   messaging/
     application/             # delivery orchestration and ports
-    adapters/                # SQS inbound/outbound adapters
+    adapters/                # command transport adapters; event destination remains open
   platform/
     persistence/             # ORM mapping, UoW and persistence adapters
     config/
