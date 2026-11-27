@@ -1,6 +1,6 @@
 # Matriz de aceitação — REQ-001
 
-Todos os itens começam como `NOT_IMPLEMENTED`: esta Issue entrega documentação e não declara implementação nem testes executados. Níveis: Unitário, Integração (PostgreSQL/SQS real em containers), Concorrência real, Contrato/inspeção, ou Avaliação documental. Evidências futuras serão adicionadas quando existirem.
+Os itens usam dois estados nesta baseline: `NOT_IMPLEMENTED` e `BLOCKED_BY_DECISION`. Nenhum deles é evidência de teste executado; esta Issue entrega documentação e não declara implementação nem testes executados. Níveis: Unitário, Integração (PostgreSQL/SQS real em containers), Concorrência real, Contrato/inspeção, ou Avaliação documental. Evidências futuras serão adicionadas quando existirem.
 
 ## Requisitos
 
@@ -24,7 +24,7 @@ Todos os itens começam como `NOT_IMPLEMENTED`: esta Issue entrega documentaçã
 | CON-02 | Duas BET 80.00 concorrentes sobre saldo 100.00 e repetir retry | Uma PROCESSED, uma REJECTED, saldo 20.00, um débito, sem débito duplicado | Concorrência real | Resultado por transação e ledger | NOT_IMPLEMENTED |
 | IDE-01 | Submeter sem key; variar metadados; canonizar campos de negócio | Key obrigatória; hash determinístico de JSON canônico exclui header/metadados; persistente | Unitário/Integração | Vetores de canonicalização | NOT_IMPLEMENTED |
 | IDE-02 | Repetir key/payload depois que saldo mudou; repetir key com payload alterado | Replay idêntico retorna resposta original e saldo observado originalmente; payload diferente conflita sem efeito | Integração | Respostas e estado/ledger | BLOCKED_BY_DECISION |
-| API-01 | Criar, buscar wallet e paginar ledger; criar duplicata | Rotas e contratos existem; conflito em player+currency; cursor opaco e estável; limite padrão 50 | Contrato/Integração | Requests/responses e paginação | NOT_IMPLEMENTED |
+| API-01 | Criar, buscar wallet e paginar ledger; criar duplicata | Rotas e contratos existem; conflito em player+currency; verificar o parâmetro `limit` e cursor opaco e estável; default, limites e validação específica conforme Q-09/contratos | Contrato/Integração | Requests/responses e paginação | NOT_IMPLEMENTED |
 | API-02 | Criar e consultar transação por id interno e identidade externa | Rotas e campos monetários/campos do contrato preservados | Contrato/Integração | Requests/responses | NOT_IMPLEMENTED |
 | API-03 | Enviar payload inválido, key conflitante, rejeição, pendência e simular falha transitória | Status distinguíveis e consistentes; códigos finais aguardam Q-06 | Contrato | Tabela de status e respostas | BLOCKED_BY_DECISION |
 | API-04 | Reconciliar wallet consistente e divergente | Resposta inclui armazenado, reconstruído, diferença, consistência e contagem; divergência logada/metrificada, sem reparo | Integração | Respostas, log e métrica | NOT_IMPLEMENTED |
@@ -59,7 +59,7 @@ Todos os itens começam como `NOT_IMPLEMENTED`: esta Issue entrega documentaçã
 | §13-C4 | ≥3 processos/instâncias simultâneos | Invariantes mantidas em múltiplas instâncias | Concorrência real | Identidade de processos e resultados | NOT_IMPLEMENTED |
 | §13-C5 | Matar worker após commit e antes do ack | Redelivery recupera sem efeito financeiro duplicado | Integração/Concorrência | Inbox, ledger e ack | NOT_IMPLEMENTED |
 | §13-C6 | Dois publishers sobre a mesma outbox | Evento recuperável e duplicata segura | Integração/Concorrência | Outbox e eventos | BLOCKED_BY_DECISION |
-| §13-C7 | REFUND/ROLLBACK antes da referência | Aguarda referência e processa/rejeita segundo regra resolvida | Integração | Sequência e decisão Q-01/Q-04 | BLOCKED_BY_DECISION |
+| §13-C7 | REFUND/ROLLBACK antes da referência | Operação válida entregue antes da referência persiste como PENDING_REFERENCE sem efeito financeiro; após chegada e processamento de referência elegível dentro do limite, worker aplica uma única vez e saldo/ledger ficam reconciliados. Se a referência não for resolvida dentro da política definida, operação termina REJECTED com failureCode e evento. Detalhes dependem de Q-01/Q-04/Q-08 | Integração | Sequência, estados, saldo/ledger, failureCode/evento e decisões Q-01/Q-04/Q-08 | BLOCKED_BY_DECISION |
 | §13-C8 | Reiniciar serviço e conferir consistência final | Estado durável; wallet.balance = ledger reconstruído | Integração | Reconciliação depois do restart | NOT_IMPLEMENTED |
 
 ## Avaliação e falhas eliminatórias
@@ -94,7 +94,7 @@ Os casos mínimos adicionais abaixo foram definidos na Issue para tornar verific
 
 | ID | Cenário de verificação adicional | Resultado esperado | Nível | Status |
 |---|---|---|---|---|
-| TL-A1 | Abertura positiva/zero, unicidade, versão, constraints e tentativa UPDATE/DELETE no ledger | OPENING conforme FIN-04; sem crédito para zero; rejeição DB de violação | Integração | NOT_IMPLEMENTED |
+| TL-A1 | Abertura positiva/zero, unicidade, versão, constraints e tentativa UPDATE/DELETE no ledger | OPENING conforme TX-01; sem crédito para zero; constraints conforme FIN-04 | Integração | NOT_IMPLEMENTED |
 | TL-A2 | Aritmética de ledger, não-negatividade, operações, referências, valores divergentes, repetição de reversão e estados terminais | Invariantes válidas; combinações em Q-01 registradas como bloqueadas | Unitário/Integração | BLOCKED_BY_DECISION |
 | TL-A3 | Replay após mudança posterior do saldo; payload canônico; conflito; HTTP/SQS cruzados | Replay preserva resultado original e conflito não aplica efeito; timing pendente aguarda Q-03 | Integração | BLOCKED_BY_DECISION |
 | TL-A4 | Oito cenários §13, sem omissões, separando OPENING de débitos | Todos têm resultado verificável e reconciliação | Concorrência/Integração | BLOCKED_BY_DECISION |
