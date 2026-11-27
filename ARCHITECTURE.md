@@ -1,0 +1,244 @@
+# Arquitetura proposta
+
+> Estado: proposta da Issue [#9 (ARC-001)](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/9), aguardando revisão do Tech Lead e do proprietário. Este documento descreve uma arquitetura-alvo; não afirma que o sistema, a estrutura ou os adaptadores estejam implementados ou que sua compatibilidade tenha sido verificada.
+
+Esta arquitetura estabelece boundaries e fluxos macro antes da implementação. As regras de domínio continuam em [DOMAIN-RULES.md](docs/DOMAIN-RULES.md), a baseline em [REQUIREMENTS.md](docs/REQUIREMENTS.md) e o estado das questões em [OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md). A decisão correspondente está na [ADR 0001](docs/adr/0001-modular-monolith-hexagonal-architecture.md).
+
+## Decisão em resumo
+
+Um repositório e uma unidade de código versionada formam um monólito modular, organizado com Ports and Adapters e DDD tático. O processo pode ser executado em roles independentes e replicáveis. `financial` concentra o único bounded context financeiro; `messaging` coordena transporte e entrega; `platform` fornece adaptadores técnicos; `bootstrap` compõe as dependências. PostgreSQL é a fonte de verdade de efeitos financeiros, identidade persistente e trabalho de integração pendente. Limites lógicos entre módulos não criam transações distribuídas: uma operação financeira e seus registros aplicáveis compartilham uma UoW SQL.
+
+## Componentes e fronteiras
+
+```mermaid
+flowchart LR
+  HTTP[Cliente HTTP] --> H[Adapter HTTP financeiro]
+  SQS[SQS] --> MI[Adapter SQS inbound]
+  REF[Agendador de referência] --> RW[Entrypoint reference-worker]
+  OP[Entrypoint outbox-publisher] --> MP[Adapter SQS outbound]
+  H --> FA[financial / application]
+  MI --> MA[messaging / application]
+  RW --> FA
+  MA -->|ProcessWagerTransaction| FA
+  FA --> FD[financial / domain]
+  FA -. usa ports .-> P[Ports junto aos consumidores]
+  MA -. usa ports .-> P
+  P -. implementadas por .-> PA[platform / persistence e adapters]
+  PA --> DB[(PostgreSQL único)]
+  MP --> SQS
+  OP --> MA
+  B[bootstrap / composition roots] -. compõe .-> H
+  B -. compõe .-> MI
+  B -. compõe .-> RW
+  B -. compõe .-> OP
+  B -. injeta adapters .-> PA
+```
+
+Linhas contínuas representam chamadas/fluxos. Setas pontilhadas mostram composição ou dependência de código. São conceitos diferentes: uma porta é declarada pelo módulo que a consome; o bootstrap liga essa porta ao adapter concreto. Não há HTTP/RPC entre módulos, nem serviços Nest mutuamente dependentes.
+
+| Módulo | Responsabilidade e propriedade | Limite |
+|---|---|---|
+| `financial` | Bounded context financeiro. `domain` possui Money, Wallet, wagering, ledger e eventos/tipos financeiros puros. `application` coordena casos de uso, portas de persistência/transação e contratos de integração. | Wallet é aggregate root para consistência do saldo. WagerTransaction e ledger têm ciclos de vida próprios; não são coleções ilimitadas dentro da Wallet. Domínio não consulta ORM/broker. Não depende de `messaging` concreto. |
+| `messaging` | Suporte de entrega: consumidor, inbox, adapters SQS, publicação de outbox, polling/workers e lifecycle. Sua aplicação define portas de transporte/entrega que consome. | Não é um segundo contexto financeiro e não implementa regras ou mutações de wallet. O worker de referência chama a entrada de aplicação financeira. Inbox SQS e efeitos aplicáveis participam da mesma UoW. |
+| `platform` | Composição de adapters concretos de persistência por feature, mecanismo/conexão transacional, configuração validada, telemetry, health, lifecycle e clock/IDs quando necessários. | Não contém regras financeiras nem é dependência universal. Implementações dependem dos contratos; consumidores não importam implementações `platform`. Não fixa ORM, emulador, versões ou bibliotecas. |
+| `bootstrap` | Composition roots e entrypoints HTTP/SQS/reference/outbox. DI Nest fica na borda e seleciona uma role explícita. | Sem service locator global. Inicializa apenas os loops da role selecionada; subir API não inicia consumidores ou publishers implicitamente. |
+
+Eventos de integração são contratos serializáveis pertencentes à aplicação financeira e lidos pelo publisher. Não expõem entidades ORM ou instâncias Money. O domínio não conhece DTO HTTP, decorators Nest, SDK SQS ou I/O.
+
+## Camadas e direção das dependências
+
+```mermaid
+flowchart TD
+  IN[Adapters inbound: HTTP / SQS / workers] --> APP[Application: casos de uso e ports]
+  APP --> DOM[Domain: regras e invariantes]
+  APP --> PORTS[Ports declaradas pela application]
+  OUT[Adapters outbound] -. implementa .-> PORTS
+  BOOT[Bootstrap] -. compõe .-> IN
+  BOOT -. injeta .-> OUT
+  OUT --> DB[(PostgreSQL)]
+  OUT --> BROKER[SQS]
+```
+
+Adapters inbound chamam application; application usa domain e ports; adapters outbound implementam ports declaradas junto aos consumidores. A seta de implementação aponta do adapter à port; ela não indica que application importa o adapter. Bootstrap conhece ambos e compõe a aplicação. Domain não depende de application. Application usa contratos TypeScript sem Nest, ORM ou SDK; Nest provider factories/tokens ficam na composição. Não exigir interface para cada classe, generic repository, base entity genérica nem framework próprio: introduzir abstrações apenas em fronteiras úteis.
+
+Uma operação coordenada passa por uma UoW conceitual via port no nível do use case. Repositories e adapters de escrita participam do mesmo contexto transacional, sem commits próprios nem EntityManager/conexão global. A assinatura da UoW, ORM, lock, isolamento e retry permanecem em aberto. Consultas podem usar read ports/projeções sem carregar aggregates desnecessários; a leitura consistente de reconciliação depende de Q-09.
+
+## Casos de uso e ports conceituais
+
+| Entrada | Caso de uso conceitual | Observação |
+|---|---|---|
+| HTTP financeiro | `OpenWallet`, `GetWallet`, `ListWalletLedger`, `ProcessWagerTransaction`, `GetWagerTransaction`, `GetProviderWagerTransaction`, `ReconcileWallet`, `ReprocessPendingReference` | `ProcessWagerTransaction` é o ingresso comum de HTTP e SQS após validação de transporte. `OPENING` só ocorre em `OpenWallet`; não existe comando público de wagering para ele. Reprocessamento continua a transação existente, revalida as regras e compartilha o núcleo protegido do comando, sem reiniciar o ingresso idempotente. |
+| Mensageria | `ConsumeWagerTransactionRequested`, `PublishPendingOutboxEvents` | Nomes conceituais. Consumidor invoca a entrada financeira; publisher entrega registros duráveis. |
+| Plataforma | Health live/ready | Abertos e sem autenticação; readiness considera PostgreSQL e SQS alcançáveis conforme baseline. |
+
+Ports outbound conceituais, a dividir/nomear em ARC-002–006 conforme necessidade: `UnitOfWork`/`TransactionContext`, `WalletRepository`, `WagerTransactionRepository` (identidade, referências, reversões e resultados duráveis sem fixar storage), `LedgerRepository`, `InboxStore`, `OutboxWriter`, `OutboxDeliveryStore`, `MessageReceiver`/`Acknowledger`, `IntegrationEventPublisher`, `Clock`/`IdGenerator`, read ports e futura `ProviderIdentityPort`. Não são assinaturas finais nem prescrição de classes concretas.
+
+## Fluxos, atomicidade e entrega
+
+### HTTP: transação financeira
+
+```mermaid
+sequenceDiagram
+  participant C as Cliente HTTP
+  participant H as Adapter HTTP
+  participant A as ProcessWagerTransaction
+  participant U as UoW / PostgreSQL
+  C->>H: comando + Idempotency-Key
+  H->>H: validar transporte e mapear DTO
+  H->>A: comando validado
+  A->>U: iniciar UoW
+  A->>U: verificar identidade, wallet/escopo, referência, elegibilidade e invariantes
+  U-->>A: estado persistente e resultado aplicável
+  A->>U: persistir snapshot/resultado, efeitos, ledger e outbox aplicáveis
+  A->>U: commit
+  U-->>A: commit confirmado
+  A-->>H: resultado durável
+  H-->>C: resposta
+```
+
+Replay de identidade e conflito não criam novo efeito. Uma falha ou commit de resultado incerto não autoriza inventar resposta final. A ordem detalhada de locks/reservas fica para ARC-004. Um comando válido para wallet ausente/incompatível registra rejeição auditável, não cria wallet nem revela saldo (BR-07).
+
+### SQS, abertura e referência pendente
+
+```mermaid
+sequenceDiagram
+  participant Q as SQS
+  participant M as Consumer / inbox
+  participant A as Aplicação financeira
+  participant U as UoW / PostgreSQL
+  Q->>M: mensagem e envelope
+  M->>M: validar transporte
+  M->>U: iniciar UoW e registrar inbox
+  M->>A: ProcessWagerTransaction + contexto de transporte
+  A->>U: aplicar resultado e registros financeiros/outbox
+  U-->>M: commit concluído
+  M->>Q: ack conforme classificação
+```
+
+Inbox e efeitos aplicáveis compartilham a UoW; identidade de transporte não substitui idempotência de negócio. Rejeição terminal não move saldo; falha transitória não recebe ack prematuro. Política de ack para `PENDING_REFERENCE`, retry, DLQ e classificação permanece Q-08/Q-12. Não se presume ack universal para pendência.
+
+`OpenWallet` persiste wallet e `OPENING` positivo, ledger e eventos aplicáveis atomicamente. Saldo inicial zero não cria `OPENING`, ledger ou evento correspondente; a versão inicial é 1 (BR-09). O worker de referência seleciona pendências duráveis elegíveis e chama `ReprocessPendingReference`; revalida regra e concorrência e grava o resultado na UoW. Não cria uma nova transação financeira por retry. TTL, claim e backoff permanecem Q-08/Q-12.
+
+### Outbox e reconciliação
+
+```mermaid
+sequenceDiagram
+  participant F as Aplicação financeira
+  participant DB as PostgreSQL / outbox
+  participant P as Outbox publisher
+  participant B as Broker
+  F->>DB: gravar estado financeiro + evento pendente na mesma UoW
+  F->>DB: commit
+  P->>DB: ler/coordenar registro durável
+  P->>B: publicar após commit
+  B-->>P: confirmação
+  P->>DB: marcar entrega
+  Note over P,DB: Crash após publicar e antes de marcar pode redeliver
+```
+
+Publisher não chama mutações de wallet. Crash após publish e antes da marcação pode redeliver; `eventId` estável permite deduplicação do consumidor, sem promessa de exactly-once. Claim, destino, ordering e retry são Q-08. Não publicar externamente dentro da transação financeira.
+
+Reconciliação lê saldo e ledger de modo consistente, retorna a diferença explicitamente, registra log/métrica e não muta dados. Isolamento e cursor ficam em Q-09.
+
+## Topologia e execução
+
+Um codebase e preferencialmente uma imagem da aplicação podem executar quatro roles explícitas e replicáveis:
+
+```mermaid
+flowchart LR
+  subgraph Codebase[Mesmo codebase / imagem]
+    API[api: HTTP + health]
+    CON[sqs-consumer]
+    REF[reference-worker]
+    PUB[outbox-publisher]
+  end
+  API --> PG[(PostgreSQL único)]
+  CON --> PG
+  REF --> PG
+  PUB --> PG
+  CON <--> Q[SQS / emulador local]
+  PUB --> Q
+```
+
+| Role | Trabalho |
+|---|---|
+| `api` | HTTP financeiro e health. |
+| `sqs-consumer` | Entrada de mensagens SQS e inbox. |
+| `reference-worker` | Continuação de transações pendentes via caso de uso financeiro. |
+| `outbox-publisher` | Entrega de outbox persistida. |
+
+API usa aplicação Nest HTTP; workers usam Nest application context. Entry point/argumento de role validado inicia somente seus loops. Cada role pode ter várias instâncias e não requer singleton. Uma instância PostgreSQL e um emulador SQS local no Compose são alvos futuros; escolha do emulador e versões ficam em Q-11. Migrations são tarefa exclusiva de setup, não executada automaticamente por cada réplica. Graceful shutdown para entrada/trabalho novo, concluir ou devolver trabalho em andamento e fechar recursos; SIGTERM do consumidor deve seguir MSG-03.
+
+Não fixar timeouts, réplicas padrão, pool/concurrency ou portas. Evidência futura de concorrência exige pelo menos três processos/instâncias reais concorrendo pelo mesmo tipo de operação e pela mesma wallet; quatro roles diferentes não contam como tal. Topologia escalável localmente precisa considerar limites WSL2/Docker. Compatibilidade, throughput e recursos não foram medidos nesta missão.
+
+## Estrutura proposta
+
+Estrutura conceitual; nenhum diretório ou código será criado nesta entrega.
+
+```text
+src/
+  bootstrap/                 # composition roots / roles
+  financial/
+    domain/                  # money, wallet, wagering, ledger
+    application/             # use-cases, ports, integration events
+    adapters/in/http/        # financial HTTP adapter
+  messaging/
+    application/             # delivery orchestration and ports
+    adapters/                # SQS inbound/outbound adapters
+  platform/
+    persistence/             # ORM mapping, UoW and persistence adapters
+    config/
+    observability/
+    health/
+tests/
+  unit/
+  integration/
+  concurrency/
+  contract/
+migrations/
+docs/
+  adr/
+ARCHITECTURE.md
+```
+
+O entrypoint de referência em bootstrap invoca application financeira. Ports inbox/outbox pertencem aos consumidores; adapters persistentes compartilham o contexto transacional. Roles não duplicam tabelas nem repositories. Nomes internos, entrypoints exatos e tooling de teste ficam para missões futuras.
+
+## Segurança, operação e observabilidade
+
+SCP-02 permanece: autenticação não será implementada neste timebox. Para o futuro, documenta-se IdP externo via OIDC/JWT e binding confiável entre identidade autenticada e `providerId`, com `ProviderIdentityPort` como ponto explícito de extensão. `providerId` informado na requisição não prova identidade. Nesta entrega-alvo sem auth, validar estrutura e consistência do provider, usar lookup escopado e não expor saldo incompatível conforme BR-04/07; canal SQS é confiável apenas sob a premissa do desafio. Health permanece aberto. O serviço sem auth é para ambiente local/teste e não está pronto para exposição pública. Não se adicionam registro de providers, credenciais, tabela de usuários ou IdP.
+
+Logs estruturados e métricas seguem OBS-01/02: incluir IDs de correlação aplicáveis, não payload financeiro integral nem segredos; métricas não usam labels de cardinalidade ilimitada como walletId/transactionId. Diagnóstico e health devem refletir estado real. Bibliotecas, formato de métricas/health e detalhes operacionais ficam em ARC-006/007. Não declarar disponibilidade não demonstrada.
+
+## Trade-offs, limitações e riscos
+
+- PostgreSQL comum simplifica a atomicidade entre wallet, transação, ledger, inbox/outbox aplicáveis; cria acoplamento operacional ao banco e schema compartilhado. Fronteiras SQL podem cruzar módulos lógicos quando uma invariante exigir.
+- O monólito permite modularidade e uma UoW sem coordenação distribuída; exige disciplina de dependências e versões de schema compartilhadas.
+- Hot wallet pode gerar contenção inerente. Replicar processos não garante throughput nem ausência de gargalos.
+- Outbox/inbox com entrega at-least-once pode redeliver; idempotência/dedup precisam de evidência. Não há garantia exactly-once.
+- Falha/timeout em torno do commit pode deixar resultado incerto. A aplicação não inventa resultado nesse caso.
+- Stack e execução dependem de compatibilidade ainda não verificada no ambiente local/WSL2; MikroORM é preferência, não decisão final. Emulador SQS e versões também não foram escolhidos.
+- Sem autenticação implementada neste timebox, a aplicação não é segura para exposição pública.
+
+## Rastreabilidade e decisões futuras
+
+| Decisão/bloco | Rastreabilidade | Próximo trabalho |
+|---|---|---|
+| A1 estilo, bounded context e atomicidade | DOM-01, FIN-02/03/04, CON-01, MSG-04, DOC-01 | ADR 0001; ARC-002 detalha modelagem. |
+| A2 módulos e propriedade | DOM-01, FIN, MSG, EVT | ARC-002–006 detalham contratos, sem módulos Nest mutuamente dependentes. |
+| A3 camadas e dependências | DOM-01, STK-01/02 | ARC-002–004 detalham ports, persistência e coordenação. |
+| A4 casos de uso e ports | API-01–05, IDE-01/02, TX-01–07, MSG-01–05 | ARC-002–006; nomes/assinaturas finais ainda abertos. |
+| A5 fluxos e atomicidade | BR-01–10, MSG-04/05, EVT-01/02 | ARC-003/004/005; Q-08/Q-09/Q-12 seguem abertas. |
+| A6 roles e composição | STK-01/02, MSG-03, TST-02–04 | Q-11 e missão técnica específica futura. |
+| A7 estrutura proposta | DOM-01, TST-01–04, DOC-01 | Macro apenas; sem diretórios/código nesta issue. |
+| A8 segurança/observabilidade | SCP-02, API-05, OBS-01/02 | ARC-006/007; sem auth implementada. |
+| A9 questões/gates | TST-02–05, DOC-01, Q-01–13 | Resolver as abertas nas missões indicadas abaixo. |
+
+As decisões de domínio Q-01/04/05/06/10 foram resolvidas em REQ-002; nenhuma questão é fechada por ARC-001. Oito permanecem abertas: Q-02 e Q-03 em ARC-004/006 conforme identidade e replay; Q-07 em ARC-004; Q-08 e Q-12 em ARC-005; Q-09 em ARC-003; Q-11 exige compatibilidade real; Q-13 depende de confirmação do proprietário sobre regras externas/prazo. ARC-002 trata modelagem; ARC-003 persistência/constraints e Q-09; ARC-004 coordenação Q-02/03/07 em conjunto com ARC-003 para unicidade/locks; ARC-005 Q-08/12; ARC-006 envelopes HTTP/SQS/eventos e extensão de auth; ARC-007 testes/observabilidade; PLN-001 backlog/dependências. Não marcar questão como resolvida nesta missão.
+
+Q-11 requer evidência de compatibilidade real antes de cristalizar versões, ORM, emulador e estratégia de execução. Uma missão específica deve autorizar validação técnica mínima de Bun/Nest, ORM permitido, migrations/transações, emulador SQS e multiprocessos em WSL2 antes de implementação de produção. Não escolher versões nem executar spike aqui. MikroORM continua preferencial, não decisão final. Preservar riscos: hot wallet, at-least-once, commit incerto, duplicata de outbox, recursos locais, compatibilidade e ausência de auth.
+
+**Gate:** revisar a arquitetura macro antes dos detalhes; aprovar planejamento macro antes de código de aplicação. Validação técnica de compatibilidade exige escopo específico. Esta proposta não altera baseline, BR ou matriz.
+
+## Verificação documental
+
+Os diagramas acima separam dependências de código dos fluxos de execução e descrevem uma UoW sem fixar mecanismo de lock ou assinatura. Links são relativos à raiz do repositório. A sintaxe e coerência foram revisadas textualmente; renderização Mermaid não foi verificada com ferramenta, conforme limite da Issue (sem instalar dependências/renderizadores).
