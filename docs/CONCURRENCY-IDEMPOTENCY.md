@@ -70,24 +70,24 @@ Cada bloco abaixo é a string canônica exata, sem newline final. SHA-256 é cal
 **BET**
 
 ```text
-{"externalTransactionId":"tx-bet-001","gameId":"game-3","kind":"BET","money":{"amount":"25.00","currency":"USD"},"playerId":"player-42","providerId":"provider-7","roundId":"round-88","walletId":"wallet-9"}
+{"externalTransactionId":"tx-bet-001","gameId":"game-3","kind":"BET","money":{"amount":"25.00","currency":"BRL"},"playerId":"player-42","providerId":"provider-7","roundId":"round-88","walletId":"wallet-9"}
 ```
 
 ```text
-SHA-256 = 30f09691b2cb85d5fd755e73006536d8c6b8dd4ba4c081ffeff8a5d842388346
+SHA-256 = 66df488795c2f46bb70e32f278061943c0169f15b44ff26b735ef2c5a5b0c3b4
 ```
 
 **REFUND**
 
 ```text
-{"externalTransactionId":"tx-refund-002","gameId":"game-3","kind":"REFUND","money":{"amount":"25.00","currency":"USD"},"playerId":"player-42","providerId":"provider-7","referenceExternalTransactionId":"tx-bet-001","roundId":"round-88","walletId":"wallet-9"}
+{"externalTransactionId":"tx-refund-002","gameId":"game-3","kind":"REFUND","money":{"amount":"25.00","currency":"BRL"},"playerId":"player-42","providerId":"provider-7","referenceExternalTransactionId":"tx-bet-001","roundId":"round-88","walletId":"wallet-9"}
 ```
 
 ```text
-SHA-256 = 1187563be8cb3cf1ca232f4df9a4b2b891a0007922532aa0a207cab435ced25a
+SHA-256 = e3050f0c7e8ac0da581501c1ae0200feb350975e61688544c77b4072b4e3757f
 ```
 
-Reordenação de propriedades antes da canonicalização e alteração somente de metadados excluídos mantêm os vetores acima. Alterar `money.amount`, `kind`, `playerId`, `walletId`, referência (ou identidade externa) altera os bytes/hash. Valores monetários numéricos, amount fora da gramática, referência presente inválida ou campos estruturalmente inválidos são recusados antes do hash.
+Reordenação de propriedades antes da canonicalização e alteração somente de metadados excluídos mantêm os vetores acima; no BET, acrescentar `correlationId` ao envelope ou fornecer as mesmas propriedades em ordem diferente não muda a string canônica nem o hash. Como mutação de campo incluído ainda válida, no BET trocar `money.amount` para `26.00` produz hash `950e29973eb6670d1c795b52591abbe6f08f11730163ce570a1120b446e6e458`. Mudar `money.currency` de `BRL` para `USD` altera os bytes, mas a operação pública USD é recusada por BR-01 antes do hash, portanto não há vetor operacional USD. Mudar qualquer outro campo aceito incluído, como kind, playerId, walletId, referência ou identidade externa, também altera bytes/hash. Valores monetários numéricos, amount fora da gramática, referência presente inválida ou campos estruturalmente inválidos são recusados antes do hash.
 
 ## C4 — Reserva atômica das duas identidades
 
@@ -102,19 +102,19 @@ ON CONFLICT DO NOTHING
 RETURNING id;
 ```
 
-Se a linha foi inserida, somente essa UoW pode concluí-la em estado durável permitido; `PENDING` intermediário não é visível e não pode ser commitado. Snapshot inicial, efeito, ledger, estado final, snapshot terminal quando aplicável, inbox e outbox participam do mesmo commit. Um `ON CONFLICT DO NOTHING` pode esperar por transação concorrente e não inserir embora a linha que venceu não estivesse visível no snapshot do statement. Então um **novo statement** `READ COMMITTED` consulta key e identidade externa juntos (por `OR`/subconsultas em um único snapshot), classifica conforme C2 e não bloqueia wallet nem altera a linha concorrente. Se nenhuma correspondência estiver visível, não presumir replay: examinar chave/constraint inesperada e executar protocolo limitado em nova UoW. Se a concorrente reverter, a inserção atual pode vencer.
+Se a linha foi inserida, somente essa UoW pode concluí-la em estado durável permitido; `PENDING` intermediário não é visível e não pode ser commitado. Snapshot inicial, efeito, ledger, estado final, snapshot terminal quando aplicável, inbox e outbox participam do mesmo commit. Um `ON CONFLICT DO NOTHING` pode esperar por transação concorrente e não inserir embora a linha que venceu não estivesse visível no snapshot do statement. Então, ainda na mesma UoW aberta, um **novo statement** `READ COMMITTED` consulta key e identidade externa juntos (por `OR`/subconsultas em um único snapshot), classifica conforme C2 e não bloqueia wallet nem altera a linha concorrente. Replay só é classificado quando K e E apontam para a mesma linha e o hash é igual. Se nenhuma correspondência estiver visível ou houver anomalia, rollback integral e repetir o protocolo limitado numa UoW nova. Se a concorrente reverter, a inserção atual pode vencer. Na classificação sem insert, confirmar a UoW antes de responder, preservando writes inbox aplicáveis segundo ARC-005; não definir aqui ack, nem descartar a reserva inbox por regra geral. Resposta/ack exige o commit aplicável confirmado.
 
 Uma violação única inesperada sem `ON CONFLICT` aborta a transação PostgreSQL; não capturar e continuar nessa UoW. Reverter antes de consultar/reclassificar. Não há savepoint escolhido. Não executar `SELECT`-then-`INSERT` desprotegido, não usar UPSERT que altera a identidade histórica, não commitar uma reserva intermediária. SQL é parametrizado; não se escolhe SQL final via ORM nesta etapa. O mesmo protocolo de domínio vale para HTTP/SQS; a inclusão/ordem da reserva inbox permanece ARC-005/Q-12.
 
 ## C5 — Ordem de locks, abertura e worker
 
-Ordem lógica de uma nova operação: (1) inbox reservation se aplicável, conforme ARC-005; (2) reserva da identidade nova por insert único; (3) lock da wallet solicitada; (4) revalidar player/moeda e reler referência/fatos de reversão depois do lock; (5) aplicar domínio; (6) gravar vínculo/estado, wallet, ledger, snapshots e eventos; (7) commit; (8) responder/ack conforme política futura. Nunca manter lock da wallet enquanto aguarda identidade concorrente. Nunca lockar wallet de referência; referência elegível pertence à mesma wallet. Não manter lock de referência/transação enquanto aguarda wallet. Referência ausente/incompatível não cria FK ou efeito e não revela outro provider/wallet. Referência ainda não elegível vira `PENDING_REFERENCE` sem espera dentro da UoW.
+Ordem lógica de uma nova operação: (1) inbox reservation se aplicável, conforme ARC-005; (2) reserva da identidade nova por insert único; (3) lock da wallet solicitada; (4) revalidar player/moeda e reler referência/fatos de reversão depois do lock; (5) aplicar domínio; (6) gravar vínculo/estado, wallet, ledger, snapshots e eventos; (7) commit; (8) responder/ack conforme política futura. Nunca manter lock da wallet enquanto aguarda identidade concorrente. Nunca lockar wallet de referência; referência elegível pertence à mesma wallet. Não manter lock de referência/transação enquanto aguarda wallet. Referência ausente ou conhecida não terminal, mas estruturalmente elegível, vira `PENDING_REFERENCE` sem espera dentro da UoW. Referência conhecida incompatível ou terminal inválida é rejeitada conforme BR-04. Não se locka wallet de outra identidade/provider nem se cria FK/efeito para referência inválida; referências elegíveis da mesma wallet são relidas após o lock da wallet solicitada.
 
-Wallet inexistente ou incompatível resulta em `REJECTED` auditável, sem saldo, com `resolved_wallet_id` nulo; não há gap lock, criação implícita nem saldo exposto. A ausência pode ser observada antes de uma abertura ainda não commitada. Abertura usa `INSERT` protegido por `UNIQUE(player_id,currency)`. Uma concorrente vence; a outra recebe `WALLET_ALREADY_EXISTS`, sem segundo `OPENING`. `OPENING` nasce `PENDING` em memória e chega a `PROCESSED` antes do primeiro INSERT/flush; wallet v1 e registros aplicáveis são persistidos juntos conforme P2/BR-09. Não se aplica key/hash de aposta à abertura. Commit incerto de abertura é consultado por player+currency; duplicata é conflito, sem promessa de resposta replay/201.
+Wallet inexistente ou incompatível resulta em `REJECTED` auditável, sem saldo, com `resolved_wallet_id` nulo; não há gap lock, criação implícita nem saldo exposto. A ausência pode ser observada antes de uma abertura ainda não commitada. Abertura usa `INSERT` protegido por `UNIQUE(player_id,currency)`. Uma concorrente vence; a outra recebe `WALLET_ALREADY_EXISTS`, sem segundo `OPENING`. Com saldo inicial positivo, `OPENING` nasce `PENDING` em memória e chega a `PROCESSED` antes do primeiro INSERT/flush; wallet v1 e registros aplicáveis são persistidos juntos conforme P2/BR-09. Com saldo zero, criar somente a wallet: não construir nem transicionar `OPENING`. Não se aplica key/hash de aposta à abertura. Commit incerto de abertura é consultado por player+currency; duplicata é conflito, sem promessa de resposta replay/201.
 
 Fatos cross-row de reversão são lidos sob lock da wallet: escopo, estado terminal, ledger original, prazo já definido por regra vigente, reversões PROCESSED e regras BR-05. Revalidar antes de aplicar. Nenhuma consulta autoritativa é feita via snapshot anterior à espera do lock. Ausência do ledger esperado é falha de integridade, não rejeição inventada. Uma referência em outra wallet/provider não autoriza lock da wallet alheia. Não inventar elegibilidade para fato incompatível.
 
-O worker seleciona candidatos/claim fora da UoW financeira conforme ARC-005. Não mantém lock operacional de transação enquanto espera wallet. Abre UoW, bloqueia a wallet e depois bloqueia/recarrega a própria transação; valida status/identidade/prazo atual e termina no-op se terminal. Continua a transação existente, nunca reentra no ingresso idempotente nem reserva uma segunda identidade. Incompatibilidade/desaparecimento anômalo da wallet é integridade, sem fabricar saldo. Redelivery não reaplica efeito. Ack, claim, due-time e visibilidade continuam Q-08/Q-12.
+O worker seleciona candidatos/claim fora da UoW financeira conforme ARC-005. Não mantém lock operacional de transação enquanto espera wallet. Abre UoW, bloqueia a wallet e depois bloqueia/recarrega a própria transação; valida status/identidade/prazo atual e termina no-op se terminal. Continua a transação existente, nunca reentra no ingresso idempotente nem reserva uma segunda identidade. Retry de `PENDING_REFERENCE` que ainda não transiciona atualiza somente metadados operacionais: não repete transição/evento e não altera `initial_result`. Incompatibilidade/desaparecimento anômalo da wallet é falha de integridade, sem fabricar saldo nem rejeitar/ressuscitar silenciosamente. Redelivery não reaplica efeito. Ack, claim, due-time e visibilidade continuam Q-08/Q-12. Ordem concreta de flush, FKs e integração com o contexto ORM permanece gate Q-11; não é fixada aqui.
 
 ## C6 — Snapshots e semântica de replay (Q-03)
 
@@ -165,14 +165,19 @@ flowchart TD
   C --> D[UoW READ COMMITTED: INSERT PENDING ON CONFLICT DO NOTHING]
   D -->|inseriu| E[Lock wallet e revalidar fatos]
   E --> F[Persistir estado, snapshots, efeito, ledger e eventos aplicáveis]
-  F --> G[Commit confirmado]
-  G --> H[Responder snapshot inicial]
-  D -->|não inseriu| I[Novo statement: consultar K e E no mesmo snapshot]
+  F --> G[COMMIT]
+  G -->|confirmado| H[Responder snapshot inicial]
+  D -->|não inseriu| I[Novo statement RC na mesma UoW: consultar K e E juntos]
   I --> J{Classificar C2}
-  J -->|K mesma linha + hash igual| K[Replay inicial imutável]
-  J -->|K existente divergente/cruzado| L[409 IDEMPOTENCY_CONFLICT]
+  J -->|K e E na mesma linha + hash igual| K[Replay inicial imutável]
+  J -->|K divergente ou K/E cruzadas| L[409 IDEMPOTENCY_CONFLICT]
   J -->|E existente com outra K| M[409 EXTERNAL_TRANSACTION_CONFLICT]
-  J -->|sem linha visível| N[Investigar e repetir protocolo limitado em UoW nova]
+  J -->|sem linha visível/anomalia| N[Rollback e retry limitado em UoW nova]
+  K --> O[Confirmar commit de writes inbox aplicáveis]
+  L --> O
+  M --> O
+  O --> P[Responder após confirmação aplicável]
+  G -->|commit incerto| Q[Recovery no mesmo orçamento; mesma K/E/hash ou 503]
 ```
 
 ### Lock e UoW de operação/reprocessamento
@@ -183,23 +188,50 @@ sequenceDiagram
   participant DB as PostgreSQL
   participant W as Wallet
   participant T as Wager transaction
-  I->>DB: BEGIN READ COMMITTED
-  alt nova operação externa
+  I->>I: Validar contrato e canonicalizar antes da reserva
+  alt payload inválido
+    I-->>I: Rejeitar sem reservar identidade
+  else nova operação externa
+    I->>DB: BEGIN READ COMMITTED; reservar inbox aplicável conforme ARC-005
     I->>DB: INSERT PENDING + ON CONFLICT DO NOTHING RETURNING id
-  else reprocessar pendência existente
-    Note over I,DB: claim operacional não mantém lock enquanto aguarda wallet (ARC-005)
+    alt identidade inserida
+      DB->>W: SELECT wallet FOR NO KEY UPDATE
+      W-->>DB: linha atual depois da espera
+      I->>I: Revalidar wallet, referência e fatos de reversão
+      I->>DB: Gravar estado, snapshots, efeito, ledger e outbox aplicáveis
+      I->>DB: COMMIT
+      alt commit confirmado
+        DB-->>I: snapshot inicial durável
+      else commit incerto
+        Note over I,DB: Recovery usa o mesmo orçamento e a mesma K/E/hash; sem confirmação, responder 503
+      end
+    else DO NOTHING sem linha
+      I->>DB: Novo SELECT READ COMMITTED de K e E juntos, ainda na UoW
+      DB-->>I: Classificação C2 (replay só K/E mesma linha e hash igual)
+      I->>DB: Confirmar writes inbox aplicáveis antes de responder
+      alt commit aplicável confirmado
+        DB-->>I: Responder replay inicial ou conflito C2
+      else commit incerto
+        Note over I,DB: Recovery com a identidade exata; sem confirmação dentro do orçamento, responder 503
+      end
+    end
+  else worker de referência
+    Note over I,DB: Seleção/claim fora da UoW financeira; não retém lock ao aguardar wallet (ARC-005)
+    I->>DB: BEGIN READ COMMITTED
+    DB->>W: SELECT wallet FOR NO KEY UPDATE
+    W-->>DB: linha atual depois da espera
+    DB->>T: Bloquear/reler transação depois da wallet
+    T-->>DB: status e identidade atuais
+    alt estado terminal
+      I->>DB: COMMIT no-op; sem efeito, transição, evento ou alteração de initial_result
+    else referência ainda não processável
+      I->>DB: Atualizar somente metadados operacionais; sem nova transição/evento/snapshot inicial
+    else referência elegível
+      I->>I: Revalidar e aplicar uma única vez
+      I->>DB: Gravar transição, saldo/ledger, terminal_result e outbox
+    end
+    I->>DB: COMMIT antes de reportar resultado durável
   end
-  DB->>W: SELECT wallet FOR NO KEY UPDATE
-  W-->>DB: linha atual depois da espera
-  opt worker
-    DB->>T: bloquear/reler transação depois da wallet
-    T-->>DB: status/identidade atuais
-  end
-  I->>I: revalidar escopo, referência, saldo e reversões
-  I->>DB: gravar estado + saldo/ledger + snapshots + inbox/outbox aplicáveis
-  I->>DB: COMMIT
-  DB-->>I: commit confirmado
-  I-->>I: responder ou classificar para ack posterior
 ```
 
 ### Pseudocódigo de ingresso e recuperação
@@ -211,6 +243,7 @@ hash = sha256(utf8(canonical))
 
 for attempt in 1..3 while monotonic_budget_remains:
   begin READ COMMITTED UoW
+  reserve_inbox_if_applicable_without_deciding_ack_policy()  # ARC-005/Q-12
   inserted = reserve_external_identity(command, hash)  # unique indexes arbitrate K and E
   if inserted:
     wallet = lock_wallet_by_id(command.walletId, NO_KEY_UPDATE)
@@ -222,20 +255,34 @@ for attempt in 1..3 while monotonic_budget_remains:
     if commit_confirmed: return stored_initial_snapshot
     else: discard_context_and_enter_unknown_commit_recovery
   else:
-    rollback_or_end_read_only_uow
-    existing_rows = lookup_key_and_external_id_in_one_new_RC_statement()
-    if row_matches_key_and_hash: return existing_initial_snapshot_as_replay
-    if conflict_classified_by_C2: return conflict_without_other_operation_details
-    start_new_UoW_only_if_budget_remains
+    # Keep this UoW open after DO NOTHING returned no row; lookup is a new RC statement.
+    existing_rows = lookup_key_and_external_id_in_one_new_RC_statement_same_UoW()
+    if key_and_external_id_same_row_and_hash_equal:
+      outcome = existing_initial_snapshot_as_replay
+    else if conflict_classified_by_C2:
+      outcome = conflict_without_other_operation_details
+    else:
+      rollback_entire_uow
+      start_new_UoW_only_if_budget_remains
+    if outcome:
+      commit_applicable_inbox_writes_and_finish_uow
+      if commit_confirmed: return outcome
+      else: discard_context_and_enter_unknown_commit_recovery
   on_retryable_sqlstate:
     rollback_entire_uow
     wait_full_jitter_outside_uow
     reload_everything_with_same_identity_and_hash
+  if_attempts_or_monotonic_budget_exhausted_without_confirmation:
+    return 503_retryable_without_marking_FAILED
 
-on_unknown_commit:
+on_unknown_commit_within_same_monotonic_budget:
   discard_connection_and_identity_map
-  if primary_lookup_confirms_snapshot: return snapshot_as_replay
-  else: arbitrate_with_same_unique_reservation_protocol_or_return_503
+  if primary_lookup_confirms_same_provider_key_external_id_and_hash_snapshot:
+    return confirmed_financial_snapshot_for_HTTP; defer_transport_ack_to_ARC005_Q12
+  else if same_unique_reservation_protocol_can_confirm_within_budget:
+    arbitrate_using_exact_same_provider_key_external_id_and_hash
+  else: return 503
+  # Never treat uncertainty as replay under another K/E/hash or extend the original budget.
 ```
 
 ### Pseudocódigo de abertura e worker
@@ -243,10 +290,12 @@ on_unknown_commit:
 ```text
 open_wallet(player, currency, initial_balance):
   begin READ COMMITTED UoW
-  construct OPENING as PENDING in memory; transition to PROCESSED before INSERT/flush
   insert wallet(player, currency, version=1) under UNIQUE(player_id, currency)
-  if initial_balance > 0: insert OPENING + one CREDIT ledger + applicable outbox atomically
-  else: insert wallet only
+  if initial_balance > 0:
+    construct OPENING as PENDING in memory; transition to PROCESSED before INSERT/flush
+    insert OPENING + one CREDIT ledger + applicable outbox atomically
+  else:
+    persist wallet only; do not construct or transition OPENING
   commit; on unique conflict rollback and return WALLET_ALREADY_EXISTS
   on uncertain commit query player+currency; never create a second opening
 
@@ -254,9 +303,10 @@ reprocess(existing_transaction_id):
   select candidate/claim outside financial UoW (ARC-005)
   begin READ COMMITTED UoW
   lock existing wallet FOR NO KEY UPDATE
-  then lock/re-read transaction; if terminal, commit no-op
+  then lock/re-read transaction; if terminal, commit no-op without transition/event/snapshot change
   refresh wallet and transaction; revalidate current reference and policy
-  apply one effect or durable terminal/pending transition; persist snapshot/outbox
+  apply one effect or durable terminal/pending transition; on pending retry, update only operational metadata
+  do not rewrite initial_result or emit another PendingReference event
   commit before worker reports durable outcome; ack policy remains Q-12
 ```
 
