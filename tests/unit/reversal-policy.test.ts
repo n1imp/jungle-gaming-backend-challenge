@@ -135,3 +135,32 @@ test("rejects partial rollback even when the target and ledger identities match"
   });
   expect(decision).toEqual({ outcome: "rejected", code: "REVERSAL_AMOUNT_MISMATCH" });
 });
+
+test.each([
+  ["REFUND", "BET", "CREDIT"],
+  ["ROLLBACK", "BET", "CREDIT"],
+  ["ROLLBACK", "WIN", "DEBIT"],
+  ["ROLLBACK", "REFUND", "DEBIT"],
+] as const)("%s of %s detects an inconsistent original %s without a financial effect", (kind, targetKind, direction) => {
+  const { wallet, bet } = start();
+  const target = targetKind === "BET" ? bet : processed(
+    WagerTransaction.create(external(targetKind, "target", "ext-bet")), bet.id,
+  );
+  const effect = direction === "CREDIT"
+    ? wallet.credit(target.money, at + 2)
+    : wallet.debit(target.money, at + 2);
+  const originalEntry = WalletLedgerEntry.create("l-inconsistent", target.id, effect);
+  const transaction = wager(kind, "reversal", target.id);
+  const walletBefore = wallet.toSnapshot();
+  const transactionBefore = transaction.toSnapshot();
+  const targetBefore = target.toSnapshot();
+  const entryBefore = originalEntry.toSnapshot();
+
+  expect(originalEntry.isBalanced()).toBe(true);
+  expect(() => apply(wallet, transaction, target, originalEntry, []))
+    .toThrow("Missing or inconsistent original ledger movement");
+  expect(wallet.toSnapshot()).toEqual(walletBefore);
+  expect(transaction.toSnapshot()).toEqual(transactionBefore);
+  expect(target.toSnapshot()).toEqual(targetBefore);
+  expect(originalEntry.toSnapshot()).toEqual(entryBefore);
+});

@@ -47,9 +47,10 @@ export class ReversalPolicy {
       }
     }
 
+    const expectedOriginalDirection = target.kind === "BET" ? "DEBIT" : "CREDIT";
     if (!originalEntry || originalEntry.walletId !== target.walletId ||
         originalEntry.transactionId !== target.id || originalEntry.amount.currency !== target.money.currency ||
-        !originalEntry.amount.equals(target.money)) {
+        !originalEntry.amount.equals(target.money) || originalEntry.direction !== expectedOriginalDirection) {
       throw new RangeError("Missing or inconsistent original ledger movement");
     }
     const direction = kind === "REFUND" || originalEntry.direction === "DEBIT" ? "CREDIT" : "DEBIT";
