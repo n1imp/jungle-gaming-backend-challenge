@@ -1,8 +1,8 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9705c00f3edccac576d378fe6679dbf53dc0de19` | Logical revision: `pcm-000046`
+Read-only derived projection | Source main: `0cf9ca8f1b00af07250f7cdd541083fc8a3a5463` | Logical revision: `pcm-000047`
 
-**11 verified documentary tasks including TL-003 and ARC-006; implementation and test evidence not established. Global completion unknown.**
+**12 verified documentary tasks including TL-003 and ARC-007; implementation and test evidence not established. Global completion unknown.**
 
 | Task | Documentary status | Evidence |
 |---|---|---|
@@ -17,7 +17,7 @@ Read-only derived projection | Source main: `9705c00f3edccac576d378fe6679dbf53dc
 | ARC-005 | VERIFIED | [post-merge acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241572752) |
 | TL-003 | VERIFIED DOCUMENTARY ADOPTION | [post-merge acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/23#issuecomment-7241552074) |
 | ARC-006 | VERIFIED DOCUMENTARY | [Post-merge acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/26#issuecomment-7242579392) |
-| ARC-007 | APPROVED DOCUMENTARY / AWAIT OWNER INTEGRATION | [PR #28 R4 review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243612728) |
+| ARC-007 | VERIFIED DOCUMENTARY / INTEGRATED | [post-merge acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243642580) |
 | PLN-001 | PROPOSED | [source](https://github.com/n1imp/jungle-gaming-backend-challenge/blob/41f1d7f300bb888e516082281f86cb6bc47a06b5/ARCHITECTURE.md) |
 
 ## Acceptance and gates
@@ -28,7 +28,7 @@ Read-only derived projection | Source main: `9705c00f3edccac576d378fe6679dbf53dc
 
 Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Full plan/SDD missing. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/ai-env-007-operator-inventory-received.json).
  
-Latest ARC event: [ARC-007 R4 review](events/arc-007-r4-approved-pr-28.jsonl).
+Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
 
 ## Parallel AI engineering environment
@@ -168,3 +168,9 @@ TL-003 TLOP-1.0-R2-A1 integrated: [acceptance](https://github.com/n1imp/jungle-g
 ## AI-ENV-007 B01-B-R2 review
 
 [Canonical review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7243645246): 5 reported attempts; A 1 PASS, B 2 PASS, C 2 FAIL, B-R2 metadata pending before A-R2. PRODUCT state/source retained; advanced main observed, relevant governance unchanged. [Handoff](handoffs/ai-env-007-b01-b-r2-documentary-pass.json).
+
+## ARC-007 post-merge acceptance
+
+[Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243636585); [verified integration](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243642580). Main `0cf9ca8f1b00af07250f7cdd541083fc8a3a5463`; all 37 approved blobs identical, four paths integrated and 33 unchanged. Issue #27 closed completed. 74 verification IDs and 82 NOT_IMPLEMENTED rows preserved; Q-11/Q-13 and macro planning approval remain gates. Next PRODUCT: PLN-001 proposal only. AI_ENV unchanged. [Handoff](handoffs/arc-007-integrated-0cf9ca8f1b00.json).
+
+Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved from pcm-000046.

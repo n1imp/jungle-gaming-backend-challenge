@@ -1,8 +1,8 @@
 {
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
-  "source_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-  "revision": "pcm-000046",
+  "source_revision": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
+  "revision": "pcm-000047",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -56,7 +56,8 @@
     "pcm-000042 immutable head 45c2f656bd47b6df6b05118d3563b0dfbcfdd451; 9/9 selected artifacts match checksums; checkpoint/core/decisions coherent; Issue25 contract, EXP-R1 authorization and prior dispatch digest matched; review 7243530321 read back. Fourth reported attempt C-R2 FAIL_DOCUMENTAL; C two failed observations retained, no ranking. ARC-007 R3 and AI-ENV-006 preserved; historical checksums not fully rehashed.",
     "pcm-000043 immutable head 70a3356e8f1799b6380f0cd055c31c9094a1bd56; 8/8 selected PCM artifacts matched inventory, checkpoint/core/decisions coherent; Issue25 contract, EXP-R1 authorization, prior dispatch and review digests matched; telemetry comment 7243567258 read back. C-R2 operator reports Luna medium, raw elapsed '54', quota '0.5%', preflight CONFIRMED; FAIL retained and excluded. Four attempts counted. ARC-007 R3 and AI-ENV-006 preserved; historical checksums not fully rehashed.",
     "pcm-000045: seven relevant inventory checksums verified at eac1d6c6c4d17c898711444c2014a3900cde9ea1; contract/auth/R3 review digests reproduced; PR28 head 815bf809f711f057c2822ab13bf4c0b2fef8bb5b, base 9705c00f3edccac576d378fe6679dbf53dc0de19, four paths, one R4 path; exact inverse proves unchanged R3 semantics; 16 four-cell rows, 74 IDs/82 NOT_IMPLEMENTED, two JSON parsed, 13 local link targets present; 12/12 documentary PASS; review read back https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243612728; unrelated workstream preserved.",
-    "pcm-000045 immutable head c3e37ab6a3ce448dfa6b663eb8db7eb9ed163e71; 9/9 selected artifacts match checksums; checkpoint/core/decisions coherent; Issue25 contract, EXP-R1 authorization and prior dispatch digest matched; review 7243645246 read back. Fifth reported attempt B-R2 PASS_DOCUMENTAL, both SHA-256 matches executor-reported; actual metadata pending. Current main 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463 differs from retained PRODUCT source 9705c00f3edccac576d378fe6679dbf53dc0de19; AGENTS/TLOP/AI-ENGINEERING blobs unchanged vs experimental baseline. PRODUCT state preserved pending assigned reconciliation; historical checksums not fully rehashed."
+    "pcm-000045 immutable head c3e37ab6a3ce448dfa6b663eb8db7eb9ed163e71; 9/9 selected artifacts match checksums; checkpoint/core/decisions coherent; Issue25 contract, EXP-R1 authorization and prior dispatch digest matched; review 7243645246 read back. Fifth reported attempt B-R2 PASS_DOCUMENTAL, both SHA-256 matches executor-reported; actual metadata pending. Current main 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463 differs from retained PRODUCT source 9705c00f3edccac576d378fe6679dbf53dc0de19; AGENTS/TLOP/AI-ENGINEERING blobs unchanged vs experimental baseline. PRODUCT state preserved pending assigned reconciliation; historical checksums not fully rehashed.",
+    "Reconciled pcm-000047 against concurrent pcm-000046 ca9544fb4d6cdb3444df5bd2262dbd4044ac339f: seven current relevant inventory hashes verified; prior candidate integration evidence and checksums verified, native merge 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463, 37/37 approved blobs, 33 unchanged, Issue27 closed completed. B01-B-R2 documentary PASS and pending metadata preserved; no authority expansion."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -112,7 +113,8 @@
     "C-R2 runtime, per-run controls, consumed fixture bytes/tool equivalence and telemetry not independently observed; no scope breach established.",
     "C-R2 consumed fixture bytes, per-run build, explicit elapsed unit, metric semantics and effective controls not independently observed; B-R2 local gates mandatory.",
     "ARC-007 R4 GFM rendering/local diff/duplicate-key/worktree checks executor-reported; independent structural validation passed; full historical inventory not rehashed; no functional tests.",
-    "B-R2 effective runtime, preflight, consumed fixture bytes and telemetry not independently observed; no scope breach established. PRODUCT reconciliation of advanced main not performed by AI_ENV."
+    "B-R2 effective runtime, preflight, consumed fixture bytes and telemetry not independently observed; no scope breach established. PRODUCT reconciliation of advanced main not performed by AI_ENV.",
+    "ARC-007 local worktree, renderer and git checks executor-reported; no functional test or Q-11 compatibility evidence. Full historical inventory not rehashed. Direct external app and branch protection configuration not independently accessible."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -138,8 +140,8 @@
     "Owner launches planned B01-C-R2 only, GPT-6 Luna medium, same frozen B01 prompt and independent safe surface, after per-run controls, fixture/governance identity, tool equivalence and financial gates; not a corrective retry. If mandatory equivalence cannot be confirmed, NOT_RUN/STOP. Return full output and observed metadata, then stop for direct review.",
     "Owner returns already observed or safely recoverable B01-C-R2 metadata, actual runtime and per-run controls, prompt, fixture/tool equivalence, billing, elapsed and quota; no rerun. FAIL excluded from efficiency ranking. Review mandatory gates before planned B01-B-R2.",
     "Owner launches planned B01-B-R2 only, GPT-6.2 Sol high, same frozen B01 prompt and independent safe surface, after per-run controls, fixture/governance identity, tool equivalence and financial gates. Stop after single attempt or gate failure; return full answer and observed telemetry.",
-    "Owner explicitly authorizes bounded squash merge PR28 at approved head 815bf809f711f057c2822ab13bf4c0b2fef8bb5b, revalidate exact head/base/contract/authority/review and gates, verify four approved blobs and unchanged remainder after merge, publish post-merge evidence, close Issue27 only after successful verification, and sync derived PCM. No merge or closure until owner authorization. Q-11/Q-13 and macro planning gate remain open.",
-    "Owner returns observed or safely recoverable B01-B-R2 metadata (actual runtime, preflight, prompt/fixture/tool equivalence, financial controls, elapsed and quota). No rerun. Review gates before planned B01-A-R2."
+    "Owner returns observed or safely recoverable B01-B-R2 metadata (actual runtime, preflight, prompt/fixture/tool equivalence, financial controls, elapsed and quota). No rerun. Review gates before planned B01-A-R2.",
+    "Prepare PLN-001 macro planning proposal for owner approval, using integrated ARC-001–007, requirements, acceptance matrix and Q-11/Q-13 gates. Establish dependency sequence and acceptance evidence, with implementation explicitly locked pending macro planning approval and applicable technical/owner gates. No backend execution, new issue or dispatch without applicable authority."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }

@@ -4,13 +4,13 @@
   "project": "Jungle Gaming",
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
-  "canonical_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-  "committed_revision": "pcm-000046",
+  "canonical_revision": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
+  "committed_revision": "pcm-000047",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000045",
-  "checkpoint_pointer": "checkpoints/ai-env-007-b01-b-r2-documentary-pass.json",
+  "parent_revision": "pcm-000046",
+  "checkpoint_pointer": "checkpoints/arc-007-integrated-0cf9ca8f1b00.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/ai-env-007-b01-b-r2-documentary-pass.json",
+  "handoff_pointer": "handoffs/arc-007-integrated-0cf9ca8f1b00.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -30,8 +30,8 @@
     },
     {
       "path": "ARCHITECTURE.md",
-      "blob_sha": "c7e2c6acb7b69644c01016788f41eb16c7885eaf",
-      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/9705c00f3edccac576d378fe6679dbf53dc0de19/ARCHITECTURE.md"
+      "blob_sha": "412173d0dd42527257eaa70827701b9c6cb9e692",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/0cf9ca8f1b00af07250f7cdd541083fc8a3a5463/ARCHITECTURE.md"
     },
     {
       "path": "docs/REQUIREMENTS.md",
@@ -60,8 +60,8 @@
     },
     {
       "path": "docs/ACCEPTANCE-MATRIX.md",
-      "blob_sha": "c7b93e5f958d1aa48dd885f5508a58d3e81bc18f",
-      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/9705c00f3edccac576d378fe6679dbf53dc0de19/docs/ACCEPTANCE-MATRIX.md"
+      "blob_sha": "ed1223b38de70d8f54709308807327d87244d27f",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/0cf9ca8f1b00af07250f7cdd541083fc8a3a5463/docs/ACCEPTANCE-MATRIX.md"
     },
     {
       "path": "docs/adr/0001-modular-monolith-hexagonal-architecture.md",
@@ -192,6 +192,16 @@
       "path": "docs/adr/0006-http-and-event-contracts.md",
       "blob_sha": "df37ae0912662d61e7e35e863067d52a36141e35",
       "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/9705c00f3edccac576d378fe6679dbf53dc0de19/docs/adr/0006-http-and-event-contracts.md"
+    },
+    {
+      "path": "docs/VERIFICATION-OBSERVABILITY.md",
+      "blob_sha": "7f15e24785b563a90c2bcb4341047612e74e8093",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/0cf9ca8f1b00af07250f7cdd541083fc8a3a5463/docs/VERIFICATION-OBSERVABILITY.md"
+    },
+    {
+      "path": "docs/adr/0007-verification-and-observability.md",
+      "blob_sha": "60313931304a2b61b469d56162115763588eda96",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/0cf9ca8f1b00af07250f7cdd541083fc8a3a5463/docs/adr/0007-verification-and-observability.md"
     }
   ],
   "schema_versions": {
@@ -345,7 +355,10 @@
     "handoffs/arc-007-r4-approved-pr-28.json",
     "events/ai-env-007-b01-b-r2-documentary-pass.jsonl",
     "checkpoints/ai-env-007-b01-b-r2-documentary-pass.json",
-    "handoffs/ai-env-007-b01-b-r2-documentary-pass.json"
+    "handoffs/ai-env-007-b01-b-r2-documentary-pass.json",
+    "events/arc-007-integrated-0cf9ca8f1b00.jsonl",
+    "checkpoints/arc-007-integrated-0cf9ca8f1b00.json",
+    "handoffs/arc-007-integrated-0cf9ca8f1b00.json"
   ],
   "parallel_workstreams": [
     {
