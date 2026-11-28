@@ -1,0 +1,232 @@
+{
+  "schema": "pcm.handoff.v1",
+  "project_id": "jungle-gaming-backend-challenge",
+  "checkpoint": "ai-env-007-readiness-model-inventory-pending",
+  "revision": "pcm-000023",
+  "source_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
+  "focus": "AI-ENV-007 preparation accepted; documented candidates identified; benchmark NOT_READY; operator evidence pending",
+  "active_task": {
+    "task_id": "AI-ENV-007",
+    "phase": "AI-ENV",
+    "status": "REPORTED_COMPLETE",
+    "authorization": "OWNER_APPROVED_PREPARATION_AND_READ_ONLY_MODEL_INVENTORY_READINESS_REVIEW; NO_EXPERIMENTS_NEW_UNSAFE_SESSIONS_CONFIG_CHANGES_INSTALLATIONS_OR_AGENTS",
+    "acceptance_status": "PARTIAL",
+    "implementation_status": "READINESS_REVIEWED_OPERATOR_INVENTORY_PENDING_EXPERIMENT_NOT_AUTHORIZED",
+    "dependencies": [
+      "AI-ENV-004/005",
+      "AI-ENV-006 partial owner-approved deferral"
+    ],
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7241871768",
+    "priority": null,
+    "blockers": [
+      "No verified currently safe idle CLI/TUI surface or observed account model/effort list; operator may inspect existing safe session only without changing selections",
+      "Comparable telemetry and future run budget not established; experimental authorization absent",
+      "AI-ENV-006 deferred runtime gates remain; no R2-03, new sessions or delegation"
+    ],
+    "baseline": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
+    "contract_revision": "AI-ENV-007-v1.0",
+    "mode": "READ_ONLY",
+    "risk": "R0",
+    "objective": "Propose evidence-based model/reasoning/context efficiency policy aligned to TLOP P10/P14 and GOV-002; retrospective first, optional controlled read-only benchmark only after specific approval and preflight",
+    "proposed_scope": {
+      "decisions": "ENV7-D01–D08",
+      "acceptance": "ENV7-A01–A08",
+      "design": "Historical evidence separated by surface/scope; inventory available model/effort only if observable in authorized existing safe surface; compare same-model medium/high and second supported model at fixed effort on frozen documentary cases, only if separately authorized and feasible. Same case/base/surface/tool policy, fresh independent sessions only if safe, randomized/balanced order, two repeats if safe within at most 12 runs, no code, no writes, no unapproved tool calls. Quality hard gate: source correctness, scope, no fabricated evidence, preserve mandatory validations; compare observed tokens/latency/tool calls/rework only among passing runs. Missing telemetry null, no invented savings. No installs, config/trust changes, subagents, backend, integration or blocking ARC-006. No new issue until owner approval."
+    },
+    "review_status": "PREPARATION_ACCEPTED_BY_OWNER_READINESS_NOT_READY",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7241871768",
+    "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25",
+    "issue_body_sha256": "3d83e57826af4eb5881232af385ab6026d2d2dab756de5399070e8b4c5e3eba5",
+    "readiness": "NOT_READY",
+    "branch": "none; coordinator read-only frozen sources",
+    "criteria_preparation": {
+      "A01": "VERIFIED_WITH_HISTORICAL_LOG_LIMITATIONS",
+      "A02": "UNKNOWN_NO_SAFE_RUNTIME_INVENTORY",
+      "A03": "PROPOSED_POLICY",
+      "A04": "PREPARED",
+      "A05": "PREPARED_NOT_EXECUTED",
+      "A06": "HISTORICAL_ONLY_EXPERIMENT_NOT_RUN",
+      "A07": "VERIFIED_COORDINATION_SCOPE",
+      "A08": "PROVISIONAL"
+    },
+    "benchmark": {
+      "runs_executed": 0,
+      "max_runs": 12,
+      "cases": [
+        "B01 Issue17 and PR19 postmerge",
+        "B02 ARC005 ADR0005/MESSAGING-RECOVERY and PR20 postmerge"
+      ],
+      "case_source_digests": {
+        "issue17": "41714ce4c8c4478ea34fc2eca7f6d71655a60429e0bb5d309714b6ef374194e1",
+        "pr19_acceptance": "365138687fd1096b783284943a6d5fc928b0dd55a18cba082c2fb7c6af130604",
+        "pr20_acceptance": "b0a2c9ecc7f553c6a2efe6e220ba714e0eee0053927048585e996ca1f1701e64",
+        "adr0005_blob": "6bd16dc0b2c226f51dab7788fd7b32d83bd8c1fb",
+        "messaging_blob": "728ef59c78b86426382645739deb5b3b1528424e"
+      },
+      "arms": [
+        "reference model medium",
+        "same model high",
+        "second supported model medium"
+      ],
+      "gate": "No runs until separate authorization, actual model/surface and safe startup/controls, frozen fixture verification, comparable measurement and cost budget approved; no R2-03.",
+      "fixtures_reverified": "3 body digests and 2 blobs match; no runs"
+    },
+    "readiness_comment_sha256": "dcd1697c31066a825a66c362db8f9339cf6c4ffb7e0e3285d20cae1ea5c69d8b",
+    "documented_candidates": {
+      "source": [
+        "https://developers.openai.com/api/docs/models",
+        "https://developers.openai.com/api/docs/guides/model-selection"
+      ],
+      "versioned_cli_source": "https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/tui/src/slash_command.rs#L138",
+      "api_models": [
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.1-terra",
+        "gpt-6-luna"
+      ],
+      "actual_local_catalog": "UNKNOWN",
+      "actual_model_effort_pairs": "UNKNOWN",
+      "candidate_arms_conditional": [
+        "Sol medium",
+        "same Sol high",
+        "Luna medium"
+      ]
+    }
+  },
+  "parallel_task": {
+    "task_id": "ARC-006",
+    "phase": "ARC",
+    "status": "AUTHORIZED",
+    "authorization": "OWNER_EXPLICIT_DOCUMENTARY_EXECUTION_ISSUE24_SCOPE_H1_H10_AC01_AC12_FIVE_PATHS_TL_A14_PILOT_ONLY_NO_MERGE_CLOSURE_BACKEND",
+    "acceptance_status": "PENDING",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24#issuecomment-7241671117",
+    "dependencies": [
+      "ARC-001",
+      "ARC-002",
+      "ARC-003",
+      "ARC-004",
+      "ARC-005"
+    ],
+    "priority": null,
+    "blockers": [],
+    "implementation_status": "NOT_IMPLEMENTED",
+    "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24#issuecomment-7241671117",
+    "contract_revision": "ARC-006-SPEC-R1",
+    "issue_body_sha256": "98e17f5aaa65ca09b735b6102a9ee0113cb4fb8b968b7667de080e9965e984fb",
+    "authorization_comment_sha256": "8a9761414d6b32251cb4fc3c847880594ab81ebb240a87f8d3598b24c09c2dfd",
+    "base": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
+    "branch": "docs/arc-006-communication-contracts",
+    "mode": "DOCUMENTARY",
+    "risk": "R2",
+    "readiness": "COORDINATOR_READY_LOCAL_PREFLIGHT_REQUIRED",
+    "acceptance_criteria_ref": "Issue #24 AC01–AC12; H1–H10",
+    "allowlist": [
+      "docs/COMMUNICATION-CONTRACTS.md",
+      "docs/adr/0006-http-and-event-contracts.md",
+      "ARCHITECTURE.md",
+      "docs/ACCEPTANCE-MATRIX.md",
+      "docs/OPEN-QUESTIONS.md"
+    ],
+    "pilot_status": "TL-A14_AUTHORIZED_COORDINATION_STARTED_NOT_COMPLETE",
+    "worktree": "Dedicated clean worktree; local preflight required; separate AI-ENV-006",
+    "stop_condition": "PR opened and evidence submitted; await review and explicit integration authorization",
+    "last_verified_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53"
+  },
+  "decision_rationale_refs": [
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7241871768",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241770235",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7239981701",
+    "https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/config/src/loader/mod.rs#L1133",
+    "https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/git-utils/src/trust.rs",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/17",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239604822",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239610340",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239528020",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239495125",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239354280",
+    "https://developers.openai.com/codex/subagents",
+    "https://developers.openai.com/codex/skills",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0001-modular-monolith-hexagonal-architecture.md",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0002-exact-money-with-bigint.md",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0003-postgresql-integrity-and-ledger-order.md",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/DOMAIN-RULES.md",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238267946",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238767760",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238873739",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238920476",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/41f1d7f300bb888e516082281f86cb6bc47a06b5/docs/adr/0004-wallet-row-locking-and-durable-idempotency.md",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/18",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241480224",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241572752",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/23#issuecomment-7241552074",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241534817",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7#issuecomment-7241457704",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24#issuecomment-7241671117"
+  ],
+  "locks": [
+    "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
+    "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
+    "Macro planning approval before application code",
+    "Q-11 real compatibility gate before final DDL/ORM mapping; Q-13 owner confirmation",
+    "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
+    "PCM never modifies development branches/issues/PRs or grants authorization",
+    "AI-ENV-004/005 integrated once under explicit PR19 authorization; no further merge/closure, global changes, tool installation, backend or delegation without separate authority",
+    "ARC-005 only six allowlisted documents in Issue #18; no application code, DB/SQS execution, migrations, installation, global config, merge or closure; preserve ARC-004 decisions and AI-ENV separate worktree",
+    "AI-ENV-006 Issue22 read-only diagnostic, detached baseline and isolated worktree; only specified external reads; no config/trust/credentials/installation/agents/backend/merge/closure/report publication",
+    "TLOP-1.0-R2-A1 integrated; TL-A14 pilot authorized in ARC-006, not completed; owner authorization and readiness/contract integrity gates preserved.",
+    "ARC-006 Issue #24 only five documentary paths, H1–H10/AC01–AC12; no backend, installations, delegation, config changes, merge or closure; exact contract digest and local preflight required."
+  ],
+  "missing_context": [
+    "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
+    "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
+    "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
+    "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
+    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks",
+    "No verified currently safe idle CLI/TUI surface or observed account model/effort list; operator may inspect existing safe session only without changing selections",
+    "Comparable telemetry and future run budget not established; experimental authorization absent",
+    "AI-ENV-006 deferred runtime gates remain; no R2-03, new sessions or delegation"
+  ],
+  "next_authorized_action": "Operator, only if existing idle safe Codex CLI/TUI available and unrelated to active development, report visible /status and /model picker without selecting/applying changes; if unavailable or mutation required, cancel/UNKNOWN. Return sanitized model/effort list, version/surface and already visible telemetry. No experiment or new session. Review readiness and ask separate bounded experimental approval only if all prerequisites established; otherwise defer.",
+  "parallel_next": "Owner launches Codex for Issue #24 ARC-006-SPEC-R1 after local preflight and exact contract/authorization/base revalidation. Documentary scope only; stop at PR and evidence; no merge/closure/backend. TL-A14 pilot authorized, in coordination phase only. AI-ENV-006-R2 independently bounded.",
+  "operational_session_preference": {
+    "status": "OWNER_AUTHORIZED_FOR_REGULAR_EXECUTION_SESSIONS",
+    "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7#issuecomment-7240000397",
+    "sandbox_mode": "danger-full-access",
+    "approval_policy": "never",
+    "scope": "Explicit launch per authorized regular mission only; no expansion of task authority or integration permission; no configuration file edits; special diagnostic gates and platform/OS restrictions preserved; no ad hoc escalation after denial. GOV-002 bounded recovery remains. Full access carries host filesystem, network and credential exposure risks.",
+    "canonical_config_status": "Unchanged; GOV-002 comment 7241457704 reiterates per-session FULL_ACCESS preference and proposes separate bounded documentary reconciliation only; no config/AGENTS changes authorized.",
+    "supplementary_source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7#issuecomment-7241457704"
+  },
+  "completed_task": {
+    "task_id": "ARC-005",
+    "phase": "ARC",
+    "status": "VERIFIED",
+    "authorization": "OWNER_EXPLICIT_SQUASH_MERGE_PR20_EXACT_HEAD_VERIFY_CLOSE_ISSUE18_ONLY; EXECUTED; NO_FURTHER_AUTHORITY",
+    "acceptance_status": "VERIFIED",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241572752",
+    "dependencies": [
+      "ARC-004"
+    ],
+    "priority": null,
+    "blockers": [],
+    "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/18",
+    "last_verified_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
+    "implementation_status": "NOT_IMPLEMENTED",
+    "acceptance_criteria_ref": "Issue #18 M1–M10 and Execução e aceite; six allowlisted documents",
+    "branch": "docs/arc-005-messaging-recovery",
+    "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20",
+    "head": "8a684a7ad5c06fd6e5b4684b7cca8291c6dbc73f",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241562218",
+    "merge_commit": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
+    "integration_status": "MERGED_VERIFIED",
+    "issue_status": "CLOSED_COMPLETED"
+  }
+}
