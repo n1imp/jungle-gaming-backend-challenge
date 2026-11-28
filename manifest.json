@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
-  "committed_revision": "pcm-000048",
+  "committed_revision": "pcm-000049",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000047",
-  "checkpoint_pointer": "checkpoints/pln-001-v1-approved-issue-29.json",
+  "parent_revision": "pcm-000048",
+  "checkpoint_pointer": "checkpoints/q13-confirmed-tech-001-proposed.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/pln-001-v1-approved-issue-29.json",
+  "handoff_pointer": "handoffs/q13-confirmed-tech-001-proposed.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -361,7 +361,10 @@
     "handoffs/arc-007-integrated-0cf9ca8f1b00.json",
     "events/pln-001-v1-approved-issue-29.jsonl",
     "checkpoints/pln-001-v1-approved-issue-29.json",
-    "handoffs/pln-001-v1-approved-issue-29.json"
+    "handoffs/pln-001-v1-approved-issue-29.json",
+    "events/q13-confirmed-tech-001-proposed.jsonl",
+    "checkpoints/q13-confirmed-tech-001-proposed.json",
+    "handoffs/q13-confirmed-tech-001-proposed.json"
   ],
   "parallel_workstreams": [
     {

@@ -4,7 +4,7 @@
   "baseline_status": "INCOMPLETE",
   "weights": null,
   "progress_percentage": null,
-  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights.",
+  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, proposed allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights.",
   "tasks": [
     {
       "task_id": "GOV-001",
@@ -387,7 +387,7 @@
       "risk": "R0",
       "readiness": "PLAN_APPROVED_PUBLICATION_VERIFIED; TECH-001_NOT_AUTHORIZED",
       "implementation_status": "NOT_IMPLEMENTED",
-      "next_action": "Owner confirms Q-13 external selection-process AI-use rules and timebox/deadline (or confirms no applicable rules/deadline if known). Prepare TECH-001 bounded compatibility specification for separate owner approval, no execution, installation, infrastructure or backend. PLN-001 approved and published Issue29 remains open; no closure authority.",
+      "next_action": "Owner approves TECH-001-SPEC-R1, explicitly bounded local dependency acquisition/image pulls/isolated Compose resources and probe execution, canonical Issue creation and evidence publication if desired; then revalidate readiness and launch via owner. No production implementation; Q-11 open. Proposed compatibility checkpoint 2h; 48h remaining as owner attestation, exact clock deadline not supplied.",
       "issue_status": "OPEN",
       "independent_verification": "Issue29 readback confirms approved plan, nine proposed missions, PLN-D01–D08, 74 primary IDs (prior exact coverage check) and explicit restrictions. No functional checks or implementation."
     },
@@ -1022,18 +1022,25 @@
       "task_id": "TECH-001",
       "phase": "TECH",
       "status": "PROPOSED",
-      "authorization": "NOT_AUTHORIZED; APPROVED_MACRO_PLAN_ONLY",
+      "authorization": "NOT_AUTHORIZED; PROPOSAL_ONLY",
       "acceptance_status": "UNKNOWN",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7243783960",
       "dependencies": [
         "PLN-001"
       ],
       "priority": null,
       "blockers": [
-        "Q-13 owner confirmation; separate TECH-001 execution authorization required"
+        "Separate TECH-001 authorization, local resource/permission preflight; Q-11 open"
       ],
       "implementation_status": "NOT_IMPLEMENTED",
-      "objective": "Stack compatibility Q-11"
+      "objective": "Stack compatibility Q-11",
+      "contract_revision": "TECH-001-SPEC-R1",
+      "contract_comment_sha256": "6138502eacabfea4fde9ddb105d07d43889f2d2a99fa41312f3a4fcf399e1341",
+      "base": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
+      "mode": "IMPLEMENTATION",
+      "risk": "R2; bounded R3 local resource authorization required",
+      "readiness": "NOT_READY_OWNER_AUTHORIZATION_AND_LOCAL_PREFLIGHT",
+      "next_action": "Owner approves TECH-001-SPEC-R1, explicitly bounded local dependency acquisition/image pulls/isolated Compose resources and probe execution, canonical Issue creation and evidence publication if desired; then revalidate readiness and launch via owner. No production implementation; Q-11 open. Proposed compatibility checkpoint 2h; 48h remaining as owner attestation, exact clock deadline not supplied."
     },
     {
       "task_id": "IMP-001",
