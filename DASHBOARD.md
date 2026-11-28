@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `5824f73d604704260c79ee188c5f4d9e8d00aa53` | Logical revision: `pcm-000029`
+Read-only derived projection | Source main: `5824f73d604704260c79ee188c5f4d9e8d00aa53` | Logical revision: `pcm-000030`
 
 **10 verified documentary tasks including TL-003; ARC-005 integrated; ARC-006 R1 changes requested; implementation and test evidence not established. Global completion unknown.**
 
@@ -37,7 +37,7 @@ Latest ARC event: [ARC-006 authorization](events/arc-006-authorized-issue-24.jso
 |---|---|---|
 | AI-ENV-004/005 | VERIFIED STRUCTURAL INTEGRATION / Issue #17 CLOSED COMPLETED | [post-integration acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239610340) |
 | AI-ENV-006 | PARTIAL / R2 reviewed; five criteria deferred | [Owner decision](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241770235) |
-| AI-ENV-007 | READY for first dispatch / local gates | [Issue #25 dispatch](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7242240470) |
+| AI-ENV-007 | B01-A-R1 documentary PASS / eligibility pending | [Issue #25 review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7242368766) |
 
 PR #19 squash merged at `255bd5e997daab86dd00fe651b77c55e4693008a`; all 13 added files match the approved head `9e7eb60867a1f546177baca211016c2db44aaf70`; no pre-existing files changed. Seven skills, four reviewer definitions, one config, one manual. Owner [authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239604822). Runtime, duplicate identities, controls and isolation unknown. No delegation until validated. ARC-005 independent; no further integration authorization. [Event](events/ai-env-004-005-integrated-255bd5e997da.jsonl) · [Handoff](handoffs/ai-env-004-005-integrated-255bd5e997da.json).
 
@@ -100,3 +100,7 @@ TL-003 TLOP-1.0-R2-A1 integrated: [acceptance](https://github.com/n1imp/jungle-g
 ## AI-ENV-007 EXP-R1 first dispatch
 
 [Canonical dispatch](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7242240470): financial attestation accepted, five fixtures reverified, B01-A-R1 (Sol medium) ready for owner launch subject to mandatory local controls; zero runs. [Handoff](handoffs/ai-env-007-exp-r1-first-dispatch-ready.json). ARC-006 and AI-ENV-006 preserved.
+
+## AI-ENV-007 B01-A-R1 review
+
+[Canonical review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7242368766): 1 reported attempt counted against 12, documentary PASS, runtime attribution/controls and metrics pending. No efficiency conclusion or next launch. [Handoff](handoffs/ai-env-007-b01-a-r1-documentary-pass.json). ARC-006 and AI-ENV-006 preserved.

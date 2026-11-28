@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
-  "committed_revision": "pcm-000029",
+  "committed_revision": "pcm-000030",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000028",
-  "checkpoint_pointer": "checkpoints/ai-env-007-exp-r1-first-dispatch-ready.json",
+  "parent_revision": "pcm-000029",
+  "checkpoint_pointer": "checkpoints/ai-env-007-b01-a-r1-documentary-pass.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/ai-env-007-exp-r1-first-dispatch-ready.json",
+  "handoff_pointer": "handoffs/ai-env-007-b01-a-r1-documentary-pass.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -284,7 +284,10 @@
     "handoffs/ai-env-007-exp-r1-preflight-partial.json",
     "events/ai-env-007-exp-r1-first-dispatch-ready.jsonl",
     "checkpoints/ai-env-007-exp-r1-first-dispatch-ready.json",
-    "handoffs/ai-env-007-exp-r1-first-dispatch-ready.json"
+    "handoffs/ai-env-007-exp-r1-first-dispatch-ready.json",
+    "events/ai-env-007-b01-a-r1-documentary-pass.jsonl",
+    "checkpoints/ai-env-007-b01-a-r1-documentary-pass.json",
+    "handoffs/ai-env-007-b01-a-r1-documentary-pass.json"
   ],
   "parallel_workstreams": [
     {
