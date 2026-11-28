@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-  "revision": "pcm-000039",
+  "revision": "pcm-000040",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -49,7 +49,8 @@
     "PCM-000035 immutable f18f36ee0460ce9195d93d3339b2a38a2e8cb843: nine selected hashes match 114-entry inventory; checkpoint matches core and decisions. ARC-007 local recovery reported in PR28; canonical exact head/base, contract/authorization/recovery digests, four paths/33 unchanged blobs, 74 mapped unique IDs, 82 NOT_IMPLEMENTED rows and original matrix prefix, two JSON parsed. R1 review #7243024103 read back; semantic F01–F04 block approval. No functional verification. AI-ENV records preserved.",
     "pcm-000036 immutable head 3672c1640e00dba8caccb67198c4e9fae49cdfc1; 9/9 selected artifacts match checksums; checkpoint/core/decisions coherent; original Issue25, EXP-R1 authorization and prior telemetry review digests match; comment 7243069377 read back. Main advanced under PRODUCT; AGENTS, TLOP and AI-ENGINEERING blobs unchanged vs frozen base. B01-B-R1 content reviewed against frozen sources; two reported attempts counted, second runtime/metrics unknown. ARC-007 and AI-ENV-006 preserved; historical checksums not fully rehashed.",
     "pcm-000037 immutable head 26322a74a27d7d473379dd023aa4ccca4c4e4e3d; 8/8 selected PCM artifacts matched inventory, checkpoint/core/decisions coherent; Issue25 original contract, EXP-R1 authorization and preceding review digests matched; telemetry review comment 7243200521 read back. Operator reports B01-B-R1 GPT-6.2 Sol high, preflight CONFIRMED, 67s, raw quota -1%, tokens/cost unavailable. Two attempts counted; descriptive latency only. Main and other workstreams preserved; historical checksums not fully rehashed.",
-    "PCM-000038 immutable 632dd6fb1804900fac1d97729a9813e9ef9656cd: ten selected hashes match 123-entry inventory; checkpoint/core/decisions coherent. ARC-007 R2 exact head/base/contract/auth/R1 review, four paths/33 preserved, only strategy delta, 74 IDs/82 NOT_IMPLEMENTED and original prefix, two JSON and four exact C3/M3 hashes. R2 review #7243268041 read back; F03/F04 closed; F01-R2/F02-R2 block approval. AI-ENV-007 B01 A/B telemetry and C dispatch retained."
+    "PCM-000038 immutable 632dd6fb1804900fac1d97729a9813e9ef9656cd: ten selected hashes match 123-entry inventory; checkpoint/core/decisions coherent. ARC-007 R2 exact head/base/contract/auth/R1 review, four paths/33 preserved, only strategy delta, 74 IDs/82 NOT_IMPLEMENTED and original prefix, two JSON and four exact C3/M3 hashes. R2 review #7243268041 read back; F03/F04 closed; F01-R2/F02-R2 block approval. AI-ENV-007 B01 A/B telemetry and C dispatch retained.",
+    "pcm-000039 immutable head d840ed76edd8c93c4cd60875404837283797086e; 9/9 selected artifacts match checksums; checkpoint/core/decisions coherent; Issue25 contract, EXP-R1 authorization and prior dispatch digest matched; review 7243322447 read back. B01-C-R1 FAIL_DOCUMENTAL against authorized task sources, third reported attempt counted, fixture hash checks NOT_RUN by executor. ARC-007 R2 and AI-ENV-006 preserved; historical checksums not fully rehashed."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -98,7 +99,8 @@
     "ARC-007 local preflight/worktree/hooks, links/duplicate-key validation and git diff checks executor-reported, not independently rerun. Functional verification NOT_RUN; backend tests not applicable to documentary mission.",
     "B01-B-R1 local per-run attribution/controls and telemetry not independently observed; experimental eligibility pending.",
     "B01 A/B actual per-run version, timing boundaries, quota semantics and billing not independently observed; no general efficiency conclusion. C requires local model identifier and gates.",
-    "ARC-007 R2 local diff/merge-tree/links/fences/duplicate-key/worktree checks executor-reported; runtime/functional NOT_RUN. Full historical inventory not rehashed."
+    "ARC-007 R2 local diff/merge-tree/links/fences/duplicate-key/worktree checks executor-reported; runtime/functional NOT_RUN. Full historical inventory not rehashed.",
+    "B01-C-R1 actual runtime, per-run controls, fixture bytes/tool exposure comparability and telemetry not independently observed; no evidence establishing scope violation. Excluded from efficiency ranking."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -121,7 +123,8 @@
     "Owner returns already observed or safely recoverable B01-A-R1 run metadata and telemetry; no new execution to reconstruct metrics. Review mandatory per-run controls and comparability before any next arm; if indispensable conditions cannot be established, classify and stop/defer.",
     "Owner launches B01-B-R1 only, same frozen prompt and safe independent surface, GPT-6.2 Sol high, after per-run local checks; return full output and observed metadata, then stop for direct review.",
     "Owner returns observed or safely recoverable B01-B-R1 run metadata and telemetry, including actual runtime and preflight confirmation. No rerun; review comparability and controls before next arm B01-C-R1.",
-    "Owner launches B01-C-R1 only, GPT-6 Luna medium, same frozen B01 prompt and safe independent surface, after per-run local gates and supported model identifier confirmation; if C unavailable omit per contract. Return full output and observed metadata, then stop for direct review."
+    "Owner launches B01-C-R1 only, GPT-6 Luna medium, same frozen B01 prompt and safe independent surface, after per-run local gates and supported model identifier confirmation; if C unavailable omit per contract. Return full output and observed metadata, then stop for direct review.",
+    "Owner returns already observed or safely recoverable B01-C-R1 metadata, actual model/effort and per-run controls, prompt, fixture/tool exposure comparability, billing, elapsed and quota. No corrective rerun. FAIL excluded from efficiency ranking. Review mandatory conditions before planned C second repetition; if comparability cannot be established, stop/defer under EXP-R1."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
