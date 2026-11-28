@@ -2,7 +2,7 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "41f1d7f300bb888e516082281f86cb6bc47a06b5",
-  "state_revision": "pcm-000009",
+  "state_revision": "pcm-000010",
   "status": "PARTIAL",
   "phase": "architecture specification",
   "focus": "ARC-005 documentary delivery PR #20 reviewed; R1 required, Q-08/Q-12 still proposed, no integration authorization",
@@ -141,41 +141,46 @@
       "phase": "AI-ENV",
       "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_EXPLICIT_AUTHORIZATION_RECORDED_BY_TECH_LEAD_IN_ISSUE_17; BRANCH_WORKTREE_COMMIT_PUSH_PR_ONLY; NO_MERGE_CLOSURE_GLOBAL_CHANGES_INSTALLATION_OR_ARC004",
-      "acceptance_status": "CHANGES_REQUESTED",
+      "acceptance_status": "TECHNICALLY_APPROVED",
       "implementation_status": "CONFIGURATION_FILES_DELIVERED_NOT_INTEGRATED",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/17",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239354280",
-      "last_verified_revision": "17d24b943912e2ee42eb8d92797d1a5bdf82e241",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239528020",
+      "last_verified_revision": "9e7eb60867a1f546177baca211016c2db44aaf70",
       "dependencies": [],
       "priority": null,
       "blockers": [
-        "P1: per-agent sandbox_mode does not establish read-only enforcement; correct four TOMLs and manual",
-        "P2: restore omitted domain/verification safeguards in seven skills",
-        "P3: safe explicit skill path selection and agent identity during duplicate copies; runtime settings/duplicate precedence/MCP isolation remain UNKNOWN"
+        "Await explicit owner authorization for squash merge PR #19, integration verification and Issue #17 closure; effective runtime configuration, duplicate precedence, agent controls and MCP/plugin isolation remain UNKNOWN; no agent use until confirmed"
       ],
       "acceptance_criteria_ref": "Issue #17 E1–E7; 13 allowlisted files",
       "branch": "chore/ai-env-004",
       "worktree": "Separate sibling worktree reported by executor; initial clean state of other worktree not sampled",
       "rationale": "Reuse six skills and four reviewers; add architecture skill only; isolate project settings and preserve ARC-004; defer CodeGraph/Serena until measurable code exists.",
       "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19",
-      "head": "17d24b943912e2ee42eb8d92797d1a5bdf82e241",
-      "review_status": "CHANGES_REQUESTED",
+      "head": "9e7eb60867a1f546177baca211016c2db44aaf70",
+      "review_status": "APPROVED",
       "base": "41f1d7f300bb888e516082281f86cb6bc47a06b5",
       "criteria": {
         "E1": "ACCEPTED_WITH_LIMITATION",
-        "E2": "CHANGES_REQUESTED",
-        "E3": "CHANGES_REQUESTED",
-        "E4": "PARTIAL_RUNTIME_UNKNOWN_ALLOWED",
-        "E5": "PARTIAL_RUNTIME_UNKNOWN_ALLOWED",
-        "E6": "CHANGES_REQUESTED",
+        "E2": "ACCEPTED",
+        "E3": "ACCEPTED_STRUCTURAL",
+        "E4": "ACCEPTED_STRUCTURAL_RUNTIME_UNKNOWN",
+        "E5": "ACCEPTED_LIMITATIONS_RUNTIME_PENDING",
+        "E6": "ACCEPTED",
         "E7": "ACCEPTED_STRUCTURAL_LOCAL_CHECKS_REPORTED"
       },
-      "observed_new_head": "9e7eb60867a1f546177baca211016c2db44aaf70",
-      "observation_status": "NEW_HEAD_OBSERVED_NOT_REVIEWED; PRIOR_REVIEW_AND_AUTHORIZATION_PRESERVED"
+      "r1": {
+        "P1": "ACCEPTED",
+        "P2": "ACCEPTED",
+        "P3": "ACCEPTED",
+        "changed_files": 12,
+        "total_files": 13,
+        "config_unchanged": true,
+        "evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239495125"
+      }
     }
   ],
   "parallel_next_eligible_actions": {
-    "AI-ENV-004/005": "Independent review of PR #19 new observed head 9e7eb60867a1f546177baca211016c2db44aaf70 against previous R1 corrections; no acceptance or merge inferred."
+    "AI-ENV-004/005": "Await explicit owner authorization for squash merge PR #19 at exact approved head 9e7eb60867a1f546177baca211016c2db44aaf70, verify integration and close Issue #17 only after success. Future AI-ENV-006/007/009 require separate scope. No merge now."
   },
   "last_completed_delivery": {
     "task_id": "ARC-004",

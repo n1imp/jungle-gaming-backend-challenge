@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `41f1d7f300bb888e516082281f86cb6bc47a06b5` | Logical revision: `pcm-000009`
+Read-only derived projection | Source main: `41f1d7f300bb888e516082281f86cb6bc47a06b5` | Logical revision: `pcm-000010`
 
 **8 verified documentary tasks; ARC-005 documentary delivery reviewed; R1 required; implementation and test evidence not established. Global completion unknown.**
 
@@ -33,7 +33,7 @@ Latest ARC event: [ARC-005 R1](events/arc-005-r1-616ebef71df8.jsonl).
 
 | Task | Status | Evidence |
 |---|---|---|
-| AI-ENV-004/005 | REPORTED_COMPLETE / CHANGES_REQUESTED | [Issue #17](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/17) |
+| AI-ENV-004/005 | REPORTED_COMPLETE / TECHNICALLY_APPROVED | [Issue #17](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/17) |
 
 Independent branch `chore/ai-env-004` and separate worktree; 13 files, no global modifications, no installation, no merge or closure. Separate from ARC-004; AI-ENV merge not authorized. [Event](events/ai-env-004-005-issue-17.jsonl) · [Handoff](handoffs/ai-env-004-005-issue-17.json).
 
@@ -42,3 +42,7 @@ Independent branch `chore/ai-env-004` and separate worktree; 13 files, no global
 PR #19 open at `17d24b943912e2ee42eb8d92797d1a5bdf82e241`: 13/13 approved files, no unrelated changes; **REPORTED_COMPLETE / CHANGES_REQUESTED**, [R1 review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239354280). P1 agent permission clarification, P2 restore skill safeguards, P3 safe selection during duplicate copies; runtime remains UNKNOWN. No integration authorized. ARC-005 tracked independently. [Event](events/ai-env-004-005-r1-17d24b943912.jsonl) · [Handoff](handoffs/ai-env-004-005-r1-17d24b943912.json).
 
 Parallel observation: PR #19 new head `9e7eb60867a1f546177baca211016c2db44aaf70` observed; not reviewed; prior review and authorization preserved.
+
+## Latest AI-ENV reconciliation
+
+PR #19 head `9e7eb60867a1f546177baca211016c2db44aaf70`: **TECHNICALLY_APPROVED**, P1–P3 accepted; [approval](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239528020). Owner merge/closure authorization pending; runtime debts remain. ARC-005 review R1 preserved, no integration authorized. [Event](events/ai-env-004-005-approved-9e7eb60867a1.jsonl) · [Handoff](handoffs/ai-env-004-005-approved-9e7eb60867a1.json).
