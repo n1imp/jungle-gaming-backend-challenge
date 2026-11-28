@@ -1,0 +1,47 @@
+{
+  "schema": "pcm.integrity.v1",
+  "status": "PARTIAL",
+  "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+  "revision": "pcm-000001",
+  "verified": [
+    "Private repository metadata reports push/admin; actual branch protection read unavailable",
+    "Eight branches inspected; all trees untruncated; no workflows or PCM files",
+    "Actions runs empty; main check runs and external commit statuses empty",
+    "PR #14 merged, #13 closed, #15 open; PR #14 approved blob hashes match main",
+    "Official README blob matches reference",
+    "All 12 canonical files inspected; historical PR acceptance comments retrieved",
+    "Acceptance matrix 74 IDs excluding 8 rubric summary rows",
+    "Prior portable ZIP and checksum inventory passed local verification"
+  ],
+  "owner_attestation": {
+    "producer": "repository owner (chat)",
+    "source_kind": "owner_attestation_not_independently_verifiable_via_GitHub",
+    "date": "2026-11-28",
+    "webhooks": "none reported",
+    "app_access": "other installed GitHub Apps have all-repository access; ChatGPT Codex Connector selected Jungle Gaming only",
+    "external_automation": "owner confirms none configured specifically for Jungle Gaming",
+    "authorization": "Confirmo que não configurei automações externas para o repositório Jungle Gaming e autorizo a criação da branch pcm/state e a publicação dos artefatos PCM.",
+    "scope": "PCM bootstrap only; no permission or development changes"
+  },
+  "issues": [
+    "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
+    "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
+    "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
+    "Owner execution authorization for issue #15 not independently established; no claim of start",
+    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
+  ],
+  "stale_sources": [],
+  "unverified": [
+    "Complete cross-session history",
+    "Direct external app settings",
+    "Full macro plan/SDD",
+    "Actual application/DB tests",
+    "All historical issue comments and local worktrees"
+  ],
+  "recovery_obligations": [
+    "Verify immutable commit tree and every PCM file, then publish branch only if absent, then read back at branch head",
+    "Reconcile owner approvals and approved plan before expanding progress",
+    "Check external automation changes before future writes"
+  ],
+  "publication_verification": "Do not assume success from this file; verify remote ref, immutable blobs, SHA256SUMS and canonical main. Report actual commit SHA outside self-referential manifest."
+}

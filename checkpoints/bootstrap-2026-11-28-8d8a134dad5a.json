@@ -1,0 +1,543 @@
+{
+  "manifest": {
+    "schema": "pcm.manifest.v1",
+    "project_id": "jungle-gaming-backend-challenge",
+    "project": "Jungle Gaming",
+    "development_repo": "n1imp/jungle-gaming-backend-challenge",
+    "visibility": "private",
+    "canonical_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+    "committed_revision": "pcm-000001",
+    "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
+    "parent_revision": null,
+    "checkpoint_pointer": "checkpoints/bootstrap-2026-11-28-8d8a134dad5a.json",
+    "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
+    "handoff_pointer": "handoffs/bootstrap-2026-11-28-8d8a134dad5a.json",
+    "topology": {
+      "preferred_branch": "pcm/state",
+      "status": "OWNER_AUTHORIZED",
+      "base_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+      "policy": "Only PCM paths added; inherited canonical files are inert base snapshots, never authoritative on pcm/state; never merge into development."
+    },
+    "canonical_sources": [
+      {
+        "path": "AGENTS.md",
+        "blob_sha": "9ee44bca744278e5723feda35d70071281a3097e",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/AGENTS.md"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "blob_sha": "e4a875e4706271f1521a6fbca9fdc00dc7d61cc9",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/CONTRIBUTING.md"
+      },
+      {
+        "path": "ARCHITECTURE.md",
+        "blob_sha": "c5850b0014a5bde2377d40df4fe6e153d26cb27c",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/ARCHITECTURE.md"
+      },
+      {
+        "path": "docs/REQUIREMENTS.md",
+        "blob_sha": "8145dfffd4bdb06b56b014b96d27bf388e0326ea",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/REQUIREMENTS.md"
+      },
+      {
+        "path": "docs/DOMAIN-RULES.md",
+        "blob_sha": "ffa2cf9216446ede29948b2f84e7395b523475fc",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/DOMAIN-RULES.md"
+      },
+      {
+        "path": "docs/DOMAIN-MODEL.md",
+        "blob_sha": "ceb7e7f61ff6e55dad703c1779656d3a1222c5ba",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/DOMAIN-MODEL.md"
+      },
+      {
+        "path": "docs/PERSISTENCE.md",
+        "blob_sha": "4978f459b12ab5bc4cb7884c969f14e81162d090",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/PERSISTENCE.md"
+      },
+      {
+        "path": "docs/OPEN-QUESTIONS.md",
+        "blob_sha": "01240bb36cb6e4022561fcc72e58601f83c4f457",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/OPEN-QUESTIONS.md"
+      },
+      {
+        "path": "docs/ACCEPTANCE-MATRIX.md",
+        "blob_sha": "ad9b383bef81dbfd4f03fb42d95e8b720d5b81d5",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/ACCEPTANCE-MATRIX.md"
+      },
+      {
+        "path": "docs/adr/0001-modular-monolith-hexagonal-architecture.md",
+        "blob_sha": "6dad9b8f4744fbe0a794e741c97204a0deede91b",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0001-modular-monolith-hexagonal-architecture.md"
+      },
+      {
+        "path": "docs/adr/0002-exact-money-with-bigint.md",
+        "blob_sha": "0cef3442e0aab892832852f3c8f0e27a9c0ad97e",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0002-exact-money-with-bigint.md"
+      },
+      {
+        "path": "docs/adr/0003-postgresql-integrity-and-ledger-order.md",
+        "blob_sha": "eadc870d4c75ab5f01bf869046a3eafc1261f470",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0003-postgresql-integrity-and-ledger-order.md"
+      },
+      {
+        "path": "official challenge README.md",
+        "blob_sha": "f4e8e6677e1af8e5e79aea544b63c8b01b52501d",
+        "url": "https://github.com/junglegaming/backend-challenge/blob/main/README.md"
+      }
+    ],
+    "schema_versions": {
+      "event": "pcm.event.v1",
+      "protocol": "4.0.0"
+    },
+    "artifacts": [
+      "state.json",
+      "roadmap.json",
+      "decisions.jsonl",
+      "integrity.json",
+      "protocol.md",
+      "contract.json",
+      "DASHBOARD.md",
+      "events/README.md",
+      "events/bootstrap.jsonl",
+      "checkpoints/bootstrap-2026-11-28-8d8a134dad5a.json",
+      "handoffs/bootstrap-2026-11-28-8d8a134dad5a.json",
+      "SHA256SUMS"
+    ]
+  },
+  "state": {
+    "schema": "pcm.state.v1",
+    "project_id": "jungle-gaming-backend-challenge",
+    "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+    "state_revision": "pcm-000001",
+    "status": "PARTIAL",
+    "phase": "architecture specification",
+    "focus": "ARC-004, issue #15 open; C1–C10 proposed design until approval/integration",
+    "requirements": {
+      "source": {
+        "path": "docs/REQUIREMENTS.md",
+        "blob_sha": "8145dfffd4bdb06b56b014b96d27bf388e0326ea",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/REQUIREMENTS.md"
+      },
+      "baseline_ids": 50,
+      "domain_rules": "BR-01–10",
+      "regression_guards": "74 verification IDs; preserve canonical source"
+    },
+    "architecture": {
+      "approved": "ADR 0001–0003, A1–A9, D1–D10, P1–P9",
+      "references": [
+        {
+          "path": "ARCHITECTURE.md",
+          "blob_sha": "c5850b0014a5bde2377d40df4fe6e153d26cb27c",
+          "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/ARCHITECTURE.md"
+        },
+        {
+          "path": "docs/adr/0001-modular-monolith-hexagonal-architecture.md",
+          "blob_sha": "6dad9b8f4744fbe0a794e741c97204a0deede91b",
+          "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0001-modular-monolith-hexagonal-architecture.md"
+        },
+        {
+          "path": "docs/adr/0002-exact-money-with-bigint.md",
+          "blob_sha": "0cef3442e0aab892832852f3c8f0e27a9c0ad97e",
+          "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0002-exact-money-with-bigint.md"
+        },
+        {
+          "path": "docs/adr/0003-postgresql-integrity-and-ledger-order.md",
+          "blob_sha": "eadc870d4c75ab5f01bf869046a3eafc1261f470",
+          "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0003-postgresql-integrity-and-ledger-order.md"
+        }
+      ],
+      "summary": "Modular monolith, hexagonal boundaries, exact signed bigint Money; PostgreSQL NUMERIC without typmod, wallet_version keyset, RR read-only reconciliation; no runtime implementation."
+    },
+    "questions": {
+      "resolved_domain": [
+        "Q-01",
+        "Q-04",
+        "Q-05",
+        "Q-06",
+        "Q-10"
+      ],
+      "resolved_design": [
+        "Q-09"
+      ],
+      "open": [
+        "Q-02",
+        "Q-03",
+        "Q-07",
+        "Q-08",
+        "Q-11",
+        "Q-12",
+        "Q-13"
+      ]
+    },
+    "preserved_locks": [
+      "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
+      "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
+      "Macro planning approval before application code",
+      "Q-11 real compatibility gate before final DDL/ORM mapping; Q-13 owner confirmation",
+      "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
+      "PCM never modifies development branches/issues/PRs or grants authorization"
+    ],
+    "milestones": {
+      "verified_documentary_tasks": [
+        "GOV-001",
+        "REQ-001",
+        "REQ-002",
+        "GOV-002",
+        "ARC-001",
+        "ARC-002",
+        "ARC-003"
+      ],
+      "active": "ARC-004"
+    },
+    "debts": [
+      "Q-11 actual stack/driver/mapping compatibility",
+      "ARC-007 real application, database, concurrency and integration tests",
+      "Mermaid rendering not independently verified",
+      "Q-13 external rules and timebox",
+      "GOV-001 visual issue selector not independently checked"
+    ],
+    "blockers": [
+      "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
+      "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
+      "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
+      "Owner execution authorization for issue #15 not independently established; no claim of start",
+      "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
+    ],
+    "next_eligible_action": "Verify PCM publication and RESUME; for ARC-004 reconcile Issue #15 and explicit execution authorization; await authorized executor evidence; no product advancement by PCM."
+  },
+  "roadmap": {
+    "schema": "pcm.roadmap.v1",
+    "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+    "baseline_status": "INCOMPLETE",
+    "weights": null,
+    "progress_percentage": null,
+    "reason": "Full approved plan and weights not recovered; seven verified documentary tasks in observed history are not a denominator.",
+    "tasks": [
+      {
+        "task_id": "GOV-001",
+        "phase": "GOV",
+        "status": "VERIFIED",
+        "acceptance_status": "DOCUMENTARY_ACCEPTANCE_RECORDED",
+        "implementation_status": "NOT_APPLICABLE",
+        "authorization": "INTEGRATION_RECORDED",
+        "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/1",
+        "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/2",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/2#issuecomment-7229524696",
+        "last_verified_revision": "6972562f6d3dd03dbd4904d5b9591976e6086c15",
+        "verification_scope": "GitHub merge metadata and recorded post-merge acceptance; no test re-execution",
+        "dependencies": null,
+        "priority": null,
+        "blockers": []
+      },
+      {
+        "task_id": "REQ-001",
+        "phase": "REQ",
+        "status": "VERIFIED",
+        "acceptance_status": "DOCUMENTARY_ACCEPTANCE_RECORDED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "authorization": "INTEGRATION_RECORDED",
+        "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/3",
+        "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/4",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/4#issuecomment-7229930571",
+        "last_verified_revision": "99e2eb44a39d1aeffe0cc1ca74206c98ee6ddaa3",
+        "verification_scope": "GitHub merge metadata and recorded post-merge acceptance; no test re-execution",
+        "dependencies": null,
+        "priority": null,
+        "blockers": []
+      },
+      {
+        "task_id": "REQ-002",
+        "phase": "REQ",
+        "status": "VERIFIED",
+        "acceptance_status": "DOCUMENTARY_ACCEPTANCE_RECORDED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "authorization": "INTEGRATION_RECORDED",
+        "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/5",
+        "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/6",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/6#issuecomment-7230183661",
+        "last_verified_revision": "3f3119e378080504cb98f42cda0fd4a11aee2d70",
+        "verification_scope": "GitHub merge metadata and recorded post-merge acceptance; no test re-execution",
+        "dependencies": null,
+        "priority": null,
+        "blockers": []
+      },
+      {
+        "task_id": "GOV-002",
+        "phase": "GOV",
+        "status": "VERIFIED",
+        "acceptance_status": "DOCUMENTARY_ACCEPTANCE_RECORDED",
+        "implementation_status": "NOT_APPLICABLE",
+        "authorization": "INTEGRATION_RECORDED",
+        "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7",
+        "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/8",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/8#issuecomment-7230336703",
+        "last_verified_revision": "7e7939a7d25fb33aaa443fd8afbd5bf87ede3153",
+        "verification_scope": "GitHub merge metadata and recorded post-merge acceptance; no test re-execution",
+        "dependencies": null,
+        "priority": null,
+        "blockers": []
+      },
+      {
+        "task_id": "ARC-001",
+        "phase": "ARC",
+        "status": "VERIFIED",
+        "acceptance_status": "DOCUMENTARY_ACCEPTANCE_RECORDED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "authorization": "INTEGRATION_RECORDED",
+        "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/9",
+        "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/10",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/10#issuecomment-7230642979",
+        "last_verified_revision": "ad459ced0d5fbef0f6eaae00b59dea4374c7ea47",
+        "verification_scope": "GitHub merge metadata and recorded post-merge acceptance; no test re-execution",
+        "dependencies": null,
+        "priority": null,
+        "blockers": []
+      },
+      {
+        "task_id": "ARC-002",
+        "phase": "ARC",
+        "status": "VERIFIED",
+        "acceptance_status": "DOCUMENTARY_ACCEPTANCE_RECORDED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "authorization": "INTEGRATION_RECORDED",
+        "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/11",
+        "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/12",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/12#issuecomment-7232798290",
+        "last_verified_revision": "ab19fcb5d6f8a216690ff54e5e6ff0e233103d15",
+        "verification_scope": "GitHub merge metadata and recorded post-merge acceptance; no test re-execution",
+        "dependencies": null,
+        "priority": null,
+        "blockers": []
+      },
+      {
+        "task_id": "ARC-003",
+        "phase": "ARC",
+        "status": "VERIFIED",
+        "acceptance_status": "DOCUMENTARY_ACCEPTANCE_RECORDED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "authorization": "INTEGRATION_RECORDED",
+        "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/13",
+        "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/14",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/14#issuecomment-7237978544",
+        "last_verified_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+        "verification_scope": "GitHub merge metadata and recorded post-merge acceptance; no test re-execution",
+        "dependencies": null,
+        "priority": null,
+        "blockers": []
+      },
+      {
+        "task_id": "ARC-004",
+        "phase": "ARC",
+        "status": "PROPOSED",
+        "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/15",
+        "authorization": "DOCUMENTARY_SCOPE_SPECIFIED_IN_ISSUE; OWNER_EXECUTION_AUTHORIZATION_NOT_INDEPENDENTLY_VERIFIED",
+        "acceptance_status": "UNKNOWN",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/15",
+        "last_verified_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "dependencies": [
+          "ARC-003"
+        ],
+        "priority": null,
+        "blockers": [
+          "No evidence of execution or PR; PCM grants no mission authorization"
+        ],
+        "acceptance_criteria_ref": "Issue #15 C1–C10 and Aceite e execução"
+      },
+      {
+        "task_id": "ARC-005",
+        "phase": "ARC",
+        "status": "PROPOSED",
+        "authorization": "UNKNOWN",
+        "acceptance_status": "UNKNOWN",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/ARCHITECTURE.md",
+        "dependencies": null,
+        "priority": null,
+        "blockers": [
+          "Not recovered as approved task baseline"
+        ]
+      },
+      {
+        "task_id": "ARC-006",
+        "phase": "ARC",
+        "status": "PROPOSED",
+        "authorization": "UNKNOWN",
+        "acceptance_status": "UNKNOWN",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/ARCHITECTURE.md",
+        "dependencies": null,
+        "priority": null,
+        "blockers": [
+          "Not recovered as approved task baseline"
+        ]
+      },
+      {
+        "task_id": "ARC-007",
+        "phase": "ARC",
+        "status": "PROPOSED",
+        "authorization": "UNKNOWN",
+        "acceptance_status": "UNKNOWN",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/ARCHITECTURE.md",
+        "dependencies": null,
+        "priority": null,
+        "blockers": [
+          "Not recovered as approved task baseline"
+        ]
+      },
+      {
+        "task_id": "PLN-001",
+        "phase": "PLN",
+        "status": "PROPOSED",
+        "authorization": "UNKNOWN",
+        "acceptance_status": "UNKNOWN",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/ARCHITECTURE.md",
+        "dependencies": null,
+        "priority": null,
+        "blockers": [
+          "Not recovered as approved task baseline"
+        ]
+      }
+    ],
+    "acceptance_matrix": {
+      "identified_verification_ids": 74,
+      "not_implemented": 58,
+      "blocked_by_decision": 16,
+      "pass": 0,
+      "excluded_summary_rubric_rows": 8,
+      "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/ACCEPTANCE-MATRIX.md"
+    }
+  },
+  "decisions": [
+    {
+      "decision_id": "ADR-0001",
+      "status": "APPROVED",
+      "scope": "modular monolith, hexagonal architecture",
+      "approval_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/10#issuecomment-7230642979",
+      "rationale_and_alternatives_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0001-modular-monolith-hexagonal-architecture.md",
+      "supersession_history": [],
+      "source_revision": "ad459ced0d5fbef0f6eaae00b59dea4374c7ea47"
+    },
+    {
+      "decision_id": "ADR-0002",
+      "status": "APPROVED",
+      "scope": "exact signed bigint Money",
+      "approval_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/12#issuecomment-7232798290",
+      "rationale_and_alternatives_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0002-exact-money-with-bigint.md",
+      "supersession_history": [],
+      "source_revision": "ab19fcb5d6f8a216690ff54e5e6ff0e233103d15"
+    },
+    {
+      "decision_id": "ADR-0003",
+      "status": "APPROVED",
+      "scope": "PostgreSQL integrity and ledger order; Q-09 design",
+      "approval_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/14#issuecomment-7237978544",
+      "rationale_and_alternatives_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0003-postgresql-integrity-and-ledger-order.md",
+      "supersession_history": [],
+      "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7"
+    },
+    {
+      "decision_id": "REQ-002-DOMAIN",
+      "status": "APPROVED",
+      "scope": "BR-01–10; Q-01/04/05/06/10 domain decisions",
+      "approval_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/6#issuecomment-7230183661",
+      "rationale_and_alternatives_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/DOMAIN-RULES.md",
+      "supersession_history": [],
+      "source_revision": "3f3119e378080504cb98f42cda0fd4a11aee2d70"
+    }
+  ],
+  "integrity": {
+    "schema": "pcm.integrity.v1",
+    "status": "PARTIAL",
+    "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+    "revision": "pcm-000001",
+    "verified": [
+      "Private repository metadata reports push/admin; actual branch protection read unavailable",
+      "Eight branches inspected; all trees untruncated; no workflows or PCM files",
+      "Actions runs empty; main check runs and external commit statuses empty",
+      "PR #14 merged, #13 closed, #15 open; PR #14 approved blob hashes match main",
+      "Official README blob matches reference",
+      "All 12 canonical files inspected; historical PR acceptance comments retrieved",
+      "Acceptance matrix 74 IDs excluding 8 rubric summary rows",
+      "Prior portable ZIP and checksum inventory passed local verification"
+    ],
+    "owner_attestation": {
+      "producer": "repository owner (chat)",
+      "source_kind": "owner_attestation_not_independently_verifiable_via_GitHub",
+      "date": "2026-11-28",
+      "webhooks": "none reported",
+      "app_access": "other installed GitHub Apps have all-repository access; ChatGPT Codex Connector selected Jungle Gaming only",
+      "external_automation": "owner confirms none configured specifically for Jungle Gaming",
+      "authorization": "Confirmo que não configurei automações externas para o repositório Jungle Gaming e autorizo a criação da branch pcm/state e a publicação dos artefatos PCM.",
+      "scope": "PCM bootstrap only; no permission or development changes"
+    },
+    "issues": [
+      "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
+      "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
+      "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
+      "Owner execution authorization for issue #15 not independently established; no claim of start",
+      "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
+    ],
+    "stale_sources": [],
+    "unverified": [
+      "Complete cross-session history",
+      "Direct external app settings",
+      "Full macro plan/SDD",
+      "Actual application/DB tests",
+      "All historical issue comments and local worktrees"
+    ],
+    "recovery_obligations": [
+      "Verify immutable commit tree and every PCM file, then publish branch only if absent, then read back at branch head",
+      "Reconcile owner approvals and approved plan before expanding progress",
+      "Check external automation changes before future writes"
+    ],
+    "publication_verification": "Do not assume success from this file; verify remote ref, immutable blobs, SHA256SUMS and canonical main. Report actual commit SHA outside self-referential manifest."
+  },
+  "handoff": {
+    "schema": "pcm.handoff.v1",
+    "project_id": "jungle-gaming-backend-challenge",
+    "checkpoint": "bootstrap-2026-11-28-8d8a134dad5a",
+    "revision": "pcm-000001",
+    "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+    "focus": "ARC-004, issue #15 open; C1–C10 proposed design until approval/integration",
+    "active_task": {
+      "task_id": "ARC-004",
+      "phase": "ARC",
+      "status": "PROPOSED",
+      "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/15",
+      "authorization": "DOCUMENTARY_SCOPE_SPECIFIED_IN_ISSUE; OWNER_EXECUTION_AUTHORIZATION_NOT_INDEPENDENTLY_VERIFIED",
+      "acceptance_status": "UNKNOWN",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/15",
+      "last_verified_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "dependencies": [
+        "ARC-003"
+      ],
+      "priority": null,
+      "blockers": [
+        "No evidence of execution or PR; PCM grants no mission authorization"
+      ],
+      "acceptance_criteria_ref": "Issue #15 C1–C10 and Aceite e execução"
+    },
+    "decision_rationale_refs": [
+      "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0001-modular-monolith-hexagonal-architecture.md",
+      "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0002-exact-money-with-bigint.md",
+      "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0003-postgresql-integrity-and-ledger-order.md",
+      "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/DOMAIN-RULES.md"
+    ],
+    "locks": [
+      "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
+      "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
+      "Macro planning approval before application code",
+      "Q-11 real compatibility gate before final DDL/ORM mapping; Q-13 owner confirmation",
+      "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
+      "PCM never modifies development branches/issues/PRs or grants authorization"
+    ],
+    "missing_context": [
+      "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
+      "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
+      "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
+      "Owner execution authorization for issue #15 not independently established; no claim of start",
+      "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
+    ],
+    "next_authorized_action": "Verify PCM publication and RESUME; for ARC-004 reconcile Issue #15 and explicit execution authorization; await authorized executor evidence; no product advancement by PCM."
+  }
+}

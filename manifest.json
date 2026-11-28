@@ -1,0 +1,105 @@
+{
+  "schema": "pcm.manifest.v1",
+  "project_id": "jungle-gaming-backend-challenge",
+  "project": "Jungle Gaming",
+  "development_repo": "n1imp/jungle-gaming-backend-challenge",
+  "visibility": "private",
+  "canonical_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+  "committed_revision": "pcm-000001",
+  "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
+  "parent_revision": null,
+  "checkpoint_pointer": "checkpoints/bootstrap-2026-11-28-8d8a134dad5a.json",
+  "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
+  "handoff_pointer": "handoffs/bootstrap-2026-11-28-8d8a134dad5a.json",
+  "topology": {
+    "preferred_branch": "pcm/state",
+    "status": "OWNER_AUTHORIZED",
+    "base_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+    "policy": "Only PCM paths added; inherited canonical files are inert base snapshots, never authoritative on pcm/state; never merge into development."
+  },
+  "canonical_sources": [
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "9ee44bca744278e5723feda35d70071281a3097e",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/AGENTS.md"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "blob_sha": "e4a875e4706271f1521a6fbca9fdc00dc7d61cc9",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/CONTRIBUTING.md"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "blob_sha": "c5850b0014a5bde2377d40df4fe6e153d26cb27c",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/ARCHITECTURE.md"
+    },
+    {
+      "path": "docs/REQUIREMENTS.md",
+      "blob_sha": "8145dfffd4bdb06b56b014b96d27bf388e0326ea",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/REQUIREMENTS.md"
+    },
+    {
+      "path": "docs/DOMAIN-RULES.md",
+      "blob_sha": "ffa2cf9216446ede29948b2f84e7395b523475fc",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/DOMAIN-RULES.md"
+    },
+    {
+      "path": "docs/DOMAIN-MODEL.md",
+      "blob_sha": "ceb7e7f61ff6e55dad703c1779656d3a1222c5ba",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/DOMAIN-MODEL.md"
+    },
+    {
+      "path": "docs/PERSISTENCE.md",
+      "blob_sha": "4978f459b12ab5bc4cb7884c969f14e81162d090",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/PERSISTENCE.md"
+    },
+    {
+      "path": "docs/OPEN-QUESTIONS.md",
+      "blob_sha": "01240bb36cb6e4022561fcc72e58601f83c4f457",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/OPEN-QUESTIONS.md"
+    },
+    {
+      "path": "docs/ACCEPTANCE-MATRIX.md",
+      "blob_sha": "ad9b383bef81dbfd4f03fb42d95e8b720d5b81d5",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "path": "docs/adr/0001-modular-monolith-hexagonal-architecture.md",
+      "blob_sha": "6dad9b8f4744fbe0a794e741c97204a0deede91b",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0001-modular-monolith-hexagonal-architecture.md"
+    },
+    {
+      "path": "docs/adr/0002-exact-money-with-bigint.md",
+      "blob_sha": "0cef3442e0aab892832852f3c8f0e27a9c0ad97e",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0002-exact-money-with-bigint.md"
+    },
+    {
+      "path": "docs/adr/0003-postgresql-integrity-and-ledger-order.md",
+      "blob_sha": "eadc870d4c75ab5f01bf869046a3eafc1261f470",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0003-postgresql-integrity-and-ledger-order.md"
+    },
+    {
+      "path": "official challenge README.md",
+      "blob_sha": "f4e8e6677e1af8e5e79aea544b63c8b01b52501d",
+      "url": "https://github.com/junglegaming/backend-challenge/blob/main/README.md"
+    }
+  ],
+  "schema_versions": {
+    "event": "pcm.event.v1",
+    "protocol": "4.0.0"
+  },
+  "artifacts": [
+    "state.json",
+    "roadmap.json",
+    "decisions.jsonl",
+    "integrity.json",
+    "protocol.md",
+    "contract.json",
+    "DASHBOARD.md",
+    "events/README.md",
+    "events/bootstrap.jsonl",
+    "checkpoints/bootstrap-2026-11-28-8d8a134dad5a.json",
+    "handoffs/bootstrap-2026-11-28-8d8a134dad5a.json",
+    "SHA256SUMS"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "pcm.state.v1",
+  "project_id": "jungle-gaming-backend-challenge",
+  "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+  "state_revision": "pcm-000001",
+  "status": "PARTIAL",
+  "phase": "architecture specification",
+  "focus": "ARC-004, issue #15 open; C1–C10 proposed design until approval/integration",
+  "requirements": {
+    "source": {
+      "path": "docs/REQUIREMENTS.md",
+      "blob_sha": "8145dfffd4bdb06b56b014b96d27bf388e0326ea",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/REQUIREMENTS.md"
+    },
+    "baseline_ids": 50,
+    "domain_rules": "BR-01–10",
+    "regression_guards": "74 verification IDs; preserve canonical source"
+  },
+  "architecture": {
+    "approved": "ADR 0001–0003, A1–A9, D1–D10, P1–P9",
+    "references": [
+      {
+        "path": "ARCHITECTURE.md",
+        "blob_sha": "c5850b0014a5bde2377d40df4fe6e153d26cb27c",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/ARCHITECTURE.md"
+      },
+      {
+        "path": "docs/adr/0001-modular-monolith-hexagonal-architecture.md",
+        "blob_sha": "6dad9b8f4744fbe0a794e741c97204a0deede91b",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0001-modular-monolith-hexagonal-architecture.md"
+      },
+      {
+        "path": "docs/adr/0002-exact-money-with-bigint.md",
+        "blob_sha": "0cef3442e0aab892832852f3c8f0e27a9c0ad97e",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0002-exact-money-with-bigint.md"
+      },
+      {
+        "path": "docs/adr/0003-postgresql-integrity-and-ledger-order.md",
+        "blob_sha": "eadc870d4c75ab5f01bf869046a3eafc1261f470",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0003-postgresql-integrity-and-ledger-order.md"
+      }
+    ],
+    "summary": "Modular monolith, hexagonal boundaries, exact signed bigint Money; PostgreSQL NUMERIC without typmod, wallet_version keyset, RR read-only reconciliation; no runtime implementation."
+  },
+  "questions": {
+    "resolved_domain": [
+      "Q-01",
+      "Q-04",
+      "Q-05",
+      "Q-06",
+      "Q-10"
+    ],
+    "resolved_design": [
+      "Q-09"
+    ],
+    "open": [
+      "Q-02",
+      "Q-03",
+      "Q-07",
+      "Q-08",
+      "Q-11",
+      "Q-12",
+      "Q-13"
+    ]
+  },
+  "preserved_locks": [
+    "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
+    "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
+    "Macro planning approval before application code",
+    "Q-11 real compatibility gate before final DDL/ORM mapping; Q-13 owner confirmation",
+    "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
+    "PCM never modifies development branches/issues/PRs or grants authorization"
+  ],
+  "milestones": {
+    "verified_documentary_tasks": [
+      "GOV-001",
+      "REQ-001",
+      "REQ-002",
+      "GOV-002",
+      "ARC-001",
+      "ARC-002",
+      "ARC-003"
+    ],
+    "active": "ARC-004"
+  },
+  "debts": [
+    "Q-11 actual stack/driver/mapping compatibility",
+    "ARC-007 real application, database, concurrency and integration tests",
+    "Mermaid rendering not independently verified",
+    "Q-13 external rules and timebox",
+    "GOV-001 visual issue selector not independently checked"
+  ],
+  "blockers": [
+    "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
+    "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
+    "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
+    "Owner execution authorization for issue #15 not independently established; no claim of start",
+    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
+  ],
+  "next_eligible_action": "Verify PCM publication and RESUME; for ARC-004 reconcile Issue #15 and explicit execution authorization; await authorized executor evidence; no product advancement by PCM."
+}
