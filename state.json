@@ -2,7 +2,7 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "255bd5e997daab86dd00fe651b77c55e4693008a",
-  "state_revision": "pcm-000011",
+  "state_revision": "pcm-000012",
   "status": "PARTIAL",
   "phase": "architecture specification",
   "focus": "ARC-005 documentary delivery PR #20 reviewed; R1 required, Q-08/Q-12 still proposed, no integration authorization",
@@ -81,7 +81,8 @@
     "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
     "PCM never modifies development branches/issues/PRs or grants authorization",
     "AI-ENV-004/005 integrated once under explicit PR19 authorization; no further merge/closure, global changes, tool installation, backend or delegation without separate authority",
-    "ARC-005 only six allowlisted documents in Issue #18; no application code, DB/SQS execution, migrations, installation, global config, merge or closure; preserve ARC-004 decisions and AI-ENV separate worktree"
+    "ARC-005 only six allowlisted documents in Issue #18; no application code, DB/SQS execution, migrations, installation, global config, merge or closure; preserve ARC-004 decisions and AI-ENV separate worktree",
+    "AI-ENV-006 Issue22 read-only diagnostic, detached baseline and isolated worktree; only specified external reads; no config/trust/credentials/installation/agents/backend/merge/closure/report publication"
   ],
   "milestones": {
     "verified_documentary_tasks": [
@@ -190,10 +191,37 @@
         "Efficiency/model measurements pending; CodeGraph/Serena deferred"
       ],
       "verification_scope": "Full Git tree and blob equality to approved head; exactly 13 additions; executor local checks not re-run; no runtime tests"
+    },
+    {
+      "task_id": "AI-ENV-006",
+      "phase": "AI-ENV",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_APPROVED_AI_ENV_006_V1_0_D01_D10_A01_A12; ISSUE22_READ_ONLY_LOCAL_DIAGNOSTICS_AND_EXPLICIT_EXTERNAL_READS_ONLY; NO_CONFIG_CHANGES_INSTALLATION_AGENTS_BACKEND_MERGE_CLOSURE_OR_REPORT_PUBLICATION",
+      "acceptance_status": "PENDING",
+      "implementation_status": "DIAGNOSTIC_NOT_STARTED",
+      "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
+      "last_verified_revision": "255bd5e997daab86dd00fe651b77c55e4693008a",
+      "baseline": "255bd5e997daab86dd00fe651b77c55e4693008a",
+      "issue_body_sha256": "02fb437378b95534a826c791011e718255e94c0a6f886c92f35dd665e89394d7",
+      "dependencies": [
+        "AI-ENV-004/005"
+      ],
+      "priority": null,
+      "blockers": [
+        "Runtime evidence pending; safe startup/trust/hooks preflight required; local worktree and version not yet observed"
+      ],
+      "acceptance_criteria_ref": "Issue #22 ENV6-A01–A12",
+      "decisions_ref": "Issue #22 ENV6-D01–D10",
+      "branch": "detached HEAD pinned to baseline; no development branch",
+      "worktree": "dedicated sibling jungle-gaming-ai-env-006; owner creates after safety checks; no edits",
+      "rationale": "Validate runtime config, skill/agent identity, tool controls and read-only connectivity before enabling delegation or adopting additional tools; keep global state and ARC-005 unchanged."
     }
   ],
   "parallel_next_eligible_actions": {
-    "AI-ENV-004/005": "AI-ENV-006 is the next proposed bounded validation mission (runtime config, skills/agents identity and controls, MCP/plugin connectivity/isolation). Requires separately approved scope; no execution, global changes, installation or delegation authorized by integration."
+    "AI-ENV-004/005": "Completed; operational follow-up in authorized AI-ENV-006.",
+    "AI-ENV-006": "Owner prepares isolated detached worktree at 255bd5e997daab86dd00fe651b77c55e4693008a, verifies startup safety before invoking Codex, runs Issue #22 bounded read-only diagnostics with native approvals, returns sanitized report in chat. Do not delegate, install, alter config or publish evidence without separate authorization."
   },
   "last_completed_delivery": {
     "task_id": "ARC-004",

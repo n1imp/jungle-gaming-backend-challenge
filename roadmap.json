@@ -248,6 +248,32 @@
         "Efficiency/model measurements pending; CodeGraph/Serena deferred"
       ],
       "verification_scope": "Full Git tree and blob equality to approved head; exactly 13 additions; executor local checks not re-run; no runtime tests"
+    },
+    {
+      "task_id": "AI-ENV-006",
+      "phase": "AI-ENV",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_APPROVED_AI_ENV_006_V1_0_D01_D10_A01_A12; ISSUE22_READ_ONLY_LOCAL_DIAGNOSTICS_AND_EXPLICIT_EXTERNAL_READS_ONLY; NO_CONFIG_CHANGES_INSTALLATION_AGENTS_BACKEND_MERGE_CLOSURE_OR_REPORT_PUBLICATION",
+      "acceptance_status": "PENDING",
+      "implementation_status": "DIAGNOSTIC_NOT_STARTED",
+      "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
+      "last_verified_revision": "255bd5e997daab86dd00fe651b77c55e4693008a",
+      "baseline": "255bd5e997daab86dd00fe651b77c55e4693008a",
+      "issue_body_sha256": "02fb437378b95534a826c791011e718255e94c0a6f886c92f35dd665e89394d7",
+      "dependencies": [
+        "AI-ENV-004/005"
+      ],
+      "priority": null,
+      "blockers": [
+        "Runtime evidence pending; safe startup/trust/hooks preflight required; local worktree and version not yet observed"
+      ],
+      "acceptance_criteria_ref": "Issue #22 ENV6-A01–A12",
+      "decisions_ref": "Issue #22 ENV6-D01–D10",
+      "branch": "detached HEAD pinned to baseline; no development branch",
+      "worktree": "dedicated sibling jungle-gaming-ai-env-006; owner creates after safety checks; no edits",
+      "rationale": "Validate runtime config, skill/agent identity, tool controls and read-only connectivity before enabling delegation or adopting additional tools; keep global state and ARC-005 unchanged."
     }
   ],
   "acceptance_matrix": {

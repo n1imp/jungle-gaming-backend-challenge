@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `255bd5e997daab86dd00fe651b77c55e4693008a` | Logical revision: `pcm-000011`
+Read-only derived projection | Source main: `255bd5e997daab86dd00fe651b77c55e4693008a` | Logical revision: `pcm-000012`
 
 **8 verified documentary tasks; ARC-005 documentary delivery reviewed; R1 required; implementation and test evidence not established. Global completion unknown.**
 
@@ -25,7 +25,7 @@ Read-only derived projection | Source main: `255bd5e997daab86dd00fe651b77c55e469
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Full plan/SDD missing. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/ai-env-004-005-integrated-255bd5e997da.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Full plan/SDD missing. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/ai-env-006-issue-22.json).
  
 Latest ARC event: [ARC-005 R1](events/arc-005-r1-616ebef71df8.jsonl).
 
@@ -35,6 +35,10 @@ Latest ARC event: [ARC-005 R1](events/arc-005-r1-616ebef71df8.jsonl).
 | Task | Status | Evidence |
 |---|---|---|
 | AI-ENV-004/005 | VERIFIED STRUCTURAL INTEGRATION / Issue #17 CLOSED COMPLETED | [post-integration acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239610340) |
-| AI-ENV-006 | PROPOSED / not authorized | Runtime validation scope pending |
+| AI-ENV-006 | AUTHORIZED / diagnostics pending | [Issue #22](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22) |
 
 PR #19 squash merged at `255bd5e997daab86dd00fe651b77c55e4693008a`; all 13 added files match the approved head `9e7eb60867a1f546177baca211016c2db44aaf70`; no pre-existing files changed. Seven skills, four reviewer definitions, one config, one manual. Owner [authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239604822). Runtime, duplicate identities, controls and isolation unknown. No delegation until validated. ARC-005 R1 preserved; no further integration authorization. [Event](events/ai-env-004-005-integrated-255bd5e997da.jsonl) · [Handoff](handoffs/ai-env-004-005-integrated-255bd5e997da.json).
+
+## Latest AI-ENV authorization
+
+[Issue #22](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22) records owner-approved AI-ENV-006 v1.0; D01–D10 / A01–A12. Isolated detached worktree, read-only diagnosis and explicit external reads only. No configuration changes, delegation, installations, backend tests or integration authority. [Event](events/ai-env-006-issue-22.jsonl) · [Handoff](handoffs/ai-env-006-issue-22.json). ARC-005 R1 unchanged.
