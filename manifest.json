@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
-  "committed_revision": "pcm-000001",
+  "committed_revision": "pcm-000002",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": null,
-  "checkpoint_pointer": "checkpoints/bootstrap-2026-11-28-8d8a134dad5a.json",
+  "parent_revision": "pcm-000001",
+  "checkpoint_pointer": "checkpoints/arc-004-r1-f9e74b4046e0.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/bootstrap-2026-11-28-8d8a134dad5a.json",
+  "handoff_pointer": "handoffs/arc-004-r1-f9e74b4046e0.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -100,6 +100,9 @@
     "events/bootstrap.jsonl",
     "checkpoints/bootstrap-2026-11-28-8d8a134dad5a.json",
     "handoffs/bootstrap-2026-11-28-8d8a134dad5a.json",
-    "SHA256SUMS"
+    "SHA256SUMS",
+    "events/arc-004-r1-f9e74b4046e0.jsonl",
+    "checkpoints/arc-004-r1-f9e74b4046e0.json",
+    "handoffs/arc-004-r1-f9e74b4046e0.json"
   ]
 }

@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
-  "revision": "pcm-000001",
+  "revision": "pcm-000002",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -11,7 +11,8 @@
     "Official README blob matches reference",
     "All 12 canonical files inspected; historical PR acceptance comments retrieved",
     "Acceptance matrix 74 IDs excluding 8 rubric summary rows",
-    "Prior portable ZIP and checksum inventory passed local verification"
+    "Prior portable ZIP and checksum inventory passed local verification",
+    "PCM base ref 94296cf6ceec80d62effbe67cda5afdf754d6440 and 12 SHA256 checksums verified; main and PR #16 trees and PCM tree untruncated and no workflow files; repository visibility private; PR #16 head and six authorized files verified; proposed matrix 74 IDs, 63 NOT_IMPLEMENTED, 11 BLOCKED_BY_DECISION; two documented hash vectors independently recomputed; R1 review comment published"
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -27,8 +28,9 @@
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
     "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
     "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
-    "Owner execution authorization for issue #15 not independently established; no claim of start",
-    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
+    "Original owner execution authorization not independently established; PR #16 delivery observed; merge not authorized",
+    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks",
+    "P1: PERSISTENCE.md contradicts durable PENDING_REFERENCE; R1 also requests UoW/inbox-safe replay, BRL hash vectors, opening/worker and snapshot constraints coherence"
   ],
   "stale_sources": [],
   "unverified": [
@@ -39,9 +41,9 @@
     "All historical issue comments and local worktrees"
   ],
   "recovery_obligations": [
-    "Verify immutable commit tree and every PCM file, then publish branch only if absent, then read back at branch head",
-    "Reconcile owner approvals and approved plan before expanding progress",
+    "Preserve last valid checkpoint, publish only non-force expected-head commit and verify all PCM bytes and canonical main unchanged",
+    "Review ARC-004 R1 new head; no merge or issue closure until explicit owner approval",
     "Check external automation changes before future writes"
   ],
-  "publication_verification": "Do not assume success from this file; verify remote ref, immutable blobs, SHA256SUMS and canonical main. Report actual commit SHA outside self-referential manifest."
+  "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }

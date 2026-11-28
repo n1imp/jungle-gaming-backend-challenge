@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
-  "state_revision": "pcm-000001",
+  "state_revision": "pcm-000002",
   "status": "PARTIAL",
   "phase": "architecture specification",
-  "focus": "ARC-004, issue #15 open; C1–C10 proposed design until approval/integration",
+  "focus": "ARC-004, Issue #15 open; PR #16 documentary delivery reported, R1 corrections requested; C1–C10 still proposed",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -94,8 +94,24 @@
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
     "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
     "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
-    "Owner execution authorization for issue #15 not independently established; no claim of start",
-    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
+    "Original owner execution authorization not independently established; PR #16 delivery observed; merge not authorized",
+    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks",
+    "P1: PERSISTENCE.md contradicts durable PENDING_REFERENCE; R1 also requests UoW/inbox-safe replay, BRL hash vectors, opening/worker and snapshot constraints coherence"
   ],
-  "next_eligible_action": "Verify PCM publication and RESUME; for ARC-004 reconcile Issue #15 and explicit execution authorization; await authorized executor evidence; no product advancement by PCM."
+  "next_eligible_action": "Await owner-coordinated Codex ARC-004-R1 corrections per PR #16 comment 7238267946; review new head before requesting explicit merge authorization. No implementation or integration authorized by PCM.",
+  "active_delivery": {
+    "task_id": "ARC-004",
+    "status": "REPORTED_COMPLETE",
+    "head": "f9e74b4046e0c67c56bc9837bf90b3fed1530a3b",
+    "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16",
+    "review_status": "CHANGES_REQUESTED",
+    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238267946",
+    "proposed_matrix": {
+      "ids": 74,
+      "not_implemented": 63,
+      "blocked_by_decision": 11,
+      "pass": 0
+    },
+    "canonical_questions_unchanged": true
+  }
 }
