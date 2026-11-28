@@ -260,15 +260,42 @@
     {
       "task_id": "ARC-007",
       "phase": "ARC",
-      "status": "PROPOSED",
-      "authorization": "UNKNOWN",
-      "acceptance_status": "UNKNOWN",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/ARCHITECTURE.md",
-      "dependencies": null,
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_EXPLICIT_DOCUMENTARY_EXECUTION_ISSUE27_V1_V10_A01_A12_FOUR_PATHS_NO_MERGE_CLOSURE_BACKEND_TESTS_INFRA",
+      "acceptance_status": "NOT_REVIEWED",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242784735",
+      "dependencies": [
+        "ARC-001",
+        "ARC-002",
+        "ARC-003",
+        "ARC-004",
+        "ARC-005",
+        "ARC-006"
+      ],
       "priority": null,
-      "blockers": [
-        "Not recovered as approved task baseline"
-      ]
+      "blockers": [],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242784735",
+      "contract_revision": "ARC-007-SPEC-R1",
+      "issue_body_sha256": "8016865f0d071654bab53d0767b18a58f60a51ef7feaecbc94f83ed6a4055a34",
+      "authorization_comment_sha256": "544af4a12b8484379bcec43f256234c056acb58a58948893c0ceaca60411a329",
+      "base": "9705c00f3edccac576d378fe6679dbf53dc0de19",
+      "branch": "docs/arc-007-verification-observability",
+      "mode": "DOCUMENTARY",
+      "risk": "R2",
+      "readiness": "COORDINATOR_READY_LOCAL_PREFLIGHT_REQUIRED",
+      "acceptance_criteria_ref": "Issue #27 ARC7-A01–A12; V1–V10",
+      "allowlist": [
+        "docs/VERIFICATION-OBSERVABILITY.md",
+        "docs/adr/0007-verification-and-observability.md",
+        "ARCHITECTURE.md",
+        "docs/ACCEPTANCE-MATRIX.md"
+      ],
+      "worktree": "Dedicated sibling worktree, not ARC-006 or AI-ENV; creation/use conditional on verified identity, clean status, branch and safety",
+      "stop_condition": "PR opened and documentary evidence submitted; await review and explicit integration authorization",
+      "last_verified_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
+      "next_action": "Owner launches ARC-007-SPEC-R1 documentary Codex execution in isolated sibling worktree after local identity/safety/cleanliness preflight; validate binding Issue27 and authorization digests, main 9705c00f3edccac576d378fe6679dbf53dc0de19; branch docs/arc-007-verification-observability; exact four paths; PR/evidence, await exact-head review. No backend/tests/infra/config/install/subagents/merge/closure."
     },
     {
       "task_id": "PLN-001",
