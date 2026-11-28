@@ -1,0 +1,78 @@
+{
+  "schema": "pcm.handoff.v1",
+  "project_id": "jungle-gaming-backend-challenge",
+  "checkpoint": "arc-004-approved-dbd552852df4",
+  "revision": "pcm-000005",
+  "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+  "focus": "ARC-004 R2 technically approved at PR #16; Issue #15 open, awaiting explicit owner merge authorization; C1–C10 not integrated; independent AI-ENV-004/005 preserved",
+  "active_task": {
+    "task_id": "ARC-004",
+    "phase": "ARC",
+    "status": "APPROVED",
+    "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/15",
+    "authorization": "DOCUMENTARY_SCOPE_SPECIFIED; EXECUTOR_DELIVERY_OBSERVED; ORIGINAL_OWNER_EXECUTION_AUTHORIZATION_NOT_INDEPENDENTLY_VERIFIED; MERGE_NOT_AUTHORIZED",
+    "acceptance_status": "APPROVED",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238873739",
+    "last_verified_revision": "dbd552852df473a8facee9282faa4faa82ae484f",
+    "implementation_status": "NOT_IMPLEMENTED",
+    "dependencies": [
+      "ARC-003"
+    ],
+    "priority": null,
+    "blockers": [
+      "Owner merge authorization pending"
+    ],
+    "acceptance_criteria_ref": "Issue #15 C1–C10 and Aceite e execução"
+  },
+  "parallel_task": {
+    "task_id": "AI-ENV-004/005",
+    "phase": "AI-ENV",
+    "status": "AUTHORIZED",
+    "authorization": "OWNER_EXPLICIT_AUTHORIZATION_RECORDED_BY_TECH_LEAD_IN_ISSUE_17; BRANCH_WORKTREE_COMMIT_PUSH_PR_ONLY; NO_MERGE_CLOSURE_GLOBAL_CHANGES_INSTALLATION_OR_ARC004",
+    "acceptance_status": "PENDING",
+    "implementation_status": "NOT_STARTED",
+    "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/17",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/17",
+    "last_verified_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+    "dependencies": [],
+    "priority": null,
+    "blockers": [
+      "Local effective config/discovery, duplicate skills and agents, runtime permission enforcement not verified; Codex execution pending"
+    ],
+    "acceptance_criteria_ref": "Issue #17 E1–E7; 13 allowlisted files",
+    "branch": "chore/ai-env-004",
+    "worktree": "separate sibling worktree; local creation not yet observed",
+    "rationale": "Reuse six skills and four reviewers; add architecture skill only; isolate project settings and preserve ARC-004; defer CodeGraph/Serena until measurable code exists."
+  },
+  "decision_rationale_refs": [
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/17",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0001-modular-monolith-hexagonal-architecture.md",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0002-exact-money-with-bigint.md",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0003-postgresql-integrity-and-ledger-order.md",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/DOMAIN-RULES.md",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238267946",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238767760",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238873739",
+    "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7"
+  ],
+  "locks": [
+    "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
+    "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
+    "Macro planning approval before application code",
+    "Q-11 real compatibility gate before final DDL/ORM mapping; Q-13 owner confirmation",
+    "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
+    "PCM never modifies development branches/issues/PRs or grants authorization",
+    "AI-ENV-004/005 only 13 approved files in isolated branch/worktree; no backend, global config, tool installation, merge or issue closure"
+  ],
+  "missing_context": [
+    "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
+    "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
+    "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
+    "Original owner execution authorization not independently established; PR #16 delivery observed; merge not authorized",
+    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks",
+    "Local effective config/discovery, duplicate skills and agents, runtime permission enforcement not verified; Codex execution pending"
+  ],
+  "next_authorized_action": "Await explicit owner authorization for squash merge PR #16 at approved head dbd552852df473a8facee9282faa4faa82ae484f, then verify six integrated documents and close Issue #15 only after validation. ARC-005 not yet authorized. PCM grants no integration authority.",
+  "parallel_next": "Owner launches Codex in isolated worktree for Issue #17 E1–E7, submits PR evidence for Tech Lead review; no merge or closure. ARC-004 remains a separate session."
+}

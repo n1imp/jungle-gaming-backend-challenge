@@ -121,19 +121,19 @@
     {
       "task_id": "ARC-004",
       "phase": "ARC",
-      "status": "REPORTED_COMPLETE",
+      "status": "APPROVED",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/15",
       "authorization": "DOCUMENTARY_SCOPE_SPECIFIED; EXECUTOR_DELIVERY_OBSERVED; ORIGINAL_OWNER_EXECUTION_AUTHORIZATION_NOT_INDEPENDENTLY_VERIFIED; MERGE_NOT_AUTHORIZED",
-      "acceptance_status": "CHANGES_REQUESTED",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238767760",
-      "last_verified_revision": "bca0f5901397e81e0e5d580139d8bcb7de146d1b",
+      "acceptance_status": "APPROVED",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238873739",
+      "last_verified_revision": "dbd552852df473a8facee9282faa4faa82ae484f",
       "implementation_status": "NOT_IMPLEMENTED",
       "dependencies": [
         "ARC-003"
       ],
       "priority": null,
       "blockers": [
-        "R2: C9 worker duplicate COMMIT and ambiguous pending/rejection paths; ingress recovery control-flow and bounded attempts; residual C6/C7 and OPEN-QUESTIONS consistency"
+        "Owner merge authorization pending"
       ],
       "acceptance_criteria_ref": "Issue #15 C1–C10 and Aceite e execução"
     },

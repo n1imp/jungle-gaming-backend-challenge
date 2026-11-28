@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
-  "revision": "pcm-000004",
+  "revision": "pcm-000005",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -14,7 +14,8 @@
     "Prior portable ZIP and checksum inventory passed local verification",
     "PCM base ref 94296cf6ceec80d62effbe67cda5afdf754d6440 and 12 SHA256 checksums verified; main and PR #16 trees and PCM tree untruncated and no workflow files; repository visibility private; PR #16 head and six authorized files verified; proposed matrix 74 IDs, 63 NOT_IMPLEMENTED, 11 BLOCKED_BY_DECISION; two documented hash vectors independently recomputed; R1 review comment published",
     "PCM-000002: all 15 SHA256 inventory checks passed; canonical main unchanged; repository private; PCM and reviewed PR trees untruncated, no workflow files. R1 head and three changed files verified; three preserved blobs equal; all three BRL hash vectors independently recomputed; 74 unique matrix IDs, 63 NOT_IMPLEMENTED, 11 BLOCKED_BY_DECISION. PENDING_REFERENCE persistence contradiction resolved in proposed PR; R2 residual review published; no execution or integration evidence.",
-    "PCM-000003: 18 SHA256 checksums and all 13 canonical source blob hashes verified; main and PR #16 R2 head unchanged when reconciled; private repo, no workflows in main/PCM/PR16 trees, zero Actions runs; Issue #17 created and read back open, authorization quoted."
+    "PCM-000003: 18 SHA256 checksums and all 13 canonical source blob hashes verified; main and PR #16 R2 head unchanged when reconciled; private repo, no workflows in main/PCM/PR16 trees, zero Actions runs; Issue #17 created and read back open, authorization quoted.",
+    "PCM-000004: 21 SHA256 checksums verified, ref and canonical main confirmed; PR #16 R2 head, two-file diff, four preserved blobs, all three BRL hashes and 74 matrix IDs (63 NOT_IMPLEMENTED, 11 BLOCKED_BY_DECISION) verified; technical approval comment 7238873739; AGENTS.md GOV-002 section present and blob identical on main/head, Issue #7 closed; clean mergeability confirmed on second query; private repo, PCM and PR trees untruncated, no workflow files or returned commit checks. Issue #17 open; parallel authorization/workstream preserved, delivery not reviewed."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -31,8 +32,7 @@
     "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
     "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
     "Original owner execution authorization not independently established; PR #16 delivery observed; merge not authorized",
-    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks",
-    "R2: C9 worker duplicate COMMIT and ambiguous pending/rejection paths; ingress recovery control-flow and bounded attempts; residual C6/C7 and OPEN-QUESTIONS consistency"
+    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
   "stale_sources": [],
   "unverified": [
@@ -44,10 +44,10 @@
     "AI-ENV-004/005 local worktree, Codex execution, discovery and runtime settings not yet observed"
   ],
   "recovery_obligations": [
-    "Preserve last valid checkpoint and verify publication via expected-head non-force update and immutable read-back; canonical main unchanged",
-    "Review ARC-004 R2 new head; no merge or issue closure until explicit owner approval",
+    "Verify publication via non-force expected-head update and read-back; canonical main unchanged",
+    "Await explicit owner authorization before merging PR #16; revalidate approved SHA, verify six documents and close #15 only after integration validation",
     "Check external automation changes before future writes",
-    "Review Issue #17 delivery against E1–E7; preserve independent workstreams and no merge authorization."
+    "Review Issue #17 delivery independently against E1–E7; preserve its authorization boundaries."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
