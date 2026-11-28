@@ -1,4 +1,4 @@
-413a246beff47a30ed4b54801eddea2b22a5eded9614c2fcc3890cccf7e1811f  DASHBOARD.md
+d4410b5e18d55ed352ca421aec247f4ab017b6d734e1ee0de7602792579178e4  DASHBOARD.md
 cc738e64cbf3ca01b9759783e1470096322e283209c5d46b81c566d61181b68f  checkpoints/ai-env-004-005-approved-9e7eb60867a1.json
 ed22508bfdc5c5fd9ed4a2e1a095f766054bb29ae41b5a6f75dbf8f9d9e99183  checkpoints/ai-env-004-005-integrated-255bd5e997da.json
 35e67165f96e00645e86b8fb3151cebccf91c161e008afab9f1b3e2b9455a861  checkpoints/ai-env-004-005-issue-17.json
@@ -9,6 +9,7 @@ e4c05666be692340612cebeef5c54c02fe94f198f576584456f3a4c87be6b967  checkpoints/ai
 fe7f73ed21e6cbc075b46d3e4d261d466b4344ee02ef5f37aa6def75c73d7da9  checkpoints/ai-env-006-r1-partial-review.json
 4abe105cae1e45e4d8a746e926a4c0052884f00a52245a9a973b9dab5a567691  checkpoints/ai-env-006-r2-deferred-ai-env-007-proposed.json
 526435bf55e43af69aa85ad458166395cfc38e2e76ede93991aa4c4f1a7aeb0d  checkpoints/ai-env-007-b01-a-r1-documentary-pass.json
+3cf45b0883b5bbb3b713df9825c728440019ceffc2f4737055a0b180351dfc1e  checkpoints/ai-env-007-b01-a-r1-telemetry-b-dispatch.json
 8c823af00c51212cd3c90b6e806f066cf575cc9242825c165c04094f7919a203  checkpoints/ai-env-007-complementary-inventory.json
 49dbc2c811120eedaa19a6151f2b5bbbb9afc79bb42122de730c5fbb14724006  checkpoints/ai-env-007-exp-r1-conditional-authorization.json
 1543aff3a8acaa7e5cd936d2cf4713ac1aaa75b3f9f768f385bcee3dd6c68038  checkpoints/ai-env-007-exp-r1-first-dispatch-ready.json
@@ -42,6 +43,7 @@ eae328aa456fadd50b76ace9cce577d5996e537bd9d89d8138420644bd8a2953  events/ai-env-
 cb70d951653bb208c2c0ab4365075cf0ff531f99ad51d39848196bb07fe9f2ea  events/ai-env-006-r1-partial-review.jsonl
 e283744bad59ddb1a967327bf23a0a880b666987d4c13a54ac9753aef9f23334  events/ai-env-006-r2-deferred-ai-env-007-proposed.jsonl
 02f9db146998114a4c083b2658694133aefd4823357b8906b70f2a7a596c2964  events/ai-env-007-b01-a-r1-documentary-pass.jsonl
+813c830c5fadef31bd97b9387e8ef76eaa3cc7f3ce7edece30170cfa241d2c3c  events/ai-env-007-b01-a-r1-telemetry-b-dispatch.jsonl
 8740dcbf03ae963e8053ce9d57116b31fc352ed28e0f1f9dcf4f7a4acd1dec14  events/ai-env-007-complementary-inventory.jsonl
 528febc11386b4491ab7c68268623fb40fa6fc6b3d3f2259a0d5e117f0b3ab90  events/ai-env-007-exp-r1-conditional-authorization.jsonl
 6ad3a6261ca62aabcc29129565ec82d3ec1c8db9c280ea88686317780927ac18  events/ai-env-007-exp-r1-first-dispatch-ready.jsonl
@@ -72,6 +74,7 @@ f15a48bc60d8bc8a390be412250aa4086c2f456e4d4c4748e16609eb77175036  handoffs/ai-en
 6dbfc282196b9bcc10ca38de7a5dfca7ab6d46de52f497c6ed0b31069e6014d8  handoffs/ai-env-006-r1-partial-review.json
 84550e34298efd9a348f8220f57c9d92414c79ea3a3c9969431bd6ee5ef300e2  handoffs/ai-env-006-r2-deferred-ai-env-007-proposed.json
 288f94bf68b7da3e8d4f62eab1f7735c1c9d89c6334131494104cadb705a0654  handoffs/ai-env-007-b01-a-r1-documentary-pass.json
+7a982a12d33b574dd3360ed0ea8504385abd9b156bb8c838d1762f75714bd1ef  handoffs/ai-env-007-b01-a-r1-telemetry-b-dispatch.json
 960a237363afb4a752f907cfaac53b4b1987988c98a3eb1334f7361848c5d363  handoffs/ai-env-007-complementary-inventory.json
 d28b2b759e365dc2f3ecb317027182b3c683dc7060ffe72690de05daf44c3825  handoffs/ai-env-007-exp-r1-conditional-authorization.json
 cbd7093677eb007766a58d6e24b1736c5ad999393cea71b8691fcd2581709a8f  handoffs/ai-env-007-exp-r1-first-dispatch-ready.json
@@ -92,8 +95,8 @@ f9c349b6c924809f8f9e44412c10179bc32b0321ca6ebc99dfc91f96c7c48c7e  handoffs/arc-0
 643148fee6f2be94afb07afb3e6f7fd0e936082fdb4a66d0908b439acd29bca1  handoffs/arc-006-authorized-issue-24.json
 4803b9cd0e48727c0f4ef20c8b25a42f288e5a8d33563da18197bc1bf67655d6  handoffs/arc-006-r1-changes-requested-pr-26.json
 2f3e2351b3d058cf6a30da92a8a3cda6e6acba2b7ec97974d405723167b9ce2a  handoffs/bootstrap-2026-11-28-8d8a134dad5a.json
-4fa1e3986d923ad98801486eace34586e9561586889126364096de9d092c26d8  integrity.json
-54074e407f7846be3e1a14b96d2929bdd8d25109675e7dcb514eb873217439c1  manifest.json
+587345ff6ca8dad67b2d70a3ff9da84fad5a98da0f6d6799bb64e7bd737b83ed  integrity.json
+b4feea01933cc0149ec6f393ac43ea56c3380cd6ef92ca108daeee886eb80d67  manifest.json
 6396d98e61e1184e18c2115266ed8ba6df314797750b9f3830e1968638bbe116  protocol.md
-edff02263db315dff9a076ec16536184a3f0eef0e6c41682262768180119c363  roadmap.json
-b36bfdc6d996b3f1581c82a783ad5facee5b9c399bc12cca65df4f2953479032  state.json
+9c21b1496b1a8eafee1db17d44146302bf73c77a192a02f60d96632b9fbb139a  roadmap.json
+50bfd93e9fe197f951a116cc2046b7090cef95674d6101220884c633af678e7c  state.json

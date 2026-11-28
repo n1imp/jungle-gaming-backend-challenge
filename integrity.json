@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
-  "revision": "pcm-000030",
+  "revision": "pcm-000031",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -40,7 +40,8 @@
     "pcm-000026 immutable head b545235f64199bd5f0695396c64d13ebc222efe9; 8/8 selected PCM artifacts matched inventory, checkpoint matches core and decisions; Issue25 original contract digest verified, EXP-R1 authorization comment 7242159584 read back. Owner budget USD 1/hour, 12 attempts, conditional only. Zero runs. Prior historical checksums retained, not fully rehashed; other workstreams unchanged.",
     "pcm-000027 immutable head fe51bd6af1bdf451c7624eae46cf962f8643d7d1; 8/8 selected PCM artifacts matched inventory, checkpoint matches core/decisions; original Issue25 and EXP-R1 authorization digests matched, preflight review comment 7242198282 read back. Operator reports version/subscription/controls/contexts/telemetry; no independent runtime inspection or experiment. Historical checksums retained, not fully rehashed; other workstreams unchanged.",
     "pcm-000028 immutable head c14a035db841b84ea392225c525f250b34d38e3d; 8/8 selected PCM artifacts matched inventory, checkpoint matches core/decisions; original Issue25 and EXP-R1 authorization digests matched, dispatch comment 7242240470 read back. Three fixture body SHA-256 and two document blob hashes matched frozen references. Owner attests subscription-only/no auto reload/no incremental charges. No independent local runtime or experiment; historical checksums retained, not fully rehashed; other workstreams unchanged.",
-    "pcm-000029 immutable head ffefc0228c4a4f021748ebbe80ee592bf0653956; 8/8 selected PCM artifacts matched inventory, checkpoint matches core/decisions; original contract, EXP-R1 authorization and dispatch digests matched; review comment 7242368766 read back. B01 content reviewed against frozen source bodies; first attempt reported, runtime and metrics unknown; no efficiency conclusion. Other workstreams preserved; historical checksums not fully rehashed."
+    "pcm-000029 immutable head ffefc0228c4a4f021748ebbe80ee592bf0653956; 8/8 selected PCM artifacts matched inventory, checkpoint matches core/decisions; original contract, EXP-R1 authorization and dispatch digests matched; review comment 7242368766 read back. B01 content reviewed against frozen source bodies; first attempt reported, runtime and metrics unknown; no efficiency conclusion. Other workstreams preserved; historical checksums not fully rehashed.",
+    "pcm-000030 immutable head 89adccd5f6cdd806c6d5c2da2de42645f1b8f77c; 8/8 selected PCM artifacts matched inventory, checkpoint matches core/decisions; original contract, EXP-R1 authorization, dispatch and first review digests matched; telemetry review comment 7242500878 read back. Operator confirms first attempt runtime/controls and 38s elapsed; quota raw -2%, tokens/cost unavailable. No independently observed runtime or savings. Other workstreams preserved; historical checksums not fully rehashed."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -81,7 +82,8 @@
     "AI-ENV-007 EXP-R1 actual billing mode/cap preventive enforcement, version/build, effective read-only controls and independent comparable contexts/telemetry not established; no local runtime inspection.",
     "AI-ENV-007 EXP-R1 /usage reported; preventive hourly cap or absence of incremental charges, comparable metric semantics and per-run identity/controls not established.",
     "AI-ENV-007 local per-run preflight, actual cost and comparable telemetry not independently observed; first owner launch pending.",
-    "B01-A-R1 local run attribution/controls and telemetry not independently observed; eligibility pending."
+    "B01-A-R1 local run attribution/controls and telemetry not independently observed; eligibility pending.",
+    "B01-A-R1 actual per-run build, measurement boundary and quota semantics unavailable; runtime, controls and elapsed operator-reported only. B01-B-R1 local gates mandatory."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -101,7 +103,8 @@
     "Owner supplies sanitized static preflight evidence (version/build, billing mode and enforceable USD 1/rolling 60 min cap, effective read-only controls and comparable independent contexts/metrics); no paid prompt or new discovery session. Reverify frozen fixtures and contract before READY; if indispensable evidence cannot be established safely, NOT_RUN/defer; no redundant owner approval within EXP-R1.",
     "Operator observes existing Usage/Billing and /usage only, confirms included allowance with no paid credit consumption, auto-reload, paid reset or incremental charge possible, or provides existing preventive USD 1/rolling 60 min cap evidence. No changes or experiment. If unavailable, NOT_RUN/defer. Before READY confirm per-run controls/identity, comparable metrics and reverify fixtures.",
     "Owner verifies mandatory local preconditions in existing safe independent CLI/TUI, then launches B01-A-R1 only, GPT-6.2 Sol medium, with frozen prompt in dispatch comment 7242240470; record sanitized complete result and observed metrics, stop for direct review. If any precondition fails, NOT_RUN. No paid usage or persistent changes.",
-    "Owner returns already observed or safely recoverable B01-A-R1 run metadata and telemetry; no new execution to reconstruct metrics. Review mandatory per-run controls and comparability before any next arm; if indispensable conditions cannot be established, classify and stop/defer."
+    "Owner returns already observed or safely recoverable B01-A-R1 run metadata and telemetry; no new execution to reconstruct metrics. Review mandatory per-run controls and comparability before any next arm; if indispensable conditions cannot be established, classify and stop/defer.",
+    "Owner launches B01-B-R1 only, same frozen prompt and safe independent surface, GPT-6.2 Sol high, after per-run local checks; return full output and observed metadata, then stop for direct review."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
