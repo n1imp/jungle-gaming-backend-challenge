@@ -18,6 +18,7 @@ Limites conservadores de transporte:
 |---|---|---|
 | Body HTTP / corpo SQS | 16.384 bytes UTF-8; corpo JSON acima do limite é rejeitado | HTTP 400; SQS mensagem inválida conforme ARC-005/Q-12 |
 | Identificador em body e segmento de rota decodificado | 1–128 bytes UTF-8 e gramática de identificador acima | HTTP 400 |
+| X-Correlation-ID | opcional; quando presente, 1–128 bytes UTF-8 e a mesma gramática de identificador acima | HTTP 400 INVALID_CORRELATION_ID |
 | Idempotency-Key | 1–128 bytes ASCII e gramática acima | HTTP 400 antes de reservar identidade |
 | Cursor | 1–2.048 bytes ASCII base64url canônico | HTTP 400 |
 | Query limit | inteiro decimal ASCII sem sinal, 1–100; primeira página ausente equivale a 50; com cursor ausente herda cursor.limit | HTTP 400, sem clamp |
@@ -31,7 +32,7 @@ Rota, nomes e capitalização abaixo são literais. Segmentos dinâmicos são de
 
 Query admite somente chaves definidas pela rota; duplicata, chave desconhecida, valor vazio quando não permitido ou encoding inválido resulta em 400. cursor é um único parâmetro opaco ASCII. limit corresponde a ^[0-9]+$ e deve caber no intervalo definido; sinais, decimal, expoente e whitespace são inválidos. Separadores & e = são parseados antes da decodificação; valores não podem injetar novo par após decode.
 
-Nomes de header HTTP são case-insensitive conforme HTTP. Requests HTTP com body exigem exatamente um Content-Type application/json; charset pode estar ausente ou ser utf-8 (case-insensitive); ausência, duplicidade ou tipo/charset diferente é 400 INVALID_PAYLOAD. Em POST /wagering/transactions, deve existir exatamente um header Idempotency-Key; ausência, duplicidade ou valor inválido é 400. Não combinar headers repetidos nem escolher primeiro/último. X-Correlation-ID é opcional e, quando único e válido, é propagado sem alteração. Header ausente produz ID transitório gerado pela borda; header repetido ou inválido também retorna 400 INVALID_CORRELATION_ID, e a resposta de erro usa o ID gerado, nunca ecoa valor inválido. A borda estabelece correlationId antes de validar body, path ou query e o inclui em erros de validação. Nenhum header de correlação entra no C3, snapshot ou hash M3. Os demais endpoints não recebem Idempotency-Key por inferência.
+Nomes de header HTTP são case-insensitive conforme HTTP. Requests HTTP com body exigem exatamente um Content-Type application/json; charset pode estar ausente ou ser utf-8 (case-insensitive); ausência, duplicidade ou tipo/charset diferente é 400 INVALID_PAYLOAD. Em POST /wagering/transactions, deve existir exatamente um header Idempotency-Key; ausência, duplicidade ou valor inválido é 400. Não combinar headers repetidos nem escolher primeiro/último. X-Correlation-ID é opcional; quando ocorre exatamente uma vez, seu valor deve obedecer ao limite e à gramática da tabela e é propagado sem alteração. Header ausente produz ID transitório gerado pela borda. Header repetido ou inválido retorna 400 com `{"error":{"code":"INVALID_CORRELATION_ID","retryable":false,"correlationId":"<generated-correlation-id>"}}`, também em `/health/live` e `/health/ready`; neste caso a resposta usa o envelope comum de erro, não o shape de status de health. A borda gera e estabelece esse correlationId antes de validar qualquer entrada e o inclui na resposta de erro; nunca ecoa valor inválido. Para health, com correlação válida ou ausente, aplica-se o shape de status da seção 3.8. Nenhum header de correlação entra no C3, snapshot ou hash M3. Os demais endpoints não recebem Idempotency-Key por inferência.
 
 ## 2. Dinheiro e envelope de erro
 
@@ -204,11 +205,13 @@ Resposta da continuação: versões estritamente menores que 7 e não maiores qu
       "createdAt": "2026-11-28T12:00:00.000Z"
     }
   ],
-  "nextCursor": null
+  "nextCursor": "eyJjdXJzb3JWZXJzaW9uIjoxLCJoaWdoV2F0ZXJWZXJzaW9uIjo4LCJsYXN0VmVyc2lvbiI6NSwibGltaXQiOjIsIndhbGxldElkIjoid2FsbGV0LTEifQ"
 }
 ~~~
 
-Uma versão 9 criada entre requests fica fora porque excede H. Se limit for informado junto a cursor, deve ser igual ao cursor.limit; divergência retorna 400 INVALID_CURSOR. Na primeira página, o limit efetivo (50 quando omitido) é copiado para o cursor. Busca limit+1 decide se há próxima página; cursor só é emitido quando há item adicional. Sem cursor, a consulta captura H uma vez. Página vazia/final tem entries [] quando aplicável e nextCursor null. Nunca usar OFFSET nem timestamp como ordem financeira. Wallet ausente é 404 mesmo com cursor.
+O cursor seguinte decodifica para `{"cursorVersion":1,"highWaterVersion":8,"lastVersion":5,"limit":2,"walletId":"wallet-1"}`. A sequência sem abertura positiva continua com versões `[4,3]` e depois `[2]`; com abertura positiva, continua com `[4,3]` e depois `[2,1]`, sendo v1 a entrada OPENING. Cada página usa `wallet_version < lastVersion AND wallet_version <= H`; após `[4,3]`, o cursor canônico contém `lastVersion=3` (`eyJjdXJzb3JWZXJzaW9uIjoxLCJoaWdoV2F0ZXJWZXJzaW9uIjo4LCJsYXN0VmVyc2lvbiI6MywibGltaXQiOjIsIndhbGxldElkIjoid2FsbGV0LTEifQ`), e a página final não tem cursor. Um movimento v9 criado entre requests fica fora de todas as páginas porque excede H=8. Assim, a busca limit+1 em `[6,5]` encontra v4 e exige o cursor não nulo mostrado; declarar final essa página seria incorreto.
+
+Se limit for informado junto a cursor, deve ser igual ao cursor.limit; divergência retorna 400 INVALID_CURSOR. Na primeira página, o limit efetivo (50 quando omitido) é copiado para o cursor. Busca limit+1 decide se há próxima página; cursor só é emitido quando há item adicional. Sem cursor, a consulta captura H uma vez. Página vazia/final tem entries [] quando aplicável e nextCursor null. Nunca usar OFFSET nem timestamp como ordem financeira. Wallet ausente é 404 mesmo com cursor.
 
 Cursor v1 é opaco para cliente e codifica JSON UTF-8 compacto com chaves ASCII ordenadas lexicograficamente, sem espaços, em base64url sem padding:
 
@@ -400,6 +403,7 @@ Content-Type: application/json
 | Wager PROCESSED | 200 | — | — | Resultado inicial terminal confirmado |
 | Wager PENDING_REFERENCE durável | 202 | — | — | Snapshot/pendência/evento/job confirmados |
 | Body/header/path/query inválido | 400 | código BR-07 ou transporte estável | false | Pré-aceite; sem reserva/efeito |
+| X-Correlation-ID malformado ou repetido, inclusive em health | 400 | INVALID_CORRELATION_ID | false | Envelope comum de erro com correlationId transitório gerado; health não usa shape de status neste caso |
 | Cursor inválido | 400 | INVALID_CURSOR | false | Consulta recusada |
 | Recurso consultado inexistente | 404 | RESOURCE_NOT_FOUND | false | GET não cria transação |
 | Chave/external identity divergente ou wallet duplicada | 409 | IDEMPOTENCY_CONFLICT, EXTERNAL_TRANSACTION_CONFLICT ou WALLET_ALREADY_EXISTS | false | Não é replay; resultado original intacto |
@@ -623,7 +627,7 @@ Emitir somente na primeira transição para PENDING_REFERENCE; retry, redelivery
 }
 ~~~
 
-Todos os campos mostrados são obrigatórios para evento emitido: origin=EXTERNAL, status=PENDING_REFERENCE e kind=REFUND|ROLLBACK; a regra de negócio que exige pendência também exige referência. Sem provider/key fictício e sem resolvedWalletId não verificado. Não emite para PENDING transitório ou retries de pendência.
+Todos os campos mostrados são obrigatórios para evento emitido: origin=EXTERNAL, status=PENDING_REFERENCE, uma referenceExternalTransactionId presente e kind=WIN|LOSS|REFUND|ROLLBACK. BET e OPENING são excluídos. Para WIN/LOSS a referência é opcional na entrada do comando; sua ausência, por si só, não cria pendência nem evento. Quando WIN/LOSS fornece referência, assim como REFUND/ROLLBACK com referência exigida, uma referência ainda inexistente ou existente em estado não terminal com tipo/escopo elegível cria PENDING_REFERENCE conforme BR-04; referência conhecida incompatível ou terminal rejeitada segue BR-04. LOSS continua sem movimento de saldo. O evento existe somente na primeira transição durável, sem provider/key fictício e sem resolvedWalletId não verificado; não emite para PENDING transitório ou retries de pendência.
 
 ### 7.4 WalletBalanceChanged v1
 
