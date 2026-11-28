@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `0cf9ca8f1b00af07250f7cdd541083fc8a3a5463` | Logical revision: `pcm-000049`
+Read-only derived projection | Source main: `0cf9ca8f1b00af07250f7cdd541083fc8a3a5463` | Logical revision: `pcm-000050`
 
 **12 verified documentary tasks including TL-003 and ARC-007; implementation and test evidence not established. Global completion unknown.**
 
@@ -182,3 +182,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## Q-13 confirmation / TECH-001 proposal
 
 [Owner attestation and contract proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7243783960). Q-13 resolved: no external AI-use restrictions reported, 48h remaining, exact deadline clock unspecified. Proposed allocation 2/18/12/10/6h; not forecast. TECH-001-SPEC-R1 criteria A01–A08 proposed, no execution/install/container or production authorization. Q-11 open. OPEN-QUESTIONS.md historical row unchanged pending authorized update. AI_ENV preserved. [Handoff](handoffs/q13-confirmed-tech-001-proposed.json).
+
+## TECH-001 authorized
+
+[Issue #30](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30) TECH-001-SPEC-R1, SHA-256 `9a7362688aa7e7c61bc7618202706efe94fabede863d343806af7560529123aa`; TECH-A01–A08 authorized isolated probe and bounded local resources. Approved time allocation, 2h checkpoint, owner launch and local preflight pending. Q-11 open; no production code, push/PR/merge/closure or functional PASS. AI_ENV preserved. [Handoff](handoffs/tech-001-authorized-issue-30.json).

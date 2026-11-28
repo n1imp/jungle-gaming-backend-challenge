@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
-  "revision": "pcm-000049",
+  "revision": "pcm-000050",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -59,7 +59,8 @@
     "pcm-000045 immutable head c3e37ab6a3ce448dfa6b663eb8db7eb9ed163e71; 9/9 selected artifacts match checksums; checkpoint/core/decisions coherent; Issue25 contract, EXP-R1 authorization and prior dispatch digest matched; review 7243645246 read back. Fifth reported attempt B-R2 PASS_DOCUMENTAL, both SHA-256 matches executor-reported; actual metadata pending. Current main 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463 differs from retained PRODUCT source 9705c00f3edccac576d378fe6679dbf53dc0de19; AGENTS/TLOP/AI-ENGINEERING blobs unchanged vs experimental baseline. PRODUCT state preserved pending assigned reconciliation; historical checksums not fully rehashed.",
     "Reconciled pcm-000047 against concurrent pcm-000046 ca9544fb4d6cdb3444df5bd2262dbd4044ac339f: seven current relevant inventory hashes verified; prior candidate integration evidence and checksums verified, native merge 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463, 37/37 approved blobs, 33 unchanged, Issue27 closed completed. B01-B-R2 documentary PASS and pending metadata preserved; no authority expansion.",
     "pcm-000048: eight relevant inventory checksums matched at bbd59a3c61805288abe57e14560b43a8fa3203d6; Issue29 PLN-001-v1.0 approved owner text and restrictions read back; exact body SHA256 6c8c6021c69571c4363c53f5c6870cad2e8991d0dd2fb33c8a331ca199323b99, owner text SHA256 5a11015db864c0e9e806b1218f313314211edb012a9aa5795e6bcfafc763858c; nine future missions and 74-ID primary mapping, no execution authority; main 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463 unchanged; AI_ENV preserved.",
-    "pcm-000049: eight relevant inventory checksums matched at 275ec013df34f5a164b612cc9b86aa01fe12d0c8; Q-13 owner text and TECH-001-SPEC-R1 proposal read back https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7243783960, UTF-8 SHA256 6138502eacabfea4fde9ddb105d07d43889f2d2a99fa41312f3a4fcf399e1341; no execution authorization; main unchanged; AI_ENV preserved."
+    "pcm-000049: eight relevant inventory checksums matched at 275ec013df34f5a164b612cc9b86aa01fe12d0c8; Q-13 owner text and TECH-001-SPEC-R1 proposal read back https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7243783960, UTF-8 SHA256 6138502eacabfea4fde9ddb105d07d43889f2d2a99fa41312f3a4fcf399e1341; no execution authorization; main unchanged; AI_ENV preserved.",
+    "pcm-000050: eight relevant inventory checksums matched at 2a2301a7027538e76a794b5cedf8be3865d19f46; Issue30 exact body SHA256 9a7362688aa7e7c61bc7618202706efe94fabede863d343806af7560529123aa, owner text SHA256 77a994d339f3b5f7b7bf5d959fe7f1d49ddfb0a1fbb298606a6e392a47a042fc; eight approved probe criteria and narrow resource scope; no production authority; main unchanged; AI_ENV preserved."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -118,7 +119,8 @@
     "B-R2 effective runtime, preflight, consumed fixture bytes and telemetry not independently observed; no scope breach established. PRODUCT reconciliation of advanced main not performed by AI_ENV.",
     "ARC-007 local worktree, renderer and git checks executor-reported; no functional test or Q-11 compatibility evidence. Full historical inventory not rehashed. Direct external app and branch protection configuration not independently accessible.",
     "Q-11 actual compatibility and Q-13 owner confirmation pending; macro estimates/weights not approved; full historical inventory not rehashed.",
-    "Q-13 owner attestation, not independent external verification; exact submission clock not specified; docs/OPEN-QUESTIONS.md historical open row not changed; Q-11 runtime evidence absent; time allocation proposed only; full historical inventory not rehashed."
+    "Q-13 owner attestation, not independent external verification; exact submission clock not specified; docs/OPEN-QUESTIONS.md historical open row not changed; Q-11 runtime evidence absent; time allocation proposed only; full historical inventory not rehashed.",
+    "TECH-001 actual runtime/model, permissions, worktree, environment, resource ownership and compatibility checks pending local preflight/execution. No runtime evidence or product PASS."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -145,7 +147,7 @@
     "Owner returns already observed or safely recoverable B01-C-R2 metadata, actual runtime and per-run controls, prompt, fixture/tool equivalence, billing, elapsed and quota; no rerun. FAIL excluded from efficiency ranking. Review mandatory gates before planned B01-B-R2.",
     "Owner launches planned B01-B-R2 only, GPT-6.2 Sol high, same frozen B01 prompt and independent safe surface, after per-run controls, fixture/governance identity, tool equivalence and financial gates. Stop after single attempt or gate failure; return full answer and observed telemetry.",
     "Owner returns observed or safely recoverable B01-B-R2 metadata (actual runtime, preflight, prompt/fixture/tool equivalence, financial controls, elapsed and quota). No rerun. Review gates before planned B01-A-R2.",
-    "Owner approves TECH-001-SPEC-R1, explicitly bounded local dependency acquisition/image pulls/isolated Compose resources and probe execution, canonical Issue creation and evidence publication if desired; then revalidate readiness and launch via owner. No production implementation; Q-11 open. Proposed compatibility checkpoint 2h; 48h remaining as owner attestation, exact clock deadline not supplied."
+    "Owner launches dedicated TECH-001 worktree/session at exact base 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463 and Issue30 body SHA256 9a7362688aa7e7c61bc7618202706efe94fabede863d343806af7560529123aa. Confirm local identity, clean isolated branch/worktree, effective permissions/runtime, no collisions, resources and dedicated namespaces. Execute only authorized probes A01–A08, report sanitized evidence in Issue30 and stop at completion or 2h checkpoint. No production code/push/PR/merge/closure; Q-11 remains open until review and decision."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
