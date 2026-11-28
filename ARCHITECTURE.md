@@ -305,6 +305,10 @@ SCP-02 permanece: autenticação não será implementada neste timebox. Para o f
 
 Logs estruturados e métricas seguem OBS-01/02: incluir IDs de correlação aplicáveis, não payload financeiro integral nem segredos; métricas não usam labels de cardinalidade ilimitada como walletId/transactionId. Diagnóstico e health devem refletir estado real. Bibliotecas, formato de métricas/health e detalhes operacionais ficam em ARC-006/007. Não declarar disponibilidade não demonstrada.
 
+## Verificação e observabilidade — ARC-007
+
+A estratégia documental futura de camadas, integração, cenários operacionais, oráculos financeiros, contratos, health, evidência e sinais conceituais está em [VERIFICATION-OBSERVABILITY.md](docs/VERIFICATION-OBSERVABILITY.md) e [ADR 0007](docs/adr/0007-verification-and-observability.md). Ela preserva as fronteiras acima; não comprova implementação ou execução, não fixa tooling/ORM/emulador/exportador e mantém Q-11/Q-13 abertas.
+
 ## Trade-offs, limitações e riscos
 
 - PostgreSQL comum simplifica a atomicidade entre wallet, transação, ledger, inbox/outbox aplicáveis; cria acoplamento operacional ao banco e schema compartilhado. Fronteiras SQL podem cruzar módulos lógicos quando uma invariante exigir.

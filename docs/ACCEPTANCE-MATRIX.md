@@ -121,3 +121,7 @@ Os casos TL-A1–TL-A6 são cenários propostos pelo Tech Lead na Issue. Os cen�
 Os contratos documentais ARC-006 estão em [COMMUNICATION-CONTRACTS.md](COMMUNICATION-CONTRACTS.md) e [ADR 0006](adr/0006-http-and-event-contracts.md). Eles fornecem referência documental para API-01–05, MSG-01, EVT-01/02, OBS-01/02, SCP-02 e AC01–AC12 da Issue #24. Esta referência não significa implementação nem PASS funcional.
 
 Os 74 IDs de verificação, oito cenários §13, oito linhas da rubric e falhas eliminatórias acima permanecem preservados. Nenhum status funcional é alterado por esta Issue documental; Q-11/Q-13 continuam abertas.
+
+## Rastreabilidade da especificação ARC-007
+
+A especificação documental e o mapeamento de cada ID existente para nível/cenário, fonte normativa, oráculo e evidência futura estão em [VERIFICATION-OBSERVABILITY.md](VERIFICATION-OBSERVABILITY.md). Esta referência não cria status ou rubrica paralela: preserva os 42 IDs de requisitos/decisões, oito cenários §13, oito falhas eliminatórias, seis TL-A, dez BR-A, as oito rubricas de avaliação e todos os 82 status `NOT_IMPLEMENTED` da baseline. ARC-007 descreve validação futura; não muda nenhum status nem declara execução.
