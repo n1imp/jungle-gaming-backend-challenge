@@ -33,7 +33,7 @@ Os IDs, textos históricos, impactos e opções abaixo foram preservados da REQ-
 
 ## Rastreabilidade para a matriz
 
-No estado da matriz anterior à ARC-004, critérios dependentes de decisões são identificados com `BLOCKED_BY_DECISION`. Q-01/04/05/06/10 foram resolvidas no nível de domínio em [DOMAIN-RULES.md](DOMAIN-RULES.md); detalhes técnicos ficam nas questões/ADRs pertinentes. O status posterior de Q-02/03/07 e os bloqueios ainda vigentes em replay, TTL/outbox/publishers e inbox/ack estão registrados abaixo. A matriz remove o bloqueio somente quando todas as dependências do cenário estão resolvidas; isso não é evidência de implementação.
+No estado da matriz anterior à ARC-004, critérios dependentes de decisões são identificados com `BLOCKED_BY_DECISION`. Q-01/04/05/06/10 foram resolvidas no nível de domínio em [DOMAIN-RULES.md](DOMAIN-RULES.md); detalhes técnicos ficam nas questões/ADRs pertinentes. Replay idempotente constava como bloqueio histórico; o estado posterior de Q-02/03/07 e os bloqueios de entrega ainda vigentes em TTL/outbox/publishers e inbox/ack estão registrados abaixo. A matriz remove o bloqueio somente quando todas as dependências do cenário estão resolvidas; isso não é evidência de implementação.
 
 ## Registro histórico de ARC-003 e status integrado de Q-09
 

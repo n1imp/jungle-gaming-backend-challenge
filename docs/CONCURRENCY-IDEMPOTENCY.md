@@ -129,11 +129,11 @@ Toda key/payload aceita preserva a resposta **inicial** de forma durável e imut
 
 Snapshots conceituais persistem `transactionId`, status, failureCode quando aplicável, `MoneyProps` do saldo histórico apenas quando permitido, classificação/resultado e versão do schema do snapshot. HTTP traduz o snapshot segundo BR-08/ARC-006; domínio não armazena envelope HTTP. SQS cria o mesmo snapshot semântico. Header/correlation transitórios não são dados de negócio; replay só altera o indicador `idempotentReplay`. Conflito 409, inválido 400 e falha transitória 503 não criam uma nova aceitação/snapshot.
 
-No físico, adicionar `initial_result JSONB`, `terminal_result JSONB` e versionamento do schema de cada snapshot. Para `EXTERNAL`, `initial_result` pode ser nulo somente durante o INSERT não commitado; toda linha aceita durável que não está `PENDING` exige snapshot inicial. `terminal_result` é obrigatório para estado terminal, nulo em estado pendente; primeira terminalização cria snapshots equivalentes, operação inicialmente pendente mantém ambos distintos. `OPENING` interno não exige snapshots de comando externo. CHECKs validam forma/compatibilidade local, com `NOT NULL`/predicados explícitos para evitar CHECK `UNKNOWN`; trigger futuro impede mudança após preenchimento. CHECK não pode provar que uma UoW não commitou `PENDING`; essa garantia é do protocolo/UoW e dos testes de integração futuros. GET/replay não alteram transação nem saldo atual.
+No físico, adicionar `initial_result JSONB`, `terminal_result JSONB` e versionamento do schema de cada snapshot. Para `EXTERNAL`, `initial_result` pode ser nulo somente durante o INSERT não commitado; toda linha aceita durável que não está `PENDING` exige snapshot inicial. `terminal_result` é obrigatório para estado terminal, nulo em estado pendente; somente quando a primeira aceitação já é terminal os snapshots inicial e terminal são semanticamente equivalentes. Se a operação começou em `PENDING_REFERENCE`, o snapshot inicial permanece imutável e pode diferir do terminal. `OPENING` interno não exige snapshots de comando externo. CHECKs validam forma/compatibilidade local, com `NOT NULL`/predicados explícitos para evitar CHECK `UNKNOWN`; trigger futuro impede mudança após preenchimento. CHECK não pode provar que uma UoW não commitou `PENDING`; essa garantia é do protocolo/UoW e dos testes de integração futuros. GET/replay não alteram transação nem saldo atual.
 
 ## C7 — Proteção de transições e reversões
 
-Sob lock da wallet, avaliar predicados vigentes e estados terminais antes de efeito. `PROCESSED`, `REJECTED` e `FAILED` não podem transitar. Permitidas: `PENDING` para `PENDING_REFERENCE`, `PROCESSED`, `REJECTED` ou `FAILED`; `PENDING_REFERENCE` para um estado terminal permitido; `OPENING` somente inserida no estado final autorizado. Os campos de identidade/payload `provider_id`, `external_transaction_id`, `requested_wallet_id`, `requested_player_id`, `currency`, `round_id`, `game_id`, `reference_external_transaction_id`, `kind`, `amount_minor`, `origin`, `idempotency_key`, `payload_hash`, `hash_version` e `created_at` são imutáveis. Vínculos resolvidos podem receber primeira atribuição legítima uma vez; snapshots podem ser preenchidos uma vez. Nunca re-hidratar via UPDATE. Transição terminal não pode modificar campos terminais. Tentativa concorrente é protegida por wallet lock e predicados do update; trigger físico futuro é segunda barreira, não mecanismo de efeito financeiro.
+Sob lock da wallet, avaliar predicados vigentes e estados terminais antes de efeito. `PROCESSED`, `REJECTED` e `FAILED` não podem transitar. Permitidas: `PENDING` para `PENDING_REFERENCE`, `PROCESSED`, `REJECTED` ou `FAILED`; `PENDING_REFERENCE` para um estado terminal permitido; `OPENING` somente inserida no estado final autorizado. Os campos de identidade/payload `id`, `provider_id`, `external_transaction_id`, `requested_wallet_id`, `requested_player_id`, `currency`, `round_id`, `game_id`, `reference_external_transaction_id`, `kind`, `amount_minor`, `origin`, `idempotency_key`, `payload_hash`, `hash_version` e `created_at` são imutáveis. Vínculos resolvidos podem receber primeira atribuição legítima uma vez; snapshots podem ser preenchidos uma vez. Nunca re-hidratar via UPDATE. Transição terminal não pode modificar campos terminais. Tentativa concorrente é protegida por wallet lock e predicados do update; trigger físico futuro é segunda barreira, não mecanismo de efeito financeiro.
 
 Em referência a uma transação, validar deterministicamente: formato/contrato antes de identidade; key antes de `externalTransactionId`; wallet ausente antes de player mismatch e currency mismatch; autorreferência, kind da referência, escopo, terminal/elegibilidade, política temporal já aprovada, valor integral de reversão, duplicidade por tipo, incompatibilidade econômica, e por fim saldo/limite. Não criar códigos ou regras além de BR-01–10. Fronteira de expiração/processamento segue Q-08/ARC-005 e BR-04; não introduzir política temporal nova. Sob o mesmo lock e ordem de leitura, aplicar BR-05: uma reversão bem-sucedida por tipo/referência, REFUND ativo versus ROLLBACK direto, rollback do refund, WIN e validação de saldo. Índice parcial `uq_processed_reversal_reference_kind` existente em ARC-003 protege mesmo tipo; a regra cross-kind continua cross-row e requer UoW protegida. Cada movimento altera saldo, wallet version e ledger atomicamente, com `before ± amount = after` e saldo não negativo; LOSS, pendência, rejeição e replay não alteram saldo/version nem criam ledger. Uma transição/evento lógico por efeito; evento só é publicável depois do commit.
 
@@ -160,8 +160,9 @@ Em commit incerto, snapshot consultado pode confirmar resultado e então respond
 
 ```mermaid
 flowchart TD
-  A[Entrada HTTP ou SQS] --> B[Validar contrato e BR; inválido encerra sem reserva]
-  B --> C[Canonicalizar v1 e calcular SHA-256]
+  A[Entrada HTTP ou SQS] --> B{Validar contrato e BR}
+  B -->|inválido| X[Rejeitar sem reservar identidade]
+  B -->|válido| C[Canonicalizar v1 e calcular SHA-256]
   C --> D[UoW READ COMMITTED: INSERT PENDING ON CONFLICT DO NOTHING]
   D -->|inseriu| E[Lock wallet e revalidar fatos]
   E --> F[Persistir estado, snapshots, efeito, ledger e eventos aplicáveis]
@@ -176,8 +177,9 @@ flowchart TD
   K --> O[Confirmar commit de writes inbox aplicáveis]
   L --> O
   M --> O
-  O --> P[Responder após confirmação aplicável]
-  G -->|commit incerto| Q[Recovery no mesmo orçamento; mesma K/E/hash ou 503]
+  O -->|commit confirmado| P[Responder replay/conflito C2 após confirmação aplicável]
+  O -->|commit incerto| Q[Recovery no orçamento original: confirmar C2 pela K/E/hash recebida; sem confirmação: 503]
+  G -->|commit incerto| Q
 ```
 
 ### Lock e UoW de operação/reprocessamento
@@ -207,12 +209,17 @@ sequenceDiagram
       end
     else DO NOTHING sem linha
       I->>DB: Novo SELECT READ COMMITTED de K e E juntos, ainda na UoW
-      DB-->>I: Classificação C2 (replay só K/E mesma linha e hash igual)
-      I->>DB: Confirmar writes inbox aplicáveis antes de responder
-      alt commit aplicável confirmado
-        DB-->>I: Responder replay inicial ou conflito C2
-      else commit incerto
-        Note over I,DB: Recovery com a identidade exata; sem confirmação dentro do orçamento, responder 503
+      alt replay: K e E na mesma linha e hash igual, ou conflito K/E conforme C2
+        DB-->>I: Resultado classificado por C2; sem resultado de outra identidade
+        I->>DB: Confirmar writes inbox aplicáveis antes de responder
+        alt commit aplicável confirmado
+          DB-->>I: Responder replay inicial ou conflito C2
+        else commit incerto
+          Note over I,DB: Recovery da confirmação financeira e dos writes aplicáveis no mesmo orçamento; ack segue Q-12; sem confirmação, 503
+        end
+      else nenhuma linha visível ou anomalia
+        I->>DB: ROLLBACK integral; não confirmar inbox nem responder
+        Note over I,DB: Retry limitado em UoW nova somente dentro do orçamento original
       end
     end
   else worker de referência
@@ -223,9 +230,11 @@ sequenceDiagram
     DB->>T: Bloquear/reler transação depois da wallet
     T-->>DB: status e identidade atuais
     alt estado terminal
-      I->>DB: COMMIT no-op; sem efeito, transição, evento ou alteração de initial_result
-    else referência ainda não processável
+      Note over I,DB: No-op sem mudança; aguarda a única finalização comum da UoW
+    else referência ainda ausente ou não terminal, estruturalmente elegível e dentro da política temporal futura Q-08
       I->>DB: Atualizar somente metadados operacionais; sem nova transição/evento/snapshot inicial
+    else referência conhecida incompatível/terminal inválida, ou política temporal Q-08 expirada
+      I->>DB: Transicionar para REJECTED; gravar terminal_result e evento, sem efeito/ledger
     else referência elegível
       I->>I: Revalidar e aplicar uma única vez
       I->>DB: Gravar transição, saldo/ledger, terminal_result e outbox
@@ -241,7 +250,8 @@ validate_contract_and_business_shape(command) or reject_without_reservation
 canonical = canonical_json_v1(allowlisted_business_fields(command))
 hash = sha256(utf8(canonical))
 
-for attempt in 1..3 while monotonic_budget_remains:
+for attempt in 1..3 while original_monotonic_budget_remains:
+  outcome_for_this_attempt = NONE
   begin READ COMMITTED UoW
   reserve_inbox_if_applicable_without_deciding_ack_policy()  # ARC-005/Q-12
   inserted = reserve_external_identity(command, hash)  # unique indexes arbitrate K and E
@@ -252,37 +262,48 @@ for attempt in 1..3 while monotonic_budget_remains:
     apply_domain_once()
     persist_state_wallet_ledger_initial_snapshot_terminal_snapshot_and_outbox()
     commit
-    if commit_confirmed: return stored_initial_snapshot
-    else: discard_context_and_enter_unknown_commit_recovery
+    if commit_confirmed:
+      financial_result = stored_initial_snapshot
+      return financial_result  # this UoW commit is confirmed; transport ack remains a separate Q-12 decision
+    else:
+      discard_context_and_recover_unknown_commit_within_same_attempt_budget
   else:
     # Keep this UoW open after DO NOTHING returned no row; lookup is a new RC statement.
     existing_rows = lookup_key_and_external_id_in_one_new_RC_statement_same_UoW()
     if key_and_external_id_same_row_and_hash_equal:
-      outcome = existing_initial_snapshot_as_replay
+      outcome_for_this_attempt = existing_initial_snapshot_as_replay
     else if conflict_classified_by_C2:
-      outcome = conflict_without_other_operation_details
+      outcome_for_this_attempt = conflict_without_other_operation_details
     else:
       rollback_entire_uow
-      start_new_UoW_only_if_budget_remains
-    if outcome:
+      continue  # fresh attempt-local result; only within the original attempt and time budgets
+    if outcome_for_this_attempt is CONFIRMED_CONFLICT:
+      outcome_for_this_attempt = C2_conflict_without_other_operation_details
+    if outcome_for_this_attempt:
       commit_applicable_inbox_writes_and_finish_uow
-      if commit_confirmed: return outcome
-      else: discard_context_and_enter_unknown_commit_recovery
+      if commit_confirmed:
+        financial_result = outcome_for_this_attempt
+        return financial_result  # UoW writes are confirmed; transport ack is separate and remains Q-12
+      else:
+        discard_context_and_recover_unknown_commit_within_same_attempt_budget
   on_retryable_sqlstate:
     rollback_entire_uow
     wait_full_jitter_outside_uow
     reload_everything_with_same_identity_and_hash
+    continue  # total attempts remain capped at 3; preserve original monotonic budget
   if_attempts_or_monotonic_budget_exhausted_without_confirmation:
     return 503_retryable_without_marking_FAILED
 
-on_unknown_commit_within_same_monotonic_budget:
+on_unknown_commit_within_same_attempt_and_original_monotonic_budget:
   discard_connection_and_identity_map
-  if primary_lookup_confirms_same_provider_key_external_id_and_hash_snapshot:
-    return confirmed_financial_snapshot_for_HTTP; defer_transport_ack_to_ARC005_Q12
-  else if same_unique_reservation_protocol_can_confirm_within_budget:
-    arbitrate_using_exact_same_provider_key_external_id_and_hash
+  if primary_lookup_confirms_replay_or_conflict_exactly_under_C2_for_incoming_provider_key_external_id_and_hash:
+    return confirmed_initial_snapshot_or_C2_conflict_without_other_operation_details
+  else if same_unique_reservation_protocol_can_confirm_C2_within_budget:
+    arbitrate_using_exact_incoming_provider_key_external_id_and_hash
   else: return 503
-  # Never treat uncertainty as replay under another K/E/hash or extend the original budget.
+  # Apply the same UoW/inbox confirmation rules before responding; ack remains Q-12.
+  # Any recovery reservation consumes one of the same 3 total attempts and original budget; never recurse/reset either.
+  # Never treat uncertainty as replay under another K/E/hash.
 ```
 
 ### Pseudocódigo de abertura e worker
@@ -304,8 +325,14 @@ reprocess(existing_transaction_id):
   begin READ COMMITTED UoW
   lock existing wallet FOR NO KEY UPDATE
   then lock/re-read transaction; if terminal, commit no-op without transition/event/snapshot change
+  if wallet is missing: report integrity failure; do not fabricate balance or continue
   refresh wallet and transaction; revalidate current reference and policy
-  apply one effect or durable terminal/pending transition; on pending retry, update only operational metadata
+  if reference is absent or non-terminal but structurally eligible and still within future Q-08 policy:
+    update only operational metadata; do not transition, emit an event, or change initial_result
+  else if reference is known incompatible/terminal-invalid or future Q-08 policy has expired:
+    transition to REJECTED; persist terminal_result and one event; no wallet effect or ledger
+  else:
+    apply one effect or eligible terminal transition
   do not rewrite initial_result or emit another PendingReference event
   commit before worker reports durable outcome; ack policy remains Q-12
 ```
