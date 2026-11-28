@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-  "state_revision": "pcm-000035",
+  "state_revision": "pcm-000036",
   "status": "PARTIAL",
   "phase": "architecture specification",
-  "focus": "ARC-007 authorized; local preflight NOT_READY, bounded owner recovery required; no canonical base drift; AI-ENV independent.",
+  "focus": "ARC-007 PR #28 R1 CHANGES_REQUESTED; local preflight recovered per executor, bounded F01–F04 corrections; AI-ENV independent.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -141,13 +141,13 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner bounded recovery per Issue27 comment 7242860826: verify exact origin and local hooks/filters safety, fetch main non-force to remote tracking ref, verify authorized base 9705c00f3edccac576d378fe6679dbf53dc0de19, create dedicated worktree/branch only if absent, verify clean HEAD/branch/isolation. Then explicitly launch same contract in new worktree using -C and revalidate digests/preflight. If any mismatch or failure stop and report; no force/reset or changes to ARC-005/006 or AI-ENV checkouts. No new authorization necessary within scope; no PR before preflight passes.",
+  "next_eligible_action": "Owner launches ARC-007-R2 bounded corrections F01–F04 on existing dedicated worktree, branch and PR #28 under unchanged ARC-007-SPEC-R1; verify exact head/base/contract/authorization/review digests, preflight and scope. Prefer only VERIFICATION-OBSERVABILITY.md; report semantic audit and new head; await review. No backend/executable tests/infra/config/install/subagents/merge/closure.",
   "active_delivery": {
     "task_id": "ARC-007",
     "phase": "ARC",
-    "status": "AUTHORIZED",
+    "status": "REPORTED_COMPLETE",
     "authorization": "OWNER_EXPLICIT_DOCUMENTARY_EXECUTION_ISSUE27_V1_V10_A01_A12_FOUR_PATHS_NO_MERGE_CLOSURE_BACKEND_TESTS_INFRA",
-    "acceptance_status": "NOT_REVIEWED",
+    "acceptance_status": "CHANGES_REQUESTED",
     "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242784735",
     "dependencies": [
       "ARC-001",
@@ -159,7 +159,7 @@
     ],
     "priority": null,
     "blockers": [
-      "Executor-reported missing authorized base in local Git object store, stale local refs and absent dedicated worktree; canonical main/base unchanged. Owner-assisted bounded recovery pending."
+      "F01–F04 documentary corrections and exact-head review required before integration gate"
     ],
     "implementation_status": "NOT_IMPLEMENTED",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27",
@@ -171,7 +171,7 @@
     "branch": "docs/arc-007-verification-observability",
     "mode": "DOCUMENTARY",
     "risk": "R2",
-    "readiness": "NOT_READY_LOCAL_PREFLIGHT_RECOVERABLE",
+    "readiness": "BOUNDED_CORRECTIONS_WITHIN_EXISTING_CONTRACT_OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
     "acceptance_criteria_ref": "Issue #27 ARC7-A01–A12; V1–V10",
     "allowlist": [
       "docs/VERIFICATION-OBSERVABILITY.md",
@@ -182,14 +182,44 @@
     "worktree": "Dedicated sibling worktree, not ARC-006 or AI-ENV; creation/use conditional on verified identity, clean status, branch and safety",
     "stop_condition": "PR opened and documentary evidence submitted; await review and explicit integration authorization",
     "last_verified_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-    "next_action": "Owner bounded recovery per Issue27 comment 7242860826: verify exact origin and local hooks/filters safety, fetch main non-force to remote tracking ref, verify authorized base 9705c00f3edccac576d378fe6679dbf53dc0de19, create dedicated worktree/branch only if absent, verify clean HEAD/branch/isolation. Then explicitly launch same contract in new worktree using -C and revalidate digests/preflight. If any mismatch or failure stop and report; no force/reset or changes to ARC-005/006 or AI-ENV checkouts. No new authorization necessary within scope; no PR before preflight passes.",
+    "next_action": "Owner launches ARC-007-R2 bounded corrections F01–F04 on existing dedicated worktree, branch and PR #28 under unchanged ARC-007-SPEC-R1; verify exact head/base/contract/authorization/review digests, preflight and scope. Prefer only VERIFICATION-OBSERVABILITY.md; report semantic audit and new head; await review. No backend/executable tests/infra/config/install/subagents/merge/closure.",
     "preflight_report": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242843211",
     "preflight_report_sha256": "ab7822f4ae9ad36b565ef95018a5cb995a93ebf3d67a227c1395213dad082b12",
-    "preflight_status": "NOT_READY",
+    "preflight_status": "RECOVERED_EXECUTOR_REPORTED",
     "preflight_recovery_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242860826",
     "preflight_recovery_sha256": "6718f4078d87eb918da2642c0497b128998f37b0f2840f2751a4efafdba12c0d",
-    "local_evidence": "Executor report only: ARC-005 checkout clean at 8a684a7ad5c06fd6e5b4684b7cca8291c6dbc73f; missing base object/ARC-007 worktree; no edits/branch/PR reported.",
-    "independent_verification": "GitHub main/base exact, contract/auth/report/recovery digests verified; no remote ARC-007 branch found. Local state not independently inspected."
+    "local_evidence": "PR #28 body reports dedicated clean worktree, exact base/branch/origin and no active nonstandard hooks; local checks not independently rerun.",
+    "independent_verification": "Exact contract/authorization/recovery digests, main/base/head, complete tree four paths and 33 unchanged blobs, matrix exact prefix and 74 mapped IDs/82 NOT_IMPLEMENTED, two JSON parsed; semantic findings F01–F04; no functional PASS.",
+    "review_status": "CHANGES_REQUESTED",
+    "review_round": "R1",
+    "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28",
+    "head": "95994478405aa68ceab47a0a5abed7866e87b67c",
+    "reviewed_base": "9705c00f3edccac576d378fe6679dbf53dc0de19",
+    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243024103",
+    "review_comment_sha256": "7e410cdd6811ae36371b98b075d762fd3cad26165c359d906c78125ad932862c",
+    "review_findings": [
+      "F01 semantic traceability TST-05/SCP-01–04/DOC-01 and related row oracles",
+      "F02 per-signal metric semantics, aggregation, logs and future evidence incomplete",
+      "F03 C3/M3 mandatory exact vectors, distinct hash semantics, explicit ARC-006 regression cases",
+      "F04 precommit proof, uncertain commit arbitration, restart/deadline/fencing and scenario instance ambiguity"
+    ],
+    "criteria_review": {
+      "A01": "PASS",
+      "A02": "FAIL",
+      "A03": "FAIL",
+      "A04": "FAIL",
+      "A05": "FAIL",
+      "A06": "FAIL",
+      "A07": "PASS",
+      "A08": "FAIL",
+      "A09": "PASS",
+      "A10": "FAIL",
+      "A11": "PASS",
+      "A12": "PASS"
+    },
+    "regression_guard": "FAIL_PROPOSED_VERIFICATION_SEMANTICS; CANONICAL_MATRIX_PRESERVED; FUNCTIONAL_NOT_RUN",
+    "integration_status": "NOT_AUTHORIZED",
+    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28 body; local checks reported not independently rerun"
   },
   "parallel_workstreams": [
     {

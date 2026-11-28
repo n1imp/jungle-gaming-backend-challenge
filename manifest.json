@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-  "committed_revision": "pcm-000035",
+  "committed_revision": "pcm-000036",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000034",
-  "checkpoint_pointer": "checkpoints/arc-007-preflight-recovery-pending.json",
+  "parent_revision": "pcm-000035",
+  "checkpoint_pointer": "checkpoints/arc-007-r1-changes-requested-pr-28.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/arc-007-preflight-recovery-pending.json",
+  "handoff_pointer": "handoffs/arc-007-r1-changes-requested-pr-28.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -312,7 +312,10 @@
     "handoffs/arc-007-authorized-issue-27.json",
     "events/arc-007-preflight-recovery-pending.jsonl",
     "checkpoints/arc-007-preflight-recovery-pending.json",
-    "handoffs/arc-007-preflight-recovery-pending.json"
+    "handoffs/arc-007-preflight-recovery-pending.json",
+    "events/arc-007-r1-changes-requested-pr-28.jsonl",
+    "checkpoints/arc-007-r1-changes-requested-pr-28.json",
+    "handoffs/arc-007-r1-changes-requested-pr-28.json"
   ],
   "parallel_workstreams": [
     {
