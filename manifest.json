@@ -4,13 +4,13 @@
   "project": "Jungle Gaming",
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
-  "canonical_revision": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
-  "committed_revision": "pcm-000052",
+  "canonical_revision": "d377a57dc2626c2a41d9adc8f4d6b448549431bd",
+  "committed_revision": "pcm-000053",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000051",
-  "checkpoint_pointer": "checkpoints/tech-001-accepted-q11-imp001-proposed.json",
+  "parent_revision": "pcm-000052",
+  "checkpoint_pointer": "checkpoints/pr31-integrated-imp001-authorized.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/tech-001-accepted-q11-imp001-proposed.json",
+  "handoff_pointer": "handoffs/pr31-integrated-imp001-authorized.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -30,8 +30,8 @@
     },
     {
       "path": "ARCHITECTURE.md",
-      "blob_sha": "412173d0dd42527257eaa70827701b9c6cb9e692",
-      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/0cf9ca8f1b00af07250f7cdd541083fc8a3a5463/ARCHITECTURE.md"
+      "blob_sha": "d04bb6bf8e6bb77270cdef938a71b969ccb0d7f6",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/d377a57dc2626c2a41d9adc8f4d6b448549431bd/ARCHITECTURE.md"
     },
     {
       "path": "docs/REQUIREMENTS.md",
@@ -55,8 +55,8 @@
     },
     {
       "path": "docs/OPEN-QUESTIONS.md",
-      "blob_sha": "fd3b4fa9c8a7fa916e67a7dda83211bbcd53a3a6",
-      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/9705c00f3edccac576d378fe6679dbf53dc0de19/docs/OPEN-QUESTIONS.md"
+      "blob_sha": "b035700bd17a83ca43957895ee58dff5f40297d9",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/d377a57dc2626c2a41d9adc8f4d6b448549431bd/docs/OPEN-QUESTIONS.md"
     },
     {
       "path": "docs/ACCEPTANCE-MATRIX.md",
@@ -373,7 +373,10 @@
     "handoffs/tech-001-review-approved-issue-30.json",
     "events/tech-001-accepted-q11-imp001-proposed.jsonl",
     "checkpoints/tech-001-accepted-q11-imp001-proposed.json",
-    "handoffs/tech-001-accepted-q11-imp001-proposed.json"
+    "handoffs/tech-001-accepted-q11-imp001-proposed.json",
+    "events/pr31-integrated-imp001-authorized.jsonl",
+    "checkpoints/pr31-integrated-imp001-authorized.json",
+    "handoffs/pr31-integrated-imp001-authorized.json"
   ],
   "parallel_workstreams": [
     {
