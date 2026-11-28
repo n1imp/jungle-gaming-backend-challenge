@@ -56,7 +56,7 @@ Eventos de integração são contratos serializáveis pertencentes à aplicaçã
 
 ## Mensageria durável e recuperação — ARC-005
 
-A proposta M1–M10 para inbox/ack/DLQ, publishers concorrentes de outbox, fencing de leases, worker persistente de referência/TTL, backoff e shutdown está em [MESSAGING-RECOVERY.md](docs/MESSAGING-RECOVERY.md) e [ADR 0005](docs/adr/0005-durable-messaging-and-recovery.md). Ela usa somente os módulos e roles já descritos acima: não cria serviço, boundary ou contexto financeiro. PostgreSQL segue autoridade; SQS é at-least-once e não oferece promessa de exactly-once. Q-08/Q-12 ficam decididas no desenho, sujeitas à revisão/integração; Q-11 e Q-13 permanecem abertas. Contratos finais são ARC-006 e validação operacional ARC-007.
+As decisões M1–M10 de inbox/ack/DLQ, publishers concorrentes de outbox, fencing de leases, worker persistente de referência/TTL, backoff e shutdown foram integradas pelo PR #20 e estão em [MESSAGING-RECOVERY.md](docs/MESSAGING-RECOVERY.md) e [ADR 0005](docs/adr/0005-durable-messaging-and-recovery.md). Elas usam somente os módulos e roles já descritos acima: não criam serviço, boundary ou contexto financeiro. PostgreSQL segue autoridade; SQS é at-least-once e não oferece promessa de exactly-once. Q-08/Q-12 estão decididas no nível de desenho; Q-11 e Q-13 permanecem abertas. Contratos wire finais são documentados na ARC-006; validação operacional permanece ARC-007.
 
 ## Camadas e direção das dependências
 
@@ -338,3 +338,9 @@ Q-11 requer evidência de compatibilidade real antes de cristalizar versões, OR
 ## Verificação documental
 
 Os diagramas acima separam dependências de código dos fluxos de execução e descrevem uma UoW sem fixar mecanismo de lock ou assinatura. Links são relativos à raiz do repositório. A sintaxe e coerência foram revisadas textualmente; renderização Mermaid não foi verificada com ferramenta, conforme limite da Issue (sem instalar dependências/renderizadores).
+
+## Contratos de comunicação — ARC-006
+
+[COMMUNICATION-CONTRACTS.md](docs/COMMUNICATION-CONTRACTS.md) e [ADR 0006](docs/adr/0006-http-and-event-contracts.md) especificam as nove rotas HTTP, parsing estrito e limites wire, cursor do ledger, snapshots/replay, envelope SQS e quatro eventos de integração v1. Os contratos separam wire de domínio e persistência; não adicionam rotas nem alteram BR-01–10, C1–C10 ou M1–M10. A entrega é documental: não cria DTO/controller, schema executável, migration, autenticação ou evidência de compatibilidade. Q-11/Q-13 permanecem abertas; implementação e verificação operacional não são declaradas.
+
+Rastreabilidade ARC-006 para os blocos A4/A8/A9: wire contracts em [COMMUNICATION-CONTRACTS.md](docs/COMMUNICATION-CONTRACTS.md); alternativa/trade-offs em [ADR 0006](docs/adr/0006-http-and-event-contracts.md). ARC-005 está integrada e define Q-08/Q-12 no nível de desenho; Q-11 exige compatibilidade real, Q-13 aguarda confirmação do proprietário. ARC-006 não declara implementação ou verificação operacional.
