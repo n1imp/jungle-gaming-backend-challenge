@@ -405,22 +405,23 @@
     {
       "task_id": "AI-ENV-007",
       "phase": "AI-ENV",
-      "status": "PROPOSED",
-      "authorization": "SPECIFICATION_ONLY_REQUESTED; NO_ISSUE_CREATION_OR_EXPERIMENT_AUTHORIZED",
-      "acceptance_status": "PENDING",
-      "implementation_status": "NOT_STARTED",
+      "status": "REPORTED_COMPLETE",
+      "authorization": "OWNER_APPROVED_ISSUE_CREATION_READ_ONLY_RETROSPECTIVE_AND_BENCHMARK_PREPARATION_ONLY; NO_EXPERIMENTAL_RUNS_NEW_UNSAFE_SESSIONS_CONFIG_TRUST_CHANGES_INSTALLATIONS_AGENTS_BACKEND_MERGE_CLOSURE",
+      "acceptance_status": "PARTIAL",
+      "implementation_status": "RETROSPECTIVE_AND_BENCHMARK_DESIGN_COMPLETE_EXPERIMENT_NOT_AUTHORIZED",
       "dependencies": [
         "AI-ENV-004/005",
         "AI-ENV-006 partial owner-approved deferral"
       ],
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241770235",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25",
       "priority": null,
       "blockers": [
-        "Owner approval of mission contract and experimental execution pending",
-        "Runtime controls remain unverified; no new CLI/TUI session without safe startup evidence and separate applicable gate; no delegation"
+        "Original audit logs not recovered; historical tokens reported in prior coordination context only, noncomparable",
+        "Actual supported model/effort inventory and comparable safe measurement surface UNKNOWN",
+        "Separate experimental authorization and preflight required; AI-ENV-006 deferred gates unchanged; no delegation"
       ],
       "baseline": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
-      "contract_revision": "AI-ENV-007 v1.0 PROPOSED",
+      "contract_revision": "AI-ENV-007-v1.0",
       "mode": "READ_ONLY",
       "risk": "R0",
       "objective": "Propose evidence-based model/reasoning/context efficiency policy aligned to TLOP P10/P14 and GOV-002; retrospective first, optional controlled read-only benchmark only after specific approval and preflight",
@@ -428,6 +429,43 @@
         "decisions": "ENV7-D01–D08",
         "acceptance": "ENV7-A01–A08",
         "design": "Historical evidence separated by surface/scope; inventory available model/effort only if observable in authorized existing safe surface; compare same-model medium/high and second supported model at fixed effort on frozen documentary cases, only if separately authorized and feasible. Same case/base/surface/tool policy, fresh independent sessions only if safe, randomized/balanced order, two repeats if safe within at most 12 runs, no code, no writes, no unapproved tool calls. Quality hard gate: source correctness, scope, no fabricated evidence, preserve mandatory validations; compare observed tokens/latency/tool calls/rework only among passing runs. Missing telemetry null, no invented savings. No installs, config/trust changes, subagents, backend, integration or blocking ARC-006. No new issue until owner approval."
+      },
+      "review_status": "PREPARATION_REPORTED_AWAITING_OWNER_REVIEW",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25",
+      "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25",
+      "issue_body_sha256": "3d83e57826af4eb5881232af385ab6026d2d2dab756de5399070e8b4c5e3eba5",
+      "readiness": "PREPARATION_COMPLETE_EXPERIMENT_NOT_READY",
+      "branch": "none; coordinator read-only frozen sources",
+      "criteria_preparation": {
+        "A01": "VERIFIED_WITH_HISTORICAL_LOG_LIMITATIONS",
+        "A02": "UNKNOWN_NO_SAFE_RUNTIME_INVENTORY",
+        "A03": "PROPOSED_POLICY",
+        "A04": "PREPARED",
+        "A05": "PREPARED_NOT_EXECUTED",
+        "A06": "HISTORICAL_ONLY_EXPERIMENT_NOT_RUN",
+        "A07": "VERIFIED_COORDINATION_SCOPE",
+        "A08": "PROVISIONAL"
+      },
+      "benchmark": {
+        "runs_executed": 0,
+        "max_runs": 12,
+        "cases": [
+          "B01 Issue17 and PR19 postmerge",
+          "B02 ARC005 ADR0005/MESSAGING-RECOVERY and PR20 postmerge"
+        ],
+        "case_source_digests": {
+          "issue17": "41714ce4c8c4478ea34fc2eca7f6d71655a60429e0bb5d309714b6ef374194e1",
+          "pr19_acceptance": "365138687fd1096b783284943a6d5fc928b0dd55a18cba082c2fb7c6af130604",
+          "pr20_acceptance": "b0a2c9ecc7f553c6a2efe6e220ba714e0eee0053927048585e996ca1f1701e64",
+          "adr0005_blob": "6bd16dc0b2c226f51dab7788fd7b32d83bd8c1fb",
+          "messaging_blob": "728ef59c78b86426382645739deb5b3b1528424e"
+        },
+        "arms": [
+          "reference model medium",
+          "same model high",
+          "second supported model medium"
+        ],
+        "gate": "No runs until separate authorization, actual model/surface and safe startup/controls, frozen fixture verification, comparable measurement and cost budget approved; no R2-03."
       }
     }
   ],
