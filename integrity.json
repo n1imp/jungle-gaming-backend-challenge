@@ -1,8 +1,8 @@
 {
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
-  "source_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
-  "revision": "pcm-000032",
+  "source_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
+  "revision": "pcm-000033",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -42,7 +42,8 @@
     "pcm-000028 immutable head c14a035db841b84ea392225c525f250b34d38e3d; 8/8 selected PCM artifacts matched inventory, checkpoint matches core/decisions; original Issue25 and EXP-R1 authorization digests matched, dispatch comment 7242240470 read back. Three fixture body SHA-256 and two document blob hashes matched frozen references. Owner attests subscription-only/no auto reload/no incremental charges. No independent local runtime or experiment; historical checksums retained, not fully rehashed; other workstreams unchanged.",
     "pcm-000029 immutable head ffefc0228c4a4f021748ebbe80ee592bf0653956; 8/8 selected PCM artifacts matched inventory, checkpoint matches core/decisions; original contract, EXP-R1 authorization and dispatch digests matched; review comment 7242368766 read back. B01 content reviewed against frozen source bodies; first attempt reported, runtime and metrics unknown; no efficiency conclusion. Other workstreams preserved; historical checksums not fully rehashed.",
     "pcm-000030 immutable head 89adccd5f6cdd806c6d5c2da2de42645f1b8f77c; 8/8 selected PCM artifacts matched inventory, checkpoint matches core/decisions; original contract, EXP-R1 authorization, dispatch and first review digests matched; telemetry review comment 7242500878 read back. Operator confirms first attempt runtime/controls and 38s elapsed; quota raw -2%, tokens/cost unavailable. No independently observed runtime or savings. Other workstreams preserved; historical checksums not fully rehashed.",
-    "PCM-000031 immutable head 6d92b31c920bceb3dc3be7fddb3182ca2932731d; 10 selected artifact digests matched 102-entry inventory; checkpoint matches core and decisions. Reconciled uncommitted R2 delta against canonical review #7242241881 and R3 review #7242501876; PR26 exact head/base, five paths cumulative/one delta and 30 unchanged base blobs, authorization/contract/R2 review digests, 24 JSON parse, three C3/M3 hashes, complete keyset sequences and cursor tokens independently verified; 74 criteria/scenarios and 8 rubric rows unchanged. F01–F05 closed. AC01–AC12 documentary PASS. R3 review read back. AI-ENV-006/007 preserved; no backend or integration authority."
+    "PCM-000031 immutable head 6d92b31c920bceb3dc3be7fddb3182ca2932731d; 10 selected artifact digests matched 102-entry inventory; checkpoint matches core and decisions. Reconciled uncommitted R2 delta against canonical review #7242241881 and R3 review #7242501876; PR26 exact head/base, five paths cumulative/one delta and 30 unchanged base blobs, authorization/contract/R2 review digests, 24 JSON parse, three C3/M3 hashes, complete keyset sequences and cursor tokens independently verified; 74 criteria/scenarios and 8 rubric rows unchanged. F01–F05 closed. AC01–AC12 documentary PASS. R3 review read back. AI-ENV-006/007 preserved; no backend or integration authority.",
+    "PCM-000032: nine selected artifact hashes match 105-entry inventory and checkpoint matches core/decisions. Owner-authorized PR26 squash merge 9705c00f3edccac576d378fe6679dbf53dc0de19 verified exact reviewed 35-blob tree, five paths, 30 preserved, parent 5824f73d604704260c79ee188c5f4d9e8d00aa53; 24 JSON parse, 74 criteria plus eight rubric rows all NOT_IMPLEMENTED, Q11/Q13 open; Issue24 closed completed and read back; authorization and acceptance comments read back. All 34 in-repo canonical source refs match updated tree; external README pinned previously verified, not re-fetched. TL-A14 documentary criteria met conditional on this PCM committed readback. AI-ENV parallel state retained."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -94,9 +95,9 @@
     "Verify PCM publication with expected-head and read-back; preserve current main and AI-ENV-006 authorization",
     "Regular execution session permission preference is owner-originated, recorded at GOV-002 comment 7240000397; no retroactive expansion of any diagnostic or mission scope.",
     "Verify PCM expected-head publication/read-back against 5824f73d604704260c79ee188c5f4d9e8d00aa53",
-    "ARC-006 R3 technically approved; await explicit owner integration authorization for exact reviewed PR26 head, revalidate gates, post-merge verification and closure only if authorized. TL-A14 not complete.",
+    "ARC-006 integrated and accepted; verify atomic PCM publication/readback, then TL-A14 documentary pilot complete. Next ARC-007 specification proposal only; Q-11/Q-13 and macro planning gates remain.",
     "AI-ENV-006-R2 authorized in Issue #22 comment 7241534817: operator-assisted, read-only metadata/trust and safe startup preflight; interactive diagnosis only if preconditions established; no trust/config changes, installations, subagents, backend, integration or autonomous publication; STOP/PARTIAL if startup safety unknown.",
-    "Verify expected-head publication and read-back; preserve main; review ARC-006 PR/head and AC01–AC12 before any owner integration request.",
+    "Verify expected-head publication and read-back; preserve main; ARC-006 reviewed/integrated; ARC-007 proposal only.",
     "Retain AI-ENV-006 PARTIAL, Issue22 open; no R2-03; resume deferred checks only when concrete need/new evidence/owner authorization. AI-ENV-007 requires approved contract and safe evidence surface; no changes or agents.",
     "AI-ENV-007 preparation only; owner review, actual safe surface/model inventory and separate bounded authorization before any trial; no change to AI-ENV006 deferred gates.",
     "AI-ENV-007 operator-only inspection of existing idle safe session, cancel without applying changes; if absent, retain NOT_READY/UNKNOWN. No R2-03 or experiment.",

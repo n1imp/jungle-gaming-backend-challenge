@@ -4,13 +4,13 @@
   "project": "Jungle Gaming",
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
-  "canonical_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
-  "committed_revision": "pcm-000032",
+  "canonical_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
+  "committed_revision": "pcm-000033",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000031",
-  "checkpoint_pointer": "checkpoints/arc-006-r3-approved-pr-26.json",
+  "parent_revision": "pcm-000032",
+  "checkpoint_pointer": "checkpoints/arc-006-integrated-verified-pr-26.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/arc-006-r3-approved-pr-26.json",
+  "handoff_pointer": "handoffs/arc-006-integrated-verified-pr-26.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -30,8 +30,8 @@
     },
     {
       "path": "ARCHITECTURE.md",
-      "blob_sha": "a4c64cdcb932ae8c5f85d0ece89346eac93ae841",
-      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/5824f73d604704260c79ee188c5f4d9e8d00aa53/ARCHITECTURE.md"
+      "blob_sha": "c7e2c6acb7b69644c01016788f41eb16c7885eaf",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/9705c00f3edccac576d378fe6679dbf53dc0de19/ARCHITECTURE.md"
     },
     {
       "path": "docs/REQUIREMENTS.md",
@@ -55,13 +55,13 @@
     },
     {
       "path": "docs/OPEN-QUESTIONS.md",
-      "blob_sha": "771b9956f295db3585d5ba7e0908707d35de1066",
-      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/5824f73d604704260c79ee188c5f4d9e8d00aa53/docs/OPEN-QUESTIONS.md"
+      "blob_sha": "fd3b4fa9c8a7fa916e67a7dda83211bbcd53a3a6",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/9705c00f3edccac576d378fe6679dbf53dc0de19/docs/OPEN-QUESTIONS.md"
     },
     {
       "path": "docs/ACCEPTANCE-MATRIX.md",
-      "blob_sha": "2de69be03ec5fa6a51ec2198dcd6069e6db2a90b",
-      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/5824f73d604704260c79ee188c5f4d9e8d00aa53/docs/ACCEPTANCE-MATRIX.md"
+      "blob_sha": "c7b93e5f958d1aa48dd885f5508a58d3e81bc18f",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/9705c00f3edccac576d378fe6679dbf53dc0de19/docs/ACCEPTANCE-MATRIX.md"
     },
     {
       "path": "docs/adr/0001-modular-monolith-hexagonal-architecture.md",
@@ -182,6 +182,16 @@
       "path": ".github/pull_request_template.md",
       "blob_sha": "097dfedb84b10bfdf5c038393954deab18ccccb2",
       "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/5824f73d604704260c79ee188c5f4d9e8d00aa53/.github/pull_request_template.md"
+    },
+    {
+      "path": "docs/COMMUNICATION-CONTRACTS.md",
+      "blob_sha": "92e857ce6e46e9a947458d83f08575d597ae0b05",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/9705c00f3edccac576d378fe6679dbf53dc0de19/docs/COMMUNICATION-CONTRACTS.md"
+    },
+    {
+      "path": "docs/adr/0006-http-and-event-contracts.md",
+      "blob_sha": "df37ae0912662d61e7e35e863067d52a36141e35",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/9705c00f3edccac576d378fe6679dbf53dc0de19/docs/adr/0006-http-and-event-contracts.md"
     }
   ],
   "schema_versions": {
@@ -293,7 +303,10 @@
     "handoffs/ai-env-007-b01-a-r1-telemetry-b-dispatch.json",
     "events/arc-006-r3-approved-pr-26.jsonl",
     "checkpoints/arc-006-r3-approved-pr-26.json",
-    "handoffs/arc-006-r3-approved-pr-26.json"
+    "handoffs/arc-006-r3-approved-pr-26.json",
+    "events/arc-006-integrated-verified-pr-26.jsonl",
+    "checkpoints/arc-006-integrated-verified-pr-26.json",
+    "handoffs/arc-006-integrated-verified-pr-26.json"
   ],
   "parallel_workstreams": [
     {
