@@ -2,7 +2,7 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
-  "state_revision": "pcm-000003",
+  "state_revision": "pcm-000004",
   "status": "PARTIAL",
   "phase": "architecture specification",
   "focus": "ARC-004, Issue #15 open; PR #16 R1 delivery reviewed, R2 residual documentation corrections requested; C1–C10 still proposed",
@@ -69,7 +69,8 @@
     "Macro planning approval before application code",
     "Q-11 real compatibility gate before final DDL/ORM mapping; Q-13 owner confirmation",
     "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
-    "PCM never modifies development branches/issues/PRs or grants authorization"
+    "PCM never modifies development branches/issues/PRs or grants authorization",
+    "AI-ENV-004/005 only 13 approved files in isolated branch/worktree; no backend, global config, tool installation, merge or issue closure"
   ],
   "milestones": {
     "verified_documentary_tasks": [
@@ -113,5 +114,30 @@
       "pass": 0
     },
     "canonical_questions_unchanged": true
+  },
+  "parallel_workstreams": [
+    {
+      "task_id": "AI-ENV-004/005",
+      "phase": "AI-ENV",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_EXPLICIT_AUTHORIZATION_RECORDED_BY_TECH_LEAD_IN_ISSUE_17; BRANCH_WORKTREE_COMMIT_PUSH_PR_ONLY; NO_MERGE_CLOSURE_GLOBAL_CHANGES_INSTALLATION_OR_ARC004",
+      "acceptance_status": "PENDING",
+      "implementation_status": "NOT_STARTED",
+      "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/17",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/17",
+      "last_verified_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
+      "dependencies": [],
+      "priority": null,
+      "blockers": [
+        "Local effective config/discovery, duplicate skills and agents, runtime permission enforcement not verified; Codex execution pending"
+      ],
+      "acceptance_criteria_ref": "Issue #17 E1–E7; 13 allowlisted files",
+      "branch": "chore/ai-env-004",
+      "worktree": "separate sibling worktree; local creation not yet observed",
+      "rationale": "Reuse six skills and four reviewers; add architecture skill only; isolate project settings and preserve ARC-004; defer CodeGraph/Serena until measurable code exists."
+    }
+  ],
+  "parallel_next_eligible_actions": {
+    "AI-ENV-004/005": "Owner launches Codex in isolated worktree for Issue #17 E1–E7, submits PR evidence for Tech Lead review; no merge or closure. ARC-004 remains a separate session."
   }
 }

@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `8d8a134dad5aa93f2ab321075a069baccb3a40a7` | Logical revision: `pcm-000003`
+Read-only derived projection | Source main: `8d8a134dad5aa93f2ab321075a069baccb3a40a7` | Logical revision: `pcm-000004`
 
 **7 verified documentary tasks; 1 reported documentary delivery awaiting correction; implementation and test evidence not established. Global completion unknown.**
 
@@ -28,3 +28,11 @@ Read-only derived projection | Source main: `8d8a134dad5aa93f2ab321075a069baccb3
 Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Full plan/SDD missing. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [handoff](handoffs/arc-004-r2-bca0f5901397.json).
  
 Latest event: [ARC-004 R2](events/arc-004-r2-bca0f5901397.jsonl).
+
+## Parallel AI engineering environment
+
+| Task | Status | Evidence |
+|---|---|---|
+| AI-ENV-004/005 | AUTHORIZED / execution pending | [Issue #17](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/17) |
+
+Independent branch `chore/ai-env-004` and separate worktree; 13 files, no global modifications, no installation, no merge or closure. ARC-004 unchanged. [Event](events/ai-env-004-005-issue-17.jsonl) · [Handoff](handoffs/ai-env-004-005-issue-17.json).
