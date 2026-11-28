@@ -34,3 +34,9 @@ Os IDs, textos históricos, impactos e opções abaixo foram preservados da REQ-
 ## Rastreabilidade para a matriz
 
 Critérios dependentes de decisões são identificados na [matriz](ACCEPTANCE-MATRIX.md) com `BLOCKED_BY_DECISION`. Q-01/04/05/06/10 foram resolvidas no nível de domínio em [DOMAIN-RULES.md](DOMAIN-RULES.md); detalhes técnicos permanecem nas questões/ADRs pertinentes. Q-02/03/07/08/09/11/12/13 continuam abertas. Permanecem bloqueados, entre outros, replay pendente (Q-03), TTL/outbox/publishers (Q-08) e inbox/ack (Q-12). A matriz remove o bloqueio somente quando todas as dependências do cenário estão resolvidas; essa mudança de status documental não é evidência de implementação.
+
+## Status após ARC-003 — condicionado à integração
+
+O histórico da coluna `Status REQ-002` acima foi preservado. A Issue [#13 (ARC-003)](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/13) propõe resolver Q-09 no nível de desenho, condicionado à revisão técnica e integração: sequência monotônica local `wallet_version`, cursor keyset descendente com high-water mark e limites, reconciliação em snapshot `REPEATABLE READ READ ONLY` e proteção append-only planejada do ledger. Especificação em [PERSISTENCE.md](PERSISTENCE.md) e [ADR 0003](adr/0003-postgresql-integrity-and-ledger-order.md). Isso não afirma implementação, DDL executável, compatibilidade ou evidência de banco; envelope/encoding ficam ARC-006 e verificação futura Q-11/ARC-007.
+
+Q-02, Q-03, Q-07, Q-08, Q-11, Q-12 e Q-13 permanecem abertas. Q-01/04/05/06/10 continuam resolvidas no escopo histórico de REQ-002. Além dessas cinco decisões de domínio, somente Q-09 recebe decisão de desenho nesta entrega; nenhuma outra questão tem status alterado.
