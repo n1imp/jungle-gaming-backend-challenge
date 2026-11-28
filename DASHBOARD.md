@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `0cf9ca8f1b00af07250f7cdd541083fc8a3a5463` | Logical revision: `pcm-000051`
+Read-only derived projection | Source main: `0cf9ca8f1b00af07250f7cdd541083fc8a3a5463` | Logical revision: `pcm-000052`
 
 **12 verified documentary tasks including TL-003 and ARC-007; implementation and test evidence not established. Global completion unknown.**
 
@@ -190,3 +190,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## TECH-001 technical review
 
 [Executor report](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244055494); [independent review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244087111). Eight bounded compatibility criteria accepted on evidence; 13/13 source hashes and 68,042-byte decoded lockfile verified. Candidate Bun 1.4.5, NestJS 11.1.6, TS 5.9.3, MikroORM 6.6.2, PostgreSQL 16.14, LocalStack 4.8.1, Knex 3.1.0, pg 8.16.3, AWS SDK SQS 3.922.0. TECH-D01: natural visibility expiry after extension on source FIFO not confirmed; first run failed, explicit source release and event-queue natural expiry observed. Mandatory IMP-006/VAL-001 source natural redelivery, crash/timeout/SIGTERM, retry/DLQ evidence; no silent weakening, bounded correction/fallback if required. Q-11 owner decision pending, no product PASS, Issue30 open. AI_ENV preserved. [Handoff](handoffs/tech-001-review-approved-issue-30.json).
+
+## Q-11 accepted / TECH-001 closed / IMP-001 proposed
+
+[Owner decision](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244148348), [PR31 documentation alignment](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/31), [IMP-001 proposed contract](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7244162370). Q-11 selection resolved; Q-13 confirmed; TECH-001 Issue30 closed completed, product functional NOT_RUN. PR31 exact head `28a3fb6bfbcca4494f2909a52801fc705499b9bd`, two additive documentary paths, awaiting owner integration; IMP-001 not authorized. TECH-D01 mandatory. [Handoff](handoffs/tech-001-accepted-q11-imp001-proposed.json). AI_ENV preserved.

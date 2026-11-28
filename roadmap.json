@@ -4,7 +4,7 @@
   "baseline_status": "INCOMPLETE",
   "weights": null,
   "progress_percentage": null,
-  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights.",
+  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. Documentary alignment PR31 pending integration. IMP-001 proposal only.",
   "tasks": [
     {
       "task_id": "GOV-001",
@@ -387,7 +387,7 @@
       "risk": "R0",
       "readiness": "PLAN_APPROVED_PUBLICATION_VERIFIED; TECH-001_NOT_AUTHORIZED",
       "implementation_status": "NOT_IMPLEMENTED",
-      "next_action": "Owner launches dedicated TECH-001 worktree/session at exact base 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463 and Issue30 body SHA256 9a7362688aa7e7c61bc7618202706efe94fabede863d343806af7560529123aa. Confirm local identity, clean isolated branch/worktree, effective permissions/runtime, no collisions, resources and dedicated namespaces. Execute only authorized probes A01–A08, report sanitized evidence in Issue30 and stop at completion or 2h checkpoint. No production code/push/PR/merge/closure; Q-11 remains open until review and decision.",
+      "next_action": "Owner reviews and explicitly authorizes squash integration of PR31 at exact head 28a3fb6bfbcca4494f2909a52801fc705499b9bd/base 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463; Tech Lead authored minimal documentary update and verified two-path additive diff, not independent review. Verify post-merge two approved blobs and unchanged remainder. Bind final IMP-001-SPEC-R1 to verified new main and separate owner execution/Issue creation/local dependencies/PR authorization before launch. No automatic merge, closure or production execution.",
       "issue_status": "OPEN",
       "independent_verification": "Issue29 readback confirms approved plan, nine proposed missions, PLN-D01–D08, 74 primary IDs (prior exact coverage check) and explicit restrictions. No functional checks or implementation."
     },
@@ -1021,17 +1021,15 @@
     {
       "task_id": "TECH-001",
       "phase": "TECH",
-      "status": "REPORTED_COMPLETE",
+      "status": "VERIFIED",
       "authorization": "OWNER_EXPLICIT_BOUNDED_LOCAL_PROBE_DEPS_IMAGES_ISOLATED_RESOURCES_EVIDENCE_PCM_ONLY; NO_PRODUCTION_GLOBAL_SUBAGENTS_MERGE_CLOSURE",
-      "acceptance_status": "APPROVED",
+      "acceptance_status": "VERIFIED",
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30",
       "dependencies": [
         "PLN-001"
       ],
       "priority": null,
-      "blockers": [
-        "Q-11 owner stack decision and applicable documentation alignment; no closure or production authority"
-      ],
+      "blockers": [],
       "implementation_status": "NOT_IMPLEMENTED",
       "objective": "Stack compatibility Q-11",
       "contract_revision": "TECH-001-SPEC-R1",
@@ -1039,10 +1037,10 @@
       "base": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
       "mode": "IMPLEMENTATION",
       "risk": "R2; bounded R3 local resource authorization required",
-      "readiness": "COMPATIBILITY_REVIEW_APPROVED_AWAIT_OWNER_DECISION",
-      "next_action": "Owner accepts Q-11 candidate stack and TECH-D01 residual gate; explicitly authorizes bounded canonical documentation alignment of Q-11/Q-13 and subsequent review/integration as applicable; prepare separate IMP-001 contract. Issue30 stays open until express closure authorization; no production execution before applicable gates.",
+      "readiness": "COMPLETED_COMPATIBILITY_ONLY",
+      "next_action": "Owner reviews and explicitly authorizes squash integration of PR31 at exact head 28a3fb6bfbcca4494f2909a52801fc705499b9bd/base 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463; Tech Lead authored minimal documentary update and verified two-path additive diff, not independent review. Verify post-merge two approved blobs and unchanged remainder. Bind final IMP-001-SPEC-R1 to verified new main and separate owner execution/Issue creation/local dependencies/PR authorization before launch. No automatic merge, closure or production execution.",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30",
-      "issue_status": "OPEN",
+      "issue_status": "CLOSED_COMPLETED",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30",
       "issue_body_sha256": "9a7362688aa7e7c61bc7618202706efe94fabede863d343806af7560529123aa",
       "authorization_text_sha256": "77a994d339f3b5f7b7bf5d959fe7f1d49ddfb0a1fbb298606a6e392a47a042fc",
@@ -1068,24 +1066,34 @@
       "independent_verification": "13/13 source file digests and exact decoded 68042-byte bun.lock SHA256 2c72e0e15a087176468846db9786c550a1cf21a7c5243c59a2d4ebccc67e1b6f verified. Local tests/cleanup executor-reported; production NOT_RUN.",
       "regression_guard": "PASS_DOCUMENTARY; CANONICAL_MATRIX_PRESERVED; PRODUCT_FUNCTIONAL_NOT_RUN",
       "review_findings": [],
-      "integration_status": "NOT_AUTHORIZED"
+      "integration_status": "NOT_APPLICABLE_PROBE_ONLY",
+      "decision_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244148348",
+      "decision_comment_sha256": "7a07aa38dabbce8c58fefc2e94494fc30645de2ea711f5ecbff3d52655e86463"
     },
     {
       "task_id": "IMP-001",
       "phase": "IMP",
       "status": "PROPOSED",
-      "authorization": "NOT_AUTHORIZED; APPROVED_MACRO_PLAN_ONLY",
+      "authorization": "NOT_AUTHORIZED; PREPARATION_ONLY",
       "acceptance_status": "UNKNOWN",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7244162370",
       "dependencies": [
         "TECH-001"
       ],
       "priority": null,
       "blockers": [
-        "Q-11 real compatibility gate; mission authorization required"
+        "PR31 owner integration gate; exact final contract and separate execution authorization; local preflight"
       ],
       "implementation_status": "NOT_IMPLEMENTED",
-      "objective": "Foundation and pure domain"
+      "objective": "Foundation and pure domain",
+      "contract_revision": "IMP-001-SPEC-R1",
+      "contract_comment_sha256": "5ab5b949edf978cd9c0722f8b6a32dae180d753412e201d7bc40a5c7d726bc20",
+      "branch": "feat/imp-001-financial-domain",
+      "base": "PENDING_VERIFIED_PR31_INTEGRATION",
+      "mode": "IMPLEMENTATION",
+      "risk": "CRITICAL",
+      "readiness": "NOT_READY_OWNER_INTEGRATION_AND_EXECUTION_AUTHORIZATION",
+      "next_action": "Owner reviews and explicitly authorizes squash integration of PR31 at exact head 28a3fb6bfbcca4494f2909a52801fc705499b9bd/base 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463; Tech Lead authored minimal documentary update and verified two-path additive diff, not independent review. Verify post-merge two approved blobs and unchanged remainder. Bind final IMP-001-SPEC-R1 to verified new main and separate owner execution/Issue creation/local dependencies/PR authorization before launch. No automatic merge, closure or production execution."
     },
     {
       "task_id": "IMP-002",
