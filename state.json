@@ -1,11 +1,11 @@
 {
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
-  "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
-  "state_revision": "pcm-000005",
+  "source_revision": "41f1d7f300bb888e516082281f86cb6bc47a06b5",
+  "state_revision": "pcm-000006",
   "status": "PARTIAL",
   "phase": "architecture specification",
-  "focus": "ARC-004 R2 technically approved at PR #16; Issue #15 open, awaiting explicit owner merge authorization; C1–C10 not integrated",
+  "focus": "ARC-004 integrated and verified documentary design; Issue #15 closed completed; ARC-005 proposed, awaiting owner coordination",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -17,12 +17,12 @@
     "regression_guards": "74 verification IDs; preserve canonical source"
   },
   "architecture": {
-    "approved": "ADR 0001–0003, A1–A9, D1–D10, P1–P9",
+    "approved": "ADR 0001–0004, A1–A9, D1–D10, P1–P9, C1–C10",
     "references": [
       {
         "path": "ARCHITECTURE.md",
-        "blob_sha": "c5850b0014a5bde2377d40df4fe6e153d26cb27c",
-        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/ARCHITECTURE.md"
+        "blob_sha": "2df70f4c4a55c348a08109d2b6d85bd986aa9f50",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/41f1d7f300bb888e516082281f86cb6bc47a06b5/ARCHITECTURE.md"
       },
       {
         "path": "docs/adr/0001-modular-monolith-hexagonal-architecture.md",
@@ -38,9 +38,19 @@
         "path": "docs/adr/0003-postgresql-integrity-and-ledger-order.md",
         "blob_sha": "eadc870d4c75ab5f01bf869046a3eafc1261f470",
         "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/8d8a134dad5aa93f2ab321075a069baccb3a40a7/docs/adr/0003-postgresql-integrity-and-ledger-order.md"
+      },
+      {
+        "path": "docs/adr/0004-wallet-row-locking-and-durable-idempotency.md",
+        "blob_sha": "e022a6101e845becada67863115bb0afae286d74",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/41f1d7f300bb888e516082281f86cb6bc47a06b5/docs/adr/0004-wallet-row-locking-and-durable-idempotency.md"
+      },
+      {
+        "path": "docs/CONCURRENCY-IDEMPOTENCY.md",
+        "blob_sha": "309844d598750ab38668ca1926669a5c0aa50fbc",
+        "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/41f1d7f300bb888e516082281f86cb6bc47a06b5/docs/CONCURRENCY-IDEMPOTENCY.md"
       }
     ],
-    "summary": "Modular monolith, hexagonal boundaries, exact signed bigint Money; PostgreSQL NUMERIC without typmod, wallet_version keyset, RR read-only reconciliation; no runtime implementation."
+    "summary": "Modular monolith, hexagonal boundaries, exact signed bigint Money; PostgreSQL NUMERIC without typmod, wallet_version keyset, RR read-only reconciliation; no runtime implementation. ARC-004: READ COMMITTED, FOR NO KEY UPDATE per wallet, provider-scoped key and external identity, canonical SHA-256, immutable initial/terminal snapshots, bounded retry and uncertain commit recovery; no runtime implementation."
   },
   "questions": {
     "resolved_domain": [
@@ -51,12 +61,12 @@
       "Q-10"
     ],
     "resolved_design": [
-      "Q-09"
-    ],
-    "open": [
+      "Q-09",
       "Q-02",
       "Q-03",
-      "Q-07",
+      "Q-07"
+    ],
+    "open": [
       "Q-08",
       "Q-11",
       "Q-12",
@@ -80,9 +90,10 @@
       "GOV-002",
       "ARC-001",
       "ARC-002",
-      "ARC-003"
+      "ARC-003",
+      "ARC-004"
     ],
-    "active": "ARC-004"
+    "active": null
   },
   "debts": [
     "Q-11 actual stack/driver/mapping compatibility",
@@ -95,27 +106,31 @@
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
     "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
     "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
-    "Original owner execution authorization not independently established; PR #16 delivery observed; merge not authorized",
+    "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Await explicit owner authorization for squash merge PR #16 at approved head dbd552852df473a8facee9282faa4faa82ae484f, then verify six integrated documents and close Issue #15 only after validation. ARC-005 not yet authorized. PCM grants no integration authority.",
+  "next_eligible_action": "Owner may request ARC-005 messaging and recovery specification (Q-08/Q-12). No execution, code, integration or issue creation authorized by PCM. Keep AI-ENV-004/005 independent.",
   "active_delivery": {
     "task_id": "ARC-004",
-    "status": "REPORTED_COMPLETE",
+    "status": "VERIFIED",
     "head": "dbd552852df473a8facee9282faa4faa82ae484f",
     "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16",
     "review_status": "APPROVED",
     "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238873739",
-    "proposed_matrix": {
+    "canonical_questions_unchanged": false,
+    "review_scope": "DOCUMENTARY_DESIGN_ONLY",
+    "integration_status": "INTEGRATED_VERIFIED",
+    "governance_note": "AGENTS.md Recuperação operacional present on approved head and main; GOV-002 is mission identifier; exact local search cause unverified",
+    "merge_commit": "41f1d7f300bb888e516082281f86cb6bc47a06b5",
+    "integration_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238920476",
+    "issue_status": "CLOSED_COMPLETED",
+    "canonical_matrix": {
       "ids": 74,
       "not_implemented": 63,
       "blocked_by_decision": 11,
       "pass": 0
     },
-    "canonical_questions_unchanged": true,
-    "review_scope": "DOCUMENTARY_DESIGN_ONLY",
-    "integration_status": "AWAITING_EXPLICIT_OWNER_AUTHORIZATION",
-    "governance_note": "AGENTS.md Recuperação operacional present on approved head and main; GOV-002 is mission identifier; exact local search cause unverified"
+    "authorization": "OWNER_EXPLICIT_SQUASH_MERGE_PR16_VERIFY_CLOSE_ISSUE15_ONLY"
   },
   "parallel_workstreams": [
     {
