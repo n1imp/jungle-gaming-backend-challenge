@@ -4,7 +4,7 @@
   "baseline_status": "INCOMPLETE",
   "weights": null,
   "progress_percentage": null,
-  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. PR31 integrated; IMP-001 integrated verified and Issue32 closed. IMP-002 proposed, other implementation missions not authorized. Unit evidence reported, full product integration pending.",
+  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. PR31 integrated; IMP-001 integrated verified and Issue32 closed. IMP-002 authorized Issue34, conditional on local preflight; other implementation missions not authorized. Unit evidence reported, full product integration pending.",
   "tasks": [
     {
       "task_id": "GOV-001",
@@ -1177,16 +1177,16 @@
     {
       "task_id": "IMP-002",
       "phase": "IMP",
-      "status": "PROPOSED",
-      "authorization": "NOT_AUTHORIZED; PREPARATION_ONLY",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_LOCAL_DEPS_IMAGES_ISOLATED_POSTGRES_DOCKER_DISPOSABLE_MIGRATIONS_NEGATIVE_TESTS_OWNED_CLEANUP_BRANCH_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL",
       "acceptance_status": "UNKNOWN",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7244731083",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/34",
       "dependencies": [
         "IMP-001"
       ],
       "priority": null,
       "blockers": [
-        "Separate owner authorization including isolated local DB resources, migrations and tests; mandatory local preflight"
+        "Owner launch and mandatory local preflight not observed"
       ],
       "implementation_status": "NOT_IMPLEMENTED",
       "objective": "Persistence and financial integrity",
@@ -1196,8 +1196,16 @@
       "base": "99352b18d925a380277cf20512be9556fc1c2e84",
       "mode": "IMPLEMENTATION",
       "risk": "CRITICAL; R2 and bounded R3 disposable resources pending approval",
-      "readiness": "NOT_READY_OWNER_AUTHORIZATION_AND_LOCAL_PREFLIGHT",
-      "next_action": "Owner approves IMP-002-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7244731083, exact body UTF-8 SHA256 896369241944606d6b58e2051ff14440b7d6dee304f95ffc649899364d648a08, base 99352b18d925a380277cf20512be9556fc1c2e84, IMP2-A01–A08, canonical issue creation, bounded implementation/local dependencies/isolated PostgreSQL resources and disposable migrations/tests/cleanup, branch PR and PCM; then revalidate readiness and owner launch. No execution yet, no merge/closure or global/subagent authorization."
+      "readiness": "CONDITIONAL_OWNER_LAUNCH_AND_MANDATORY_LOCAL_PREFLIGHT",
+      "next_action": "Owner launches dedicated IMP-002 worktree/session at exact base 99352b18d925a380277cf20512be9556fc1c2e84, Issue34 body UTF-8 SHA256 eb3cdf23e87c8914d044fdba30b71e81748f456dc9343cd20605ae4951d0b5ff, owner authorization text SHA256 5e68fcaad33c97fb4c926ba91663eb5704ff55dbb70808845c27a06e222e7985. Verify local repo/remote, base, branch/worktree ownership, effective controls and supported runtime, dedicated database/container resources and no conflicting execution before mutation. Execute only IMP2-A01–A08; authorized dependencies/images, isolated PostgreSQL resources, disposable migration/negative tests, exclusive cleanup, branch PR/evidence. Stop for exact-head review; no merge/closure/subagents/global changes.",
+      "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/34",
+      "issue_status": "OPEN",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/34",
+      "issue_body_sha256": "eb3cdf23e87c8914d044fdba30b71e81748f456dc9343cd20605ae4951d0b5ff",
+      "authorization_text_sha256": "5e68fcaad33c97fb4c926ba91663eb5704ff55dbb70808845c27a06e222e7985",
+      "worktree": "Dedicated sibling jungle-gaming-imp-002; actual path/ownership/clean state mandatory preflight",
+      "acceptance_criteria_ref": "Issue34 IMP2-A01–A08",
+      "stop_condition": "Publish scoped PR and evidence, await exact-head review; no merge/closure"
     },
     {
       "task_id": "IMP-003",

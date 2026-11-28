@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `99352b18d925a380277cf20512be9556fc1c2e84` | Logical revision: `pcm-000056`
+Read-only derived projection | Source main: `99352b18d925a380277cf20512be9556fc1c2e84` | Logical revision: `pcm-000057`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001 integrated verified; 84 unit tests reported; product integration evidence pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `99352b18d925a380277cf20512be9556fc1
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp001-integrated-imp002-proposed.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp002-authorized-issue34.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -210,3 +210,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-001 integrated / IMP-002 proposed
 
 [Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/33#issuecomment-7244713244); [postmerge evidence](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/33#issuecomment-7244718398); [Issue32 closed](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/32). Main `99352b18d925a380277cf20512be9556fc1c2e84`; 56/56 approved blobs, 37 unchanged, 19 additions. 84 unit tests/435 assertions reported, integration identity verified; product integration NOT_RUN. [IMP-002 proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7244731083), SHA256 `896369241944606d6b58e2051ff14440b7d6dee304f95ffc649899364d648a08`, no execution authorization. TECH-D01 and AI_ENV preserved. [Handoff](handoffs/imp001-integrated-imp002-proposed.json).
+
+## IMP-002 authorized
+
+[Issue34](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/34) IMP-002-SPEC-R1 SHA256 `eb3cdf23e87c8914d044fdba30b71e81748f456dc9343cd20605ae4951d0b5ff`; eight criteria authorized with bounded isolated local DB resources, migrations/negative tests and exclusive cleanup. Owner launch/preflight pending. No merge/closure/subagents/global changes. TECH-D01 and AI_ENV preserved. [Handoff](handoffs/imp002-authorized-issue34.json).
