@@ -31,3 +31,10 @@ Refs #
 - [ ] Limitações, bloqueios e desvios estão descritos.
 - [ ] A mudança permanece dentro do escopo aprovado.
 - [ ] A Issue está referenciada e este PR tem como base `main`.
+
+## Contrato e revisão
+
+- Revisão do contrato e referência de autorização:
+- Base SHA / head SHA:
+- Regressões e rastreabilidade requisito→teste/verificação:
+- Gate de integração (autorização e estado):
