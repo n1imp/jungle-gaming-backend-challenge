@@ -38,3 +38,12 @@ Qual resultado observável esta entrega deve produzir?
 
 - Issues, decisões ou dependências necessárias:
 - Dúvidas pendentes:
+
+## Contrato da missão (quando aplicável)
+
+- Modo (READ_ONLY, DOCUMENTARY ou IMPLEMENTATION):
+- Revisão/digest do contrato e referência de autorização:
+- Base (ref/SHA), branch e worktree:
+- Risco, dependências, invariantes e locks:
+- Readiness (READY, NOT_READY, BLOCKED ou CONFLICT) e evidência:
+- Condição de parada:
