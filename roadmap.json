@@ -273,7 +273,9 @@
         "ARC-006"
       ],
       "priority": null,
-      "blockers": [],
+      "blockers": [
+        "Executor-reported missing authorized base in local Git object store, stale local refs and absent dedicated worktree; canonical main/base unchanged. Owner-assisted bounded recovery pending."
+      ],
       "implementation_status": "NOT_IMPLEMENTED",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242784735",
@@ -284,7 +286,7 @@
       "branch": "docs/arc-007-verification-observability",
       "mode": "DOCUMENTARY",
       "risk": "R2",
-      "readiness": "COORDINATOR_READY_LOCAL_PREFLIGHT_REQUIRED",
+      "readiness": "NOT_READY_LOCAL_PREFLIGHT_RECOVERABLE",
       "acceptance_criteria_ref": "Issue #27 ARC7-A01–A12; V1–V10",
       "allowlist": [
         "docs/VERIFICATION-OBSERVABILITY.md",
@@ -295,7 +297,14 @@
       "worktree": "Dedicated sibling worktree, not ARC-006 or AI-ENV; creation/use conditional on verified identity, clean status, branch and safety",
       "stop_condition": "PR opened and documentary evidence submitted; await review and explicit integration authorization",
       "last_verified_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-      "next_action": "Owner launches ARC-007-SPEC-R1 documentary Codex execution in isolated sibling worktree after local identity/safety/cleanliness preflight; validate binding Issue27 and authorization digests, main 9705c00f3edccac576d378fe6679dbf53dc0de19; branch docs/arc-007-verification-observability; exact four paths; PR/evidence, await exact-head review. No backend/tests/infra/config/install/subagents/merge/closure."
+      "next_action": "Owner bounded recovery per Issue27 comment 7242860826: verify exact origin and local hooks/filters safety, fetch main non-force to remote tracking ref, verify authorized base 9705c00f3edccac576d378fe6679dbf53dc0de19, create dedicated worktree/branch only if absent, verify clean HEAD/branch/isolation. Then explicitly launch same contract in new worktree using -C and revalidate digests/preflight. If any mismatch or failure stop and report; no force/reset or changes to ARC-005/006 or AI-ENV checkouts. No new authorization necessary within scope; no PR before preflight passes.",
+      "preflight_report": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242843211",
+      "preflight_report_sha256": "ab7822f4ae9ad36b565ef95018a5cb995a93ebf3d67a227c1395213dad082b12",
+      "preflight_status": "NOT_READY",
+      "preflight_recovery_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242860826",
+      "preflight_recovery_sha256": "6718f4078d87eb918da2642c0497b128998f37b0f2840f2751a4efafdba12c0d",
+      "local_evidence": "Executor report only: ARC-005 checkout clean at 8a684a7ad5c06fd6e5b4684b7cca8291c6dbc73f; missing base object/ARC-007 worktree; no edits/branch/PR reported.",
+      "independent_verification": "GitHub main/base exact, contract/auth/report/recovery digests verified; no remote ARC-007 branch found. Local state not independently inspected."
     },
     {
       "task_id": "PLN-001",
