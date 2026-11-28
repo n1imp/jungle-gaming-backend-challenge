@@ -125,15 +125,15 @@
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/15",
       "authorization": "DOCUMENTARY_SCOPE_SPECIFIED; EXECUTOR_DELIVERY_OBSERVED; ORIGINAL_OWNER_EXECUTION_AUTHORIZATION_NOT_INDEPENDENTLY_VERIFIED; MERGE_NOT_AUTHORIZED",
       "acceptance_status": "CHANGES_REQUESTED",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238267946",
-      "last_verified_revision": "f9e74b4046e0c67c56bc9837bf90b3fed1530a3b",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238767760",
+      "last_verified_revision": "bca0f5901397e81e0e5d580139d8bcb7de146d1b",
       "implementation_status": "NOT_IMPLEMENTED",
       "dependencies": [
         "ARC-003"
       ],
       "priority": null,
       "blockers": [
-        "P1: PERSISTENCE.md contradicts durable PENDING_REFERENCE; R1 also requests UoW/inbox-safe replay, BRL hash vectors, opening/worker and snapshot constraints coherence"
+        "R2: C9 worker duplicate COMMIT and ambiguous pending/rejection paths; ingress recovery control-flow and bounded attempts; residual C6/C7 and OPEN-QUESTIONS consistency"
       ],
       "acceptance_criteria_ref": "Issue #15 C1–C10 and Aceite e execução"
     },

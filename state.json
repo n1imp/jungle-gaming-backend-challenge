@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
-  "state_revision": "pcm-000002",
+  "state_revision": "pcm-000003",
   "status": "PARTIAL",
   "phase": "architecture specification",
-  "focus": "ARC-004, Issue #15 open; PR #16 documentary delivery reported, R1 corrections requested; C1–C10 still proposed",
+  "focus": "ARC-004, Issue #15 open; PR #16 R1 delivery reviewed, R2 residual documentation corrections requested; C1–C10 still proposed",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -96,16 +96,16 @@
     "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
     "Original owner execution authorization not independently established; PR #16 delivery observed; merge not authorized",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks",
-    "P1: PERSISTENCE.md contradicts durable PENDING_REFERENCE; R1 also requests UoW/inbox-safe replay, BRL hash vectors, opening/worker and snapshot constraints coherence"
+    "R2: C9 worker duplicate COMMIT and ambiguous pending/rejection paths; ingress recovery control-flow and bounded attempts; residual C6/C7 and OPEN-QUESTIONS consistency"
   ],
-  "next_eligible_action": "Await owner-coordinated Codex ARC-004-R1 corrections per PR #16 comment 7238267946; review new head before requesting explicit merge authorization. No implementation or integration authorized by PCM.",
+  "next_eligible_action": "Await owner-coordinated Codex ARC-004-R2 corrections per PR #16 comment 7238767760; review new head before explicit merge authorization. No implementation or integration authorized by PCM.",
   "active_delivery": {
     "task_id": "ARC-004",
     "status": "REPORTED_COMPLETE",
-    "head": "f9e74b4046e0c67c56bc9837bf90b3fed1530a3b",
+    "head": "bca0f5901397e81e0e5d580139d8bcb7de146d1b",
     "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16",
     "review_status": "CHANGES_REQUESTED",
-    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238267946",
+    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238767760",
     "proposed_matrix": {
       "ids": 74,
       "not_implemented": 63,

@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "8d8a134dad5aa93f2ab321075a069baccb3a40a7",
-  "revision": "pcm-000002",
+  "revision": "pcm-000003",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -12,7 +12,8 @@
     "All 12 canonical files inspected; historical PR acceptance comments retrieved",
     "Acceptance matrix 74 IDs excluding 8 rubric summary rows",
     "Prior portable ZIP and checksum inventory passed local verification",
-    "PCM base ref 94296cf6ceec80d62effbe67cda5afdf754d6440 and 12 SHA256 checksums verified; main and PR #16 trees and PCM tree untruncated and no workflow files; repository visibility private; PR #16 head and six authorized files verified; proposed matrix 74 IDs, 63 NOT_IMPLEMENTED, 11 BLOCKED_BY_DECISION; two documented hash vectors independently recomputed; R1 review comment published"
+    "PCM base ref 94296cf6ceec80d62effbe67cda5afdf754d6440 and 12 SHA256 checksums verified; main and PR #16 trees and PCM tree untruncated and no workflow files; repository visibility private; PR #16 head and six authorized files verified; proposed matrix 74 IDs, 63 NOT_IMPLEMENTED, 11 BLOCKED_BY_DECISION; two documented hash vectors independently recomputed; R1 review comment published",
+    "PCM-000002: all 15 SHA256 inventory checks passed; canonical main unchanged; repository private; PCM and reviewed PR trees untruncated, no workflow files. R1 head and three changed files verified; three preserved blobs equal; all three BRL hash vectors independently recomputed; 74 unique matrix IDs, 63 NOT_IMPLEMENTED, 11 BLOCKED_BY_DECISION. PENDING_REFERENCE persistence contradiction resolved in proposed PR; R2 residual review published; no execution or integration evidence."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -30,7 +31,7 @@
     "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
     "Original owner execution authorization not independently established; PR #16 delivery observed; merge not authorized",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks",
-    "P1: PERSISTENCE.md contradicts durable PENDING_REFERENCE; R1 also requests UoW/inbox-safe replay, BRL hash vectors, opening/worker and snapshot constraints coherence"
+    "R2: C9 worker duplicate COMMIT and ambiguous pending/rejection paths; ingress recovery control-flow and bounded attempts; residual C6/C7 and OPEN-QUESTIONS consistency"
   ],
   "stale_sources": [],
   "unverified": [
@@ -41,8 +42,8 @@
     "All historical issue comments and local worktrees"
   ],
   "recovery_obligations": [
-    "Preserve last valid checkpoint, publish only non-force expected-head commit and verify all PCM bytes and canonical main unchanged",
-    "Review ARC-004 R1 new head; no merge or issue closure until explicit owner approval",
+    "Preserve last valid checkpoint and verify publication via expected-head non-force update and immutable read-back; canonical main unchanged",
+    "Review ARC-004 R2 new head; no merge or issue closure until explicit owner approval",
     "Check external automation changes before future writes"
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
