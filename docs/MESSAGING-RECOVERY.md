@@ -17,6 +17,8 @@ O produtor recomendado usa `MessageGroupId = "wallet:" + SHA256(UTF-8(walletId o
 
 Para eventos, o group deriva da wallet solicitada/real pertinente ao evento e é armazenado imutavelmente na outbox. `dedup_id` de publicação é SHA-256 UTF-8 do `eventId` original, com `eventId` preservado no body. EventId nasce uma vez na outbox e não muda em retry/rearm. FIFO mantém ordem de entrada aceita pelo broker dentro do grupo; publishers concorrentes, retries e redrive impedem prometer ordem causal, ordem de commit ou ordem global. Consumidores downstream deduplicam por `(consumer,eventId)` de forma durável e usam `walletVersion` quando aplicável. Dedup do broker tem janela limitada (5 min); redelivery e publicação duplicada seguem possíveis, especialmente após essa janela. Não há promessa de exactly-once.
 
+Manter distintos o `MessageId` atribuído pela AWS à mensagem, o `messageId` opaco da aplicação dentro do envelope (chave da inbox) e o `receiptHandle` específico da entrega (usado somente para `DeleteMessage`/`ChangeMessageVisibility`). O receipt handle pode mudar a cada receive. Nenhum identificador do broker substitui a identidade de aplicação. Consumidores downstream não reconstroem nem atualizam saldo autoritativo pela ordem de chegada dos eventos; `walletVersion` é apenas cursor/ordem local e dedup durável continua por `eventId`.
+
 Envelope `WagerTransactionRequested` segue [§10 do enunciado](https://github.com/junglegaming/backend-challenge/blob/main/README.md#10-processamento-por-sqs): validar shape/tipo/`messageId`/`occurredAt`/dados e regras de comando antes de reservar inbox ou identidade. ARC-006 fecha wire schema e limites; não inventar campos obrigatórios. Mensagens válidas compartilham o caso de uso financeiro HTTP, canonical hash C3 e key `data.idempotencyKey`, sem defaults de servidor. `consumer_name` fixo `wager-transaction-requested-v1`, igual em todas as réplicas e compatível em deploys. Iniciais: long poll 20s, timeout de receive 30s, um item por receive e quatro slots por réplica configuráveis, sem prefetch além da capacidade. Se batch vier a ser autorizado, serializar no grupo e não avançar mensagens posteriores do mesmo grupo após falha.
 
 Visibilidade inicial 60s; heartbeat a cada 20s durante trabalho ativo, estendendo para 60s a partir da chamada. Se heartbeat falhar, exclusividade não é presumida: não iniciar trabalho, terminar ou reverter com segurança a UoW em curso e resolver seu resultado. Limite financeiro ARC-004: três tentativas totais por tentativa de entrega e orçamento de 10s; timeouts/retries do SDK limitados e contabilizados, sem retry oculto. Prazo operacional inicial de receive/processamento 30s, sem iniciar retry novo após o deadline; isso não promete cancelar COMMIT. Redelivery usa `ChangeMessageVisibility` em segundos inteiros com jitter positivo e cap:
@@ -35,7 +37,13 @@ Configuração inicial sujeita a Q-11/ARC-007: `maxReceiveCount=5`; retenção s
 
 A inbox tem chave primária `(consumer_name,message_id)`, usando ID de aplicação somente após envelope estruturalmente válido. Hash de transporte v1 é SHA-256 lowercase hexadecimal sobre os bytes UTF-8 do corpo textual original, antes de parse, normalização ou canonicalização. Inclui metadados e `idempotencyKey` presentes no envelope; exclui atributos SQS, receipt handle e metadados do broker. Contrato de retry exige body byte-a-byte idêntico. Reordenação/formatação ou qualquer mudança do mesmo ID é conflito de transporte. Isso é intencionalmente independente do hash canônico de negócio C3: mesmo negócio com novo `messageId` continua sujeito à idempotência de ARC-004; outro consumer tem inbox própria, mas não ganha identidade financeira distinta.
 
-Vetor reproduzível baseado no envelope BRL da seção 10 do enunciado, sem newline final. Os bytes exatos abaixo têm `transport_hash_v1 = 473b88713ddb25d370dca55b16845d84228009bfa5a781ef3c579067a6bdef9d`. Uma redelivery com body idêntico, mesmo depois da janela de dedup SQS, tem o mesmo hash. Apenas reordenar `type` e `messageId`, mantendo os mesmos valores, produz `d1817fd13938f7bb09f4f34567f2b059b17a3e0b1875b9a1706037ea524199b9`: mesma identidade com body/hash divergente, portanto conflito de transporte. Isso não conflita com C3: o hash canônico do comando BET de BRL é `66df488795c2f46bb70e32f278061943c0169f15b44ff26b735ef2c5a5b0c3b4` nos vetores já registrados em [CONCURRENCY-IDEMPOTENCY.md](CONCURRENCY-IDEMPOTENCY.md); ordem de propriedades e metadados do envelope não entram nele.
+Vetor reproduzível baseado no envelope BRL da seção 10 do enunciado, sem newline final. Os bytes exatos abaixo têm `transport_hash_v1 = 473b88713ddb25d370dca55b16845d84228009bfa5a781ef3c579067a6bdef9d`. Uma redelivery com body idêntico, mesmo depois da janela de dedup SQS, tem o mesmo hash. Apenas reordenar `type` e `messageId`, mantendo os mesmos valores, produz `d1817fd13938f7bb09f4f34567f2b059b17a3e0b1875b9a1706037ea524199b9`: mesma identidade com body/hash divergente, portanto conflito de transporte. Para C3, canonicalizar somente os campos de negócio permitidos e ordenados, sem `idempotencyKey` nem metadados do envelope. Para este comando BET, o JSON canônico exato é:
+
+```json
+{"externalTransactionId":"transaction-123","gameId":"fortune-chimp","kind":"BET","money":{"amount":"25.00","currency":"BRL"},"playerId":"0192f28f-5dc0-7d58-bdb2-814ad6a0f4a1","providerId":"provider-a","roundId":"round-987","walletId":"0192f291-27dd-7d3f-8071-5f8685deef37"}
+```
+
+SHA-256 dos bytes UTF-8 desse JSON, sem newline, é `629836932b79106b99523d06a1e7fa80689b0ea1e1c47aa3f0a5a2c87d0c4344`. No envelope original e na variante que troca a ordem superior de `type` e `messageId`, `data` contém os mesmos valores; portanto ambas as projeções C3 são exatamente o JSON acima e ambas têm SHA-256 `629836932b79106b99523d06a1e7fa80689b0ea1e1c47aa3f0a5a2c87d0c4344`, enquanto o hash de transporte muda. O `66df488795c2f46bb70e32f278061943c0169f15b44ff26b735ef2c5a5b0c3b4` documentado em [CONCURRENCY-IDEMPOTENCY.md](CONCURRENCY-IDEMPOTENCY.md) pertence a outro BET (`provider-7`/`tx-bet-001`), e não a este envelope.
 
 ```json
 {"messageId":"msg-123","type":"WagerTransactionRequested","occurredAt":"2026-07-29T15:00:00.000Z","data":{"providerId":"provider-a","externalTransactionId":"transaction-123","idempotencyKey":"provider-a:transaction-123","playerId":"0192f28f-5dc0-7d58-bdb2-814ad6a0f4a1","walletId":"0192f291-27dd-7d3f-8071-5f8685deef37","roundId":"round-987","gameId":"fortune-chimp","kind":"BET","money":{"amount":"25.00","currency":"BRL"}}}
@@ -47,30 +55,68 @@ Reserva conceitual: `INSERT ... ON CONFLICT DO NOTHING RETURNING` na mesma UoW f
 
 Para mensagem nova válida, inbox, resultado C2/C4/C5, efeito/ledger, outbox, job de referência e conclusão da inbox compartilham um commit. Replay ou conflito C2 iniciado por mensagem nova também conclui a nova inbox. Não há commit separado de inbox/efeitos nem dedup in-memory como autoridade. Mensagem estruturalmente inválida não reserva inbox ou identidade financeira; classificação é pelo broker/DLQ e logs redigidos. Retenção de inbox e identidade de comando não tem TTL/purge automático nesta missão.
 
-### Classificação de falha e política de ack
+### Classificação persistida, falhas e política de ack
+
+A disposição é decidida pelo resultado inicial durável de C6 e gravada uma vez na inbox. `PROCESSED`, `REJECTED` e `PENDING_REFERENCE` iniciais recebem `ACK`; `FAILED` inicial só recebe `DLQ` quando permitido e confirmado conforme BR-06/C8; conflito C2 terminal sem efeito novo recebe `ACK`. Se o ingresso começou como `PENDING_REFERENCE`, um processamento posterior pelo worker não reclassifica a resposta inicial nem a inbox: replay continua reproduzindo a aceitação inicial com `ACK`, sem ressuscitar nem repetir a operação. Uma nova `messageId` que encontra replay C2 de `FAILED` inicial finaliza sua própria inbox `DLQ`, sem criar outra falha financeira ou efeito. A mesma inbox em duplicata sempre respeita hash/version e `disposition` já persistidos, inclusive `DLQ`.
+
+Falha permanente antes de qualquer conclusão financeira persistível não autoriza gravar `FAILED`: rollback e redrive sem ACK. `FAILED` só é resultado financeiro durável quando BR-06/C8 autorizam, a ausência de efeito está comprovada e o estado foi commitado. Esgotar retries de transporte, visibilidade ou tentativas SQS não cria `FAILED`.
 
 | Classe/resultado confirmado | Persistência/ação | Ack da entrega atual |
 |---|---|---|
-| `PROCESSED` (inclui LOSS), `REJECTED` de negócio, replay original confirmado, conflito C2 terminal sem efeito novo | Commit inbox completa e resultado aplicável | `DeleteMessage` somente após confirmação do commit, usando receipt handle atual. |
-| `PENDING_REFERENCE` com job, snapshot e evento duráveis | Commit atômico; worker persistente passa a ser dono da continuação | Ack após commit; não prender grupo FIFO à espera da referência. |
-| Duplicata inbox com hash/version e disposition `ACK` completas | Nenhum efeito financeiro novo | Ack após confirmar registro vencedor. |
-| Malformada/tipo desconhecido, hash divergente, permanente ou disposition `DLQ` confirmada | Sem novo efeito; não alterar linha vencedora. Redrive nativo por maxReceiveCount; para permanente determinística, visibilidade 1s encurta tentativas sem cópia/delete manual. | Não deletar; deixar redrive nativo agir. |
+| Resultado inicial C6 `PROCESSED` (inclui LOSS), `REJECTED` ou `PENDING_REFERENCE`; conflito C2 terminal sem efeito novo | Concluir inbox com `disposition=ACK` e resultado persistido correspondente. `PENDING_REFERENCE` inclui job/snapshot/evento atômicos. | `DeleteMessage` somente após commit confirmado e confirmação da inbox específica; receipt atual. |
+| Replay C2 encontra `FAILED` inicial durável | Para novo `messageId`, concluir nova inbox com `DLQ`; preservar o resultado financeiro original, sem novo efeito ou nova falha. | Não deletar; redrive nativo. |
+| Duplicata da mesma inbox, hash/version completos e `disposition=ACK` | Encerrar UoW de leitura/claim sem efeito novo; preservar linha vencedora. | Ack após confirmar a linha completa e a disposition persistida. |
+| Duplicata da mesma inbox com `disposition=DLQ`, hash divergente ou incompletude/anomalia | Não alterar vencedor. Hash divergente ou DLQ: rollback; linha ausente/incompleta após conflito: rollback, retry limitado e alerta. | DLQ/hash divergente não deleta; anomalia transiente sem ack. Permanentes determinísticas podem usar visibilidade 1s para redrive nativo. |
+| Malformada/tipo desconhecido ou falha permanente sem conclusão persistível | Sem inbox/efeito para envelope inválido; falha sem conclusão faz rollback e não grava `FAILED`. | Não deletar; redrive nativo por `maxReceiveCount`. |
 | Transitória, lock/deadlock ou DB indisponível | Rollback quando conhecido; backoff M2; não persistir `FAILED` | Sem ack. |
 | Commit incerto | Novo contexto no primário consulta inbox específica K e hash/disposition. Ausência isolada não prova rollback; arbitrar inbox e identidade C4 no orçamento. Snapshot financeiro sozinho não confirma inbox. | Sem ack até confirmação; após esgotar, deixar redeliver. |
-| `FAILED` durável permitido e confirmado por BR-06/C8 | Somente quando ausência de efeito estiver comprovada e estado autorizado estiver gravado | Não ack; redrive a DLQ. Incerto nunca se terminaliza. |
+| `FAILED` inicial durável permitido/confirmado por BR-06/C8 | Inbox original `DLQ`, somente com ausência de efeito comprovada e estado financeiro autorizado gravado | Não ack; redrive a DLQ. Incerteza/exaustão de transporte nunca terminaliza como FAILED. |
 | Erro/timeout de `DeleteMessage` | Transação confirmada não é revertida; nova entrega consulta inbox | Não repetir efeito; recibo obsoleto nunca substitui receipt atual. |
 
 Receipt handle é específico da entrega, nunca identidade persistida/logada. Erro ao deletar pode causar redelivery. DLQ pode receber mensagem cuja UoW commitou mas ack falhou ou esgotou durante outage: verificar inbox/negócio antes de qualquer ação, nunca inferir `FAILED`. Redrive manual só depois de diagnóstico/autorização; mantém envelope, key e `messageId`, não reseta inbox/identidade e não ressuscita `FAILED`/`REJECTED`. Mensagem permanente re-enviada idêntica volta a DLQ. Reprocessamento com semântica nova exige autorização fora da rotina. Não há auto-redrive nem publicação manual na DLQ seguida de exclusão da origem.
+
+Pseudocódigo de consumo e recuperação, com uma única finalização de UoW por caminho:
+
+```text
+consume(delivery):
+  validate envelope before opening UoW; invalid -> short visibility / native redrive; return
+  for attempt in C8 budget (at most 3 attempts, at most 10s total):
+    begin READ COMMITTED UoW
+    insert inbox(K, transport_hash, hash_version=1) ON CONFLICT DO NOTHING RETURNING
+    if conflict:
+      winner = SELECT inbox(K) in a new statement
+      if missing or incomplete: rollback; alert; bounded retry; continue
+      if hash/version differ: rollback; short visibility; return (no delete)
+      if winner.disposition == DLQ: rollback; return (no delete)
+      if winner.disposition == ACK: rollback; confirm this exact winner; delete with current receipt; return
+    else:
+      result = reserve C4 and run financial use case once in this UoW
+      if result is transient/infrastructure failure: rollback; bounded backoff; continue
+      if result is durable initial FAILED authorized by BR-06/C8:
+        complete new inbox as DLQ; commit once; return (no delete)
+      if result is replay of C2 FAILED initial:
+        complete new inbox as DLQ; commit once; return (no delete)
+      otherwise (PROCESSED, REJECTED, PENDING_REFERENCE, or terminal C2 conflict):
+        persist effects/snapshot/outbox/job as applicable; complete inbox as ACK; commit once
+        if commit confirmed: delete only with this delivery's current receipt; return
+        if commit uncertain: discard context; resolve exact inbox K/hash/disposition on primary
+          if confirmed ACK: delete with current receipt; return
+          if confirmed DLQ: return without delete
+          otherwise arbitrate inbox K and C4 within remaining C8 budget; never infer from wallet snapshot
+  leave delivery unacked for broker redelivery
+```
+
+O pseudocódigo é regra de coordenação: conclusão de uma inbox, efeito financeiro e outbox/job aplicáveis são atômicos. Confirmação de snapshot de saldo ou transação sem a inbox específica não autoriza `DeleteMessage`.
 
 ## Outbox durável, publishers concorrentes e fencing (M5–M6; Q-08)
 
 Cada transição aplicável de BR-06 e cada movimento real cria evento lógico na mesma UoW financeira: primeira pendência cria `PendingReference`; transição `Processed` (inclusive LOSS) e `Rejected` de regra de negócio criam evento correspondente; `BalanceChanged` somente quando há movimento, incluindo `OPENING` positivo, nunca saldo inicial zero. Retry de pendência não cria evento novo; `FAILED` não exige evento adicional. `eventType`/versão pertencem ao subtipo concreto e a aplicação financeira é dona do contrato; messaging publica envelope serializável opaco, payload JSONB e campos `MoneyProps` imutáveis. ARC-006 define wire schema/serialização sem recalcular timestamps. Contrato downstream exige persistência de eventId junto do side effect em uma transação, por unique `(consumer,eventId)`; payload divergente para o mesmo ID alerta/quarentena. É exemplo de harness futuro, não serviço a construir nesta issue.
 
-Extensão física proposta à outbox: `destination` fixo `wager-events.fifo`, `message_group_id`, `dedup_id`, `enqueued_at` via relógio DB, `lease_token`, `lease_until`, `attempts`, `next_attempt_at`, `published_at`, `exhausted_at`, `last_error_code` sanitizado, `retry_generation` e `total_claims` monotônico. Campos de enqueue são imutáveis; apenas metadados de entrega mudam. Estados por predicados coerentes e CHECKs null-safe: READY (não publicado/exhausted e lease ausente/expirada), LEASED (não terminal e lease/token ativos), PUBLISHED (`published_at` presente), EXHAUSTED (`exhausted_at` presente sem published). Payload/eventId permanecem após esgotamento. Índice parcial de polling cobre linhas não terminais por due/lease e não usa `now()` volátil no predicado. Counters/timestamps têm guardas locais. Nenhum lock/transação DB permanece aberto durante rede SQS.
+Extensão física proposta à outbox: `id` (= eventId, PK; sem coluna `event_id` duplicada), `destination` fixo `wager-events.fifo`, `message_group_id`, `dedup_id`, `enqueued_at` via relógio DB, `lease_token`, `lease_until`, `attempts`, `next_attempt_at`, `published_at`, `exhausted_at`, `last_error_code` sanitizado, `retry_generation` e `total_claims` monotônico. Campos de enqueue são imutáveis; apenas metadados de entrega mudam. Estado inicial exige `attempts=0`, `retry_generation=0`, `total_claims=0`, `next_attempt_at` não nulo e lease nula. CHECKs null-safe exigem token/lease pareados; `published_at` e `exhausted_at` não podem coexistir; estado terminal não mantém lease. READY é não terminal com lease ausente/expirada e devido; LEASED é não terminal, token/lease ativos e devido anteriormente; PUBLISHED/EXHAUSTED são terminais. `attempts` por geração fica em 0..8; `total_claims` em 0..BIGINT_MAX. Antes de incrementar, checar limite, sem overflow silencioso. Payload/eventId permanecem após esgotamento. Índice parcial de polling cobre somente linhas não terminais, filtro compatível com predicado estático e colunas due/lease; não usar `now()` volátil no predicado. Nenhum lock/transação DB permanece aberto durante rede SQS.
 
-Claim inicial poll 1s, quatro slots por publisher; claim somente até capacidade livre. UoW curta READ COMMITTED: selecionar eventos devidos, não publicados/esgotados e sem lease ativa, `FOR UPDATE SKIP LOCKED`, ordem `(next_attempt_at,enqueued_at,id)`, limite slots; atualizar token único por claim, lease de 60s baseada em clock DB fresco e `attempts`/`total_claims` antes de tentativa externa; commitar claim. Usar `clock_timestamp()` ou instante DB fresco explícito, não relógio do host nem `now()` congelado após espera. `SKIP LOCKED` é para filas, nunca para leituras financeiras. Se commit do claim for incerto, confirmar token ativo antes de enviar.
+Claim inicial poll 1s, quatro slots por publisher; claim somente até capacidade livre. Predicado de seleção: `published_at IS NULL AND exhausted_at IS NULL AND attempts < 8 AND next_attempt_at <= db_now AND (lease_token IS NULL AND lease_until IS NULL OR lease_until <= db_now)`. UoW curta READ COMMITTED seleciona `FOR UPDATE SKIP LOCKED`, ordem `(next_attempt_at,enqueued_at,id)`, limite slots; atualiza token único por claim, lease de 60s baseada em clock DB fresco, incrementa `attempts` da geração e `total_claims` antes da tentativa externa, então commita. Usar `clock_timestamp()` ou instante DB fresco explícito, não relógio do host nem `now()` congelado após espera. `SKIP LOCKED` é para filas, nunca para leituras financeiras. Se commit do claim for incerto, consultar a linha no primário e confirmar ID/token/lease vigentes antes de enviar; token ausente ou diferente significa não enviar.
 
-Rede fora da UoW. Timeout inicial de envio 10s e SDK sem retries escondidos (`maxAttempts=1`); retries pertencem à outbox. Antes do send, revalidar lease/token. Após confirmação de `SendMessage`, nova UoW marca publicação apenas por `(id,token atual,lease ainda ativa,não terminal)`. `affectedRows=0` significa claim stale: não altera estado. Timeout/falha ou commit da marcação incerto exige reconsultar `published_at`/token; se não marcado e ainda dono, revalidar e reagendar ou deixar expirar. Nunca presumir que timeout prova ausência de publicação. Duplicate send é possível, especialmente após janela FIFO, e downstream deduplica por eventId. Lease de 60s excede orçamento normal de send/finalização, mas não garante exclusividade externa. Publishers com claims expirados recuperam trabalho.
+Rede fora da UoW. Timeout inicial de envio 10s e SDK sem retries escondidos (`maxAttempts=1`); retries pertencem à outbox. Antes do send, revalidar lease/token. Após confirmação de `SendMessage`, nova UoW marca publicação apenas por `(id,token atual,lease ainda ativa,não terminal)` e limpa lease; `affectedRows=0` significa claim stale: não altera estado. Se commit desta marcação for incerto, primeiro reconsultar `published_at` e token no primário; se ainda não marcado e o token continua válido, tentar finalizar a marcação fenced, sem reenviar; se não for mais dono, não alterar metadata e deixar o dono atual resolver. Timeout/falha do send exige reconsulta; se não marcado e ainda dono, reagendar por token vigente ou deixar lease expirar. Nunca presumir que timeout prova ausência de publicação. Duplicate send é possível, especialmente após janela FIFO, e downstream deduplica por eventId. Lease de 60s excede orçamento normal de send/finalização, mas não garante exclusividade externa. Publishers com claims expirados recuperam trabalho.
 
 Backoff outbox com jitter positivo e clamp antes de exponenciar:
 
@@ -80,7 +126,30 @@ delay = base + uniform_integer(1, min(base, 300 - base)), when base < 300
 delay = 300, when base = 300
 ```
 
-Exemplos sem jitter: tentativa 1→2s, 2→4s, 3→8s, 7→128s, 8→256s (com jitter positivo fica até 300s); cap 300s é atingido antes de jitter adicional. Máximo oito claims por `retry_generation`; claim expirado também conta, evitando crash loop. Falha/lease expirada no último claim marca EXHAUSTED em UoW protegida; a varredura deve resolver última lease expirada sem depender de novo claim. Pode ter havido entrega externa antes do crash: não declarar perda, `FAILED` financeiro ou efeito reversível. Alertar exhaustion e lag, preservar payload/eventId.
+Exemplos sem jitter: tentativa 1→2s, 2→4s, 3→8s, 7→128s, 8→256s (com jitter positivo fica até 300s); cap 300s é atingido antes de jitter adicional. Máximo oito claims por `retry_generation`; claim expirado também conta, evitando crash loop. Varredura de exhaustion, em UoW protegida, seleciona `published_at IS NULL AND exhausted_at IS NULL AND attempts=8 AND (lease_token IS NULL AND lease_until IS NULL OR lease_until <= db_now)`, sem re-claim, e marca EXHAUSTED/limpa lease condicionalmente à geração e lease observadas. Essa varredura cobre a última lease expirada mesmo após crash; falha final pode esgotar imediatamente se ainda detém o token. Pode ter havido entrega externa antes do crash: não declarar perda, `FAILED` financeiro ou efeito reversível. Alertar exhaustion e lag, preservar payload/eventId.
+
+Pseudocódigo de publisher/recovery:
+
+```text
+claim up to free slots in short READ COMMITTED UoW:
+  select due, nonterminal rows with attempts < 8 and absent/expired lease
+    order by next_attempt_at, enqueued_at, id FOR UPDATE SKIP LOCKED
+  set unique lease_token, fresh DB lease_until, attempts += 1, total_claims += 1
+  commit claim; if uncertain, confirm this exact token on primary or do not send
+for each confirmed claim:
+  revalidate token and unexpired lease; send once outside DB (SDK maxAttempts=1)
+  if SendMessage confirmed:
+    in new UoW update PUBLISHED only where id/token match, lease active, nonterminal
+    clear lease; if commit uncertain, re-read first and retry fenced mark, never send first
+  else:
+    re-read; if still owner, set bounded next_attempt_at and clear lease, or let lease expire
+    if attempts == 8 and lease absent/expired, conditionally set EXHAUSTED; preserve row
+periodic exhaustion sweep:
+  select nonterminal attempts=8 rows with absent/expired lease SKIP LOCKED
+  set exhausted_at and clear lease, guarded by current generation and terminal state
+```
+
+Rearm é uma operação administrativa fora do fluxo automático: em uma UoW, exigir `EXHAUSTED`, anexar registro append-only `(event_id, actor_id, requested_at, reason, previous_generation, new_generation)`, incrementar `retry_generation`, zerar `attempts`, definir `next_attempt_at` com clock DB, limpar `exhausted_at`/erro recuperável e manter `total_claims`, `id`, destino, grupo, dedup e payload. Atualização e registro de auditoria confirmam juntos; ator/motivo não podem ser vazios, geração não pode transbordar e evento `PUBLISHED` nunca é rearmado. O histórico anterior permanece consultável.
 
 Exemplo de claim/fencing: Publisher A seleciona id `evt-1` e grava token A com lease até DB 12:01:00, commita e envia fora da UoW. Se A pausa até depois da expiração, B pode reclamar e gravar token B. A confirmação tardia de A não passa a guarda `(id,token A,lease ativa)`, portanto não marca PUBLISHED nem reagenda em nome do token antigo. B publica com o mesmo eventId/body e só B pode finalizar sob token B. Se A já enviou antes da pausa, pode haver duplicata; dedup downstream absorve-a.
 
@@ -109,19 +178,39 @@ Recuperação cobre: commit financeiro e crash pré-publish; crash pós-claim; s
 
 ## Worker persistente de referência, TTL e coordenação (M7; Q-08/Q-12)
 
-Tabela futura `pending_reference_jobs`: PK `transaction_id`, FK real para `wager_transactions` sem cascade; um job por transação PENDING_REFERENCE. Metadados: identidade/deadline imutáveis (`created_at`/`pending_since`, `expires_at`), `attempts`, `next_attempt_at`, `lease_token`/`lease_until`, `completed_at`, `blocked_at` e `last_error_code` sanitizado conforme necessidade. Jobs são criados na primeira transição para pendência, na mesma UoW que snapshot inicial e outbox PendingReference, inclusive via HTTP. Replay não cria outro job. Worker termina atomicamente com terminalização, snapshot terminal, evento e efeito aplicável.
+Tabela futura `pending_reference_jobs`: PK `transaction_id`, FK real para `wager_transactions` sem cascade; um job por transação PENDING_REFERENCE. Tipos/nullability propostos: `transaction_id TEXT NOT NULL`; `pending_since`, `expires_at`, `created_at TIMESTAMPTZ NOT NULL`; `attempts BIGINT NOT NULL DEFAULT 0 CHECK 0..BIGINT_MAX`; `next_attempt_at TIMESTAMPTZ NOT NULL`; `lease_token TEXT NULL` e `lease_until TIMESTAMPTZ NULL` pareados; `completed_at TIMESTAMPTZ NULL`; `blocked_at TIMESTAMPTZ NULL`; `last_error_code TEXT NULL`. Identidade, criação e `expires_at` são imutáveis; completion/block são mutuamente exclusivos, estado concluído/bloqueado não mantém lease e códigos/timestamps são coerentes. Checks locais null-safe não alegam que o estado da transação referenciada seja igual ao job. Jobs são criados na primeira transição para pendência, na mesma UoW que snapshot inicial e outbox PendingReference, inclusive via HTTP. Replay não cria outro job. Worker termina atomicamente com terminalização, snapshot terminal, evento e efeito aplicável.
 
-Poll 1s e quatro slots iniciais. Claim de item devido/vencido via `FOR UPDATE SKIP LOCKED` e token/lease DB de 60s em UoW curta antes de tentar wallet; não segurar lock de job enquanto espera wallet. Ordem C5 permanece wallet → própria wager transaction → próprio job. Depois dos locks, reler token/lease/estado/deadline; token stale causa rollback/no-op. Terminaliza idempotentemente sem novo efeito; terminal/job inconsistente não ressuscita e vira integridade/alerta. Lease sozinha não protege efeito financeiro: conditional completion e regras de lock/UoW DB o fazem. Sem lock da wallet de referência e sem rede dentro da UoW.
+Poll 1s e quatro slots iniciais. Claim somente `completed_at IS NULL AND blocked_at IS NULL AND next_attempt_at <= db_now AND (lease_token IS NULL AND lease_until IS NULL OR lease_until <= db_now)`, via `FOR UPDATE SKIP LOCKED`; incrementar `attempts` ao claim (saturar/rejeitar no BIGINT_MAX, nunca overflow), gravar token único e lease DB 60s em UoW curta. `expires_at` não torna job livre: TTL afeta avaliação financeira, enquanto `next_attempt_at` sempre controla execução, inclusive após expiry. Se claim commit incerto, confirmar token/lease na linha no primário; sem confirmação não processar. Não segurar lock de job enquanto espera wallet. Ordem C5 permanece wallet → própria wager transaction → próprio job. Depois dos locks, reler token/lease ainda ativa, estado e deadline; token stale causa rollback/no-op. Terminaliza idempotentemente sem novo efeito; terminal/job inconsistente não ressuscita e vira integridade/alerta. Lease sozinha não protege efeito financeiro: conditional completion e regras de lock/UoW DB o fazem. Sem lock da wallet de referência e sem rede dentro da UoW.
 
-TTL inicial configurável de 15 min começa quando primeira pendência é registrada pelo relógio DB, é imutável e não reinicia em replay/restart. Rechecks antes do TTL não têm teto próprio; backoff em segundos: `base=min(60, 1 * 2^min(max(attempts-1,0),6))`; se `base<60`, `delay=base+uniform_integer(1,min(base,60-base))`, senão `delay=60`. Exemplos sem jitter: tentativas 1→1s, 2→2s, 3→4s, 6→32s, 7+→60s. `next_attempt_at=min(expires_at, now+delay)` enquanto aguarda. Por exemplo, job criado às 12:00 tem deadline 12:15 mesmo após restart; às 12:15 é elegível para avaliação final. Se DB indisponível às 12:15, retry infra agenda até 60s depois e alerta overdue, sem loop apertado ou declarar expiração sem fatos protegidos. Não usar `occurredAt` externo como relógio.
+TTL inicial configurável de 15 min começa quando primeira pendência é registrada pelo relógio DB, é imutável e não reinicia em replay/restart. Rechecks antes do TTL não têm teto próprio; backoff em segundos: `base=min(60, 1 * 2^min(max(attempts-1,0),6))`; se `base<60`, `delay=base+uniform_integer(1,min(base,60-base))`, senão `delay=60`. Exemplos sem jitter: tentativas 1→1s, 2→2s, 3→4s, 6→32s, 7+→60s. Antes do prazo, `next_attempt_at=min(expires_at, now+delay)`; ao alcançar TTL, deixar due time no instante de avaliação final. Após TTL, falha de infraestrutura agenda `next_attempt_at=now+delay` (delay limitado a 60s) e alerta overdue. Claim sempre exige `next_attempt_at <= db_now`; não usar `expires_at <= db_now` como OR que bypassa backoff. Por exemplo, job criado às 12:00 tem deadline 12:15 mesmo após restart; às 12:15 torna-se elegível se due; se DB indisponível e tentativa de 12:15 falha, não tenta de novo até o próximo due time. Não usar `occurredAt` externo como relógio.
 
 Sob locks e regras BR-04/05, usar instante lógico de avaliação e `processed_at` da referência em clock DB (não alegar horário de commit). Referência PROCESSED elegível com `processed_at < expires_at` pode continuar mesmo se o worker só executa depois do TTL, se ainda não terminal e regras forem revalidadas. Na avaliação `now >= expires_at`, referência ausente termina `REFERENCE_NOT_FOUND`; existente elegível estruturalmente mas não PROCESSED antes do deadline, inclusive PROCESSED com `processed_at >= expires_at`, termina `REFERENCE_NOT_PROCESSED_TIMEOUT`. Tipo/escopo incompatível ou REJECTED/FAILED conhecido rejeita imediatamente pela precedência C7, inclusive após TTL, sem revelar dados de outro provider. Antes do TTL, referência elegível segue BR-04/05. Lock impede usar referência não confirmada; terminal nunca ressuscita por chegada posterior.
 
-Boundary é estrito: instante igual ao deadline não é “antes”. Casos futuros cobrem chegada em t<, t= e t>deadline; worker atrasado/outage; restart; clock DB; dois workers; reversões/saldo concorrente e referência incompatível. Não republicar comando, mudar idempotency key ou reinvocar ingresso C4. Redelivery consulta inbox/replay; job é fonte de continuação. C8 limita três tentativas/10s por claim. Falha transitória deixa job recuperável. `FAILED` só se BR-06/C8 e ausência de efeito forem comprovados; falha/integridade irresolvida bloqueia job operacionalmente com alerta e recuperação autorizada, sem rejeição inventada. Cada UoW finaliza no máximo uma vez; terminal/no-op retorna, anomalia faz rollback.
+Boundary é estrito: instante igual ao deadline não é “antes”. Casos futuros cobrem chegada em t<, t= e t>deadline; worker atrasado/outage; restart; clock DB; dois workers; reversões/saldo concorrente e referência incompatível. Não republicar comando, mudar idempotency key ou reinvocar ingresso C4. Redelivery consulta inbox/replay; job é fonte de continuação. C8 limita três tentativas/10s por claim. Falha transitória ou commit incerto deixa job recuperável e não marca `blocked_at`; reconsulta no primário e token vigente resolvem resultado quando possível. Só falha de integridade não recuperável diagnosticada pode bloquear operacionalmente, com alerta/recuperação autorizada. `FAILED` só se BR-06/C8 e ausência de efeito forem comprovados; não converter indisponibilidade ou incerteza em rejeição. Cada UoW finaliza no máximo uma vez; se terminal ou token/lease stale, rollback/encerrar como no-op imediato; se estado incompatível, rollback e alerta.
+
+Pseudocódigo do worker; claim e execução financeira são UoWs distintas:
+
+```text
+claim one due noncompleted/nonblocked job with SKIP LOCKED
+  increment attempts; set token and fresh DB lease; commit
+if claim commit uncertain: confirm exact active token on primary or stop
+begin financial UoW; acquire wallet, then wager transaction, then job
+if terminal transaction/job or token stale/lease expired: rollback; return no-op
+re-read reference and state under locks using DB evaluation time
+if eligible reference processed strictly before expires_at:
+  apply the one authorized terminal transition, snapshot, ledger/outbox as applicable
+  complete job conditional on token; commit once; return
+if before deadline and reference still absent/pending:
+  set next_attempt_at with backoff; clear lease conditional on token; commit once; return
+if at/after deadline: decide REFERENCE_NOT_FOUND or REFERENCE_NOT_PROCESSED_TIMEOUT
+  according to the persisted reference facts and C7 precedence; terminalize once and complete job
+on transient/uncertain outcome: rollback if known; preserve recoverability; bounded C8 retry
+on diagnosed nonrecoverable integrity anomaly only: preserve financial state, block job and alert
+```
 
 ## Encerramento, recuperação e observabilidade (M8)
 
-No SIGTERM: readiness fica false; parar HTTP novo/trabalho novo conforme role, long polls, receive e claims. Resolver mensagem que chegou na corrida. Grace inicial configurável 45s; futuro `Compose stop_grace_period` deve ser maior ou igual à grace mais margem a validar. Heartbeat só para operação ativa. Trabalho confirmado tenta DeleteMessage antes de sair. Não iniciado/rollback conhecido pode devolver visibility=0 após impedir trabalho local. Outcome incerto: não ack; descartar contexto e devolver visibilidade só depois de impedir execução local concorrente; se inseguro, deixar expirar. Lock/identidade DB protegem redelivery, sem promessa de cancelar COMMIT.
+No SIGTERM: readiness fica false; parar HTTP novo/trabalho novo conforme role, long polls, receive e claims. Resolver mensagem que chegou na corrida. Grace inicial configurável 45s; futuro `Compose stop_grace_period` deve ser maior ou igual à grace mais margem a validar. Heartbeat só para operação ativa. Somente trabalho cuja inbox específica confirmou `disposition=ACK` após commit aplicável tenta `DeleteMessage` antes de sair; `DLQ` nunca deleta. Não iniciado/rollback conhecido pode devolver visibility=0 após impedir trabalho local. Outcome incerto: não ack; descartar contexto e devolver visibilidade só depois de impedir execução local concorrente; se inseguro, deixar expirar. Lock/identidade DB protegem redelivery, sem promessa de cancelar COMMIT.
 
 Publisher/reference worker param claims e finalizam se possível. Liberar lease por token apenas sem send/efeito em andamento e quando seguro; caso contrário esperar expiração. Shutdown não inventa `published` nem terminalização financeira. Encerrar pools/SDK dentro de deadlines; liveness não depende de serviço externo; readiness exige PG/SQS acessíveis e `draining=false` conforme contrato ARC-006/007.
 
@@ -133,9 +222,9 @@ Sem SQL executável. Tabelas seguem nullability/índices/ordem e atomicidade des
 
 | Tabela | Chaves/constraints/índices propostos | Acesso/ordem |
 |---|---|---|
-| `inbox_messages` | PK `(consumer_name,message_id)`; hash+versão; disposition/processed_at pareados null-safe; imutabilidade de identidade/hash/resultado | Inserção inbox antes de C4; em conflito nova instrução READ COMMITTED. Sem TTL. |
-| `outbox_messages` | PK `event_id`; shape object e payload imutável; predicados READY/LEASED/PUBLISHED/EXHAUSTED; counters e timestamps coerentes; índice parcial due/lease sem `now()` | `next_attempt_at,enqueued_at,id`; claim SKIP LOCKED, commit claim, rede, depois finalização fenced por token. |
-| `pending_reference_jobs` | PK/FK `transaction_id` sem cascade; deadline/identidade imutáveis; metadata/estado terminal coerentes; índice parcial de due/lease, sem predicado volátil | Claim separado; depois wallet → wager transaction → job. UoW final compartilha snapshot/ledger/outbox. |
+| `inbox_messages` | PK `(consumer_name,message_id)`; `payload_hash TEXT NOT NULL`, `hash_version SMALLINT NOT NULL`; disposition/processed_at/outcome completos ou todos transitórios; checks null-safe e imutabilidade; sem TTL. | Inserção inbox antes de C4; em conflito nova instrução READ COMMITTED. |
+| `outbox_messages` | PK `id` (= eventId); campos de enqueue imutáveis; token/lease pareados; `next_attempt_at` inicial obrigatório; `attempts` 0..8 por geração; published/exhausted mutuamente exclusivos, terminais sem lease; rearm append-only auditável. | Índice parcial estático em due/lease de não terminais; ordem `next_attempt_at,enqueued_at,id`; claim SKIP LOCKED, commit, rede, finalização fenced. |
+| `pending_reference_jobs` | PK/FK `transaction_id` sem cascade; deadline/identidade imutáveis; attempts, due e lease; completed/blocked coerentes e sem lease; sem cross-row CHECK. | Índice parcial ativo due/lease; claim exige due inclusive pós-TTL; ordem wallet → wager transaction → job na UoW financeira. |
 
 P1–P9, C1–C10 e constraints existentes de wallet/transação/ledger permanecem como aprovadas. Inbox/outbox/job não substituem identidade C4 nem criam FK para entidades de negócio inexistentes. Índices cobrem polling ativo e filtros compatíveis; EXPLAIN/performance não foram alegados. Nenhuma migration/DLL real ou operação de banco/SQS está no escopo.
 
@@ -147,16 +236,89 @@ flowchart TD
   V -- não --> D[Sem inbox/efeito; não delete; redrive nativo]
   V -- sim --> I[Reservar inbox na UoW financeira]
   I --> C{Inbox existente?}
-  C -- hash igual ACK completo --> A[Ack entrega atual]
-  C -- hash divergente/DLQ --> X[Rollback; visibilidade curta; DLQ nativa]
+  C -- existe --> Q{Hash/version e linha completa?}
+  Q -- não / hash diverge --> X[Rollback; sem delete; alerta ou DLQ nativa]
+  Q -- sim --> DP{Disposition persistida?}
+  DP -- ACK --> UA[Encerrar UoW; confirmar vencedor; Delete com receipt atual]
+  DP -- DLQ --> UD[Encerrar UoW; sem Delete; redrive nativo]
   C -- nova --> F[Mesmo use case HTTP; reserva C4 e regras]
-  F --> U[Persistir resultado + ledger + outbox + job + inbox]
-  U --> K{Commit confirmado?}
-  K -- sim, terminal ou pendente durável --> A
-  K -- conhecido rollback/transitório --> B[Backoff; sem ack]
-  K -- incerto --> Q[Consultar inbox específica; sem prova, não ack]
-  B --> R
-  Q --> R
+  F --> CL{Resultado inicial?}
+  CL -- PROCESSED / REJECTED / PENDING_REFERENCE / conflito C2 --> ACK[Concluir inbox ACK + dados aplicáveis]
+  CL -- FAILED inicial / replay C2 FAILED --> DLQ[Concluir inbox DLQ; sem novo efeito]
+  F -- transitório ou sem resultado persistível --> B[Rollback; backoff C8; sem ack]
+  ACK --> K{Commit confirmado?}
+  DLQ --> K
+  K -- ACK confirmado na inbox específica --> A[Delete somente ACK]
+  K -- DLQ confirmado --> N[Sem Delete]
+  K -- incerto --> CI[Descartar contexto; resolver K/hash/disposition no primário]
+  CI -- ACK confirmado --> A
+  CI -- DLQ confirmado --> N
+  CI -- sem prova / exhausted --> B
+  B --> R[Broker redelivery; nunca inferir por snapshot financeiro]
+```
+
+Diagramas separados para publisher, worker de referência e shutdown:
+
+```mermaid
+sequenceDiagram
+  participant P as Publisher
+  participant DB as PostgreSQL
+  participant S as SQS
+  P->>DB: claim due + token + attempts/lease
+  DB-->>P: commit/token confirmado
+  P->>S: SendMessage fora da UoW
+  alt sucesso confirmado
+    S-->>P: confirmação
+    P->>DB: marcar PUBLISHED com id+token+lease vigente
+    alt mark incerto
+      P->>DB: consultar primeiro; finalizar fenced se ainda dono
+    else token stale
+      DB-->>P: affectedRows=0; não mutar
+    end
+  else falha/timeout
+    P->>DB: consultar; reagendar se dono ou deixar lease expirar
+  end
+  Note over DB: Sweep attempts=8 + lease ausente/expirada => EXHAUSTED, sem re-claim
+  Note over DB: Rearm manual auditável: generation nova; mesmo id/group/body
+```
+
+```mermaid
+sequenceDiagram
+  participant W as Reference worker
+  participant DB as PostgreSQL
+  W->>DB: claim job due + token/lease; commit
+  W->>DB: nova UoW: lock wallet -> transaction -> job
+  W->>DB: reler due, deadline, token/lease e estado
+  alt terminal/stale
+    W->>DB: rollback/no-op imediato
+  else antes do TTL e referência pendente
+    W->>DB: reagendar next_attempt_at com backoff e limpar lease
+  else elegível, processed_at < expires_at
+    W->>DB: efeito + snapshot + outbox + complete job; commit único
+  else avaliação >= deadline
+    W->>DB: timeout conforme fatos/precedência C7 + snapshot/evento + complete
+  end
+  Note over W,DB: Claim separado; sem lock do job durante espera por wallet
+```
+
+```mermaid
+sequenceDiagram
+  participant OS as SIGTERM
+  participant W as Worker role
+  participant S as SQS
+  participant DB as PostgreSQL
+  OS->>W: readiness false; stop receive/claims
+  W->>W: impedir novo trabalho local; aguardar in-flight até grace
+  alt inbox específica ACK commitada
+    W->>S: DeleteMessage com receipt atual
+  else DLQ, rollback ou outcome incerto
+    W->>W: nunca Delete; descartar contexto incerto
+    opt seguro após impedir execução local
+      W->>S: ChangeMessageVisibility(0)
+    end
+  end
+  W->>DB: liberar lease somente sem send/efeito ativo e token vigente
+  W->>W: senão deixar expirar; fechar pools/SDK dentro do prazo
 ```
 
 Integração futura real em PostgreSQL e emulador/broker autorizado deve cobrir: mesmo `messageId`/body duplicado inclusive após janela de 5 min; ID igual/hash diferente; novo ID mesmo negócio HTTP/SQS; conflitos C2; poison/maxReceiveCount; DB indisponível; crash pós-commit/pré-ack; commit incerto consultando inbox; heartbeat e falha de visibility; shutdown in-flight; 3+ instâncias/grupos; outbox antes/depois send/mark; lease stale; dois publishers; exhaustion/rearm; dedup downstream após janela broker; ordering best effort; REFUND/ROLLBACK precedendo referência com ACK liberando grupo; referência antes/depois TTL e restart/outage; dois workers; atomicidade job/ledger/snapshot/evento/inbox; reconciliação final. Assertar counters, ausência de perda de evento confirmado na outbox, nenhum ack prematuro e nenhum FAILED incerto. Nenhum desses testes foi executado nesta entrega; nenhuma compatibilidade de broker/ORM é inferida.
