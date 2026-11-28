@@ -2,7 +2,7 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "255bd5e997daab86dd00fe651b77c55e4693008a",
-  "state_revision": "pcm-000016",
+  "state_revision": "pcm-000017",
   "status": "PARTIAL",
   "phase": "architecture specification",
   "focus": "ARC-005 R2 reviewed at PR #20; persistence and normative strategy accepted; localized R3 control-flow correction required; Q-08/Q-12 proposed until integration",
@@ -199,10 +199,10 @@
     {
       "task_id": "AI-ENV-006",
       "phase": "AI-ENV",
-      "status": "AUTHORIZED",
+      "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_APPROVED_AI_ENV_006_R1_FIVE_PENDING_CRITERIA_AND_SANITIZED_REVIEW_PUBLICATION; ISSUE22_COMMENT_7239981701; NO_TRUST_CONFIG_CHANGES_INSTALLATIONS_AGENTS_BACKEND_MERGE_CLOSURE_OR_AUTONOMOUS_REPORT_PUBLICATION",
       "acceptance_status": "PARTIAL",
-      "implementation_status": "R1_DIAGNOSTIC_AUTHORIZED_NOT_STARTED",
+      "implementation_status": "R1_DIAGNOSTIC_PARTIAL_REVIEWED",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7239981701",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7239981701",
@@ -214,17 +214,16 @@
       ],
       "priority": null,
       "blockers": [
-        "Safe session startup, worktree trust and effective defaults unverified; do not start if unsafe or trust change required",
-        "Skill/agent duplicate selection and tool permission controls UNKNOWN; no delegation",
-        "Plugin activation and Superpowers hooks UNKNOWN",
-        "Reported connector reads not proof of availability in CLI/TUI; identify execution surface; local exit codes and global before/after digests missing"
+        "A02/A03 effective trust and startup safety unverified; verify actual root linkage and applicable hooks safely before any operator session; no trust change authorized",
+        "A05 duplicate selection, A07 tool/agent control, A10 activation remain unknown/documentary; no delegation",
+        "R1 report publication requires separate owner authorization; full hashes/exit codes not supplied, no local verification by Tech Lead"
       ],
       "acceptance_criteria_ref": "Issue #22 ENV6-A01–A12",
       "decisions_ref": "Issue #22 ENV6-D01–D10",
       "branch": "detached HEAD pinned to baseline; no development branch",
       "worktree": "dedicated sibling jungle-gaming-ai-env-006; owner creates after safety checks; no edits",
       "rationale": "Validate runtime config, skill/agent identity, tool controls and read-only connectivity before enabling delegation or adopting additional tools; keep global state and ARC-005 unchanged.",
-      "review_status": "PARTIAL_ACCEPTED_R1_AUTHORIZED",
+      "review_status": "R1_PARTIAL_ACCEPTED_RUNTIME_PENDING",
       "report_source": "Owner supplied executor report in coordinator chat; not published to canonical Issue #22; local execution claims not independently rerun",
       "report_publication": "SANITIZED_EVIDENCE_AND_TECHNICAL_REVIEW_PUBLISHED",
       "criteria_reported": {
@@ -254,12 +253,30 @@
         "R1_03": "A05 skill identity and selection",
         "R1_04": "A07 external tool/agent control inspection only",
         "R1_05": "A10 plugin/Superpowers activation"
+      },
+      "r1_report_source": "Owner supplied R1 executor report in coordinator chat; local claims not rerun; R1 report not published to Issue22",
+      "r1_report_publication": "PENDING_SEPARATE_OWNER_AUTHORIZATION",
+      "r1_criteria_reported": {
+        "A02": "DOCUMENTED_ONLY",
+        "A03": "BLOCKED",
+        "A05": "UNKNOWN",
+        "A07": "DOCUMENTED_ONLY",
+        "A10": "UNKNOWN"
+      },
+      "r1_evidence_summary": "Executor distinguished shell/host connectors from local CLI; no interactive session, no agents or modifications reported; final git status and rev-parse exit 0; relevant project/user config hashes reported unchanged in R1 (truncated only); other diagnostic exit code absent; prior seven criteria retained with caveats.",
+      "versioned_source_findings": {
+        "version": "rust-v0.172.0",
+        "sources": [
+          "https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/config/src/loader/mod.rs#L1133",
+          "https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/git-utils/src/trust.rs"
+        ],
+        "conclusion": "ProjectTrustContext decision_for_dir checks directory, project root and repository root keys; linked worktree trust root resolution can use primary checkout. root_checkout_hooks_folder_for_dir can point to primary checkout .codex. Local effective trust and startup remain unverified. Temporary trust entry is not established necessary, not authorized."
       }
     }
   ],
   "parallel_next_eligible_actions": {
     "AI-ENV-004/005": "Completed; operational follow-up in authorized AI-ENV-006.",
-    "AI-ENV-006": "Owner resumes existing isolated detached worktree on baseline; use canonical Issue22 comment 7239981701 for focused R1 preflight; no new agent session unless safe startup verified, no trust/config changes, delegation, installs, backend, merge or closure. Return evidence only in chat; retain UNKNOWN if not safely observable."
+    "AI-ENV-006": "Recommend stop repetitive audit; owner decides whether to authorize sanitized R1 review publication and one targeted operator-assisted preflight based on exact version trust-root and hook resolution (read-only metadata, scoped relevant hook declarations only; no ARC005 worktree content without explicit scope, no trust/config changes). If safe startup cannot be established, retain PARTIAL and defer unresolved runtime gates; no delegation. No new execution authorized."
   },
   "last_completed_delivery": {
     "task_id": "ARC-004",

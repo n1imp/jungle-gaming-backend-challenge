@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "255bd5e997daab86dd00fe651b77c55e4693008a",
-  "revision": "pcm-000016",
+  "revision": "pcm-000017",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -26,7 +26,8 @@
     "PCM-000012 45/45 SHA256 checksums verified; PR20 open at 718325f4945e8e12e3fc43cc1be45982447e826f; R1 exactly two files; four preserved blobs byte-identical; three SHA256 vectors independently recomputed including C3 projection equivalence; proposed matrix 74 NOT_IMPLEMENTED/0 blocked/0 PASS; main advanced by disjoint 13 AI-ENV files, PR20 mergeable/clean, no CI/status returned. R2 review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239795491; AI-ENV-004/005 structural integration and AI-ENV-006 diagnostic authorization preserved, runtime unknown.",
     "PCM-000013 incremental integrity: prior verified 45-entry inventory hash matched; 8 changed/new records rehashed, 40 unchanged blob/checksum entries preserved; 28 canonical sources verified; Issue22 exact body digest verified and 11/11 repository skill/agent SHA256 matched against executor report in chat. ARC005 R2 preserved. No local runtime reexecution or report publication.",
     "PCM-000014 exact verified 51-entry inventory hash and relevant artifact hashes matched; 28/28 canonical refs matched; Issue22 original body digest unchanged; authorized sanitized partial review and bounded R1 comment 7239981701 published and read back, SHA-256 recorded. Main unchanged, ARC005 R2 preserved. No local R1 tests yet.",
-    "PCM-000014: 51/51 SHA256 checksums verified; concurrent non-force PCM-000015 change reconciled, nine changed/new checksummed files verified and unchanged inventory matched prior verified hashes, 54/54 verified by delta. Latest checkpoint equals manifest/state/roadmap/handoff. PR20 head 2c3158da158e95e61cb7d1a903d7bbef4cecbff3; two-file R2, four preserved blobs, matrix 74 NOT_IMPLEMENTED; REST clean/mergeable; main unchanged, 13 independent AI-ENV files since ARC base. R3 review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7240002811; owner regular execution session permission preference recorded https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7#issuecomment-7240000397. No config changes or integration authorization; AI-ENV-006 R1 authorization preserved."
+    "PCM-000014: 51/51 SHA256 checksums verified; concurrent non-force PCM-000015 change reconciled, nine changed/new checksummed files verified and unchanged inventory matched prior verified hashes, 54/54 verified by delta. Latest checkpoint equals manifest/state/roadmap/handoff. PR20 head 2c3158da158e95e61cb7d1a903d7bbef4cecbff3; two-file R2, four preserved blobs, matrix 74 NOT_IMPLEMENTED; REST clean/mergeable; main unchanged, 13 independent AI-ENV files since ARC base. R3 review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7240002811; owner regular execution session permission preference recorded https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7#issuecomment-7240000397. No config changes or integration authorization; AI-ENV-006 R1 authorization preserved.",
+    "PCM-000016 incremental integrity: 54-entry prior verified inventory digest matched, 8 changed/new entries rehashed, 49 unchanged digests/blob identities checked against prior tree; 28 canonical refs matched. Issue22 open, original R1 review authorization preserved. R1 partial report received in chat; exact upstream version source read, primary-root trust fallback and worktree hook resolution established as code behavior, not local runtime. No local reexecution or canonical report publication. ARC005 R3 review retained; newer PR20 head 8a684a7ad5c06fd6e5b4684b7cca8291c6dbc73f observed only, not reviewed."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -56,7 +57,8 @@
     "AI-ENV-004/005 local worktree, Codex execution, discovery and runtime settings not yet observed",
     "AI-ENV runtime settings, duplicate precedence, enforced permissions, initial cleanliness of other worktree; local validations executor-reported",
     "AI-ENV runtime configuration, duplicates, agent restrictions, MCP/plugin isolation; executor local tests not independently repeated",
-    "AI-ENV-006 runtime/trust/startup, plugin activation, duplicate selection, tool/agent controls; local execution evidence and global before/after state not independently checked; report not canonical"
+    "AI-ENV-006 runtime/trust/startup, plugin activation, duplicate selection, tool/agent controls; local execution evidence and global before/after state not independently checked; report not canonical",
+    "R1 local runtime and hook/trust effective state; no independent before/after global digest or full command exit evidence; sanitized R1 review publication pending."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -65,7 +67,8 @@
     "Verify PCM publication with expected-head and read-back; preserve current main and AI-ENV-006 authorization",
     "AI-ENV-006-R1 authorized for A02/A03/A05/A07/A10 only. Require safe startup preflight; return UNKNOWN/BLOCKED rather than changing trust/config or invoking agents.",
     "Review ARC-005 R3 against comment 7240002811 before explicit owner integration authorization; no rebase implied",
-    "Regular execution session permission preference is owner-originated, recorded at GOV-002 comment 7240000397; no retroactive expansion of any diagnostic or mission scope."
+    "Regular execution session permission preference is owner-originated, recorded at GOV-002 comment 7240000397; no retroactive expansion of any diagnostic or mission scope.",
+    "Do not grant trust or invoke new session merely to resolve unknowns; owner decides targeted safe preflight or defer. Preserve ARC005 R3 and observed newer head without review."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }

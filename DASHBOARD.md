@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `255bd5e997daab86dd00fe651b77c55e4693008a` | Logical revision: `pcm-000016`
+Read-only derived projection | Source main: `255bd5e997daab86dd00fe651b77c55e4693008a` | Logical revision: `pcm-000017`
 
 **8 verified documentary tasks; ARC-005 R2 reviewed; localized R3 required; implementation and test evidence not established. Global completion unknown.**
 
@@ -35,7 +35,7 @@ Latest ARC event: [ARC-005 R3](events/arc-005-r3-2c3158da158e.jsonl).
 | Task | Status | Evidence |
 |---|---|---|
 | AI-ENV-004/005 | VERIFIED STRUCTURAL INTEGRATION / Issue #17 CLOSED COMPLETED | [post-integration acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239610340) |
-| AI-ENV-006 | PARTIAL / R1 AUTHORIZED | [Issue #22](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22) |
+| AI-ENV-006 | PARTIAL / R1 reviewed | [Issue #22](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22) |
 
 PR #19 squash merged at `255bd5e997daab86dd00fe651b77c55e4693008a`; all 13 added files match the approved head `9e7eb60867a1f546177baca211016c2db44aaf70`; no pre-existing files changed. Seven skills, four reviewer definitions, one config, one manual. Owner [authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239604822). Runtime, duplicate identities, controls and isolation unknown. No delegation until validated. ARC-005 independent; no further integration authorization. [Event](events/ai-env-004-005-integrated-255bd5e997da.jsonl) · [Handoff](handoffs/ai-env-004-005-integrated-255bd5e997da.json).
 
@@ -54,3 +54,7 @@ AI-ENV-006 report received in coordinator chat; partial acceptance, 11/11 reposi
 ## Operational session preference
 
 Owner-authorized regular execution sessions may use full access and no interactive command approvals, per [GOV-002 record](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7#issuecomment-7240000397). No change to mission authority, versioned/global config, special diagnostic gates, integration authorization, or platform/OS restrictions. PCM is a derived record.
+
+## Latest AI-ENV R1 review
+
+R1 executor report received in chat; five criteria remain incomplete. Version-pinned Codex loader/trust source identifies possible repository-root trust inheritance and primary-checkout hook resolution. No new trust entry authorized or necessary yet demonstrated. No local session or agent invocation, no report publication to Issue22. ARC005 R3 review unchanged; new head observed only. [Handoff](handoffs/ai-env-006-r1-partial-review.json).
