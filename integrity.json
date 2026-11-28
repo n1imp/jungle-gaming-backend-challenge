@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "255bd5e997daab86dd00fe651b77c55e4693008a",
-  "revision": "pcm-000015",
+  "revision": "pcm-000016",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -25,7 +25,8 @@
     "PCM-000011 exact immutable checkpoint and verified inventory hash matched; relevant 9 files rehashed; 28/28 canonical source hashes matched; main/PCM trees untruncated with no workflows, private repo, zero Actions runs observed; PR19 integrated, PR20 unchanged, Issue22 created after duplicate search and read back open with owner approval and A01–A12. No local diagnosis yet.",
     "PCM-000012 45/45 SHA256 checksums verified; PR20 open at 718325f4945e8e12e3fc43cc1be45982447e826f; R1 exactly two files; four preserved blobs byte-identical; three SHA256 vectors independently recomputed including C3 projection equivalence; proposed matrix 74 NOT_IMPLEMENTED/0 blocked/0 PASS; main advanced by disjoint 13 AI-ENV files, PR20 mergeable/clean, no CI/status returned. R2 review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239795491; AI-ENV-004/005 structural integration and AI-ENV-006 diagnostic authorization preserved, runtime unknown.",
     "PCM-000013 incremental integrity: prior verified 45-entry inventory hash matched; 8 changed/new records rehashed, 40 unchanged blob/checksum entries preserved; 28 canonical sources verified; Issue22 exact body digest verified and 11/11 repository skill/agent SHA256 matched against executor report in chat. ARC005 R2 preserved. No local runtime reexecution or report publication.",
-    "PCM-000014 exact verified 51-entry inventory hash and relevant artifact hashes matched; 28/28 canonical refs matched; Issue22 original body digest unchanged; authorized sanitized partial review and bounded R1 comment 7239981701 published and read back, SHA-256 recorded. Main unchanged, ARC005 R2 preserved. No local R1 tests yet."
+    "PCM-000014 exact verified 51-entry inventory hash and relevant artifact hashes matched; 28/28 canonical refs matched; Issue22 original body digest unchanged; authorized sanitized partial review and bounded R1 comment 7239981701 published and read back, SHA-256 recorded. Main unchanged, ARC005 R2 preserved. No local R1 tests yet.",
+    "PCM-000014: 51/51 SHA256 checksums verified; concurrent non-force PCM-000015 change reconciled, nine changed/new checksummed files verified and unchanged inventory matched prior verified hashes, 54/54 verified by delta. Latest checkpoint equals manifest/state/roadmap/handoff. PR20 head 2c3158da158e95e61cb7d1a903d7bbef4cecbff3; two-file R2, four preserved blobs, matrix 74 NOT_IMPLEMENTED; REST clean/mergeable; main unchanged, 13 independent AI-ENV files since ARC base. R3 review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7240002811; owner regular execution session permission preference recorded https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7#issuecomment-7240000397. No config changes or integration authorization; AI-ENV-006 R1 authorization preserved."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -43,9 +44,7 @@
     "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks",
-    "R2 M3/M4: complete consumer pseudocode and diagram for known rollback, nonpersistible permanent failure, and uncertain ACK/DLQ commits within original budget",
-    "R2 M7: explicit immediate incompatible/invalid reference rejection, policy outcome, fenced job completion and single UoW termination/recovery",
-    "R2 persistence: controlled inbox completion UPDATE vs immutable completed rows; legitimate claim/sweep/finalize/rearm privilege paths, job protection and residual text"
+    "R3: worker completion/reschedule fencing check must precede commit, with reachable common commit resolution; consumer rollback-known vs uncertain and hash conflict vs absent/incomplete flow separation."
   ],
   "stale_sources": [],
   "unverified": [
@@ -63,9 +62,10 @@
     "Verify PCM publication with expected-head and read-back; main unchanged",
     "Check external automation changes before future writes",
     "AI-ENV-006: verify safe initialization and native permissions; review sanitized report against A01–A12; no global changes or agent invocation.",
-    "Review ARC-005 R2 against comment 7239795491; explicit owner integration authorization still required; no rebase implied",
     "Verify PCM publication with expected-head and read-back; preserve current main and AI-ENV-006 authorization",
-    "AI-ENV-006-R1 authorized for A02/A03/A05/A07/A10 only. Require safe startup preflight; return UNKNOWN/BLOCKED rather than changing trust/config or invoking agents."
+    "AI-ENV-006-R1 authorized for A02/A03/A05/A07/A10 only. Require safe startup preflight; return UNKNOWN/BLOCKED rather than changing trust/config or invoking agents.",
+    "Review ARC-005 R3 against comment 7240002811 before explicit owner integration authorization; no rebase implied",
+    "Regular execution session permission preference is owner-originated, recorded at GOV-002 comment 7240000397; no retroactive expansion of any diagnostic or mission scope."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }

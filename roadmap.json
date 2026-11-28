@@ -141,23 +141,21 @@
       "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_REQUESTED_NEXT_MISSION; COORDINATOR_SPECIFIED_DOCUMENTARY_SCOPE_IN_ISSUE_18; OWNER_LAUNCHES_CODEX; NO_MERGE_CLOSURE_OR_RUNTIME_IMPLEMENTATION",
       "acceptance_status": "CHANGES_REQUESTED",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239795491",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7240002811",
       "dependencies": [
         "ARC-004"
       ],
       "priority": null,
       "blockers": [
-        "R2 M3/M4: complete consumer pseudocode and diagram for known rollback, nonpersistible permanent failure, and uncertain ACK/DLQ commits within original budget",
-        "R2 M7: explicit immediate incompatible/invalid reference rejection, policy outcome, fenced job completion and single UoW termination/recovery",
-        "R2 persistence: controlled inbox completion UPDATE vs immutable completed rows; legitimate claim/sweep/finalize/rearm privilege paths, job protection and residual text"
+        "R3: worker completion/reschedule fencing check must precede commit, with reachable common commit resolution; consumer rollback-known vs uncertain and hash conflict vs absent/incomplete flow separation."
       ],
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/18",
-      "last_verified_revision": "718325f4945e8e12e3fc43cc1be45982447e826f",
+      "last_verified_revision": "2c3158da158e95e61cb7d1a903d7bbef4cecbff3",
       "implementation_status": "NOT_IMPLEMENTED",
       "acceptance_criteria_ref": "Issue #18 M1–M10 and Execução e aceite; six allowlisted documents",
       "branch": "docs/arc-005-messaging-recovery",
       "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20",
-      "head": "718325f4945e8e12e3fc43cc1be45982447e826f"
+      "head": "2c3158da158e95e61cb7d1a903d7bbef4cecbff3"
     },
     {
       "task_id": "ARC-006",

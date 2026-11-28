@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "255bd5e997daab86dd00fe651b77c55e4693008a",
-  "state_revision": "pcm-000015",
+  "state_revision": "pcm-000016",
   "status": "PARTIAL",
   "phase": "architecture specification",
-  "focus": "ARC-005 R1 reviewed at PR #20; strategy preserved; residual R2 corrections required; Q-08/Q-12 still proposed; no integration authority",
+  "focus": "ARC-005 R2 reviewed at PR #20; persistence and normative strategy accepted; localized R3 control-flow correction required; Q-08/Q-12 proposed until integration",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -114,11 +114,9 @@
     "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks",
-    "R2 M3/M4: complete consumer pseudocode and diagram for known rollback, nonpersistible permanent failure, and uncertain ACK/DLQ commits within original budget",
-    "R2 M7: explicit immediate incompatible/invalid reference rejection, policy outcome, fenced job completion and single UoW termination/recovery",
-    "R2 persistence: controlled inbox completion UPDATE vs immutable completed rows; legitimate claim/sweep/finalize/rearm privilege paths, job protection and residual text"
+    "R3: worker completion/reschedule fencing check must precede commit, with reachable common commit resolution; consumer rollback-known vs uncertain and hash conflict vs absent/incomplete flow separation."
   ],
-  "next_eligible_action": "Owner runs Codex ARC-005-R2 in existing branch and worktree; follow PR #20 comment 7239795491; only docs/MESSAGING-RECOVERY.md and docs/PERSISTENCE.md; same PR, full SHA and evidence for review. No rebase, merge/closure, runtime implementation or AI-ENV changes.",
+  "next_eligible_action": "Owner launches ARC-005-R3 on existing branch for PR #20 comment 7240002811; only docs/MESSAGING-RECOVERY.md; explicit per-session permissions per Issue #7 comment 7240000397, bounded mission authority; return SHA/evidence, no merge/closure/rebase, no config or parallel workstream changes.",
   "active_delivery": {
     "task_id": "ARC-005",
     "status": "REPORTED_COMPLETE",
@@ -130,20 +128,21 @@
     "implementation_status": "NOT_IMPLEMENTED",
     "proposed_decisions": "M1–M10; Q-08/Q-12 proposed resolution only",
     "canonical_questions_unchanged": true,
-    "head": "718325f4945e8e12e3fc43cc1be45982447e826f",
+    "head": "2c3158da158e95e61cb7d1a903d7bbef4cecbff3",
     "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20",
-    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239795491",
+    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7240002811",
     "proposed_matrix": {
       "ids": 74,
       "not_implemented": 74,
       "blocked_by_decision": 0,
       "pass": 0
     },
-    "review_round": "R2",
+    "review_round": "R3",
     "r1_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239751670",
     "observed_current_main": "255bd5e997daab86dd00fe651b77c55e4693008a",
     "reported_pr_base": "41f1d7f300bb888e516082281f86cb6bc47a06b5",
-    "base_reconciliation": "Main advanced by 13 disjoint AI-ENV files; PR #20 REST clean; no rebase authorized"
+    "base_reconciliation": "Main advanced by 13 disjoint AI-ENV files; PR #20 REST clean; no rebase authorized",
+    "r2_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239981283"
   },
   "parallel_workstreams": [
     {
@@ -334,5 +333,13 @@
       "Efficiency/model measurements pending; CodeGraph/Serena deferred"
     ],
     "verification_scope": "Full Git tree and blob equality to approved head; exactly 13 additions; executor local checks not re-run; no runtime tests"
+  },
+  "operational_session_preference": {
+    "status": "OWNER_AUTHORIZED_FOR_REGULAR_EXECUTION_SESSIONS",
+    "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7#issuecomment-7240000397",
+    "sandbox_mode": "danger-full-access",
+    "approval_policy": "never",
+    "scope": "Explicit launch per authorized regular mission only; no expansion of task authority or integration permission; no configuration file edits; special diagnostic gates and platform/OS restrictions preserved; no ad hoc escalation after denial. GOV-002 bounded recovery remains. Full access carries host filesystem, network and credential exposure risks.",
+    "canonical_config_status": "Unchanged; reconciliation of versioned text/config requires separate bounded mission."
   }
 }
