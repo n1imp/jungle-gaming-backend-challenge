@@ -25,8 +25,10 @@ flowchart LR
   MA -. usa ports .-> P
   PA -. implementa ports .-> P
   PA --> DB[(PostgreSQL único)]
-  MA -->|PublishPendingOutboxEvents| MP
-  MP -->|IntegrationEventPublisher| ED[Destino de eventos: pendente Q-08 / ARC-005]
+  MA -->|PublishPendingOutboxEvents| O[Orquestração de entrega outbox]
+  O -->|ler/coordenar registro durável| DB
+  O -->|IntegrationEventPublisher| MP["Adapter de publicação outbound"]
+  MP --> ED["Destino de eventos: pendente Q-08 / ARC-005"]
   B[bootstrap / composition roots] -. compõe .-> H
   B -. compõe .-> MI
   B -. compõe .-> RW
@@ -241,7 +243,7 @@ flowchart LR
   REF --> PG
   PUB --> PG
   CON --> CQ[Fila de comandos / SQS]
-  PUB --> ED[Destino de eventos (genérico; Q-08 / ARC-005)]
+  PUB --> ED["Destino de eventos (genérico; Q-08 / ARC-005)"]
 ```
 
 | Role | Trabalho |
