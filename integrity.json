@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "255bd5e997daab86dd00fe651b77c55e4693008a",
-  "revision": "pcm-000013",
+  "revision": "pcm-000014",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -23,7 +23,8 @@
     "AI-ENV: PCM-000008 33/33 SHA256 checksums, 15/15 canonical references verified; concurrent PCM-000009 incremental checks 8 changed + 28 unchanged. PR #19 R1 12 changed paths, full PR 13 added only, config unchanged; P1–P3 accepted, approval comment read back, Issue #17 open. Initial publication stopped on concurrent ARC-005 review; re-derived on current parent, preserving ARC-005 CHANGES_REQUESTED. Private repo, no workflows observed in reviewed trees, zero Actions runs. Runtime not validated.",
     "PCM-000010 exact immutable checkpoint and prior verified inventory hash matched; relevant 9 files rehashed; 15 pre-existing canonical source blobs verified before merge, 13 approved new blobs verified by full tree equality after merge. Owner authorization recorded in PR19 comment 7239604822; squash merge 255bd5e997daab86dd00fe651b77c55e4693008a, sole parent 41f1d7f300bb888e516082281f86cb6bc47a06b5; exactly 13 additions, no modifications/deletions; PR19 merged, Issue17 closed completed, PR20 unchanged open. Post-integration acceptance comment 7239610340. Private repo, no workflows in inspected trees, zero Actions runs before merge. No runtime validation.",
     "PCM-000011 exact immutable checkpoint and verified inventory hash matched; relevant 9 files rehashed; 28/28 canonical source hashes matched; main/PCM trees untruncated with no workflows, private repo, zero Actions runs observed; PR19 integrated, PR20 unchanged, Issue22 created after duplicate search and read back open with owner approval and A01–A12. No local diagnosis yet.",
-    "PCM-000012 45/45 SHA256 checksums verified; PR20 open at 718325f4945e8e12e3fc43cc1be45982447e826f; R1 exactly two files; four preserved blobs byte-identical; three SHA256 vectors independently recomputed including C3 projection equivalence; proposed matrix 74 NOT_IMPLEMENTED/0 blocked/0 PASS; main advanced by disjoint 13 AI-ENV files, PR20 mergeable/clean, no CI/status returned. R2 review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239795491; AI-ENV-004/005 structural integration and AI-ENV-006 diagnostic authorization preserved, runtime unknown."
+    "PCM-000012 45/45 SHA256 checksums verified; PR20 open at 718325f4945e8e12e3fc43cc1be45982447e826f; R1 exactly two files; four preserved blobs byte-identical; three SHA256 vectors independently recomputed including C3 projection equivalence; proposed matrix 74 NOT_IMPLEMENTED/0 blocked/0 PASS; main advanced by disjoint 13 AI-ENV files, PR20 mergeable/clean, no CI/status returned. R2 review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239795491; AI-ENV-004/005 structural integration and AI-ENV-006 diagnostic authorization preserved, runtime unknown.",
+    "PCM-000013 incremental integrity: prior verified 45-entry inventory hash matched; 8 changed/new records rehashed, 40 unchanged blob/checksum entries preserved; 28 canonical sources verified; Issue22 exact body digest verified and 11/11 repository skill/agent SHA256 matched against executor report in chat. ARC005 R2 preserved. No local runtime reexecution or report publication."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -54,14 +55,16 @@
     "All historical issue comments and local worktrees",
     "AI-ENV-004/005 local worktree, Codex execution, discovery and runtime settings not yet observed",
     "AI-ENV runtime settings, duplicate precedence, enforced permissions, initial cleanliness of other worktree; local validations executor-reported",
-    "AI-ENV runtime configuration, duplicates, agent restrictions, MCP/plugin isolation; executor local tests not independently repeated"
+    "AI-ENV runtime configuration, duplicates, agent restrictions, MCP/plugin isolation; executor local tests not independently repeated",
+    "AI-ENV-006 runtime/trust/startup, plugin activation, duplicate selection, tool/agent controls; local execution evidence and global before/after state not independently checked; report not canonical"
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
     "Check external automation changes before future writes",
     "AI-ENV-006: verify safe initialization and native permissions; review sanitized report against A01–A12; no global changes or agent invocation.",
     "Review ARC-005 R2 against comment 7239795491; explicit owner integration authorization still required; no rebase implied",
-    "Verify PCM publication with expected-head and read-back; preserve current main and AI-ENV-006 authorization"
+    "Verify PCM publication with expected-head and read-back; preserve current main and AI-ENV-006 authorization",
+    "Await owner authorization before publishing sanitized AI-ENV-006 report/review to Issue22; complete safe R1 preflight if possible; do not delegate."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }

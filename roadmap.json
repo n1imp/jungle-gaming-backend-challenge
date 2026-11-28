@@ -252,10 +252,10 @@
     {
       "task_id": "AI-ENV-006",
       "phase": "AI-ENV",
-      "status": "AUTHORIZED",
+      "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_APPROVED_AI_ENV_006_V1_0_D01_D10_A01_A12; ISSUE22_READ_ONLY_LOCAL_DIAGNOSTICS_AND_EXPLICIT_EXTERNAL_READS_ONLY; NO_CONFIG_CHANGES_INSTALLATION_AGENTS_BACKEND_MERGE_CLOSURE_OR_REPORT_PUBLICATION",
-      "acceptance_status": "PENDING",
-      "implementation_status": "DIAGNOSTIC_NOT_STARTED",
+      "acceptance_status": "PARTIAL",
+      "implementation_status": "DIAGNOSTIC_PARTIAL_REVIEWED",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
@@ -267,13 +267,40 @@
       ],
       "priority": null,
       "blockers": [
-        "Runtime evidence pending; safe startup/trust/hooks preflight required; local worktree and version not yet observed"
+        "Safe session startup, worktree trust and effective defaults unverified; do not start if unsafe or trust change required",
+        "Skill/agent duplicate selection and tool permission controls UNKNOWN; no delegation",
+        "Plugin activation and Superpowers hooks UNKNOWN",
+        "Reported connector reads not proof of availability in CLI/TUI; identify execution surface; local exit codes and global before/after digests missing",
+        "Canonical publication of sanitized review/report requires separate owner authorization"
       ],
       "acceptance_criteria_ref": "Issue #22 ENV6-A01–A12",
       "decisions_ref": "Issue #22 ENV6-D01–D10",
       "branch": "detached HEAD pinned to baseline; no development branch",
       "worktree": "dedicated sibling jungle-gaming-ai-env-006; owner creates after safety checks; no edits",
-      "rationale": "Validate runtime config, skill/agent identity, tool controls and read-only connectivity before enabling delegation or adopting additional tools; keep global state and ARC-005 unchanged."
+      "rationale": "Validate runtime config, skill/agent identity, tool controls and read-only connectivity before enabling delegation or adopting additional tools; keep global state and ARC-005 unchanged.",
+      "review_status": "PARTIAL_ACCEPTED_RUNTIME_PENDING",
+      "report_source": "Owner supplied executor report in coordinator chat; not published to canonical Issue #22; local execution claims not independently rerun",
+      "report_publication": "PENDING_SEPARATE_OWNER_AUTHORIZATION",
+      "criteria_reported": {
+        "A01": "VERIFIED",
+        "A02": "DOCUMENTED_ONLY",
+        "A03": "UNKNOWN",
+        "A04": "VERIFIED",
+        "A05": "UNKNOWN",
+        "A06": "VERIFIED",
+        "A07": "DOCUMENTED_ONLY",
+        "A08": "VERIFIED",
+        "A09": "VERIFIED",
+        "A10": "DOCUMENTED_ONLY",
+        "A11": "VERIFIED",
+        "A12": "VERIFIED"
+      },
+      "independent_verification": {
+        "baseline": "255bd5e997daab86dd00fe651b77c55e4693008a",
+        "repository_skill_and_agent_sha256": "11/11 matched",
+        "issue_body_sha256": "02fb437378b95534a826c791011e718255e94c0a6f886c92f35dd665e89394d7",
+        "canonical_sources": "28/28 matched"
+      }
     }
   ],
   "acceptance_matrix": {

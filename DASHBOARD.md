@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `255bd5e997daab86dd00fe651b77c55e4693008a` | Logical revision: `pcm-000013`
+Read-only derived projection | Source main: `255bd5e997daab86dd00fe651b77c55e4693008a` | Logical revision: `pcm-000014`
 
 **8 verified documentary tasks; ARC-005 R1 reviewed; R2 required; implementation and test evidence not established. Global completion unknown.**
 
@@ -35,10 +35,14 @@ Latest ARC event: [ARC-005 R2](events/arc-005-r2-718325f4945e.jsonl).
 | Task | Status | Evidence |
 |---|---|---|
 | AI-ENV-004/005 | VERIFIED STRUCTURAL INTEGRATION / Issue #17 CLOSED COMPLETED | [post-integration acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239610340) |
-| AI-ENV-006 | AUTHORIZED / diagnostics pending | [Issue #22](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22) |
+| AI-ENV-006 | PARTIAL / report received in chat, publication pending | [Issue #22](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22) |
 
 PR #19 squash merged at `255bd5e997daab86dd00fe651b77c55e4693008a`; all 13 added files match the approved head `9e7eb60867a1f546177baca211016c2db44aaf70`; no pre-existing files changed. Seven skills, four reviewer definitions, one config, one manual. Owner [authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239604822). Runtime, duplicate identities, controls and isolation unknown. No delegation until validated. ARC-005 independent; no further integration authorization. [Event](events/ai-env-004-005-integrated-255bd5e997da.jsonl) · [Handoff](handoffs/ai-env-004-005-integrated-255bd5e997da.json).
 
 ## Latest AI-ENV authorization
 
 [Issue #22](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22) records owner-approved AI-ENV-006 v1.0; D01–D10 / A01–A12. Isolated detached worktree, read-only diagnosis and explicit external reads only. No configuration changes, delegation, installations, backend tests or integration authority. [Event](events/ai-env-006-issue-22.jsonl) · [Handoff](handoffs/ai-env-006-issue-22.json). ARC-005 R2 review tracked independently.
+
+## Latest AI-ENV review
+
+AI-ENV-006 report received in coordinator chat; partial acceptance, 11/11 repository file digests independently matched; runtime/trust/selection/control gaps remain. Report and review not published to [Issue #22](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22); separate authorization required. No delegation or configuration changes. ARC-005 R2 preserved. [Handoff](handoffs/ai-env-006-partial-review.json).
