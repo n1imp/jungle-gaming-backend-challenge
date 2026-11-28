@@ -138,24 +138,24 @@
     {
       "task_id": "ARC-005",
       "phase": "ARC",
-      "status": "REPORTED_COMPLETE",
+      "status": "APPROVED",
       "authorization": "OWNER_REQUESTED_NEXT_MISSION; COORDINATOR_SPECIFIED_DOCUMENTARY_SCOPE_IN_ISSUE_18; OWNER_LAUNCHES_CODEX; NO_MERGE_CLOSURE_OR_RUNTIME_IMPLEMENTATION",
-      "acceptance_status": "CHANGES_REQUESTED",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7240002811",
+      "acceptance_status": "APPROVED",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241480224",
       "dependencies": [
         "ARC-004"
       ],
       "priority": null,
       "blockers": [
-        "R3: worker completion/reschedule fencing check must precede commit, with reachable common commit resolution; consumer rollback-known vs uncertain and hash conflict vs absent/incomplete flow separation."
+        "Owner merge authorization pending"
       ],
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/18",
-      "last_verified_revision": "2c3158da158e95e61cb7d1a903d7bbef4cecbff3",
+      "last_verified_revision": "8a684a7ad5c06fd6e5b4684b7cca8291c6dbc73f",
       "implementation_status": "NOT_IMPLEMENTED",
       "acceptance_criteria_ref": "Issue #18 M1–M10 and Execução e aceite; six allowlisted documents",
       "branch": "docs/arc-005-messaging-recovery",
       "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20",
-      "head": "2c3158da158e95e61cb7d1a903d7bbef4cecbff3"
+      "head": "8a684a7ad5c06fd6e5b4684b7cca8291c6dbc73f"
     },
     {
       "task_id": "ARC-006",
