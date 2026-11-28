@@ -90,6 +90,8 @@ Chaves: PK `(id)`, `UNIQUE(player_id,currency)`, `UNIQUE(id,player_id,currency)`
 
 Constraints/FKs: `pk_wager_transactions(id)`; `uq_wager_resolved_wallet_currency(id,resolved_wallet_id,currency)` como alvo do FK do ledger; `fk_wager_resolved_wallet_player_currency` composta `MATCH SIMPLE (resolved_wallet_id,requested_player_id,currency) -> wallets(id,player_id,currency)`; `fk_wager_reference_transaction` self FK `reference_transaction_id -> wager_transactions(id)`, sem cascade; `ck_wager_resolved_wallet_is_requested` exige nulo ou igualdade com `requested_wallet_id`. `uq_internal_opening_wallet` é parcial por `resolved_wallet_id` onde `origin='INTERNAL_OPENING'`; `uq_external_provider_transaction` é parcial por `(provider_id,external_transaction_id)` onde `origin='EXTERNAL'`. Identidade externa é independente da key e não resolve aliases/conflitos Q-02. Cada CHECK/FK/UNIQUE e seu owner lógico estão identificados no dicionário; checks abaixo apenas ilustram suas expressões.
 
+Índice único parcial `uq_processed_reversal_reference_kind` em `(reference_transaction_id,kind)` com predicado `WHERE status='PROCESSED' AND kind IN ('REFUND','ROLLBACK')`: exige referência resolvida para reversões PROCESSED; pendências/rejeições não consomem limite. Não garante a regra cross-kind REFUND ativo versus ROLLBACK direto, que exige mesma proteção concorrente por walletId ARC-004. Um índice não único em `reference_transaction_id` é candidato para lookup de referências/filhos.
+
 | Origem/estado | Requisitos de nullability e coerência |
 |---|---|
 | EXTERNAL, qualquer estado | provider, externalTransactionId, wallet/player/round/game IDs, idempotency key e payloadHash NOT NULL; kind público, nunca OPENING; referência por kind. |
@@ -100,6 +102,8 @@ Constraints/FKs: `pk_wager_transactions(id)`; `uq_wager_resolved_wallet_currency
 | PENDING / PENDING_REFERENCE | processed_at e failure_code nulos; PENDING_REFERENCE exige referência externa fornecida. Referência resolvida permitida apenas onde regra permitir. |
 
 Combinações locais acima são checks sobre as colunas da mesma linha. Origem/kind/status closed-set, regras de referências e nullability usam predicados explícitos, sem depender de UNKNOWN. IDs internos e externos obrigatórios são não vazios: `id`, `requested_wallet_id`, `requested_player_id` e, quando EXTERNAL, `provider_id`, `external_transaction_id`, `round_id`, `game_id`, `idempotency_key` e `payload_hash`; chaves opcionais presentes também são não vazias. Não gravar vínculo de referência ou wallet falso só para satisfazer FK. CHECKs não consultam a transação referenciada para provar escopo, status, kind, valor ou elegibilidade; aplicação verifica sob proteção ARC-004. Self-reference é proibida pela regra local quando interna; rejeição auditável de payload self-reference permanece representável sem FK resolvida. O trigger de transições protege UPDATEs sem impedir o INSERT do snapshot OPENING final autorizado nem exigir que rehydrate dispare transição; transições completas são gate ARC-004.
+
+Para `wager_transactions`, a role runtime não é owner e não recebe `DELETE` nem `TRUNCATE`; isso protege também registros sem ledger, como LOSS, REJECTED e FAILED. `INSERT` e `UPDATE` ficam limitados ao necessário para criação e transições autorizadas. Trigger futuro protege campos de identidade e estados terminais conforme BR-06, sem impedir o INSERT do snapshot OPENING final nem operações legítimas futuras. Testes futuros devem tentar `DELETE` e `TRUNCATE` SQL diretos com a role runtime, além de validar a proteção por trigger para mutações indevidas; nenhum grant ou trigger é criado nesta entrega.
 
 ### `wallet_ledger_entries`
 
@@ -130,8 +134,6 @@ CONSTRAINT ck_ledger_balance_equation CHECK (
        OR (direction = 'CREDIT' AND balance_before_minor + amount_minor = balance_after_minor))
 )
 ```
-
-Na tabela `wager_transactions`, índice único parcial `uq_processed_reversal_reference_kind` em `(reference_transaction_id,kind)` com predicado `WHERE status='PROCESSED' AND kind IN ('REFUND','ROLLBACK')`: exige referência resolvida para reversões PROCESSED; pendências/rejeições não consomem limite. Não garante a regra cross-kind REFUND ativo versus ROLLBACK direto, que exige mesma proteção concorrente por walletId. Um índice não único em `reference_transaction_id` é candidato para lookup de referências/filhos.
 
 ### `inbox_messages`
 
@@ -275,7 +277,8 @@ CONSTRAINT ck_wager_status_failure_code CHECK (
     'SELF_REFERENCE','REFERENCE_KIND_MISMATCH','REFERENCE_SCOPE_MISMATCH',
     'REFERENCE_NOT_FOUND','REFERENCE_NOT_PROCESSED_TIMEOUT','REFERENCE_TERMINAL_INVALID',
     'REVERSAL_AMOUNT_MISMATCH','REVERSAL_ALREADY_APPLIED','BET_ALREADY_COMPENSATED'))
-  OR (status = 'FAILED' AND failure_code = 'PERMANENT_PROCESSING_FAILURE')
+  OR (status = 'FAILED' AND failure_code IS NOT NULL
+      AND failure_code = 'PERMANENT_PROCESSING_FAILURE')
   OR (status IN ('PROCESSED','PENDING','PENDING_REFERENCE') AND failure_code IS NULL)
 ),
 CONSTRAINT ck_wager_status_timestamps CHECK (
@@ -350,7 +353,7 @@ Garantias de linha/índice/FK são físicas. Saldo contra ledger, exatamente um 
 
 ## Append-only, privilégios e triggers
 
-Ledger recebe duas barreiras: (1) role runtime não é owner e não tem `UPDATE`, `DELETE`, `TRUNCATE`, DDL ou privilégio de owner/superuser; concede-se `SELECT`/`INSERT` necessário; (2) trigger rejeita UPDATE/DELETE row-level e TRUNCATE statement-level mesmo se grants forem alterados por engano. Sem cascade. Role de migration separada e nunca usada por API/workers. Triggers também protegem identidade histórica e bloqueiam mutação de estados terminais de transactions respeitando transições BR-06; validar comportamento com rehydrate e operações legítimas em ARC-004. Outbox só altera metadados de entrega especificados.
+Ledger recebe duas barreiras: (1) role runtime não é owner e não tem `UPDATE`, `DELETE`, `TRUNCATE`, DDL ou privilégio de owner/superuser; concede-se `SELECT`/`INSERT` necessário; (2) trigger rejeita UPDATE/DELETE row-level e TRUNCATE statement-level mesmo se grants forem alterados por engano. Sem cascade. Role de migration separada e nunca usada por API/workers. Para `wager_transactions`, a role runtime não tem `DELETE`/`TRUNCATE`; `INSERT`/`UPDATE` são só os necessários ao fluxo e ficam sob trigger futuro que protege identidade e transições terminais BR-06. Testes futuros usam SQL direto para tentar DELETE/TRUNCATE e verificam o trigger contra mutação indevida, incluindo registros sem ledger (LOSS/REJECTED/FAILED). O trigger deve permitir INSERT do snapshot OPENING final e atualizações legítimas futuras, sem fazer rehydrate disparar transição. Outbox só altera metadados de entrega especificados.
 
 Owner/superuser/migration privilegiada ainda pode alterar schema ou desabilitar triggers: não é defesa contra administrador malicioso. Sem reparo automático do ledger. Testes futuros exercitam privilégios com runtime e triggers com role controlada DML sem ownership. Down em banco descartável/teste pode remover estruturas em ordem inversa; em ambiente com dados, remoção exige backup e autorização, pois destruição não é reversível por mágica.
 
