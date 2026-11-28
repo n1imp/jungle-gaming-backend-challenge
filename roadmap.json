@@ -162,9 +162,9 @@
     {
       "task_id": "ARC-006",
       "phase": "ARC",
-      "status": "AUTHORIZED",
+      "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_EXPLICIT_DOCUMENTARY_EXECUTION_ISSUE24_SCOPE_H1_H10_AC01_AC12_FIVE_PATHS_TL_A14_PILOT_ONLY_NO_MERGE_CLOSURE_BACKEND",
-      "acceptance_status": "PENDING",
+      "acceptance_status": "CHANGES_REQUESTED",
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24#issuecomment-7241671117",
       "dependencies": [
         "ARC-001",
@@ -174,7 +174,9 @@
         "ARC-005"
       ],
       "priority": null,
-      "blockers": [],
+      "blockers": [
+        "Technical corrections F01–F05 and new head review required before integration gate"
+      ],
       "implementation_status": "NOT_IMPLEMENTED",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24#issuecomment-7241671117",
@@ -185,7 +187,7 @@
       "branch": "docs/arc-006-communication-contracts",
       "mode": "DOCUMENTARY",
       "risk": "R2",
-      "readiness": "COORDINATOR_READY_LOCAL_PREFLIGHT_REQUIRED",
+      "readiness": "BOUNDED_CORRECTIONS_WITHIN_EXISTING_CONTRACT; OWNER_LAUNCH_AND_LOCAL_PREFLIGHT_REQUIRED",
       "acceptance_criteria_ref": "Issue #24 AC01–AC12; H1–H10",
       "allowlist": [
         "docs/COMMUNICATION-CONTRACTS.md",
@@ -194,10 +196,43 @@
         "docs/ACCEPTANCE-MATRIX.md",
         "docs/OPEN-QUESTIONS.md"
       ],
-      "pilot_status": "TL-A14_AUTHORIZED_COORDINATION_STARTED_NOT_COMPLETE",
+      "pilot_status": "TL-A14_DIRECT_REVIEW_APPLIED_NOT_COMPLETE",
       "worktree": "Dedicated clean worktree; local preflight required; separate AI-ENV-006",
       "stop_condition": "PR opened and evidence submitted; await review and explicit integration authorization",
-      "last_verified_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53"
+      "last_verified_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
+      "review_status": "CHANGES_REQUESTED",
+      "review_round": "R1",
+      "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/26",
+      "head": "18a90c31742d43df4434878706efa757f1318e7c",
+      "reviewed_base": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/26#issuecomment-7241992032",
+      "review_comment_sha256": "626a719272b868989f983e36825270458ca22a710b75f57dbddfcce256dd797e",
+      "regression_guard": "FAIL_PROPOSED_WIRE_SEMANTICS; CANONICAL_MATRIX_PRESERVED",
+      "review_findings": [
+        "F01 cursor example violates P9 and limit precedence unclear",
+        "F02 GET origin/state schema and snapshot semantics incomplete",
+        "F03 missing abstract IntegrationEvent<T>, invalid envelope fixture, version compatibility ambiguity",
+        "F04 health/error envelope inconsistency and invalid correlation header behavior",
+        "F05 SQS consumer identity and deterministic correlation/validation incomplete"
+      ],
+      "criteria_review": {
+        "AC01": "PASS",
+        "AC02": "FAIL",
+        "AC03": "PASS",
+        "AC04": "FAIL",
+        "AC05": "FAIL",
+        "AC06": "FAIL",
+        "AC07": "PASS",
+        "AC08": "FAIL",
+        "AC09": "FAIL",
+        "AC10": "FAIL",
+        "AC11": "FAIL",
+        "AC12": "PASS"
+      },
+      "integration_status": "NOT_AUTHORIZED",
+      "next_action": "Owner launches bounded ARC-006-R2 corrections F01–F05 on existing branch/PR #26 under unchanged ARC-006-SPEC-R1 and authorization; verify exact head/base/review comment, same allowlist; stop at new head/evidence and await review. No merge/closure/backend or delegation. TL-A14 direct review applied, incomplete.",
+      "executor_evidence": "PR #26 body; reported local checks, not independently rerun",
+      "independent_verification": "Exact contract and authorization digests, base/head, five paths, 21 JSON parse, three C3/M3 hashes, matrix rows preserved; semantic failures found. No backend tests."
     },
     {
       "task_id": "ARC-007",
