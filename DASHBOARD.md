@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9705c00f3edccac576d378fe6679dbf53dc0de19` | Logical revision: `pcm-000043`
+Read-only derived projection | Source main: `9705c00f3edccac576d378fe6679dbf53dc0de19` | Logical revision: `pcm-000044`
 
 **11 verified documentary tasks including TL-003 and ARC-006; implementation and test evidence not established. Global completion unknown.**
 
@@ -37,7 +37,7 @@ Latest ARC event: [ARC-007 R3 review](events/arc-007-r3-changes-requested-pr-28.
 |---|---|---|
 | AI-ENV-004/005 | VERIFIED STRUCTURAL INTEGRATION / Issue #17 CLOSED COMPLETED | [post-integration acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239610340) |
 | AI-ENV-006 | PARTIAL / R2 reviewed; five criteria deferred | [Owner decision](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241770235) |
-| AI-ENV-007 | B01-C-R2 FAIL / metadata pending | [Issue #25 review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7243530321) |
+| AI-ENV-007 | B01-C-R2 FAIL retained / B-R2 conditional READY | [Issue #25 review and dispatch](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7243567258) |
 
 PR #19 squash merged at `255bd5e997daab86dd00fe651b77c55e4693008a`; all 13 added files match the approved head `9e7eb60867a1f546177baca211016c2db44aaf70`; no pre-existing files changed. Seven skills, four reviewer definitions, one config, one manual. Owner [authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239604822). Runtime, duplicate identities, controls and isolation unknown. No delegation until validated. ARC-005 independent; no further integration authorization. [Event](events/ai-env-004-005-integrated-255bd5e997da.jsonl) · [Handoff](handoffs/ai-env-004-005-integrated-255bd5e997da.json).
 
@@ -156,3 +156,7 @@ TL-003 TLOP-1.0-R2-A1 integrated: [acceptance](https://github.com/n1imp/jungle-g
 ## AI-ENV-007 B01-C-R2 review
 
 [Canonical review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7243530321): 4 reported attempts, A/B documentary PASS, C-R1/R2 documentary FAIL excluded from efficiency ranking; metadata pending before B-R2. ARC-007 R3 and AI-ENV-006 preserved. [Handoff](handoffs/ai-env-007-b01-c-r2-documentary-fail.json).
+
+## AI-ENV-007 B01-C-R2 telemetry and planned B-R2 dispatch
+
+[Canonical review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7243567258): 4 attempts; both C failures retained and excluded; C-R2 raw elapsed '54' interpreted seconds, quota '0.5%', tokens/cost null. Operator attests conditions; consumed bytes not independently verified. Planned B-R2 conditional on mandatory local gates. ARC-007 R3 and AI-ENV-006 preserved. [Handoff](handoffs/ai-env-007-b01-c-r2-telemetry-b-r2-dispatch.json).

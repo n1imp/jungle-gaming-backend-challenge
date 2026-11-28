@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-  "revision": "pcm-000043",
+  "revision": "pcm-000044",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -53,7 +53,8 @@
     "pcm-000039 immutable head d840ed76edd8c93c4cd60875404837283797086e; 9/9 selected artifacts match checksums; checkpoint/core/decisions coherent; Issue25 contract, EXP-R1 authorization and prior dispatch digest matched; review 7243322447 read back. B01-C-R1 FAIL_DOCUMENTAL against authorized task sources, third reported attempt counted, fixture hash checks NOT_RUN by executor. ARC-007 R2 and AI-ENV-006 preserved; historical checksums not fully rehashed.",
     "pcm-000040 immutable head fc46fff7a43bca56f35fed9b11485fe9a9b707b2; 8/8 selected PCM artifacts matched inventory, checkpoint/core/decisions coherent; Issue25 contract, EXP-R1 authorization, prior dispatch and review digests matched; telemetry comment 7243362370 read back. Canonical B01 body hashes matched and AGENTS/TLOP/AI-ENGINEERING identical blobs on main and frozen base. C-R1 operator reports Luna medium, 75s, raw quota ' 1%', preflight CONFIRMED; FAIL retained, no corrective rerun. ARC-007 and AI-ENV-006 preserved; historical checksums not fully rehashed.",
     "pcm-000042: 7 relevant inventory checksums verified at 465531017cfc5cbaba70b310ead1aa5abe5f959d; contract/auth/R2 review digests reproduced; PR28 head 619c8b35f174effec537613f09ba1f07d9855300, base 9705c00f3edccac576d378fe6679dbf53dc0de19, four paths, one R3 path; three other PR blobs unchanged, 74 IDs/82 NOT_IMPLEMENTED rows, 2 JSON parsed; semantic findings accepted; F05-R3 table structure failure; review read back https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243499497; unrelated workstream preserved.",
-    "pcm-000042 immutable head 45c2f656bd47b6df6b05118d3563b0dfbcfdd451; 9/9 selected artifacts match checksums; checkpoint/core/decisions coherent; Issue25 contract, EXP-R1 authorization and prior dispatch digest matched; review 7243530321 read back. Fourth reported attempt C-R2 FAIL_DOCUMENTAL; C two failed observations retained, no ranking. ARC-007 R3 and AI-ENV-006 preserved; historical checksums not fully rehashed."
+    "pcm-000042 immutable head 45c2f656bd47b6df6b05118d3563b0dfbcfdd451; 9/9 selected artifacts match checksums; checkpoint/core/decisions coherent; Issue25 contract, EXP-R1 authorization and prior dispatch digest matched; review 7243530321 read back. Fourth reported attempt C-R2 FAIL_DOCUMENTAL; C two failed observations retained, no ranking. ARC-007 R3 and AI-ENV-006 preserved; historical checksums not fully rehashed.",
+    "pcm-000043 immutable head 70a3356e8f1799b6380f0cd055c31c9094a1bd56; 8/8 selected PCM artifacts matched inventory, checkpoint/core/decisions coherent; Issue25 contract, EXP-R1 authorization, prior dispatch and review digests matched; telemetry comment 7243567258 read back. C-R2 operator reports Luna medium, raw elapsed '54', quota '0.5%', preflight CONFIRMED; FAIL retained and excluded. Four attempts counted. ARC-007 R3 and AI-ENV-006 preserved; historical checksums not fully rehashed."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -106,7 +107,8 @@
     "B01-C-R1 actual runtime, per-run controls, fixture bytes/tool exposure comparability and telemetry not independently observed; no evidence establishing scope violation. Excluded from efficiency ranking.",
     "C-R1 actual consumed fixture bytes, per-run build, metric semantics and effective runtime controls not independently observed; C-R2 local gates mandatory.",
     "ARC-007 R3 local links/duplicate-key/diff/worktree checks executor-reported; actual rendered table not independently viewed; structural GFM defect independently detected. Full historical inventory not rehashed; no functional tests.",
-    "C-R2 runtime, per-run controls, consumed fixture bytes/tool equivalence and telemetry not independently observed; no scope breach established."
+    "C-R2 runtime, per-run controls, consumed fixture bytes/tool equivalence and telemetry not independently observed; no scope breach established.",
+    "C-R2 consumed fixture bytes, per-run build, explicit elapsed unit, metric semantics and effective controls not independently observed; B-R2 local gates mandatory."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -131,7 +133,8 @@
     "Owner returns already observed or safely recoverable B01-C-R1 metadata, actual model/effort and per-run controls, prompt, fixture/tool exposure comparability, billing, elapsed and quota. No corrective rerun. FAIL excluded from efficiency ranking. Review mandatory conditions before planned C second repetition; if comparability cannot be established, stop/defer under EXP-R1.",
     "Owner launches planned B01-C-R2 only, GPT-6 Luna medium, same frozen B01 prompt and independent safe surface, after per-run controls, fixture/governance identity, tool equivalence and financial gates; not a corrective retry. If mandatory equivalence cannot be confirmed, NOT_RUN/STOP. Return full output and observed metadata, then stop for direct review.",
     "Owner resumes existing ARC-007 worktree/session for ARC-007-R4, only F05-R3 formatting in docs/VERIFICATION-OBSERVABILITY.md: remove blank line splitting metric table; escape internal pipes or equivalent comma-separated enum values; validate contiguous 16 four-column signal rows, preserve all semantics, mappings/matrix, JSON/links and diff checks. Verify exact head/base/contract/authorization/R3 review SHA-256 and local preflight; publish new head/evidence to same PR28 and await review. No new Issue/PR, backend, executable tests, infra, installs, config, subagents, merge or closure.",
-    "Owner returns already observed or safely recoverable B01-C-R2 metadata, actual runtime and per-run controls, prompt, fixture/tool equivalence, billing, elapsed and quota; no rerun. FAIL excluded from efficiency ranking. Review mandatory gates before planned B01-B-R2."
+    "Owner returns already observed or safely recoverable B01-C-R2 metadata, actual runtime and per-run controls, prompt, fixture/tool equivalence, billing, elapsed and quota; no rerun. FAIL excluded from efficiency ranking. Review mandatory gates before planned B01-B-R2.",
+    "Owner launches planned B01-B-R2 only, GPT-6.2 Sol high, same frozen B01 prompt and independent safe surface, after per-run controls, fixture/governance identity, tool equivalence and financial gates. Stop after single attempt or gate failure; return full answer and observed telemetry."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
