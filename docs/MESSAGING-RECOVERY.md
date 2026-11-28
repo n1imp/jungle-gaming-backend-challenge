@@ -81,19 +81,28 @@ Pseudocódigo de consumo e recuperação, com uma única finalização de UoW po
 consume(delivery):
   validate envelope before opening UoW; invalid -> short visibility / native redrive; return
   for attempt in C8 budget (at most 3 attempts, at most 10s total):
+    current_outcome = none
     begin READ COMMITTED UoW
     insert inbox(K, transport_hash, hash_version=1) ON CONFLICT DO NOTHING RETURNING
     if conflict:
       winner = SELECT inbox(K) in a new statement
-      if missing or incomplete: rollback; alert; bounded retry; continue
-      if hash/version differ: rollback; short visibility; return (no delete)
-      if winner.disposition == DLQ: rollback; return (no delete)
-      if winner.disposition == ACK: rollback; confirm this exact winner; delete with current receipt; return
+      if missing or incomplete:
+        rollback and confirm rollback; alert
+        if rollback confirmed: continue within this C8 budget
+        otherwise: discard context; goto uncertain-outcome resolution; do not inspect as a valid winner
+      else if hash/version differ: rollback; short visibility; return (no delete)
+      else if winner.disposition == DLQ: rollback; return (no delete)
+      else if winner.disposition == ACK: rollback; confirm this exact winner; delete with current receipt; return
     else:
       result = reserve C4 and run financial use case once in this UoW
       if permanent failure has no persistible BR-06/C8 conclusion:
-        rollback; do not write FAILED or ACK; use native redrive (visibility 1s if deterministic); return
-      if result is transient/infrastructure failure: rollback; bounded backoff; continue
+        rollback and confirm rollback
+        if confirmed: do not write FAILED or ACK; use native redrive (visibility 1s if deterministic); return
+        otherwise: discard context; goto uncertain-outcome resolution
+      if result is transient/infrastructure failure:
+        rollback and confirm rollback
+        if rollback confirmed: bounded backoff; continue within this C8 budget
+        otherwise: discard context; goto uncertain-outcome resolution
       if result is durable initial FAILED authorized by BR-06/C8:
         complete new inbox as DLQ; proceed to the shared commit-resolution step
       else if result is replay of C2 FAILED initial:
@@ -103,18 +112,23 @@ consume(delivery):
         proceed to the shared commit-resolution step
     attempt the UoW commit exactly once
     if commit confirmed:
-      resolve this exact inbox K/hash/version/disposition from the committed outcome
-    else if commit returned a known rollback/error or is otherwise anomalous:
-      discard context; retry only within the same C8 (3 attempts/10s) budget and M2 deadline
-      do not reuse an outcome from an earlier attempt
-    else if commit outcome is uncertain:
-      discard context; in a new context, query the primary for exact inbox K/hash/version/disposition
-      if confirmed ACK: delete with this delivery's current receipt; return
-      if confirmed DLQ: return without delete
-      if absent/incomplete/unconfirmed: arbitrate inbox K and C4 within remaining C8 budget;
-        never infer ACK from a wallet/transaction snapshot alone
-    if the current attempt confirms ACK: delete only with this delivery's current receipt; return
-    if the current attempt confirms DLQ: return without delete
+      current_outcome = resolve this exact inbox K/hash/version/disposition from this committed attempt
+    else if rollback is positively known:
+      discard context; do not reuse an outcome from this or any earlier attempt
+      continue only within the same C8 (3 attempts/10s) budget and M2 deadline
+    else:
+      # Includes commit timeout and any generic error/anomaly that does not prove rollback.
+      discard context; goto uncertain-outcome resolution
+    if current_outcome is ACK: delete only with this delivery's current receipt; return
+    if current_outcome is DLQ: return without delete
+  continue
+uncertain-outcome resolution (always in a new context on the primary):
+  query exact inbox K/hash/version/disposition for this delivery
+  if confirmed ACK: delete with this delivery's current receipt; return
+  if confirmed DLQ: return without delete
+  if absent/incomplete/unconfirmed: arbitrate inbox K and C4 within remaining C8 budget;
+    never infer ACK from a wallet/transaction snapshot alone
+    retry only after rollback and absence of effects are positively confirmed; otherwise leave unacked
   after retry budget/deadline, leave delivery unacked for broker redelivery
 ```
 
@@ -208,34 +222,58 @@ claim one due noncompleted/nonblocked job with SKIP LOCKED
 if claim commit uncertain: confirm exact active token on primary or stop
 for attempt in C8 budget (at most 3 attempts, at most 10s total):
   begin one financial UoW; acquire wallet, then wager transaction, then job
-  if transaction/job inconsistent: rollback; diagnose and alert; do not mask as no-op; return
-  if transaction/job terminal: rollback; return no-op immediately
-  if token stale or lease expired: rollback; return no-op immediately
+  if transaction/job inconsistent:
+    rollback and confirm rollback; diagnose and alert
+    if confirmed: return; do not mask as no-op
+    otherwise: discard context; goto uncertain-outcome resolution
+  if transaction/job terminal:
+    rollback and confirm rollback
+    if confirmed: return no-op immediately
+    otherwise: discard context; goto uncertain-outcome resolution
+  if token stale or lease expired:
+    rollback and confirm rollback
+    if confirmed: return no-op immediately
+    otherwise: discard context; goto uncertain-outcome resolution
   re-read reference and state under locks using DB evaluation time
   if reference is known incompatible or terminal-invalid under BR-04/C7:
     apply authorized REJECTED transition, snapshot, outbox as applicable;
-    complete job conditional on token; commit once; return
-  if eligible reference processed strictly before expires_at:
+    prepare fenced job completion
+  else if eligible reference processed strictly before expires_at:
     revalidate BR-05, balance and limits under locks
     apply PROCESSED or REJECTED according to existing policy, never unconditional effect;
-    persist snapshot, ledger/outbox as applicable; complete job conditional on token;
-    commit once; return
-  if before deadline and reference still absent/pending:
-    set next_attempt_at with backoff; clear lease conditional on token; commit once; return
-  if at/after deadline:
+    persist snapshot and ledger/outbox as applicable; prepare fenced job completion
+  else if before deadline and reference still absent/pending:
+    prepare fenced reschedule: set next_attempt_at with backoff and clear lease conditional on token
+  else if at/after deadline:
     decide REFERENCE_NOT_FOUND or REFERENCE_NOT_PROCESSED_TIMEOUT
       according to persisted reference facts and C7 precedence;
-    persist terminal state/result, snapshot, outbox/ledger when applicable, and job completion;
-    commit once; return
-  if fenced completion affects zero rows: rollback the entire financial UoW; return stale/no-op
-  if a transient error occurs: rollback when known; retry within this original C8 budget
-  if commit is uncertain: discard context; in a new context inspect transaction/job/token;
-    never finalize the same UoW twice; retry only within the original C8 budget;
-    reschedule or block only with guards and confirmed absence of effects
+    persist terminal state/result, snapshot, outbox/ledger as applicable; prepare fenced job completion
+  if an error occurs before commit:
+    classify the current UoW outcome; never infer rollback from a generic error
+    if rollback is positively confirmed:
+      discard context; continue only within original C8 budget
+    otherwise:
+      discard context; goto uncertain-outcome resolution; do not execute the prepared update
+  execute the prepared fenced update (completion or reschedule) before commit
+  if affectedRows != 1: rollback entire financial UoW; return stale/no-op
+  attempt commit exactly once
+  if commit confirmed: return using this attempt's confirmed outcome
+  discard the transaction context
+  if rollback is positively known:
+    continue only within this original C8 budget; do not reuse this attempt's outcome
+  else:
+    # Includes commit timeout and any generic error/anomaly that does not prove rollback.
+    goto uncertain-outcome resolution
+uncertain-outcome resolution (always in a new context on the primary):
+  inspect transaction/job/token for this claim
+  if terminal transaction and completed job with this claim's token/outcome are confirmed: return
+  if effects are absent and this token is still current:
+    arbitrate; retry only within original C8 budget
+  otherwise leave job recoverable; do not infer rollback, finalize twice, reschedule, or block
 on diagnosed nonrecoverable integrity anomaly only: rollback financial effects;
-  after known rollback confirms absence of effects, block job through its guarded operational path and alert;
+  only after rollback is positively confirmed and absence of effects is verified, block through guarded operational path and alert;
   never block/reschedule on uncertain commit or hide inconsistency
-after budget/deadline: keep job recoverable and let lease expire or perform a guarded reschedule
+after budget/deadline: keep job recoverable and let lease expire; guarded reschedule only after confirmed rollback/absence of effects
 ```
 
 ## Encerramento, recuperação e observabilidade (M8)
@@ -266,26 +304,36 @@ flowchart TD
   V -- não --> D[Sem inbox/efeito; não delete; redrive nativo]
   V -- sim --> I[Reservar inbox na UoW financeira]
   I --> C{Inbox existente?}
-  C -- existe --> Q{Hash/version e linha completa?}
-  Q -- não / hash diverge --> X[Rollback; sem delete; alerta ou DLQ nativa]
-  Q -- sim --> DP{Disposition persistida?}
+  C -- existe --> Q{Linha completa?}
+  Q -- não --> MI[Rollback; anomalia; sem delete]
+  MI --> MR{Rollback confirmado?}
+  MR -- sim --> B[Retry limitado no C8; sem ack]
+  MR -- não --> CI[Descartar contexto; resolver no primário]
+  Q -- sim --> HV{Hash/version correspondem?}
+  HV -- não --> X[Rollback; sem delete; visibilidade curta ou DLQ nativa]
+  HV -- sim --> DP{Disposition persistida?}
   DP -- ACK --> UA[Encerrar UoW; confirmar vencedor; Delete com receipt atual]
   DP -- DLQ --> UD[Encerrar UoW; sem Delete; redrive nativo]
   C -- nova --> F[Mesmo use case HTTP; reserva C4 e regras]
   F --> CL{Resultado inicial?}
   CL -- PROCESSED / REJECTED / PENDING_REFERENCE / conflito C2 --> ACK[Concluir inbox ACK + dados aplicáveis]
   CL -- FAILED inicial / replay C2 FAILED --> DLQ[Concluir inbox DLQ; sem novo efeito]
-  F -- transitório --> B[Rollback; backoff C8; sem ack]
+  F -- transitório --> TR{Rollback confirmado?}
+  TR -- sim --> B
+  TR -- não --> CI
   F -- permanente sem conclusão persistível --> FP[Rollback; sem FAILED/ACK; redrive nativo]
   ACK --> K{Commit confirmado?}
   DLQ --> K
   K -- ACK confirmado na inbox específica --> A[Delete somente ACK]
   K -- DLQ confirmado --> N[Sem Delete]
-  K -- incerto --> CI[Descartar contexto; resolver K/hash/disposition no primário]
+  K -- rollback confirmado --> B
+  K -- incerto --> CI
   CI -- ACK confirmado --> A
   CI -- DLQ confirmado --> N
-  CI -- sem prova / exhausted --> B
-  B --> R[Broker redelivery; nunca inferir por snapshot financeiro]
+  CI -- ausência + rollback confirmado --> B
+  CI -- sem prova / exhausted --> U[Sem ack; deixar redelivery]
+  B --> I
+  U --> R[Broker redelivery; nunca inferir por snapshot financeiro]
 ```
 
 Diagramas separados para publisher, worker de referência e shutdown:
@@ -325,16 +373,29 @@ sequenceDiagram
   else transaction/job terminal ou token stale/lease expirada
     W->>DB: rollback + return no-op imediato
   else referência conhecida incompatível/terminal inválida (BR-04/C7)
-    W->>DB: REJECTED autorizado + resultado/snapshot/outbox/job; commit único; return
+    W->>DB: REJECTED autorizado + resultado/snapshot/outbox; preparar completion fenced
   else referência elegível antes do deadline
-    W->>DB: revalidar BR-05/saldo/limite; PROCESSED ou REJECTED + estado/ledger/outbox/job; commit único; return
+    W->>DB: revalidar BR-05/saldo/limite; PROCESSED ou REJECTED + estado/ledger/outbox; preparar completion fenced
   else referência ausente/pendente antes do TTL
-    W->>DB: reagendar due com backoff e limpar lease fenced; commit único; return
+    W->>DB: preparar reschedule fenced com backoff e limpeza da lease
   else avaliação >= deadline
-    W->>DB: timeout pelos fatos/C7 + estado/terminal_result/snapshot/outbox/job; commit único; return
+    W->>DB: timeout pelos fatos/C7 + estado/terminal_result/snapshot/outbox; preparar completion fenced
   end
-  Note over W,DB: Qualquer completion fenced com zero linhas reverte toda a UoW financeira
-  Note over W,DB: Rollback conhecido ou commit incerto: descartar contexto; consulta nova de transaction/job/token; retry no C8 original
+  W->>DB: executar completion/reschedule fenced antes do commit
+  alt affectedRows != 1
+    W->>DB: rollback integral; stale/no-op
+  else affectedRows = 1
+    W->>DB: commit único
+    alt commit confirmado
+      W-->>W: return pelo outcome confirmado desta tentativa
+    else rollback conhecido
+      W->>W: descartar contexto; continuar somente no C8 original
+    else commit incerto ou anomalia sem prova de rollback
+      W->>W: descartar contexto
+      W->>DB: nova consulta no primário: transaction/job/token
+    end
+  end
+  Note over W,DB: affectedRows=0 em completion ou reschedule reverte toda a UoW financeira antes do commit
   Note over W,DB: Erro transitório/commit incerto preserva job; blocked/reschedule requer guardas e ausência de efeito confirmada
   Note over W,DB: Claim separado; sem lock do job durante espera por wallet
 ```
