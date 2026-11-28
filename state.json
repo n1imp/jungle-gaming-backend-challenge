@@ -2,7 +2,7 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
-  "state_revision": "pcm-000020",
+  "state_revision": "pcm-000021",
   "status": "PARTIAL",
   "phase": "architecture specification",
   "focus": "ARC-006 authorized documentary contracts, Issue #24; awaiting owner launch and executor local preflight. ARC-005/TL-003 integrated; AI-ENV-006-R2 independent.",
@@ -225,13 +225,13 @@
     {
       "task_id": "AI-ENV-006",
       "phase": "AI-ENV",
-      "status": "AUTHORIZED",
-      "authorization": "OWNER_APPROVED_SANITIZED_R1_PUBLICATION_AND_AI_ENV_006_R2_ONLY; ISSUE22_COMMENT_7241534817; READ_ONLY_METADATA_AND_CONDITIONAL_OPERATOR_ASSISTED_DIAGNOSTICS; NO_TRUST_CONFIG_CHANGES_INSTALLATIONS_AGENTS_BACKEND_MERGE_CLOSURE_OR_AUTONOMOUS_PUBLICATION",
+      "status": "REPORTED_COMPLETE",
+      "authorization": "OWNER_APPROVED_R2_SANITIZED_REVIEW_AND_EXPLICIT_DEFERRAL_ONLY; ISSUE22_COMMENT_7241770235; NO_R2_03_STARTUP_TRUST_CONFIG_CHANGES_INSTALLATIONS_AGENTS_BACKEND_MERGE_CLOSURE",
       "acceptance_status": "PARTIAL",
-      "implementation_status": "R2_DIAGNOSTIC_PENDING_RUNTIME_UNVERIFIED",
+      "implementation_status": "R2_PREFLIGHT_REVIEWED_RUNTIME_CRITERIA_DEFERRED",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241534817",
-      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241534817",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241770235",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241770235",
       "last_verified_revision": "255bd5e997daab86dd00fe651b77c55e4693008a",
       "baseline": "255bd5e997daab86dd00fe651b77c55e4693008a",
       "issue_body_sha256": "02fb437378b95534a826c791011e718255e94c0a6f886c92f35dd665e89394d7",
@@ -240,16 +240,15 @@
       ],
       "priority": null,
       "blockers": [
-        "A02/A03 trust and safe startup unverified; preflight R2 required before interactive session",
-        "A05/A07/A10 runtime identity/control/activation remain unverified; no delegation",
-        "Local diagnostics and full SHA-256/exit codes not independently verified; R2 report pending"
+        "Effective config, skill selection, agent/tool controls and plugin activation unverified; no R2-03 or delegation; deferred by owner pending concrete need/new evidence/authorization",
+        "R2 local evidence reported, not independently rerun; full before/after digests missing; token usage unavailable"
       ],
       "acceptance_criteria_ref": "Issue #22 ENV6-A01–A12",
       "decisions_ref": "Issue #22 ENV6-D01–D10",
       "branch": "detached HEAD pinned to baseline; no development branch",
       "worktree": "dedicated sibling jungle-gaming-ai-env-006; owner creates after safety checks; no edits",
       "rationale": "Validate runtime config, skill/agent identity, tool controls and read-only connectivity before enabling delegation or adopting additional tools; keep global state and ARC-005 unchanged.",
-      "review_status": "R1_PARTIAL_ACCEPTED_R2_AUTHORIZED",
+      "review_status": "R2_PARTIAL_ACCEPTED_DEFERRED_BY_OWNER",
       "report_source": "Owner supplied executor report in coordinator chat; not published to canonical Issue #22; local execution claims not independently rerun",
       "report_publication": "SANITIZED_EVIDENCE_AND_TECHNICAL_REVIEW_PUBLISHED",
       "criteria_reported": {
@@ -298,12 +297,37 @@
         ],
         "conclusion": "ProjectTrustContext decision_for_dir checks directory, project root and repository root keys; linked worktree trust root resolution can use primary checkout. root_checkout_hooks_folder_for_dir can point to primary checkout .codex. Local effective trust and startup remain unverified. Temporary trust entry is not established necessary, not authorized."
       },
-      "r2_scope": "R2-01–04 only, dedicated detached baseline worktree; startup preflight mandatory, no trust acceptance, no mutable actions"
+      "r2_scope": "R2-01–04 only, dedicated detached baseline worktree; startup preflight mandatory, no trust acceptance, no mutable actions",
+      "r2_report_publication": "SANITIZED_R2_REVIEW_PUBLISHED",
+      "r2_specification_sha256": "ee0eba24de5d50f382811a5d9824ad85cf3ec8f594d0684faec6136c68e161b8",
+      "r2_disposition_sha256": "ab059f5597a577dd8299eb9165a0fad16b6b7a632f3efc8db4153a27c9a4b76b",
+      "r2_results": {
+        "R2_01": "VERIFIED_STATIC_REPORTED",
+        "R2_02": "PARTIAL_STARTUP_UNKNOWN",
+        "R2_03": "NOT_RUN_GATE_NOT_SATISFIED",
+        "R2_04": "PREFLIGHT_REPORT_ACCEPTED_WITH_LIMITATIONS"
+      },
+      "r2_criteria_review": {
+        "A02": "PARTIAL_STATIC_TRUST_OTHER_LAYERS_UNKNOWN",
+        "A03": "BLOCKED",
+        "A05": "UNKNOWN",
+        "A07": "DOCUMENTED_ONLY",
+        "A10": "UNKNOWN"
+      },
+      "deferred_criteria": [
+        "A02",
+        "A03",
+        "A05",
+        "A07",
+        "A10"
+      ],
+      "issue_status": "OPEN"
     }
   ],
   "parallel_next_eligible_actions": {
     "AI-ENV-004/005": "Completed; operational follow-up in authorized AI-ENV-006.",
-    "AI-ENV-006": "AI-ENV-006-R2 authorized in Issue #22 comment 7241534817: operator-assisted, read-only metadata/trust and safe startup preflight; interactive diagnosis only if preconditions established; no trust/config changes, installations, subagents, backend, integration or autonomous publication; STOP/PARTIAL if startup safety unknown."
+    "AI-ENV-006": "Deferred PARTIAL, keep Issue22 open, no R2-03; resume only with concrete need/new evidence/owner authorization.",
+    "AI-ENV-007": "AI-ENV-006 deferred PARTIAL, Issue22 open. AI-ENV-007 proposed only: owner approval required for canonical Issue and any read-only evidence study; experimental runs separately gated by safety and specific authorization. Preserve ARC-006 and GOV-002/TLOP. No R2-03, no changes or delegation."
   },
   "last_completed_delivery": {
     "task_id": "ARC-005",

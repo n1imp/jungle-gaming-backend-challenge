@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
-  "revision": "pcm-000020",
+  "revision": "pcm-000021",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -30,7 +30,8 @@
     "PCM-000016 incremental integrity: 54-entry prior verified inventory digest matched, 8 changed/new entries rehashed, 49 unchanged digests/blob identities checked against prior tree; 28 canonical refs matched. Issue22 open, original R1 review authorization preserved. R1 partial report received in chat; exact upstream version source read, primary-root trust fallback and worktree hook resolution established as code behavior, not local runtime. No local reexecution or canonical report publication. ARC005 R3 review retained; newer PR20 head 8a684a7ad5c06fd6e5b4684b7cca8291c6dbc73f observed only, not reviewed.",
     "PCM-000016: 57/57 SHA256 inventory verified; concurrent PCM-000017 reconciled using exact changed-file set, verified changed hashes and matching unchanged prior inventory (60/60); checkpoint matches manifest/state/roadmap/handoff. PR20 R3 exact head 8a684a7ad5c06fd6e5b4684b7cca8291c6dbc73f verified, one authorized file, five preserved blobs identical, normative prose and eight of twelve fenced blocks unchanged. Four blocks changed only for reviewed control flows. Matrix 74 unique NOT_IMPLEMENTED, no PASS; prior hash vectors unchanged. REST PR clean/mergeable; no returned CI/status; main 255bd5e997daab86dd00fe651b77c55e4693008a unchanged; Issue18 open. Technical approval https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241480224 includes clarification on cleared lease_token and early exit, no new design or implementation authority. Concurrent AI-ENV-006 R1 partial review preserved; no new execution authorized by this sync. Owner operational preference and parallel gates unchanged.",
     "PCM-000018 resumed at exact immutable prior verified SHA aa79c124fb37fed582652b01494b3a5f81173b09 with 63-entry inventory digest matching and current manifest/state/roadmap/handoff/checkpoint/core hashes revalidated. Canonical TL-003 PR23 merged and Issue21 closed, three disjoint paths verified, TLOP document SHA256 recomputed MATCH. ARC-005 owner explicit authorization https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241562218, PR20 exact head merged 5824f73d604704260c79ee188c5f4d9e8d00aa53, sole parent 4d85ecff433aec3b7ea35192c33b60f9acd43762, main/merged ref verified, complete recursive tree equal to prior plus six approved blobs (31 to 33 files, 27 unchanged incl 13 AI-ENV and 3 TL-003), matrix 74/74 NOT_IMPLEMENTED/0 blocked/0 PASS, Issue18 closed completed, evidence https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241572752. AI-ENV-006 R2 authorization and sanitized review observed https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241534817; no runtime proof. Future FULL_ACCESS preference reiterated https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7#issuecomment-7241457704 without config edit authorization. No new mission or pilot authority inferred.",
-    "PCM-000019 incremental integrity: 9 changed/new entries independently rehashed; 57 unchanged checksum/blob pairs matched immutable pcm-000018 inventory and tree, prior recorded verification relied on; checkpoint equals core files. PCM/main recursive trees untruncated and no workflows, Actions runs 0 observed; Issue24 created after no duplicate or ARC006 branch observed, open; body and authorization read back, SHA256 bound; no local execution. TL-A14 coordination only."
+    "PCM-000019 incremental integrity: 9 changed/new entries independently rehashed; 57 unchanged checksum/blob pairs matched immutable pcm-000018 inventory and tree, prior recorded verification relied on; checkpoint equals core files. PCM/main recursive trees untruncated and no workflows, Actions runs 0 observed; Issue24 created after no duplicate or ARC006 branch observed, open; body and authorization read back, SHA256 bound; no local execution. TL-A14 coordination only.",
+    "PCM-000020 reconciled from verified PCM-000019 (9 changed/new records rehashed; 60 unchanged blob and checksum entries); 33/33 canonical sources matched. Issue22 original and R2 authorization comment hashes matched; R2 sanitized review/deferral comment 7241770235 read back. Main unchanged; ARC006 authorization and TL-A14 pilot state preserved. R2 local evidence accepted as reported, not rerun."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -61,7 +62,8 @@
     "AI-ENV runtime configuration, duplicates, agent restrictions, MCP/plugin isolation; executor local tests not independently repeated",
     "AI-ENV-006 runtime/trust/startup, plugin activation, duplicate selection, tool/agent controls; local execution evidence and global before/after state not independently checked; report not canonical",
     "R1 local runtime and hook/trust effective state; no independent before/after global digest or full command exit evidence; sanitized R1 review publication pending.",
-    "ARC-006 local worktree/branch, execution, validation and pilot outcome not yet observed; no runtime tests. Full historical 66-file rehash not completed in this session; delta and prior inventory evidence used."
+    "ARC-006 local worktree/branch, execution, validation and pilot outcome not yet observed; no runtime tests. Full historical 66-file rehash not completed in this session; delta and prior inventory evidence used.",
+    "Five AI-ENV-006 criteria explicitly deferred; effective runtime/trust/selection/controls/plugin activation not verified; no new pass. AI-ENV-007 proposed only; no experiment or new issue authorized."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -72,7 +74,8 @@
     "Verify PCM expected-head publication/read-back against 5824f73d604704260c79ee188c5f4d9e8d00aa53",
     "ARC-006 owner authorization confirmed, Issue #24 contract digest bound; executor local preflight and evidence pending; TL-A14 not complete.",
     "AI-ENV-006-R2 authorized in Issue #22 comment 7241534817: operator-assisted, read-only metadata/trust and safe startup preflight; interactive diagnosis only if preconditions established; no trust/config changes, installations, subagents, backend, integration or autonomous publication; STOP/PARTIAL if startup safety unknown.",
-    "Verify expected-head publication and read-back; preserve main; review ARC-006 PR/head and AC01–AC12 before any owner integration request."
+    "Verify expected-head publication and read-back; preserve main; review ARC-006 PR/head and AC01–AC12 before any owner integration request.",
+    "Retain AI-ENV-006 PARTIAL, Issue22 open; no R2-03; resume deferred checks only when concrete need/new evidence/owner authorization. AI-ENV-007 requires approved contract and safe evidence surface; no changes or agents."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
