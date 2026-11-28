@@ -262,7 +262,7 @@
       "phase": "ARC",
       "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_EXPLICIT_DOCUMENTARY_EXECUTION_ISSUE27_V1_V10_A01_A12_FOUR_PATHS_NO_MERGE_CLOSURE_BACKEND_TESTS_INFRA",
-      "acceptance_status": "CHANGES_REQUESTED",
+      "acceptance_status": "APPROVED",
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242784735",
       "dependencies": [
         "ARC-001",
@@ -274,7 +274,7 @@
       ],
       "priority": null,
       "blockers": [
-        "F05-R3 A08: blank line L96 splits metric table; unescaped enum pipes L89/L99–102 break four-column alignment. Formatting only. Exact-head review before integration gate."
+        "Explicit owner integration authorization required."
       ],
       "implementation_status": "NOT_IMPLEMENTED",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27",
@@ -286,7 +286,7 @@
       "branch": "docs/arc-007-verification-observability",
       "mode": "DOCUMENTARY",
       "risk": "R2",
-      "readiness": "BOUNDED_CORRECTIONS_WITHIN_EXISTING_CONTRACT_OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
+      "readiness": "REVIEW_APPROVED_AWAIT_OWNER_INTEGRATION_GATE",
       "acceptance_criteria_ref": "Issue #27 ARC7-A01–A12; V1–V10",
       "allowlist": [
         "docs/VERIFICATION-OBSERVABILITY.md",
@@ -297,24 +297,22 @@
       "worktree": "Dedicated sibling worktree, not ARC-006 or AI-ENV; creation/use conditional on verified identity, clean status, branch and safety",
       "stop_condition": "PR opened and documentary evidence submitted; await review and explicit integration authorization",
       "last_verified_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-      "next_action": "Owner resumes existing ARC-007 worktree/session for ARC-007-R4, only F05-R3 formatting in docs/VERIFICATION-OBSERVABILITY.md: remove blank line splitting metric table; escape internal pipes or equivalent comma-separated enum values; validate contiguous 16 four-column signal rows, preserve all semantics, mappings/matrix, JSON/links and diff checks. Verify exact head/base/contract/authorization/R3 review SHA-256 and local preflight; publish new head/evidence to same PR28 and await review. No new Issue/PR, backend, executable tests, infra, installs, config, subagents, merge or closure.",
+      "next_action": "Owner explicitly authorizes bounded squash merge PR28 at approved head 815bf809f711f057c2822ab13bf4c0b2fef8bb5b, revalidate exact head/base/contract/authority/review and gates, verify four approved blobs and unchanged remainder after merge, publish post-merge evidence, close Issue27 only after successful verification, and sync derived PCM. No merge or closure until owner authorization. Q-11/Q-13 and macro planning gate remain open.",
       "preflight_report": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242843211",
       "preflight_report_sha256": "ab7822f4ae9ad36b565ef95018a5cb995a93ebf3d67a227c1395213dad082b12",
       "preflight_status": "RECOVERED_EXECUTOR_REPORTED",
       "preflight_recovery_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242860826",
       "preflight_recovery_sha256": "6718f4078d87eb918da2642c0497b128998f37b0f2840f2751a4efafdba12c0d",
       "local_evidence": "PR #28 body reports dedicated clean worktree, exact base/branch/origin and no active nonstandard hooks; local checks not independently rerun.",
-      "independent_verification": "Contract/auth/R2 review digests reproduced; compare four cumulative paths/one R3 path; three other PR blobs unchanged; matrix exact baseline prefix, 74 unique IDs and 82 status rows, two JSON parsed; F01-R2/F02-R2 semantic changes match canonical sources; structural metric table break confirmed (16 rows, 5 excess-separator rows). Prior R2 checks reused; no functional tests.",
-      "review_status": "CHANGES_REQUESTED",
-      "review_round": "R3",
+      "independent_verification": "Contract/auth/R3 review digests reproduced; compare four cumulative paths/one R4 path +5/-6; reverse nine escapes and restore blank line reproduces entire R3 exactly; 16 contiguous four-column metric rows, exact matrix baseline prefix, 74 unique mapped IDs/82 status rows, two JSON parsed, 13 local strategy link targets present, four fences; prior semantic checks reused. Strategy SHA256 97c450cb84a669ddb3aeab3baef5dcfc1b371a8396958ad8d4e6ed2d4d3b4d0d. Functional NOT_RUN.",
+      "review_status": "APPROVED",
+      "review_round": "R4",
       "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28",
-      "head": "619c8b35f174effec537613f09ba1f07d9855300",
+      "head": "815bf809f711f057c2822ab13bf4c0b2fef8bb5b",
       "reviewed_base": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243499497",
-      "review_comment_sha256": "070d589160d44caa91ae46c4919086b22e76ccb7beee0263cbf62cc26badf0c7",
-      "review_findings": [
-        "F05-R3 A08: blank line L96 splits metric table; unescaped enum pipes L89/L99–102 break four-column alignment. Formatting only."
-      ],
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243612728",
+      "review_comment_sha256": "4eeeeeb9d7c56c278c4f5b73d82f99b1f223a0c7d6c4ba2aee1d2b79ffcffbc4",
+      "review_findings": [],
       "criteria_review": {
         "A01": "PASS",
         "A02": "PASS",
@@ -323,25 +321,28 @@
         "A05": "PASS",
         "A06": "PASS",
         "A07": "PASS",
-        "A08": "FAIL",
+        "A08": "PASS",
         "A09": "PASS",
         "A10": "PASS",
         "A11": "PASS",
         "A12": "PASS"
       },
-      "regression_guard": "FAIL_DOCUMENTARY_PRESENTATION_ONLY; CANONICAL_MATRIX_PRESERVED; FUNCTIONAL_NOT_RUN",
+      "regression_guard": "PASS_DOCUMENTARY; CANONICAL_MATRIX_PRESERVED; FUNCTIONAL_NOT_RUN",
       "integration_status": "NOT_AUTHORIZED",
-      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243403909; local checks reported, not independently rerun",
+      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243573188; local checks and GFM rendering reported, not independently rerun",
       "r1_review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243024103",
       "r1_review_sha256": "7e410cdd6811ae36371b98b075d762fd3cad26165c359d906c78125ad932862c",
       "resolved_findings": [
         "F01-R2",
-        "F02-R2_SEMANTICS",
+        "F02-R2",
         "F03",
-        "F04"
+        "F04",
+        "F05-R3"
       ],
       "r2_review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243268041",
-      "r2_review_sha256": "218b9dd87d1654394f016afb0ce2cfbe7716f0709cb084c91cd05f7f8dfb950a"
+      "r2_review_sha256": "218b9dd87d1654394f016afb0ce2cfbe7716f0709cb084c91cd05f7f8dfb950a",
+      "r3_review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243499497",
+      "r3_review_sha256": "070d589160d44caa91ae46c4919086b22e76ccb7beee0263cbf62cc26badf0c7"
     },
     {
       "task_id": "PLN-001",
