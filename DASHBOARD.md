@@ -1,8 +1,8 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `5824f73d604704260c79ee188c5f4d9e8d00aa53` | Logical revision: `pcm-000019`
+Read-only derived projection | Source main: `5824f73d604704260c79ee188c5f4d9e8d00aa53` | Logical revision: `pcm-000020`
 
-**10 verified documentary tasks including TL-003; ARC-005 integrated; ARC-006 proposed; implementation and test evidence not established. Global completion unknown.**
+**10 verified documentary tasks including TL-003; ARC-005 integrated; ARC-006 authorized; implementation and test evidence not established. Global completion unknown.**
 
 | Task | Documentary status | Evidence |
 |---|---|---|
@@ -16,7 +16,7 @@ Read-only derived projection | Source main: `5824f73d604704260c79ee188c5f4d9e8d0
 | ARC-004 | VERIFIED | [review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238920476) |
 | ARC-005 | VERIFIED | [post-merge acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241572752) |
 | TL-003 | VERIFIED DOCUMENTARY ADOPTION | [post-merge acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/23#issuecomment-7241552074) |
-| ARC-006 | PROPOSED | [source](https://github.com/n1imp/jungle-gaming-backend-challenge/blob/41f1d7f300bb888e516082281f86cb6bc47a06b5/ARCHITECTURE.md) |
+| ARC-006 | AUTHORIZED / AWAITING EXECUTOR PREFLIGHT | [Issue #24 authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24#issuecomment-7241671117) |
 | ARC-007 | PROPOSED | [source](https://github.com/n1imp/jungle-gaming-backend-challenge/blob/41f1d7f300bb888e516082281f86cb6bc47a06b5/ARCHITECTURE.md) |
 | PLN-001 | PROPOSED | [source](https://github.com/n1imp/jungle-gaming-backend-challenge/blob/41f1d7f300bb888e516082281f86cb6bc47a06b5/ARCHITECTURE.md) |
 
@@ -26,9 +26,9 @@ Read-only derived projection | Source main: `5824f73d604704260c79ee188c5f4d9e8d0
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Full plan/SDD missing. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/arc-005-integrated-5824f73d6047.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Full plan/SDD missing. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/arc-006-authorized-issue-24.json).
  
-Latest ARC event: [ARC-005 integration and reconciliation](events/arc-005-integrated-5824f73d6047.jsonl).
+Latest ARC event: [ARC-006 authorization](events/arc-006-authorized-issue-24.jsonl).
 
 
 ## Parallel AI engineering environment
@@ -62,4 +62,4 @@ R1 executor report received in chat; five criteria remain incomplete. Version-pi
 
 ## Latest canonical reconciliation
 
-TL-003 TLOP-1.0-R2-A1 integrated: [acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/23#issuecomment-7241552074); A14 pilot not executed. AI-ENV-006 R1 sanitized review published and R2 bounded operator-assisted diagnostic authorized: [Issue #22 record](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241534817). FULL_ACCESS preference reiterated [GOV-002](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7#issuecomment-7241457704), no global/versioned configuration change authorized. ARC-006 is proposed, not dispatched.
+TL-003 TLOP-1.0-R2-A1 integrated: [acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/23#issuecomment-7241552074); A14 pilot authorized in ARC-006; not complete. AI-ENV-006 R1 sanitized review published and R2 bounded operator-assisted diagnostic authorized: [Issue #22 record](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241534817). FULL_ACCESS preference reiterated [GOV-002](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/7#issuecomment-7241457704), no global/versioned configuration change authorized. ARC-006-SPEC-R1 authorized in [Issue #24](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24); owner launch and local preflight pending. No merge/closure/backend authority.

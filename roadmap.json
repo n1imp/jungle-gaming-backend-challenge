@@ -162,15 +162,42 @@
     {
       "task_id": "ARC-006",
       "phase": "ARC",
-      "status": "PROPOSED",
-      "authorization": "UNKNOWN",
-      "acceptance_status": "UNKNOWN",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/5824f73d604704260c79ee188c5f4d9e8d00aa53/ARCHITECTURE.md",
-      "dependencies": null,
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_EXPLICIT_DOCUMENTARY_EXECUTION_ISSUE24_SCOPE_H1_H10_AC01_AC12_FIVE_PATHS_TL_A14_PILOT_ONLY_NO_MERGE_CLOSURE_BACKEND",
+      "acceptance_status": "PENDING",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24#issuecomment-7241671117",
+      "dependencies": [
+        "ARC-001",
+        "ARC-002",
+        "ARC-003",
+        "ARC-004",
+        "ARC-005"
+      ],
       "priority": null,
-      "blockers": [
-        "Not recovered as approved task baseline"
-      ]
+      "blockers": [],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24#issuecomment-7241671117",
+      "contract_revision": "ARC-006-SPEC-R1",
+      "issue_body_sha256": "98e17f5aaa65ca09b735b6102a9ee0113cb4fb8b968b7667de080e9965e984fb",
+      "authorization_comment_sha256": "8a9761414d6b32251cb4fc3c847880594ab81ebb240a87f8d3598b24c09c2dfd",
+      "base": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
+      "branch": "docs/arc-006-communication-contracts",
+      "mode": "DOCUMENTARY",
+      "risk": "R2",
+      "readiness": "COORDINATOR_READY_LOCAL_PREFLIGHT_REQUIRED",
+      "acceptance_criteria_ref": "Issue #24 AC01–AC12; H1–H10",
+      "allowlist": [
+        "docs/COMMUNICATION-CONTRACTS.md",
+        "docs/adr/0006-http-and-event-contracts.md",
+        "ARCHITECTURE.md",
+        "docs/ACCEPTANCE-MATRIX.md",
+        "docs/OPEN-QUESTIONS.md"
+      ],
+      "pilot_status": "TL-A14_AUTHORIZED_COORDINATION_STARTED_NOT_COMPLETE",
+      "worktree": "Dedicated clean worktree; local preflight required; separate AI-ENV-006",
+      "stop_condition": "PR opened and evidence submitted; await review and explicit integration authorization",
+      "last_verified_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53"
     },
     {
       "task_id": "ARC-007",

@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
-  "state_revision": "pcm-000019",
+  "state_revision": "pcm-000020",
   "status": "PARTIAL",
   "phase": "architecture specification",
-  "focus": "ARC-005 documentary design integrated/verified; Issue #18 closed completed; ARC-006 proposed pending owner coordination. TL-003 integrated; AI-ENV-006-R2 independent.",
+  "focus": "ARC-006 authorized documentary contracts, Issue #24; awaiting owner launch and executor local preflight. ARC-005/TL-003 integrated; AI-ENV-006-R2 independent.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -93,7 +93,8 @@
     "AI-ENV-004/005 integrated once under explicit PR19 authorization; no further merge/closure, global changes, tool installation, backend or delegation without separate authority",
     "ARC-005 only six allowlisted documents in Issue #18; no application code, DB/SQS execution, migrations, installation, global config, merge or closure; preserve ARC-004 decisions and AI-ENV separate worktree",
     "AI-ENV-006 Issue22 read-only diagnostic, detached baseline and isolated worktree; only specified external reads; no config/trust/credentials/installation/agents/backend/merge/closure/report publication",
-    "TLOP-1.0-R2-A1 integrated; TL-A14 pilot separate and not executed; owner authorization and mission readiness/contract integrity gates preserved."
+    "TLOP-1.0-R2-A1 integrated; TL-A14 pilot authorized in ARC-006, not completed; owner authorization and readiness/contract integrity gates preserved.",
+    "ARC-006 Issue #24 only five documentary paths, H1–H10/AC01–AC12; no backend, installations, delegation, config changes, merge or closure; exact contract digest and local preflight required."
   ],
   "milestones": {
     "verified_documentary_tasks": [
@@ -108,7 +109,7 @@
       "ARC-005",
       "TL-003"
     ],
-    "active": null
+    "active": "ARC-006"
   },
   "debts": [
     "Q-11 actual stack/driver/mapping compatibility",
@@ -128,47 +129,46 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "ARC-005 integrated and verified. Next eligible proposal ARC-006 HTTP/event contracts under TLOP mission readiness, binding contract/authorization and current main; no execution authorization or new Issue created by PCM. AI-ENV-006-R2 remains independently bounded.",
+  "next_eligible_action": "Owner launches Codex for Issue #24 ARC-006-SPEC-R1 after local preflight and exact contract/authorization/base revalidation. Documentary scope only; stop at PR and evidence; no merge/closure/backend. TL-A14 pilot authorized, in coordination phase only. AI-ENV-006-R2 independently bounded.",
   "active_delivery": {
-    "task_id": "ARC-005",
-    "status": "VERIFIED",
-    "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/18",
-    "branch": "docs/arc-005-messaging-recovery",
-    "review_status": "APPROVED",
-    "integration_status": "INTEGRATED_VERIFIED",
-    "authorization": "OWNER_EXPLICIT_SQUASH_MERGE_PR20_EXACT_HEAD_VERIFY_CLOSE_ISSUE18_ONLY; EXECUTED; NO_FURTHER_AUTHORITY",
+    "task_id": "ARC-006",
+    "phase": "ARC",
+    "status": "AUTHORIZED",
+    "authorization": "OWNER_EXPLICIT_DOCUMENTARY_EXECUTION_ISSUE24_SCOPE_H1_H10_AC01_AC12_FIVE_PATHS_TL_A14_PILOT_ONLY_NO_MERGE_CLOSURE_BACKEND",
+    "acceptance_status": "PENDING",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24#issuecomment-7241671117",
+    "dependencies": [
+      "ARC-001",
+      "ARC-002",
+      "ARC-003",
+      "ARC-004",
+      "ARC-005"
+    ],
+    "priority": null,
+    "blockers": [],
     "implementation_status": "NOT_IMPLEMENTED",
-    "proposed_decisions": "M1–M10 integrated as documentary design; Q-08/Q-12 resolved in design",
-    "canonical_questions_unchanged": false,
-    "head": "8a684a7ad5c06fd6e5b4684b7cca8291c6dbc73f",
-    "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20",
-    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241480224",
-    "review_round": "R3_FINAL",
-    "r1_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239751670",
-    "observed_current_main": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
-    "reported_pr_base": "41f1d7f300bb888e516082281f86cb6bc47a06b5",
-    "base_reconciliation": "Reviewed base advanced only by 13 AI-ENV additions and three TL-003 paths disjoint from ARC-005; merged tree equals current main plus six approved blobs",
-    "r2_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239981283",
-    "r3_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241410099",
-    "review_scope": "DOCUMENTARY_DESIGN_ONLY",
-    "approved_blobs": {
-      "docs/MESSAGING-RECOVERY.md": "728ef59c78b86426382645739deb5b3b1528424e",
-      "docs/PERSISTENCE.md": "557af841fcbd70200dc2eb7a2a9343c21117fbe3",
-      "ARCHITECTURE.md": "a4c64cdcb932ae8c5f85d0ece89346eac93ae841",
-      "docs/ACCEPTANCE-MATRIX.md": "2de69be03ec5fa6a51ec2198dcd6069e6db2a90b",
-      "docs/OPEN-QUESTIONS.md": "771b9956f295db3585d5ba7e0908707d35de1066",
-      "docs/adr/0005-durable-messaging-and-recovery.md": "6bd16dc0b2c226f51dab7788fd7b32d83bd8c1fb"
-    },
-    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241562218",
-    "integration_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7241572752",
-    "merge_commit": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
-    "issue_status": "CLOSED_COMPLETED",
-    "canonical_matrix": {
-      "ids": 74,
-      "not_implemented": 74,
-      "blocked_by_decision": 0,
-      "pass": 0
-    }
+    "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/24#issuecomment-7241671117",
+    "contract_revision": "ARC-006-SPEC-R1",
+    "issue_body_sha256": "98e17f5aaa65ca09b735b6102a9ee0113cb4fb8b968b7667de080e9965e984fb",
+    "authorization_comment_sha256": "8a9761414d6b32251cb4fc3c847880594ab81ebb240a87f8d3598b24c09c2dfd",
+    "base": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
+    "branch": "docs/arc-006-communication-contracts",
+    "mode": "DOCUMENTARY",
+    "risk": "R2",
+    "readiness": "COORDINATOR_READY_LOCAL_PREFLIGHT_REQUIRED",
+    "acceptance_criteria_ref": "Issue #24 AC01–AC12; H1–H10",
+    "allowlist": [
+      "docs/COMMUNICATION-CONTRACTS.md",
+      "docs/adr/0006-http-and-event-contracts.md",
+      "ARCHITECTURE.md",
+      "docs/ACCEPTANCE-MATRIX.md",
+      "docs/OPEN-QUESTIONS.md"
+    ],
+    "pilot_status": "TL-A14_AUTHORIZED_COORDINATION_STARTED_NOT_COMPLETE",
+    "worktree": "Dedicated clean worktree; local preflight required; separate AI-ENV-006",
+    "stop_condition": "PR opened and evidence submitted; await review and explicit integration authorization",
+    "last_verified_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53"
   },
   "parallel_workstreams": [
     {
