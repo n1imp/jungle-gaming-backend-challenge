@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-  "state_revision": "pcm-000041",
+  "state_revision": "pcm-000042",
   "status": "PARTIAL",
   "phase": "architecture specification",
-  "focus": "ARC-007 PR28 R2 CHANGES_REQUESTED; F03/F04 closed, F01-R2/F02-R2 bounded; AI-ENV-007 concurrent B01 C conditional dispatch retained.",
+  "focus": "ARC-007 PR28 R3 CHANGES_REQUESTED; F01-R2/F02-R2 semantics accepted, F03/F04 preserved, F05-R3 formatting only; AI-ENV-007 parallel state retained.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -141,7 +141,7 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner launches ARC-007-R3 bounded F01-R2/F02-R2 corrections in VERIFICATION-OBSERVABILITY.md only on existing dedicated worktree/branch/PR28; verify exact head/base/contract/authorization/R2 review digests and local preflight, preserve F03/F04 and matrix, show due-versus-overdue counterexamples and row/log oracles, documentary checks/new head; await review. No backend, executable tests, infra, installs, config, subagents, merge or closure.",
+  "next_eligible_action": "Owner resumes existing ARC-007 worktree/session for ARC-007-R4, only F05-R3 formatting in docs/VERIFICATION-OBSERVABILITY.md: remove blank line splitting metric table; escape internal pipes or equivalent comma-separated enum values; validate contiguous 16 four-column signal rows, preserve all semantics, mappings/matrix, JSON/links and diff checks. Verify exact head/base/contract/authorization/R3 review SHA-256 and local preflight; publish new head/evidence to same PR28 and await review. No new Issue/PR, backend, executable tests, infra, installs, config, subagents, merge or closure.",
   "active_delivery": {
     "task_id": "ARC-007",
     "phase": "ARC",
@@ -159,7 +159,7 @@
     ],
     "priority": null,
     "blockers": [
-      "F01-R2/F02-R2 residual documentary corrections and exact-head review before integration gate"
+      "F05-R3 A08: blank line L96 splits metric table; unescaped enum pipes L89/L99–102 break four-column alignment. Formatting only. Exact-head review before integration gate."
     ],
     "implementation_status": "NOT_IMPLEMENTED",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27",
@@ -182,24 +182,23 @@
     "worktree": "Dedicated sibling worktree, not ARC-006 or AI-ENV; creation/use conditional on verified identity, clean status, branch and safety",
     "stop_condition": "PR opened and documentary evidence submitted; await review and explicit integration authorization",
     "last_verified_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-    "next_action": "Owner launches ARC-007-R3 bounded F01-R2/F02-R2 corrections in VERIFICATION-OBSERVABILITY.md only on existing dedicated worktree/branch/PR28; verify exact head/base/contract/authorization/R2 review digests and local preflight, preserve F03/F04 and matrix, show due-versus-overdue counterexamples and row/log oracles, documentary checks/new head; await review. No backend, executable tests, infra, installs, config, subagents, merge or closure.",
+    "next_action": "Owner resumes existing ARC-007 worktree/session for ARC-007-R4, only F05-R3 formatting in docs/VERIFICATION-OBSERVABILITY.md: remove blank line splitting metric table; escape internal pipes or equivalent comma-separated enum values; validate contiguous 16 four-column signal rows, preserve all semantics, mappings/matrix, JSON/links and diff checks. Verify exact head/base/contract/authorization/R3 review SHA-256 and local preflight; publish new head/evidence to same PR28 and await review. No new Issue/PR, backend, executable tests, infra, installs, config, subagents, merge or closure.",
     "preflight_report": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242843211",
     "preflight_report_sha256": "ab7822f4ae9ad36b565ef95018a5cb995a93ebf3d67a227c1395213dad082b12",
     "preflight_status": "RECOVERED_EXECUTOR_REPORTED",
     "preflight_recovery_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242860826",
     "preflight_recovery_sha256": "6718f4078d87eb918da2642c0497b128998f37b0f2840f2751a4efafdba12c0d",
     "local_evidence": "PR #28 body reports dedicated clean worktree, exact base/branch/origin and no active nonstandard hooks; local checks not independently rerun.",
-    "independent_verification": "Exact contract/auth/R1 review digests, main/base/head, complete tree four paths and 33 unchanged, only strategy R2 delta, matrix exact prefix and 74 IDs/82 NOT_IMPLEMENTED, two JSON parsed and four C3/M3 vectors recalculated; F03/F04 closed, F01-R2/F02-R2 residual; no functional PASS.",
+    "independent_verification": "Contract/auth/R2 review digests reproduced; compare four cumulative paths/one R3 path; three other PR blobs unchanged; matrix exact baseline prefix, 74 unique IDs and 82 status rows, two JSON parsed; F01-R2/F02-R2 semantic changes match canonical sources; structural metric table break confirmed (16 rows, 5 excess-separator rows). Prior R2 checks reused; no functional tests.",
     "review_status": "CHANGES_REQUESTED",
-    "review_round": "R2",
+    "review_round": "R3",
     "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28",
-    "head": "2d4ec3b6c63ffe6cfa3fbb536245440d6b099d22",
+    "head": "619c8b35f174effec537613f09ba1f07d9855300",
     "reviewed_base": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243268041",
-    "review_comment_sha256": "218b9dd87d1654394f016afb0ce2cfbe7716f0709cb084c91cd05f7f8dfb950a",
+    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243499497",
+    "review_comment_sha256": "070d589160d44caa91ae46c4919086b22e76ccb7beee0263cbf62cc26badf0c7",
     "review_findings": [
-      "F01-R2 MSG-01 exact queue names/source; SCP-04 preserve approved architecture/lock design; BR-A9 version 1 both openings",
-      "F02-R2 overdue vs due predicates, pending_since, blocked alert, poison without required persistence, C2 conflict classification and applicable log IDs"
+      "F05-R3 A08: blank line L96 splits metric table; unescaped enum pipes L89/L99–102 break four-column alignment. Formatting only."
     ],
     "criteria_review": {
       "A01": "PASS",
@@ -211,19 +210,23 @@
       "A07": "PASS",
       "A08": "FAIL",
       "A09": "PASS",
-      "A10": "FAIL",
+      "A10": "PASS",
       "A11": "PASS",
       "A12": "PASS"
     },
-    "regression_guard": "FAIL_RESIDUAL_DOCUMENTARY_VERIFICATION_SEMANTICS; CANONICAL_MATRIX_PRESERVED; FUNCTIONAL_NOT_RUN",
+    "regression_guard": "FAIL_DOCUMENTARY_PRESENTATION_ONLY; CANONICAL_MATRIX_PRESERVED; FUNCTIONAL_NOT_RUN",
     "integration_status": "NOT_AUTHORIZED",
-    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243232872; local checks reported not independently rerun",
+    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243403909; local checks reported, not independently rerun",
     "r1_review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243024103",
     "r1_review_sha256": "7e410cdd6811ae36371b98b075d762fd3cad26165c359d906c78125ad932862c",
     "resolved_findings": [
+      "F01-R2",
+      "F02-R2_SEMANTICS",
       "F03",
       "F04"
-    ]
+    ],
+    "r2_review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243268041",
+    "r2_review_sha256": "218b9dd87d1654394f016afb0ce2cfbe7716f0709cb084c91cd05f7f8dfb950a"
   },
   "parallel_workstreams": [
     {
