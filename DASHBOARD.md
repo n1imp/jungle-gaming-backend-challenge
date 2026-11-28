@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `5824f73d604704260c79ee188c5f4d9e8d00aa53` | Logical revision: `pcm-000025`
+Read-only derived projection | Source main: `5824f73d604704260c79ee188c5f4d9e8d00aa53` | Logical revision: `pcm-000026`
 
 **10 verified documentary tasks including TL-003; ARC-005 integrated; ARC-006 R1 changes requested; implementation and test evidence not established. Global completion unknown.**
 
@@ -37,7 +37,7 @@ Latest ARC event: [ARC-006 authorization](events/arc-006-authorized-issue-24.jso
 |---|---|---|
 | AI-ENV-004/005 | VERIFIED STRUCTURAL INTEGRATION / Issue #17 CLOSED COMPLETED | [post-integration acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239610340) |
 | AI-ENV-006 | PARTIAL / R2 reviewed; five criteria deferred | [Owner decision](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241770235) |
-| AI-ENV-007 | PARTIAL / catalog reported; benchmark NOT_READY | [Issue #25 inventory](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7241964027) |
+| AI-ENV-007 | PARTIAL / three pairs operator-confirmed; benchmark NOT_READY | [Issue #25 complementary inventory](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7242110139) |
 
 PR #19 squash merged at `255bd5e997daab86dd00fe651b77c55e4693008a`; all 13 added files match the approved head `9e7eb60867a1f546177baca211016c2db44aaf70`; no pre-existing files changed. Seven skills, four reviewer definitions, one config, one manual. Owner [authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239604822). Runtime, duplicate identities, controls and isolation unknown. No delegation until validated. ARC-005 independent; no further integration authorization. [Event](events/ai-env-004-005-integrated-255bd5e997da.jsonl) · [Handoff](handoffs/ai-env-004-005-integrated-255bd5e997da.json).
 
@@ -84,3 +84,7 @@ TL-003 TLOP-1.0-R2-A1 integrated: [acceptance](https://github.com/n1imp/jungle-g
 ## ARC-006 R1 technical review
 
 [PR #26 R1 review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/26#issuecomment-7241992032): exact head `18a90c31742d43df4434878706efa757f1318e7c`, base `5824f73d604704260c79ee188c5f4d9e8d00aa53`, F01–F05 corrections required; 21 JSON and C3/M3 hashes independently checked, five paths and matrix preserved, semantic regressions block technical approval. Existing contract unchanged, owner launches bounded correction in same PR; no merge/closure/backend. TL-A14 not complete. [Product handoff](handoffs/arc-006-r1-changes-requested-pr-26.json). Prior AI-ENV-007 handoff preserved.
+
+## AI-ENV-007 complementary inventory
+
+[Canonical review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7242110139): three required model/effort pairs, safe idle independent surface and visible telemetry reported confirmed by operator; version and actual per-run controls/comparability UNKNOWN. Zero runs. Owner budget and separate authorization or deferral pending. [Handoff](handoffs/ai-env-007-complementary-inventory.json). ARC-006 and AI-ENV-006 unchanged.
