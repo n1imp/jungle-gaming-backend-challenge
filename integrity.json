@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "41f1d7f300bb888e516082281f86cb6bc47a06b5",
-  "revision": "pcm-000008",
+  "revision": "pcm-000009",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -18,7 +18,8 @@
     "PCM-000004: 21 SHA256 checksums verified, ref and canonical main confirmed; PR #16 R2 head, two-file diff, four preserved blobs, all three BRL hashes and 74 matrix IDs (63 NOT_IMPLEMENTED, 11 BLOCKED_BY_DECISION) verified; technical approval comment 7238873739; AGENTS.md GOV-002 section present and blob identical on main/head, Issue #7 closed; clean mergeability confirmed on second query; private repo, PCM and PR trees untruncated, no workflow files or returned commit checks. Issue #17 open; parallel authorization/workstream preserved, delivery not reviewed.",
     "PCM-000005: 24/24 SHA256 checksums verified; approved PR #16 head and six blobs matched; owner explicitly authorized squash merge, validation and Issue #15 closure. GitHub merge succeeded at 41f1d7f300bb888e516082281f86cb6bc47a06b5; post-merge exact content and blob identity for six files, exact change set, main ref, merged PR, closed completed Issue #15, 74 matrix IDs 63 NOT_IMPLEMENTED 11 BLOCKED_BY_DECISION 0 PASS; evidence https://github.com/n1imp/jungle-gaming-backend-challenge/pull/16#issuecomment-7238920476; Issue #17 remains open and separate.",
     "PCM-000006: 27/27 SHA256 checksums independently verified; main and PCM refs confirmed; PR #16 merged, Issue #15 closed; repository private and main/PCM trees untruncated with no workflow files; Issue #18 created and read back open, M1–M10 present, six-document scope, owner requested next mission; Issue #17 open and independent. No runtime implementation or tests observed.",
-    "PCM-000007: 30/30 SHA256 checksums and 15/15 canonical source blob hashes verified; PR #19 head/base trees compared, exactly 13 approved added files and no removals/other modifications; reviewed all 13 patches, Issue #17 open, PR #19 open, review R1 comment read back; main/PCM/PR19 trees no workflows, private repo, zero Actions runs, ARC-005 Issue #18 open and no PR observed. No runtime verification by coordinator."
+    "PCM-000007: 30/30 SHA256 checksums and 15/15 canonical source blob hashes verified; PR #19 head/base trees compared, exactly 13 approved added files and no removals/other modifications; reviewed all 13 patches, Issue #17 open, PR #19 open, review R1 comment read back; main/PCM/PR19 trees no workflows, private repo, zero Actions runs, ARC-005 Issue #18 open and no PR observed. No runtime verification by coordinator.",
+    "PCM-000008 33/33 SHA256 checksums verified; private repo, PCM and PR #20 trees untruncated with no workflows, no returned CI/status for head; main unchanged, PR20 open at 616ebef71df8ff3fac32e51e7b117febc47fa97a, six authorized files, Issue18 open. Matrix proposed 74 NOT_IMPLEMENTED, 0 blocked, 0 PASS; both transport hashes verified, business hash mismatch independently recomputed; R1 review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239519926. Parallel PR19 new head 9e7eb60867a1f546177baca211016c2db44aaf70 observed, not reviewed in this session."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -35,7 +36,10 @@
     "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
     "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
-    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
+    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks",
+    "P1: ACK vs DLQ for initial FAILED replay, specific inbox commit and shutdown/consumer flow",
+    "P2: reconcile outbox PK id, full physical dictionaries/checks/indices/rearm, fenced claim/exhaustion/job retry and missing recovery pseudocode/diagrams",
+    "P2: business hash for actual envelope must be 629836932b79106b99523d06a1e7fa80689b0ea1e1c47aa3f0a5a2c87d0c4344, not the unrelated C3 BET vector"
   ],
   "stale_sources": [],
   "unverified": [
@@ -48,11 +52,10 @@
     "AI-ENV runtime settings, duplicate precedence, enforced permissions, initial cleanliness of other worktree; local validations executor-reported"
   ],
   "recovery_obligations": [
-    "Verify PCM publication via expected-head update and read-back; canonical main unchanged",
-    "Review Issue #18 delivery against M1–M10 and preserve explicit integration gate",
+    "Verify PCM publication with expected-head and read-back; main unchanged",
+    "Review ARC-005 R1 against comment 7239519926 before merge approval",
     "Check external automation changes before future writes",
-    "Review Issue #17 independently against E1–E7; preserve authorization boundaries.",
-    "Review AI-ENV R1 new head; P1–P3 correction before merge request."
+    "Independent AI-ENV review of new observed PR #19 head; preserve all authorization boundaries."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }

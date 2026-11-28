@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "41f1d7f300bb888e516082281f86cb6bc47a06b5",
-  "state_revision": "pcm-000008",
+  "state_revision": "pcm-000009",
   "status": "PARTIAL",
   "phase": "architecture specification",
-  "focus": "ARC-005 specification M1–M10 published in open Issue #18; documentary execution pending; Q-08/Q-12 still open until review and integration",
+  "focus": "ARC-005 documentary delivery PR #20 reviewed; R1 required, Q-08/Q-12 still proposed, no integration authorization",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -108,20 +108,32 @@
     "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
     "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
-    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
+    "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks",
+    "P1: ACK vs DLQ for initial FAILED replay, specific inbox commit and shutdown/consumer flow",
+    "P2: reconcile outbox PK id, full physical dictionaries/checks/indices/rearm, fenced claim/exhaustion/job retry and missing recovery pseudocode/diagrams",
+    "P2: business hash for actual envelope must be 629836932b79106b99523d06a1e7fa80689b0ea1e1c47aa3f0a5a2c87d0c4344, not the unrelated C3 BET vector"
   ],
-  "next_eligible_action": "Owner launches Codex for Issue #18 M1–M10, documentary scope only, branch docs/arc-005-messaging-recovery from clean synced main; report PR evidence for Technical Lead review. No merge, closure, code, infrastructure execution or installation. Keep AI-ENV-004/005 independent.",
+  "next_eligible_action": "Owner runs Codex ARC-005-R1 in existing branch and worktree, follow PR #20 comment 7239519926; only MESSAGING-RECOVERY.md and PERSISTENCE.md, same PR; report full SHA and evidence for review. No merge/closure or runtime implementation.",
   "active_delivery": {
     "task_id": "ARC-005",
-    "status": "AUTHORIZED",
+    "status": "REPORTED_COMPLETE",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/18",
     "branch": "docs/arc-005-messaging-recovery",
-    "review_status": "PENDING",
+    "review_status": "CHANGES_REQUESTED",
     "integration_status": "NOT_AUTHORIZED",
     "authorization": "OWNER_REQUESTED_NEXT_MISSION; COORDINATOR_SPECIFIED_DOCUMENTARY_SCOPE_IN_ISSUE_18; OWNER_LAUNCHES_CODEX; NO_MERGE_CLOSURE_OR_RUNTIME_IMPLEMENTATION",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "NOT_IMPLEMENTED",
     "proposed_decisions": "M1–M10; Q-08/Q-12 proposed resolution only",
-    "canonical_questions_unchanged": true
+    "canonical_questions_unchanged": true,
+    "head": "616ebef71df8ff3fac32e51e7b117febc47fa97a",
+    "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20",
+    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239519926",
+    "proposed_matrix": {
+      "ids": 74,
+      "not_implemented": 74,
+      "blocked_by_decision": 0,
+      "pass": 0
+    }
   },
   "parallel_workstreams": [
     {
@@ -157,11 +169,13 @@
         "E5": "PARTIAL_RUNTIME_UNKNOWN_ALLOWED",
         "E6": "CHANGES_REQUESTED",
         "E7": "ACCEPTED_STRUCTURAL_LOCAL_CHECKS_REPORTED"
-      }
+      },
+      "observed_new_head": "9e7eb60867a1f546177baca211016c2db44aaf70",
+      "observation_status": "NEW_HEAD_OBSERVED_NOT_REVIEWED; PRIOR_REVIEW_AND_AUTHORIZATION_PRESERVED"
     }
   ],
   "parallel_next_eligible_actions": {
-    "AI-ENV-004/005": "Owner runs Codex AI-ENV-004/005-R1 in existing isolated worktree, follow PR #19 comment 7239354280; update same PR within original 13-file scope; review new head before requesting separate merge approval. No merge or closure."
+    "AI-ENV-004/005": "Independent review of PR #19 new observed head 9e7eb60867a1f546177baca211016c2db44aaf70 against previous R1 corrections; no acceptance or merge inferred."
   },
   "last_completed_delivery": {
     "task_id": "ARC-004",
