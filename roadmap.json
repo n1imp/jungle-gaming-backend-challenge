@@ -1116,16 +1116,16 @@
     {
       "task_id": "IMP-001",
       "phase": "IMP",
-      "status": "AUTHORIZED",
+      "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_CONDITIONAL_APPROVAL_EFFECTIVE_AFTER_VERIFIED_PR31; SCOPED_IMPLEMENTATION_LOCAL_DEPS_TESTS_BRANCH_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL",
-      "acceptance_status": "UNKNOWN",
+      "acceptance_status": "APPROVED",
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/32",
       "dependencies": [
         "TECH-001"
       ],
       "priority": null,
       "blockers": [
-        "Owner launch and mandatory local preflight not observed"
+        "Owner exact-head integration and closure authorization pending"
       ],
       "implementation_status": "NOT_IMPLEMENTED",
       "objective": "Foundation and pure domain",
@@ -1135,8 +1135,8 @@
       "base": "d377a57dc2626c2a41d9adc8f4d6b448549431bd",
       "mode": "IMPLEMENTATION",
       "risk": "CRITICAL",
-      "readiness": "CONDITIONAL_OWNER_LAUNCH_AND_MANDATORY_LOCAL_PREFLIGHT",
-      "next_action": "Owner launches dedicated IMP-001 worktree/session at exact base d377a57dc2626c2a41d9adc8f4d6b448549431bd, Issue32 body SHA256 24124dfd700dca749f33fc704cd2cb1639e3cb5211657d3980bdf70309457961, authorization https://github.com/n1imp/jungle-gaming-backend-challenge/pull/31#issuecomment-7244197202 SHA256 4a8a5436a86b375e50f8218b6ddfdf2b7654164c793ee240270ab0a5e5857c5c; verify local ownership, clean branch, effective runtime/controls and scope. Implement only IMP1-A01–A08; necessary local dependencies, unit tests, commit/push mission branch and PR referencing #32. Stop at exact-head technical review; no merge/closure/subagents/global changes.",
+      "readiness": "EXACT_HEAD_REVIEW_APPROVED_AWAIT_OWNER_INTEGRATION",
+      "next_action": "Owner authorizes squash merge PR33 exact head b5dfcbe76bd0fa7860f83401158378e3a24b262d, reviewed base d377a57dc2626c2a41d9adc8f4d6b448549431bd, review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/33#issuecomment-7244672457 SHA256 50dc8cc10f93268552c08b3075a73168653ebdf2c0f5066a665de1fa01139503; postmerge verify complete approved tree, unchanged baseline, publish evidence and close Issue32 only if authorized and verified. Prepare IMP-002 contract after integration; no implicit execution or merge.",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/32",
       "issue_status": "OPEN",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/31#issuecomment-7244197202",
@@ -1144,7 +1144,32 @@
       "issue_body_sha256": "24124dfd700dca749f33fc704cd2cb1639e3cb5211657d3980bdf70309457961",
       "worktree": "Dedicated sibling jungle-gaming-imp-001; local path/ownership/clean state mandatory preflight",
       "acceptance_criteria_ref": "Issue32 IMP1-A01–A08",
-      "stop_condition": "Publish scoped PR and evidence; await exact-head technical review; no merge/closure"
+      "stop_condition": "Publish scoped PR and evidence; await exact-head technical review; no merge/closure",
+      "review_status": "APPROVED",
+      "review_round": "R2",
+      "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/33",
+      "head": "b5dfcbe76bd0fa7860f83401158378e3a24b262d",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/33#issuecomment-7244672457",
+      "review_comment_sha256": "50dc8cc10f93268552c08b3075a73168653ebdf2c0f5066a665de1fa01139503",
+      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/33#issuecomment-7244653673",
+      "executor_evidence_sha256": "df409043d18587e59b9954a5124a6d997c0f09903f6a25efdf0633ccc96d5635",
+      "criteria_review": {
+        "IMP1-A01": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP1-A02": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP1-A03": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP1-A04": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP1-A05": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP1-A06": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP1-A07": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP1-A08": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE"
+      },
+      "review_findings": [],
+      "closed_findings": [
+        "F01-R1 HIGH CLOSED in R2: expected direction check at original ledger integrity gate, four red-before-green vectors reported; exact two-path delta and previous tests preserved independently."
+      ],
+      "regression_guard": "PASS_SCOPE_SOURCE_AND_REPORTED_UNIT_EVIDENCE; PRODUCT_INTEGRATION_NOT_RUN",
+      "independent_verification": "R1/R2 direct parent, exact direction-check delta, old tests exact prefix and four new cases, 54/56 R1 blobs unchanged, 37/37 baseline preserved, 19 allowlisted additions; 84 tests/435 assertions and preflight reported, no independent local rerun.",
+      "integration_status": "NOT_AUTHORIZED"
     },
     {
       "task_id": "IMP-002",

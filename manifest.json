@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "d377a57dc2626c2a41d9adc8f4d6b448549431bd",
-  "committed_revision": "pcm-000054",
+  "committed_revision": "pcm-000055",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000053",
-  "checkpoint_pointer": "checkpoints/ai-env-007-b01-b-r2-telemetry-a-r2-dispatch.json",
+  "parent_revision": "pcm-000054",
+  "checkpoint_pointer": "checkpoints/imp001-r2-approved-pr33.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/ai-env-007-b01-b-r2-telemetry-a-r2-dispatch.json",
+  "handoff_pointer": "handoffs/imp001-r2-approved-pr33.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -379,7 +379,10 @@
     "handoffs/pr31-integrated-imp001-authorized.json",
     "events/ai-env-007-b01-b-r2-telemetry-a-r2-dispatch.jsonl",
     "checkpoints/ai-env-007-b01-b-r2-telemetry-a-r2-dispatch.json",
-    "handoffs/ai-env-007-b01-b-r2-telemetry-a-r2-dispatch.json"
+    "handoffs/ai-env-007-b01-b-r2-telemetry-a-r2-dispatch.json",
+    "events/imp001-r2-approved-pr33.jsonl",
+    "checkpoints/imp001-r2-approved-pr33.json",
+    "handoffs/imp001-r2-approved-pr33.json"
   ],
   "parallel_workstreams": [
     {
