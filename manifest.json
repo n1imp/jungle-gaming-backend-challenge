@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "41f1d7f300bb888e516082281f86cb6bc47a06b5",
-  "committed_revision": "pcm-000007",
+  "committed_revision": "pcm-000008",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000006",
-  "checkpoint_pointer": "checkpoints/arc-005-issue-18.json",
+  "parent_revision": "pcm-000007",
+  "checkpoint_pointer": "checkpoints/ai-env-004-005-r1-17d24b943912.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/arc-005-issue-18.json",
+  "handoff_pointer": "handoffs/ai-env-004-005-r1-17d24b943912.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -128,7 +128,10 @@
     "handoffs/arc-004-integrated-41f1d7f300bb.json",
     "events/arc-005-issue-18.jsonl",
     "checkpoints/arc-005-issue-18.json",
-    "handoffs/arc-005-issue-18.json"
+    "handoffs/arc-005-issue-18.json",
+    "events/ai-env-004-005-r1-17d24b943912.jsonl",
+    "checkpoints/ai-env-004-005-r1-17d24b943912.json",
+    "handoffs/ai-env-004-005-r1-17d24b943912.json"
   ],
   "parallel_workstreams": [
     {
