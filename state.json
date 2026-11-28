@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "255bd5e997daab86dd00fe651b77c55e4693008a",
-  "state_revision": "pcm-000012",
+  "state_revision": "pcm-000013",
   "status": "PARTIAL",
   "phase": "architecture specification",
-  "focus": "ARC-005 documentary delivery PR #20 reviewed; R1 required, Q-08/Q-12 still proposed, no integration authorization",
+  "focus": "ARC-005 R1 reviewed at PR #20; strategy preserved; residual R2 corrections required; Q-08/Q-12 still proposed; no integration authority",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -114,11 +114,11 @@
     "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks",
-    "P1: ACK vs DLQ for initial FAILED replay, specific inbox commit and shutdown/consumer flow",
-    "P2: reconcile outbox PK id, full physical dictionaries/checks/indices/rearm, fenced claim/exhaustion/job retry and missing recovery pseudocode/diagrams",
-    "P2: business hash for actual envelope must be 629836932b79106b99523d06a1e7fa80689b0ea1e1c47aa3f0a5a2c87d0c4344, not the unrelated C3 BET vector"
+    "R2 M3/M4: complete consumer pseudocode and diagram for known rollback, nonpersistible permanent failure, and uncertain ACK/DLQ commits within original budget",
+    "R2 M7: explicit immediate incompatible/invalid reference rejection, policy outcome, fenced job completion and single UoW termination/recovery",
+    "R2 persistence: controlled inbox completion UPDATE vs immutable completed rows; legitimate claim/sweep/finalize/rearm privilege paths, job protection and residual text"
   ],
-  "next_eligible_action": "Owner runs Codex ARC-005-R1 in existing branch and worktree, follow PR #20 comment 7239519926; only MESSAGING-RECOVERY.md and PERSISTENCE.md, same PR; report full SHA and evidence for review. No merge/closure or runtime implementation.",
+  "next_eligible_action": "Owner runs Codex ARC-005-R2 in existing branch and worktree; follow PR #20 comment 7239795491; only docs/MESSAGING-RECOVERY.md and docs/PERSISTENCE.md; same PR, full SHA and evidence for review. No rebase, merge/closure, runtime implementation or AI-ENV changes.",
   "active_delivery": {
     "task_id": "ARC-005",
     "status": "REPORTED_COMPLETE",
@@ -130,15 +130,20 @@
     "implementation_status": "NOT_IMPLEMENTED",
     "proposed_decisions": "M1–M10; Q-08/Q-12 proposed resolution only",
     "canonical_questions_unchanged": true,
-    "head": "616ebef71df8ff3fac32e51e7b117febc47fa97a",
+    "head": "718325f4945e8e12e3fc43cc1be45982447e826f",
     "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20",
-    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239519926",
+    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239795491",
     "proposed_matrix": {
       "ids": 74,
       "not_implemented": 74,
       "blocked_by_decision": 0,
       "pass": 0
-    }
+    },
+    "review_round": "R2",
+    "r1_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239751670",
+    "observed_current_main": "255bd5e997daab86dd00fe651b77c55e4693008a",
+    "reported_pr_base": "41f1d7f300bb888e516082281f86cb6bc47a06b5",
+    "base_reconciliation": "Main advanced by 13 disjoint AI-ENV files; PR #20 REST clean; no rebase authorized"
   },
   "parallel_workstreams": [
     {

@@ -141,23 +141,23 @@
       "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_REQUESTED_NEXT_MISSION; COORDINATOR_SPECIFIED_DOCUMENTARY_SCOPE_IN_ISSUE_18; OWNER_LAUNCHES_CODEX; NO_MERGE_CLOSURE_OR_RUNTIME_IMPLEMENTATION",
       "acceptance_status": "CHANGES_REQUESTED",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239519926",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20#issuecomment-7239795491",
       "dependencies": [
         "ARC-004"
       ],
       "priority": null,
       "blockers": [
-        "P1: ACK vs DLQ for initial FAILED replay, specific inbox commit and shutdown/consumer flow",
-        "P2: reconcile outbox PK id, full physical dictionaries/checks/indices/rearm, fenced claim/exhaustion/job retry and missing recovery pseudocode/diagrams",
-        "P2: business hash for actual envelope must be 629836932b79106b99523d06a1e7fa80689b0ea1e1c47aa3f0a5a2c87d0c4344, not the unrelated C3 BET vector"
+        "R2 M3/M4: complete consumer pseudocode and diagram for known rollback, nonpersistible permanent failure, and uncertain ACK/DLQ commits within original budget",
+        "R2 M7: explicit immediate incompatible/invalid reference rejection, policy outcome, fenced job completion and single UoW termination/recovery",
+        "R2 persistence: controlled inbox completion UPDATE vs immutable completed rows; legitimate claim/sweep/finalize/rearm privilege paths, job protection and residual text"
       ],
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/18",
-      "last_verified_revision": "616ebef71df8ff3fac32e51e7b117febc47fa97a",
+      "last_verified_revision": "718325f4945e8e12e3fc43cc1be45982447e826f",
       "implementation_status": "NOT_IMPLEMENTED",
       "acceptance_criteria_ref": "Issue #18 M1–M10 and Execução e aceite; six allowlisted documents",
       "branch": "docs/arc-005-messaging-recovery",
       "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/20",
-      "head": "616ebef71df8ff3fac32e51e7b117febc47fa97a"
+      "head": "718325f4945e8e12e3fc43cc1be45982447e826f"
     },
     {
       "task_id": "ARC-006",
