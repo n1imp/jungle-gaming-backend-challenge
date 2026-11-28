@@ -4,7 +4,7 @@
   "baseline_status": "INCOMPLETE",
   "weights": null,
   "progress_percentage": null,
-  "reason": "Full approved plan and weights not recovered; observed verified documentary tasks are not a denominator.",
+  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights.",
   "tasks": [
     {
       "task_id": "GOV-001",
@@ -363,15 +363,33 @@
     {
       "task_id": "PLN-001",
       "phase": "PLN",
-      "status": "PROPOSED",
-      "authorization": "UNKNOWN",
-      "acceptance_status": "UNKNOWN",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/0cf9ca8f1b00af07250f7cdd541083fc8a3a5463/ARCHITECTURE.md",
-      "dependencies": null,
+      "status": "APPROVED",
+      "authorization": "OWNER_EXPLICIT_PLANNING_PUBLICATION_ISSUE_CREATION_PCM_ONLY; NO_TECH_EXECUTION_INSTALL_INFRA_BACKEND_CLOSURE",
+      "acceptance_status": "VERIFIED",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "dependencies": [
+        "ARC-001",
+        "ARC-002",
+        "ARC-003",
+        "ARC-004",
+        "ARC-005",
+        "ARC-006",
+        "ARC-007"
+      ],
       "priority": null,
-      "blockers": [
-        "Not recovered as approved task baseline"
-      ]
+      "blockers": [],
+      "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "contract_revision": "PLN-001-v1.0",
+      "issue_body_sha256": "6c8c6021c69571c4363c53f5c6870cad2e8991d0dd2fb33c8a331ca199323b99",
+      "base": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
+      "mode": "DOCUMENTARY",
+      "risk": "R0",
+      "readiness": "PLAN_APPROVED_PUBLICATION_VERIFIED; TECH-001_NOT_AUTHORIZED",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "next_action": "Owner confirms Q-13 external selection-process AI-use rules and timebox/deadline (or confirms no applicable rules/deadline if known). Prepare TECH-001 bounded compatibility specification for separate owner approval, no execution, installation, infrastructure or backend. PLN-001 approved and published Issue29 remains open; no closure authority.",
+      "issue_status": "OPEN",
+      "independent_verification": "Issue29 readback confirms approved plan, nine proposed missions, PLN-D01–D08, 74 primary IDs (prior exact coverage check) and explicit restrictions. No functional checks or implementation."
     },
     {
       "task_id": "AI-ENV-004/005",
@@ -999,6 +1017,160 @@
           "scope_violation": "NOT_ESTABLISHED"
         }
       }
+    },
+    {
+      "task_id": "TECH-001",
+      "phase": "TECH",
+      "status": "PROPOSED",
+      "authorization": "NOT_AUTHORIZED; APPROVED_MACRO_PLAN_ONLY",
+      "acceptance_status": "UNKNOWN",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "dependencies": [
+        "PLN-001"
+      ],
+      "priority": null,
+      "blockers": [
+        "Q-13 owner confirmation; separate TECH-001 execution authorization required"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "objective": "Stack compatibility Q-11"
+    },
+    {
+      "task_id": "IMP-001",
+      "phase": "IMP",
+      "status": "PROPOSED",
+      "authorization": "NOT_AUTHORIZED; APPROVED_MACRO_PLAN_ONLY",
+      "acceptance_status": "UNKNOWN",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "dependencies": [
+        "TECH-001"
+      ],
+      "priority": null,
+      "blockers": [
+        "Q-11 real compatibility gate; mission authorization required"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "objective": "Foundation and pure domain"
+    },
+    {
+      "task_id": "IMP-002",
+      "phase": "IMP",
+      "status": "PROPOSED",
+      "authorization": "NOT_AUTHORIZED; APPROVED_MACRO_PLAN_ONLY",
+      "acceptance_status": "UNKNOWN",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "dependencies": [
+        "IMP-001"
+      ],
+      "priority": null,
+      "blockers": [
+        "Mission authorization and approved dependencies required"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "objective": "Persistence and financial integrity"
+    },
+    {
+      "task_id": "IMP-003",
+      "phase": "IMP",
+      "status": "PROPOSED",
+      "authorization": "NOT_AUTHORIZED; APPROVED_MACRO_PLAN_ONLY",
+      "acceptance_status": "UNKNOWN",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "dependencies": [
+        "IMP-002"
+      ],
+      "priority": null,
+      "blockers": [
+        "Mission authorization and approved dependencies required"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "objective": "Transactional processing and idempotency"
+    },
+    {
+      "task_id": "IMP-004",
+      "phase": "IMP",
+      "status": "PROPOSED",
+      "authorization": "NOT_AUTHORIZED; APPROVED_MACRO_PLAN_ONLY",
+      "acceptance_status": "UNKNOWN",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "dependencies": [
+        "IMP-003"
+      ],
+      "priority": null,
+      "blockers": [
+        "Mission authorization and approved dependencies required"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "objective": "Reference worker and recovery"
+    },
+    {
+      "task_id": "IMP-005",
+      "phase": "IMP",
+      "status": "PROPOSED",
+      "authorization": "NOT_AUTHORIZED; APPROVED_MACRO_PLAN_ONLY",
+      "acceptance_status": "UNKNOWN",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "dependencies": [
+        "IMP-004"
+      ],
+      "priority": null,
+      "blockers": [
+        "Mission authorization and approved dependencies required"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "objective": "HTTP contracts"
+    },
+    {
+      "task_id": "IMP-006",
+      "phase": "IMP",
+      "status": "PROPOSED",
+      "authorization": "NOT_AUTHORIZED; APPROVED_MACRO_PLAN_ONLY",
+      "acceptance_status": "UNKNOWN",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "dependencies": [
+        "IMP-004"
+      ],
+      "priority": null,
+      "blockers": [
+        "Mission authorization and approved dependencies required; cross-transport acceptance after IMP-005"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "objective": "Durable messaging"
+    },
+    {
+      "task_id": "IMP-007",
+      "phase": "IMP",
+      "status": "PROPOSED",
+      "authorization": "NOT_AUTHORIZED; APPROVED_MACRO_PLAN_ONLY",
+      "acceptance_status": "UNKNOWN",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "dependencies": [
+        "IMP-005",
+        "IMP-006"
+      ],
+      "priority": null,
+      "blockers": [
+        "Mission authorization and approved dependencies required"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "objective": "Operations and observability"
+    },
+    {
+      "task_id": "VAL-001",
+      "phase": "VAL",
+      "status": "PROPOSED",
+      "authorization": "NOT_AUTHORIZED; APPROVED_MACRO_PLAN_ONLY",
+      "acceptance_status": "UNKNOWN",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+      "dependencies": [
+        "IMP-007"
+      ],
+      "priority": null,
+      "blockers": [
+        "Mission authorization and approved dependencies required"
+      ],
+      "implementation_status": "NOT_IMPLEMENTED",
+      "objective": "Integral acceptance and delivery"
     }
   ],
   "acceptance_matrix": {

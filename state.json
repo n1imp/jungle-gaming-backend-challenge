@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
-  "state_revision": "pcm-000047",
+  "state_revision": "pcm-000048",
   "status": "PARTIAL",
-  "phase": "macro planning preparation",
-  "focus": "ARC-007 integrated and independently verified documentary; PR28 merged and Issue27 closed completed. Next PRODUCT: PLN-001 macro planning proposal, no implementation authorization. AI_ENV parallel state preserved.",
+  "phase": "macro planning approved / compatibility preparation",
+  "focus": "PLN-001 v1.0 approved and published in Issue29, PLN-D01–D08 approved; nine-mission macro backlog recorded. Q-13 clarification and separate TECH-001 authorization pending; Q-11 unresolved. No implementation authorization. AI_ENV preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -106,7 +106,7 @@
   "preserved_locks": [
     "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
     "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
-    "Macro planning approval before application code",
+    "Macro planning approved PLN-001 v1.0 (Issue29); no TECH-001 execution, installation, infrastructure or backend without separate authorization and applicable Q-11/Q-13 gates",
     "Q-11 real compatibility gate before final DDL/ORM mapping; Q-13 owner confirmation",
     "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
     "PCM never modifies development branches/issues/PRs or grants authorization",
@@ -132,7 +132,7 @@
       "ARC-006",
       "ARC-007"
     ],
-    "active": "PLN-001"
+    "active": "TECH-001"
   },
   "debts": [
     "Q-11 actual stack/driver/mapping compatibility",
@@ -147,13 +147,43 @@
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
-    "Complete approved macro plan and independent SDD not recovered; no percentage calculated",
+    "Macro plan approved (Issue29); approved progress weights and independent SDD not recovered; no percentage calculated",
     "No GitHub Projects management tools; no unattended reconciliation or dashboard synchronization",
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Prepare PLN-001 macro planning proposal for owner approval, using integrated ARC-001–007, requirements, acceptance matrix and Q-11/Q-13 gates. Establish dependency sequence and acceptance evidence, with implementation explicitly locked pending macro planning approval and applicable technical/owner gates. No backend execution, new issue or dispatch without applicable authority.",
-  "active_delivery": null,
+  "next_eligible_action": "Owner confirms Q-13 external selection-process AI-use rules and timebox/deadline (or confirms no applicable rules/deadline if known). Prepare TECH-001 bounded compatibility specification for separate owner approval, no execution, installation, infrastructure or backend. PLN-001 approved and published Issue29 remains open; no closure authority.",
+  "active_delivery": {
+    "task_id": "PLN-001",
+    "phase": "PLN",
+    "status": "APPROVED",
+    "authorization": "OWNER_EXPLICIT_PLANNING_PUBLICATION_ISSUE_CREATION_PCM_ONLY; NO_TECH_EXECUTION_INSTALL_INFRA_BACKEND_CLOSURE",
+    "acceptance_status": "VERIFIED",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+    "dependencies": [
+      "ARC-001",
+      "ARC-002",
+      "ARC-003",
+      "ARC-004",
+      "ARC-005",
+      "ARC-006",
+      "ARC-007"
+    ],
+    "priority": null,
+    "blockers": [],
+    "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29",
+    "contract_revision": "PLN-001-v1.0",
+    "issue_body_sha256": "6c8c6021c69571c4363c53f5c6870cad2e8991d0dd2fb33c8a331ca199323b99",
+    "base": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
+    "mode": "DOCUMENTARY",
+    "risk": "R0",
+    "readiness": "PLAN_APPROVED_PUBLICATION_VERIFIED; TECH-001_NOT_AUTHORIZED",
+    "implementation_status": "NOT_IMPLEMENTED",
+    "next_action": "Owner confirms Q-13 external selection-process AI-use rules and timebox/deadline (or confirms no applicable rules/deadline if known). Prepare TECH-001 bounded compatibility specification for separate owner approval, no execution, installation, infrastructure or backend. PLN-001 approved and published Issue29 remains open; no closure authority.",
+    "issue_status": "OPEN",
+    "independent_verification": "Issue29 readback confirms approved plan, nine proposed missions, PLN-D01–D08, 74 primary IDs (prior exact coverage check) and explicit restrictions. No functional checks or implementation."
+  },
   "parallel_workstreams": [
     {
       "task_id": "AI-ENV-004/005",

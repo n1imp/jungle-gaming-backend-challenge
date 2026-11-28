@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `0cf9ca8f1b00af07250f7cdd541083fc8a3a5463` | Logical revision: `pcm-000047`
+Read-only derived projection | Source main: `0cf9ca8f1b00af07250f7cdd541083fc8a3a5463` | Logical revision: `pcm-000048`
 
 **12 verified documentary tasks including TL-003 and ARC-007; implementation and test evidence not established. Global completion unknown.**
 
@@ -18,7 +18,7 @@ Read-only derived projection | Source main: `0cf9ca8f1b00af07250f7cdd541083fc8a3
 | TL-003 | VERIFIED DOCUMENTARY ADOPTION | [post-merge acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/23#issuecomment-7241552074) |
 | ARC-006 | VERIFIED DOCUMENTARY | [Post-merge acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/26#issuecomment-7242579392) |
 | ARC-007 | VERIFIED DOCUMENTARY / INTEGRATED | [post-merge acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243642580) |
-| PLN-001 | PROPOSED | [source](https://github.com/n1imp/jungle-gaming-backend-challenge/blob/41f1d7f300bb888e516082281f86cb6bc47a06b5/ARCHITECTURE.md) |
+| PLN-001 | APPROVED / PUBLISHED; OPEN | [Issue #29](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29) |
 
 ## Acceptance and gates
 
@@ -174,3 +174,7 @@ TL-003 TLOP-1.0-R2-A1 integrated: [acceptance](https://github.com/n1imp/jungle-g
 [Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243636585); [verified integration](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243642580). Main `0cf9ca8f1b00af07250f7cdd541083fc8a3a5463`; all 37 approved blobs identical, four paths integrated and 33 unchanged. Issue #27 closed completed. 74 verification IDs and 82 NOT_IMPLEMENTED rows preserved; Q-11/Q-13 and macro planning approval remain gates. Next PRODUCT: PLN-001 proposal only. AI_ENV unchanged. [Handoff](handoffs/arc-007-integrated-0cf9ca8f1b00.json).
 
 Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved from pcm-000046.
+
+## PLN-001 v1.0 approved macro plan
+
+[Canonical plan and owner approval](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29). Nine future missions: TECH-001 → IMP-001 → IMP-002 → IMP-003 → IMP-004 → IMP-005/006 → IMP-007 → VAL-001. Q-13 owner confirmation, Q-11 real compatibility and separate TECH-001 authorization remain required. No execution or closure authorized. 74 IDs primary assignment; 82 NOT_IMPLEMENTED rows unchanged; no progress weights or percentage. [Handoff](handoffs/pln-001-v1-approved-issue-29.json). AI_ENV preserved.
