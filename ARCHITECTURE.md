@@ -46,6 +46,12 @@ Linhas contínuas representam chamadas/fluxos de execução; setas pontilhadas r
 | `platform` | Composição de adapters concretos de persistência por feature, mecanismo/conexão transacional, configuração validada, telemetry, health, lifecycle e clock/IDs quando necessários. | Não contém regras financeiras nem é dependência universal. Implementações dependem dos contratos; consumidores não importam implementações `platform`. Não fixa ORM, emulador, versões ou bibliotecas. |
 | `bootstrap` | Composition roots e entrypoints HTTP/SQS/reference/outbox. DI Nest fica na borda e seleciona uma role explícita. | Sem service locator global. Inicializa apenas os loops da role selecionada; subir API não inicia consumidores ou publishers implicitamente. |
 
+## Estratégia de concorrência e idempotência — ARC-004
+
+As UoWs de escrita financeira usam PostgreSQL `READ COMMITTED` e lock da linha wallet com `SELECT ... FOR NO KEY UPDATE` antes de ler saldo, versão ou fatos financeiros autoritativos. O lock dura até commit/rollback; depois de espera, a aplicação relê a linha atual no mesmo contexto transacional. A linha wallet representa a unidade de concorrência do desafio: operações na mesma wallet serializam, wallets distintas podem progredir em paralelo. A escolha é simples e permite validar saldo, referência, reversões, estado e ledger sob uma única UoW; não promete throughput, FIFO ou ausência de deadlocks. Reconciliação de leitura `REPEATABLE READ READ ONLY` da ARC-003 permanece independente.
+
+Ingresso externo reserva identidade com índice único por `(provider_id,idempotency_key)` e preserva a unicidade existente por `(provider_id,external_transaction_id)`. Um único INSERT concorrente arbitra ambas as identidades; hash canônico v1, resposta inicial imutável e resultado terminal separado sustentam replay sem reexecutar efeitos. Detalhes C1–C10, trade-offs, fluxos e limites estão em [CONCURRENCY-IDEMPOTENCY.md](docs/CONCURRENCY-IDEMPOTENCY.md) e [ADR 0004](docs/adr/0004-wallet-row-locking-and-durable-idempotency.md). São decisões de desenho sujeitas a revisão, não evidência de ORM/driver/DB executado. Claim/ack/TTL e contrato de resposta continuam ARC-005/006/Q-08/Q-12.
+
 Eventos de integração são contratos serializáveis pertencentes à aplicação financeira e lidos pelo publisher. Não expõem entidades ORM ou instâncias Money. O domínio não conhece DTO HTTP, decorators Nest, SDK SQS ou I/O.
 
 ## Camadas e direção das dependências
@@ -64,7 +70,7 @@ flowchart TD
 
 Adapters inbound chamam application; application usa domain e ports; adapters outbound implementam ports declaradas junto aos consumidores. A seta de implementação aponta do adapter à port; ela não indica que application importa o adapter. Bootstrap conhece ambos e compõe a aplicação. Domain não depende de application. Application usa contratos TypeScript sem Nest, ORM ou SDK; Nest provider factories/tokens ficam na composição. Não exigir interface para cada classe, generic repository, base entity genérica nem framework próprio: introduzir abstrações apenas em fronteiras úteis.
 
-Uma operação coordenada passa por uma UoW conceitual via port no nível do use case. Repositories e adapters de escrita participam do mesmo contexto transacional, sem commits próprios nem EntityManager/conexão global. A assinatura da UoW, ORM, lock, isolamento e retry permanecem em aberto. Consultas podem usar read ports/projeções sem carregar aggregates desnecessários; a leitura consistente de reconciliação depende de Q-09.
+Uma operação coordenada passa por uma UoW conceitual via port no nível do use case. Repositories e adapters de escrita participam do mesmo contexto transacional, sem commits próprios nem EntityManager/conexão global. A assinatura da UoW e o ORM permanecem em aberto; lock, isolamento e retry de escrita seguem a decisão de desenho ARC-004 sujeita a revisão, enquanto Q-09 define reconciliação e cursor. Consultas podem usar read ports/projeções sem carregar aggregates desnecessários.
 
 ## Casos de uso e ports conceituais
 
@@ -102,7 +108,7 @@ sequenceDiagram
   H-->>C: resposta
 ```
 
-Replay de identidade e conflito não criam novo efeito. Uma falha ou commit de resultado incerto não autoriza inventar resposta final. A ordem detalhada de locks/reservas fica para ARC-004. Um comando válido para wallet ausente/incompatível registra rejeição auditável, não cria wallet nem revela saldo (BR-07).
+Replay de identidade e conflito não criam novo efeito. Uma falha ou commit de resultado incerto não autoriza inventar resposta final. A estratégia e ordem de locks/reservas estão descritas em [CONCURRENCY-IDEMPOTENCY.md](docs/CONCURRENCY-IDEMPOTENCY.md) e aguardam revisão/integração ARC-004. Um comando válido para wallet ausente/incompatível registra rejeição auditável, não cria wallet nem revela saldo (BR-07).
 
 ### SQS, abertura e referência pendente
 
@@ -224,7 +230,7 @@ sequenceDiagram
   Note over A,R: fluxo somente de leitura; não muta dados
 ```
 
-Reconciliação lê saldo e ledger de modo consistente, retorna a diferença explicitamente, registra log/métrica quando divergente e não muta dados. Isolamento e cursor ficam em Q-09.
+Reconciliação lê saldo e ledger de modo consistente, retorna a diferença explicitamente, registra log/métrica quando divergente e não muta dados. Isolamento de leitura e cursor seguem Q-09/ARC-003; o isolamento das escritas está em ARC-004.
 
 ## Topologia e execução
 
@@ -313,13 +319,13 @@ Logs estruturados e métricas seguem OBS-01/02: incluir IDs de correlação apli
 | A2 módulos e propriedade | DOM-01, FIN, MSG, EVT | ARC-002–006 detalham contratos, sem módulos Nest mutuamente dependentes. |
 | A3 camadas e dependências | DOM-01, STK-01/02 | ARC-002–004 detalham ports, persistência e coordenação. |
 | A4 casos de uso e ports | API-01–05, IDE-01/02, TX-01–07, MSG-01–05 | ARC-002–006; nomes/assinaturas finais ainda abertos. |
-| A5 fluxos e atomicidade | BR-01–10, MSG-04/05, EVT-01/02 | ARC-003/004/005; Q-08/Q-09/Q-12 seguem abertas. |
+| A5 fluxos e atomicidade | BR-01–10, MSG-04/05, EVT-01/02 | ARC-003/004/005; Q-08/Q-12 seguem abertas. |
 | A6 roles e composição | STK-01/02, MSG-03, TST-02–04 | Q-11 e missão técnica específica futura. |
 | A7 estrutura proposta | DOM-01, TST-01–04, DOC-01 | Macro apenas; sem diretórios/código nesta issue. |
 | A8 segurança/observabilidade | SCP-02, API-05, OBS-01/02 | ARC-006/007; sem auth implementada. |
 | A9 questões/gates | TST-02–05, DOC-01, Q-01–13 | Resolver as abertas nas missões indicadas abaixo. |
 
-As decisões de domínio Q-01/04/05/06/10 foram resolvidas em REQ-002; nenhuma questão é fechada por ARC-001. Oito permanecem abertas: Q-02 e Q-03 em ARC-004/006 conforme identidade e replay; Q-07 em ARC-004; Q-08 e Q-12 em ARC-005; Q-09 em ARC-003; Q-11 exige compatibilidade real; Q-13 depende de confirmação do proprietário sobre regras externas/prazo. ARC-002 trata modelagem; ARC-003 persistência/constraints e Q-09; ARC-004 coordenação Q-02/03/07 em conjunto com ARC-003 para unicidade/locks; ARC-005 Q-08/12; ARC-006 envelopes HTTP/SQS/eventos e extensão de auth; ARC-007 testes/observabilidade; PLN-001 backlog/dependências. Não marcar questão como resolvida nesta missão.
+As decisões de domínio Q-01/04/05/06/10 foram resolvidas em REQ-002; nenhuma questão é fechada por ARC-001. ARC-004 propõe resolver Q-02/03/07 no desenho, condicionado à revisão e integração; Q-08/Q-12 continuam em ARC-005, Q-11 exige compatibilidade real, e Q-13 depende de confirmação do proprietário sobre regras externas/prazo. Q-09 está aprovada e integrada no nível de desenho ARC-003 conforme P9. ARC-002 trata modelagem; ARC-003 persistência/constraints e Q-09; ARC-004 coordenação Q-02/03/07 em conjunto com ARC-003 para unicidade/locks; ARC-005 Q-08/12; ARC-006 envelopes HTTP/SQS/eventos e extensão de auth; ARC-007 testes/observabilidade; PLN-001 backlog/dependências. Não declarar implementação ou verificação operacional nesta missão.
 
 Q-11 requer evidência de compatibilidade real antes de cristalizar versões, ORM, emulador e estratégia de execução. Uma missão específica deve autorizar validação técnica mínima de Bun/Nest, ORM permitido, migrations/transações, emulador SQS e multiprocessos em WSL2 antes de implementação de produção. Não escolher versões nem executar spike aqui. MikroORM continua preferencial, não decisão final. Preservar riscos: hot wallet, at-least-once, commit incerto, duplicata de outbox, recursos locais, compatibilidade e ausência de auth.
 

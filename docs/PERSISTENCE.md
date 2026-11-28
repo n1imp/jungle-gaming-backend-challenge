@@ -1,24 +1,24 @@
 # Desenho de persistência PostgreSQL — ARC-003
 
-> Estado: proposta sujeita à revisão do Tech Lead e do proprietário. Este documento contém desenho lógico/físico e exemplos SQL ilustrativos; não é migration, DDL executável, nem evidência de compatibilidade com versão de PostgreSQL, driver ou ORM. Consulte a [ADR 0003](adr/0003-postgresql-integrity-and-ledger-order.md). Não altera requisitos, regras BR ou arquitetura macro.
+> Estado: P1–P9/ARC-003 foram aprovadas e integradas na main; a extensão ARC-004 abaixo é proposta sujeita à revisão do Tech Lead e do proprietário. Este documento contém desenho lógico/físico e exemplos SQL ilustrativos; não é migration, DDL executável, nem evidência de compatibilidade com versão de PostgreSQL, driver ou ORM. Consulte a [ADR 0003](adr/0003-postgresql-integrity-and-ledger-order.md). Não altera requisitos, regras BR ou arquitetura macro.
 
 ## Escopo
 
-PostgreSQL é fonte de verdade do saldo materializado, transações financeiras, ledger e integração durável. Cinco tabelas formam o schema nuclear: `wallets`, `wager_transactions`, `wallet_ledger_entries`, `inbox_messages` e `outbox_messages`. Reserva/snapshot de idempotência também precisam de persistência, mas a extensão fica para ARC-004 depois de Q-02/Q-03; metadados da transação não decidem unicidade nem replay. Claim, entrega, ack, retry, DLQ e extensões inbox/outbox ficam para ARC-005. Não criar tabelas fictícias de provider/player/game/round.
+PostgreSQL é fonte de verdade do saldo materializado, transações financeiras, ledger e integração durável. Cinco tabelas formam o schema nuclear: `wallets`, `wager_transactions`, `wallet_ledger_entries`, `inbox_messages` e `outbox_messages`. A ARC-004 propõe identidade durável e snapshots na própria `wager_transactions`; decisão sujeita à revisão e extensão final de DDL futura. Claim, entrega, ack, retry, DLQ e extensões inbox/outbox ficam para ARC-005. Não criar tabelas fictícias de provider/player/game/round.
 
 ## Decisões P1–P9
 
 | Decisão | Registro |
 |---|---|
 | P1 — Money físico e mapping exato | `NUMERIC` sem typmod, cents inteiros, checks de faixa/integralidade, `TEXT` currency e roundtrip string/bigint sem float; Q-11 gate real. |
-| P2 — Schema e chaves | Cinco tabelas, dicionário com nullability/PK/FKs/checks/uniqueness, requested vs resolved, campos por origem/estado; identidade e snapshot de idempotência não fechados. |
-| P3 — Integridade local e cross-row | UNIQUE/FKs/checks locais; invariantes entre linhas atribuídas a UoW, proteção concorrente e reconciliação. |
+| P2 — Schema e chaves | Cinco tabelas, dicionário com nullability/PK/FKs/checks/uniqueness, requested vs resolved, campos por origem/estado; identidade/snapshots complementados em ARC-004. |
+| P3 — Integridade local e cross-row | UNIQUE/FKs/checks locais; invariantes entre linhas atribuídas à UoW, lock wallet e reconciliação. |
 | P4 — Ledger append-only | Runtime não-owner sem mutações, trigger contra UPDATE/DELETE/TRUNCATE, migrations separadas; limites de owner documentados. |
 | P5 — Cursor ledger | `wallet_version` local monotônica, keyset DESC e high-water; default 50, min 1, max 100, invalidez rejeitada. |
 | P6 — Reconciliação | Transação curta RR read-only para snapshot, soma exata signed ampla, diferença decimal string e sem reparo. |
-| P7 — Índices, mapping, UoW | Matriz query-índice, mapper independente, EntityManager transaction-scoped; MikroORM candidato, TypeORM fallback, sem versão fixada. |
+| P7 — Índices, mapping, UoW | Matriz query-índice, mapper independente, EntityManager transaction-scoped e lock de escrita proposto em ARC-004; MikroORM candidato, TypeORM fallback, sem versão fixada. |
 | P8 — Migrations e privilégios | Plano versionado up/down inverso fora do runtime, owners/roles separados e testes reais futuros explicitados. |
-| P9 — Rastreabilidade/Q-09 | Mapa requisitos/invariantes/provas futuras; Q-09 decidida apenas no nível de desenho e condicionada à integração. |
+| P9 — Rastreabilidade/Q-09 | Mapa requisitos/invariantes/provas futuras; decisão Q-09 no nível de desenho aprovada e integrada, sem afirmar implementação. |
 
 ## Diagrama de relações
 
@@ -81,25 +81,32 @@ Chaves: PK `(id)`, `UNIQUE(player_id,currency)`, `UNIQUE(id,player_id,currency)`
 | `round_id` | `TEXT` | Sim | Obrigatório para EXTERNAL e preservado; fisicamente nullable somente para INTERNAL_OPENING sem round fictício. |
 | `game_id` | `TEXT` | Sim | Obrigatório para EXTERNAL e preservado; fisicamente nullable somente para INTERNAL_OPENING sem game fictício. |
 | `reference_external_transaction_id` | `TEXT` | Sim | Nulo ou não vazio; lookup/auditoria. Não é FK. Obrigatório para PENDING_REFERENCE e quando kind/regra exige. |
-| `idempotency_key` | `TEXT` | Sim | Obrigatória para EXTERNAL segundo IDE-01; INTERNAL_OPENING nulo. Escopo/reserva final Q-02/ARC-004. |
-| `payload_hash` | `TEXT` | Sim | Obrigatório para EXTERNAL, INTERNAL_OPENING nulo; formato/conflitos ARC-004. |
+| `idempotency_key` | `TEXT` | Sim | Obrigatória para EXTERNAL segundo IDE-01; INTERNAL_OPENING nulo. Escopo provider-scoped e reserva conforme desenho ARC-004. |
+| `payload_hash` | `TEXT` | Sim | Obrigatório para EXTERNAL, INTERNAL_OPENING nulo; SHA-256 lowercase de 64 hex sobre JSON canônico v1 conforme ARC-004. |
+| `hash_version` | `SMALLINT` | Sim | `1` para EXTERNAL; nulo em INTERNAL_OPENING; CHECK de coerência com `origin`; imutável. |
+| `initial_result` | `JSONB` | Sim | Snapshot conceitual da primeira resposta aceita, versionado por dentro; pode ser nulo apenas no INSERT não commitado. Obrigatório para EXTERNAL durável não-PENDING; imutável após preenchido. |
+| `terminal_result` | `JSONB` | Sim | Snapshot do resultado final; nulo enquanto pendente; obrigatório para estado terminal EXTERNAL; imutável após preenchido. OPENING pode manter NULL. |
 | `reference_transaction_id` | `TEXT` | Sim | FK self para `id`; somente referência resolvida aplicável. Sem referência ausente inventada. |
 | `failure_code` | `TEXT` | Sim | `ck_wager_status_failure_code`: REJECTED exige código de negócio BR-07; FAILED exige `PERMANENT_PROCESSING_FAILURE`; PROCESSED e pendentes nulo. |
 | `created_at` | `TIMESTAMPTZ` | Não | Recebimento/criação explícitos. |
 | `processed_at` | `TIMESTAMPTZ` | Sim | Presente em PROCESSED; nulo nos demais estados segundo BR-06. |
 
-Constraints/FKs: `pk_wager_transactions(id)`; `uq_wager_resolved_wallet_currency(id,resolved_wallet_id,currency)` como alvo do FK do ledger; `fk_wager_resolved_wallet_player_currency` composta `MATCH SIMPLE (resolved_wallet_id,requested_player_id,currency) -> wallets(id,player_id,currency)`; `fk_wager_reference_transaction` self FK `reference_transaction_id -> wager_transactions(id)`, sem cascade; `ck_wager_resolved_wallet_is_requested` exige nulo ou igualdade com `requested_wallet_id`. `uq_internal_opening_wallet` é parcial por `resolved_wallet_id` onde `origin='INTERNAL_OPENING'`; `uq_external_provider_transaction` é parcial por `(provider_id,external_transaction_id)` onde `origin='EXTERNAL'`. Identidade externa é independente da key e não resolve aliases/conflitos Q-02. Cada CHECK/FK/UNIQUE e seu owner lógico estão identificados no dicionário; checks abaixo apenas ilustram suas expressões.
+Constraints/FKs: `pk_wager_transactions(id)`; `uq_wager_resolved_wallet_currency(id,resolved_wallet_id,currency)` como alvo do FK do ledger; `fk_wager_resolved_wallet_player_currency` composta `MATCH SIMPLE (resolved_wallet_id,requested_player_id,currency) -> wallets(id,player_id,currency)`; `fk_wager_reference_transaction` self FK `reference_transaction_id -> wager_transactions(id)`, sem cascade; `ck_wager_resolved_wallet_is_requested` exige nulo ou igualdade com `requested_wallet_id`. `uq_internal_opening_wallet` é parcial por `resolved_wallet_id` onde `origin='INTERNAL_OPENING'`; `uq_external_provider_transaction` é parcial por `(provider_id,external_transaction_id)` onde `origin='EXTERNAL'`; novo índice proposto `uq_external_provider_idempotency_key` é parcial por `(provider_id,idempotency_key)` onde `origin='EXTERNAL'`. A unicidade externa e a key são independentes, não há aliases. O ingresso usa um único `INSERT ... ON CONFLICT DO NOTHING RETURNING id` para que ambos arbitrem; em conflito sem linha retornada, uma nova instrução `READ COMMITTED` consulta as duas identidades no mesmo snapshot. Sem `DO UPDATE` e sem SELECT-then-INSERT desprotegido. Cada CHECK/FK/UNIQUE e seu owner lógico estão identificados no dicionário; checks abaixo apenas ilustram suas expressões.
 
 Índice único parcial `uq_processed_reversal_reference_kind` em `(reference_transaction_id,kind)` com predicado `WHERE status='PROCESSED' AND kind IN ('REFUND','ROLLBACK')`: exige referência resolvida para reversões PROCESSED; pendências/rejeições não consomem limite. Não garante a regra cross-kind REFUND ativo versus ROLLBACK direto, que exige mesma proteção concorrente por walletId ARC-004. Um índice não único em `reference_transaction_id` é candidato para lookup de referências/filhos.
 
 | Origem/estado | Requisitos de nullability e coerência |
 |---|---|
-| EXTERNAL, qualquer estado | provider, externalTransactionId, wallet/player/round/game IDs, idempotency key e payloadHash NOT NULL; kind público, nunca OPENING; referência por kind. |
+| EXTERNAL, qualquer estado | provider, externalTransactionId, wallet/player/round/game IDs, idempotency key, payloadHash e hash_version NOT NULL; hash_version=1 e SHA-256 lowercase 64 hex; kind público, nunca OPENING; referência por kind. |
 | INTERNAL_OPENING | kind OPENING, amount >0, wallet resolvida real, provider/external IDs, round/game IDs, key, hash e referências externas/internas nulos; status PROCESSED no commit de criação. Uma abertura por wallet. Abertura zero cria apenas wallet v1, sem linha de transação ou ledger. No domínio OPENING nasce PENDING e transiciona em memória a PROCESSED antes do primeiro INSERT/flush da transação; a UoW persiste somente o snapshot final junto com wallet v1, ledger e outbox. Não inserir PENDING intermediário nem postergar CHECK até commit: PostgreSQL CHECK não é deferrable ([documentação](https://www.postgresql.org/docs/18/sql-set-constraints.html)). Validar ordem de flush/FKs no gate Q-11.
 | PROCESSED (inclui LOSS) | wallet resolvida, processed_at presente, failure_code nulo; OPENING/BET/WIN/REFUND/ROLLBACK produzem exatamente um ledger e LOSS nenhum movimento. Correspondência do efeito é UoW/cross-row, não check isolado. |
 | REJECTED | `failure_code` obrigatório e pertencente à classe negócio do catálogo BR-07; `processed_at` nulo; `resolved_wallet_id` pode ser nula. Carteira ausente/incompatível não fabrica vínculo. |
 | FAILED | `failure_code='PERMANENT_PROCESSING_FAILURE'` e `processed_at` nulo; `resolved_wallet_id` pode ser nula. |
 | PENDING / PENDING_REFERENCE | processed_at e failure_code nulos; PENDING_REFERENCE exige referência externa fornecida. Referência resolvida permitida apenas onde regra permitir. |
+
+Checks novos propostos para snapshots precisam expressar os estados aceitos sem depender de resultado CHECK `UNKNOWN`: EXTERNAL terminal tem `initial_result` e `terminal_result`; EXTERNAL `PENDING`/`PENDING_REFERENCE` não pode ser commitado, ainda que a linha seja inserida transitoriamente nula; INTERNAL_OPENING não exige snapshots. `initial_result` é preenchido uma vez no processamento de ingresso e `terminal_result` uma vez na primeira terminalização. Em terminalização no ingresso, os snapshots têm o mesmo conteúdo semântico; em pendência, são distintos. O conteúdo JSON deve conter `snapshotVersion`, `transactionId`, status, failure code quando aplicável, resultado/classificação e saldo histórico em `MoneyProps` somente quando permitido; o shape HTTP/envelope final fica ARC-006. CHECK pode validar shape local, mas não prova que uma UoW não commitou reserva em PENDING. A ausência de commit intermediário é contrato da UoW e depende de teste real.
+
+Proteção futura de imutabilidade para `wager_transactions`: após persistir, proibir alteração de `provider_id`, `external_transaction_id`, `requested_wallet_id`, `requested_player_id`, `currency`, `round_id`, `game_id`, `reference_external_transaction_id`, `kind`, `amount_minor`, `origin`, `idempotency_key`, `payload_hash`, `hash_version`, `created_at` e quaisquer campos terminais; permitir somente primeira atribuição dos vínculos resolvidos válidos, preenchimento uma vez dos snapshots e transições BR-06 permitidas. Estado terminal e dados terminais não mudam. O trigger de transição futuro não substitui a UoW nem aplica efeitos financeiros. A role runtime permanece não-owner, sem `DELETE`/`TRUNCATE`; DDL e trigger executáveis não fazem parte desta issue.
 
 Combinações locais acima são checks sobre as colunas da mesma linha. Origem/kind/status closed-set, regras de referências e nullability usam predicados explícitos, sem depender de UNKNOWN. IDs internos e externos obrigatórios são não vazios: `id`, `requested_wallet_id`, `requested_player_id` e, quando EXTERNAL, `provider_id`, `external_transaction_id`, `round_id`, `game_id`, `idempotency_key` e `payload_hash`; chaves opcionais presentes também são não vazias. Não gravar vínculo de referência ou wallet falso só para satisfazer FK. CHECKs não consultam a transação referenciada para provar escopo, status, kind, valor ou elegibilidade; aplicação verifica sob proteção ARC-004. Self-reference é proibida pela regra local quando interna; rejeição auditável de payload self-reference permanece representável sem FK resolvida. O trigger de transições protege UPDATEs sem impedir o INSERT do snapshot OPENING final autorizado nem exigir que rehydrate dispare transição; transições completas são gate ARC-004.
 
@@ -343,13 +350,25 @@ Na FK composta de transação, `resolved_wallet_id=NULL` com MATCH SIMPLE suspen
 | Uma wallet por player+currency | `UNIQUE(player_id,currency)` | Classificação/retry do conflito SQL ARC-004. |
 | Pedido separado de wallet resolvida | requested IDs sem FK; FK composta nullable e CHECK | Ausente/incompatível fica auditável sem wallet inventada. |
 | Origem/kind/status/nullability coerentes | CHECK closed-set/local e trigger compatível com BR-06 | Revisão final de transições e erro SQL ARC-004. |
-| Identidade externa e OPENING sem colisão | Índices únicos parciais EXTERNAL e INTERNAL_OPENING | Não fecha idempotency aliases/replay Q-02/Q-03. |
+| Identidade externa e OPENING sem colisão | Índices únicos parciais EXTERNAL e INTERNAL_OPENING; novo índice parcial por provider+key | Duas identidades externas classificadas pelo protocolo ARC-004; sem aliases. |
 | Ledger aponta wallet/transaction/currency reais; magnitude/equação válidas; versão sem duplicata | NOT NULL, CHECK, FKs compostas, UNIQUE transaction_id e wallet/version | Não prova status PROCESSED, um lançamento por cada efeito, nem saldo atual = último after. |
-| Uma reversão PROCESSED por referência/kind | Unique parcial | Regra REFUND ativo x ROLLBACK direto requer proteção walletId ARC-004. |
+| Uma reversão PROCESSED por referência/kind | Unique parcial | Regra REFUND ativo x ROLLBACK direto requer UoW e lock wallet ARC-004; unique segue como defesa local. |
 | Inbox deduplicada; outbox com eventId estável | PK composta/PK id; atomicidade via UoW | Hash divergente, ack, claim, entrega e retry ARC-005. |
 | Saldo materializado = soma do ledger | UoW protegida + reconciliação consistente + testes | Nenhum CHECK cross-row oferece essa garantia. |
 
-Garantias de linha/índice/FK são físicas. Saldo contra ledger, exatamente um lançamento por efeito, estado vs movimento, elegibilidade completa, outbox/inbox atômicos e ordem legal abrangem linhas/casos: UoW transacional, proteção concorrente ARC-004/005, testes e reconciliação. Não usar CHECK com subquery/função volátil para simular cross-row, nem duplicar regra financeira em trigger.
+Garantias de linha/índice/FK são físicas. Saldo contra ledger, exatamente um lançamento por efeito, estado vs movimento, elegibilidade completa, outbox/inbox atômicos e ordem legal abrangem linhas/casos: UoW transacional, lock wallet proposto pela ARC-004, proteção de entrega ARC-005, testes e reconciliação. Não usar CHECK com subquery/função volátil para simular cross-row, nem duplicar regra financeira em trigger.
+
+## ARC-004 — Lock, reserva e snapshots (propostos)
+
+Para qualquer escrita financeira de wallet existente, a UoW é `READ COMMITTED` e bloqueia a linha por id com `SELECT ... FOR NO KEY UPDATE` antes de consultar saldo, referência ou fatos de reversão. Após espera, usar e reidratar a versão efetivamente bloqueada, não um identity map stale. O lock dura até commit/rollback. Não se locka wallet de referência; abertura usa `UNIQUE(player_id,currency)`. O modo SQL real/refresh do ORM permanece gate Q-11. Q-09 `REPEATABLE READ READ ONLY` de reconciliação é preservado e não define isolamento de escrita.
+
+A ordem de ingresso é reserva de inbox se aplicável (ARC-005), insert/reserva de identidade externa, lock da wallet, leitura/validação de fatos após lock, persistência atômica de transação/wallet/ledger/snapshots/outbox e commit. O worker seleciona/claim candidato fora da UoW financeira, bloqueia wallet e depois relê/bloqueia a transação; worker terminal vira no-op. Retry não retém locks. Detalhes e recuperação de commit incerto estão em [CONCURRENCY-IDEMPOTENCY.md](CONCURRENCY-IDEMPOTENCY.md).
+
+Reserva externa é um único `INSERT ... ON CONFLICT DO NOTHING RETURNING id`, sem target explícito nem `DO UPDATE`, cobrindo key e external id únicas. `DO NOTHING` pode aguardar uma transação ainda invisível ao snapshot; após retorno sem linha, a UoW faz uma nova instrução `READ COMMITTED` e consulta ambas as identidades num mesmo snapshot. A tabela de conflitos C2 decide replay/409. `INSERT` pendente é só intermediário não commitado; o protocolo/UoW, e não CHECK local, impede commit sem snapshot inicial e status durável permitido.
+
+Campos adicionados ao desenho de `wager_transactions`: `hash_version SMALLINT`, `initial_result JSONB` e `terminal_result JSONB`. O índice `uq_external_provider_idempotency_key` complementa, sem substituir, `uq_external_provider_transaction`. Para EXTERNAL, hash version 1 é SHA-256 lowercase 64 hex sobre JSON canônico v1; OPENING mantém NULL. Snapshots iniciais e terminais são imutáveis após primeiro preenchimento; primeiro resultado terminal em ingresso preenche snapshots semanticamente iguais; transação inicialmente pendente preserva snapshots distintos. A estrutura JSON é versionada e armazena saldo histórico somente se permitido; wire response final é ARC-006. Checks shapes/estado e trigger futuros não estão implementados nesta issue.
+
+Sem impor novos nomes de migrations/DDL, as constraints/índices futuros precisam representar: key provider-scoped, hash e versão coerentes por origem, snapshots compatíveis com estado, transições e identidade imutáveis. FKs/checks locais não substituem lock e UoW para saldo/ledger/reversões. Q-02/Q-03/Q-07 ficam decididas no desenho, condicionadas à revisão/integração; Q-08/Q-11/Q-12/Q-13 ficam abertas.
 
 ## Append-only, privilégios e triggers
 
@@ -364,7 +383,7 @@ PK e UNIQUE criam B-tree; evitar duplicatas. Índices candidatos não garantem p
 | Consulta | Índice já garantido ou candidato | Nota |
 |---|---|---|
 | Wallet por ID; lookup player+currency | PK; UNIQUE da composição | Índices compostos redundantes só servem a FKs compostas. |
-| Wager por id e provider+external | PK; `uq_external_provider_transaction` | Lookup inclui `WHERE origin = 'EXTERNAL'`, igual ao predicado parcial; idempotency continua independente. |
+| Wager por id e provider+external ou provider+key | PK; `uq_external_provider_transaction`; `uq_external_provider_idempotency_key` | Lookup inclui `WHERE origin = 'EXTERNAL'`, igual ao predicado parcial; key e identidade classificadas na mesma consulta após reserva concorrente. |
 | Referência e reversões | índice não único `reference_transaction_id`; único parcial em `wager_transactions` para reversões processadas | Lookup usa `status='PROCESSED' AND kind IN ('REFUND','ROLLBACK')`; parcial não cobre todas as linhas referenciadas. Planner precisa reconhecer predicado compatível; não se presume EXPLAIN/desempenho. |
 | Ledger keyset por wallet/versão | UNIQUE `(wallet_id,wallet_version)` | B-tree suporta reverse scan. |
 | Reconciliação | `UNIQUE(wallet_id,wallet_version)` | `currency` é filtro, não coluna do índice; plano depende de cardinalidade. |
@@ -387,11 +406,11 @@ ORDER BY wallet_version DESC
 LIMIT :limit_plus_one;
 ```
 
-Unique `(wallet_id,wallet_version)` atende busca keyset reverse. Movimento posterior à primeira página tem versão maior que H e fica fora da navegação; histórico não muda, writes serializados por wallet ficam para ARC-004. Não se mantém snapshot entre chamadas. Cursor não é credencial; autorização/escopo da wallet continuam exigidos. Default 50, mínimo 1, máximo 100, inválidos rejeitados sem clamp silencioso; envelope/encoding/erro HTTP ARC-006. Casos futuros: abertura positiva v1; zero sem entrada v1 e efeito v2; cursor final/vazio/inválido/de outra wallet; `limit+1`; movimento concorrente excluído por H; alteração de ledger negada. Não prometer estabilidade contra corrupção ou alteração privilegiada.
+Unique `(wallet_id,wallet_version)` atende busca keyset reverse. Movimento posterior à primeira página tem versão maior que H e fica fora da navegação; histórico não muda, writes serializados por wallet seguem lock definido na ARC-004. Não se mantém snapshot entre chamadas. Cursor não é credencial; autorização/escopo da wallet continuam exigidos. Default 50, mínimo 1, máximo 100, inválidos rejeitados sem clamp silencioso; envelope/encoding/erro HTTP ARC-006. Casos futuros: abertura positiva v1; zero sem entrada v1 e efeito v2; cursor final/vazio/inválido/de outra wallet; `limit+1`; movimento concorrente excluído por H; alteração de ledger negada. Não prometer estabilidade contra corrupção ou alteração privilegiada.
 
 ## Q-09 — Reconciliação consistente
 
-Escolha: transação curta `REPEATABLE READ READ ONLY`, mesma conexão/contexto, lendo wallet e agregação do ledger no mesmo snapshot MVCC. Evita que commits concorrentes apareçam em apenas uma das duas leituras. Isso é isolamento de leitura e não decide isolamento de escrita Q-07. Sem locks de escrita, sem criar wallet inexistente; ausência segue not-found BR-08.
+Escolha: transação curta `REPEATABLE READ READ ONLY`, mesma conexão/contexto, lendo wallet e agregação do ledger no mesmo snapshot MVCC. Evita que commits concorrentes apareçam em apenas uma das duas leituras. Isso é isolamento de leitura; escrita usa `READ COMMITTED` conforme ARC-004. Sem locks de escrita, sem criar wallet inexistente; ausência segue not-found BR-08.
 
 ```sql
 SELECT COALESCE(SUM(CASE direction
@@ -423,10 +442,11 @@ Não executado: fresh up/down/up; roundtrip 0, 1 centavo e max; rejeição negat
 |---|---|---|
 | FIN-01–04, BR-01/03, ELIM-01 | Numeric exato, faixa/integralidade, nullability, currency, mapping sem float e ledger | Roundtrip/constraints/testes de mapper. |
 | TX-01–07, BR-02/04/05/06/07/09 | Origin/resolução/referência/status, OPENING, ledger/reversões | UoW, regras, constraints e concorrência. |
-| CON-01/02, IDE-01/02, BR-10 | Únicas locais; pendências de proteção/reserva em ARC-004 | Multiprocesso, replay e falhas. |
+| CON-01/02, IDE-01/02, BR-10 | Únicas locais e reserva/lock/snapshots propostos em ARC-004 | Multiprocesso, replay e falhas. |
 | API-01/API-04/TST-05 | Keyset/high-water e snapshot RR read-only | Paginação concorrente e reconciliação real. |
 | MSG-02/04/05, EVT-01/02 | Inbox/outbox, eventId, UoW | ARC-005/007. |
 | TST-02–05, STK-02/DOC-01/Q-11 | Constraints, atomicidade, multiprocesso, reconciliação, candidato ORM e migrations sem auto-sync | Spike e evidência de integração/concorrência; ciclo up/down/up em DB descartável. |
-| Q-02/03/07/08/11/12/13 | Continuam em aberto | ARC-004–007 e confirmação do proprietário quando aplicável. |
+| Q-02/03/07 | Resolvidas no desenho ARC-004, condicionadas à integração | Revisão ADR 0004 e testes futuros. |
+| Q-08/11/12/13 | Permanecem abertas | ARC-005–007 e confirmação do proprietário quando aplicável. |
 
 Complementa [ARCHITECTURE.md](../ARCHITECTURE.md), [DOMAIN-MODEL.md](DOMAIN-MODEL.md), [DOMAIN-RULES.md](DOMAIN-RULES.md), [REQUIREMENTS.md](REQUIREMENTS.md) e [ACCEPTANCE-MATRIX.md](ACCEPTANCE-MATRIX.md); status de Q-09 em [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) e [ADR 0003](adr/0003-postgresql-integrity-and-ledger-order.md).
