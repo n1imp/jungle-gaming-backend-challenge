@@ -4,13 +4,13 @@
   "project": "Jungle Gaming",
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
-  "canonical_revision": "41f1d7f300bb888e516082281f86cb6bc47a06b5",
-  "committed_revision": "pcm-000010",
+  "canonical_revision": "255bd5e997daab86dd00fe651b77c55e4693008a",
+  "committed_revision": "pcm-000011",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000009",
-  "checkpoint_pointer": "checkpoints/ai-env-004-005-approved-9e7eb60867a1.json",
+  "parent_revision": "pcm-000010",
+  "checkpoint_pointer": "checkpoints/ai-env-004-005-integrated-255bd5e997da.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/ai-env-004-005-approved-9e7eb60867a1.json",
+  "handoff_pointer": "handoffs/ai-env-004-005-integrated-255bd5e997da.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -92,6 +92,71 @@
       "path": "docs/adr/0004-wallet-row-locking-and-durable-idempotency.md",
       "blob_sha": "e022a6101e845becada67863115bb0afae286d74",
       "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/41f1d7f300bb888e516082281f86cb6bc47a06b5/docs/adr/0004-wallet-row-locking-and-durable-idempotency.md"
+    },
+    {
+      "path": ".agents/skills/jungle-architecture/SKILL.md",
+      "blob_sha": "0c0204072018d96584850dac203028f84be875dc",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/.agents/skills/jungle-architecture/SKILL.md"
+    },
+    {
+      "path": ".agents/skills/jungle-concurrency-idempotency/SKILL.md",
+      "blob_sha": "61a6321d4e962596abc76c4392438c8016facf62",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/.agents/skills/jungle-concurrency-idempotency/SKILL.md"
+    },
+    {
+      "path": ".agents/skills/jungle-financial-correctness/SKILL.md",
+      "blob_sha": "acad4976261721991621ef93eb44904c81dba4ea",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/.agents/skills/jungle-financial-correctness/SKILL.md"
+    },
+    {
+      "path": ".agents/skills/jungle-issue-execution/SKILL.md",
+      "blob_sha": "6ef80f3e1e30452a576b3b01b437a5ba81d07346",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/.agents/skills/jungle-issue-execution/SKILL.md"
+    },
+    {
+      "path": ".agents/skills/jungle-postgres-migrations/SKILL.md",
+      "blob_sha": "da2921314390091755aabf3d94fff0438ddfd7be",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/.agents/skills/jungle-postgres-migrations/SKILL.md"
+    },
+    {
+      "path": ".agents/skills/jungle-sqs-reliability/SKILL.md",
+      "blob_sha": "4718adaa2a3d7f32ab11d4b00dc7105adba2bf44",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/.agents/skills/jungle-sqs-reliability/SKILL.md"
+    },
+    {
+      "path": ".agents/skills/jungle-verification-release/SKILL.md",
+      "blob_sha": "45a1060b8d7dd024e9b498c54896a320cd7e021c",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/.agents/skills/jungle-verification-release/SKILL.md"
+    },
+    {
+      "path": ".codex/agents/jungle_docs_researcher.toml",
+      "blob_sha": "6f8b9ba93a15a19e35ef874de79911961b98ba26",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/.codex/agents/jungle_docs_researcher.toml"
+    },
+    {
+      "path": ".codex/agents/jungle_finance_reviewer.toml",
+      "blob_sha": "403254580f5b30838608f9fa21f301298d77dcd3",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/.codex/agents/jungle_finance_reviewer.toml"
+    },
+    {
+      "path": ".codex/agents/jungle_reliability_reviewer.toml",
+      "blob_sha": "07b2d72b72bcc7fb92b18b0a94a1300573fb23df",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/.codex/agents/jungle_reliability_reviewer.toml"
+    },
+    {
+      "path": ".codex/agents/jungle_test_reviewer.toml",
+      "blob_sha": "e94fb30d288cc88199bfbff6dc0eece5ca22c609",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/.codex/agents/jungle_test_reviewer.toml"
+    },
+    {
+      "path": ".codex/config.toml",
+      "blob_sha": "823a50185569fd8d1c74fee8165314ca5ea6c023",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/.codex/config.toml"
+    },
+    {
+      "path": "docs/AI-ENGINEERING.md",
+      "blob_sha": "593d63e8b4c173ef2f60e83b87999afeae5d1057",
+      "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/blob/255bd5e997daab86dd00fe651b77c55e4693008a/docs/AI-ENGINEERING.md"
     }
   ],
   "schema_versions": {
@@ -137,7 +202,10 @@
     "handoffs/arc-005-r1-616ebef71df8.json",
     "events/ai-env-004-005-approved-9e7eb60867a1.jsonl",
     "checkpoints/ai-env-004-005-approved-9e7eb60867a1.json",
-    "handoffs/ai-env-004-005-approved-9e7eb60867a1.json"
+    "handoffs/ai-env-004-005-approved-9e7eb60867a1.json",
+    "events/ai-env-004-005-integrated-255bd5e997da.jsonl",
+    "checkpoints/ai-env-004-005-integrated-255bd5e997da.json",
+    "handoffs/ai-env-004-005-integrated-255bd5e997da.json"
   ],
   "parallel_workstreams": [
     {
