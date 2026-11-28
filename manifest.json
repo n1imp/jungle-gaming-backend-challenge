@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
-  "committed_revision": "pcm-000023",
+  "committed_revision": "pcm-000024",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000022",
-  "checkpoint_pointer": "checkpoints/ai-env-007-readiness-model-inventory-pending.json",
+  "parent_revision": "pcm-000023",
+  "checkpoint_pointer": "checkpoints/ai-env-007-operator-inventory-received.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/ai-env-007-readiness-model-inventory-pending.json",
+  "handoff_pointer": "handoffs/ai-env-007-operator-inventory-received.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -266,7 +266,10 @@
     "handoffs/ai-env-007-prepared-issue-25.json",
     "events/ai-env-007-readiness-model-inventory-pending.jsonl",
     "checkpoints/ai-env-007-readiness-model-inventory-pending.json",
-    "handoffs/ai-env-007-readiness-model-inventory-pending.json"
+    "handoffs/ai-env-007-readiness-model-inventory-pending.json",
+    "events/ai-env-007-operator-inventory-received.jsonl",
+    "checkpoints/ai-env-007-operator-inventory-received.json",
+    "handoffs/ai-env-007-operator-inventory-received.json"
   ],
   "parallel_workstreams": [
     {

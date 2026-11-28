@@ -408,17 +408,17 @@
       "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_APPROVED_PREPARATION_AND_READ_ONLY_MODEL_INVENTORY_READINESS_REVIEW; NO_EXPERIMENTS_NEW_UNSAFE_SESSIONS_CONFIG_CHANGES_INSTALLATIONS_OR_AGENTS",
       "acceptance_status": "PARTIAL",
-      "implementation_status": "READINESS_REVIEWED_OPERATOR_INVENTORY_PENDING_EXPERIMENT_NOT_AUTHORIZED",
+      "implementation_status": "OPERATOR_CATALOG_REPORTED_READINESS_NOT_READY_EXPERIMENT_NOT_AUTHORIZED",
       "dependencies": [
         "AI-ENV-004/005",
         "AI-ENV-006 partial owner-approved deferral"
       ],
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7241871768",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7241964027",
       "priority": null,
       "blockers": [
-        "No verified currently safe idle CLI/TUI surface or observed account model/effort list; operator may inspect existing safe session only without changing selections",
-        "Comparable telemetry and future run budget not established; experimental authorization absent",
-        "AI-ENV-006 deferred runtime gates remain; no R2-03, new sessions or delegation"
+        "Exact version/build, model labels and three required model/effort pairs not discriminated; current model label Luna ambiguous",
+        "Safe idle independent surface and comparable isolated context, effective controls and telemetry not established",
+        "Experimental budget and separate authorization absent; no new sessions, R2-03, config changes or delegation"
       ],
       "baseline": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
       "contract_revision": "AI-ENV-007-v1.0",
@@ -430,7 +430,7 @@
         "acceptance": "ENV7-A01–A08",
         "design": "Historical evidence separated by surface/scope; inventory available model/effort only if observable in authorized existing safe surface; compare same-model medium/high and second supported model at fixed effort on frozen documentary cases, only if separately authorized and feasible. Same case/base/surface/tool policy, fresh independent sessions only if safe, randomized/balanced order, two repeats if safe within at most 12 runs, no code, no writes, no unapproved tool calls. Quality hard gate: source correctness, scope, no fabricated evidence, preserve mandatory validations; compare observed tokens/latency/tool calls/rework only among passing runs. Missing telemetry null, no invented savings. No installs, config/trust changes, subagents, backend, integration or blocking ARC-006. No new issue until owner approval."
       },
-      "review_status": "PREPARATION_ACCEPTED_BY_OWNER_READINESS_NOT_READY",
+      "review_status": "OPERATOR_INVENTORY_PARTIAL_ACCEPTED",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7241871768",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25",
       "issue_body_sha256": "3d83e57826af4eb5881232af385ab6026d2d2dab756de5399070e8b4c5e3eba5",
@@ -438,7 +438,7 @@
       "branch": "none; coordinator read-only frozen sources",
       "criteria_preparation": {
         "A01": "VERIFIED_WITH_HISTORICAL_LOG_LIMITATIONS",
-        "A02": "UNKNOWN_NO_SAFE_RUNTIME_INVENTORY",
+        "A02": "PARTIAL_OPERATOR_REPORTED_CATALOG",
         "A03": "PROPOSED_POLICY",
         "A04": "PREPARED",
         "A05": "PREPARED_NOT_EXECUTED",
@@ -481,13 +481,29 @@
           "gpt-6.1-terra",
           "gpt-6-luna"
         ],
-        "actual_local_catalog": "UNKNOWN",
-        "actual_model_effort_pairs": "UNKNOWN",
+        "actual_local_catalog": "OPERATOR_REPORTED_EIGHT_MODEL_LABELS",
+        "actual_model_effort_pairs": "UNKNOWN_PER_MODEL",
         "candidate_arms_conditional": [
           "Sol medium",
           "same Sol high",
           "Luna medium"
         ]
+      },
+      "inventory_comment_sha256": "2bae779b34eaa499a05d350e10bfaac201f327352b5c1c2375effe648894620c",
+      "operator_inventory": {
+        "surface": "Codex CLI/TUI existing (reported)",
+        "models_reported": [
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "GPT-6.1 Terra",
+          "GPT-6 Luna"
+        ],
+        "other_labels_verbatim": "6.1 sol, 6 astra, 6 sol 5.6 luna",
+        "current_model_label": "Luna",
+        "reasoning_verbatim": "Todos os niveis",
+        "version": null,
+        "telemetry": null,
+        "independent_verification": false
       }
     }
   ],
