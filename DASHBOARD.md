@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `5824f73d604704260c79ee188c5f4d9e8d00aa53` | Logical revision: `pcm-000027`
+Read-only derived projection | Source main: `5824f73d604704260c79ee188c5f4d9e8d00aa53` | Logical revision: `pcm-000028`
 
 **10 verified documentary tasks including TL-003; ARC-005 integrated; ARC-006 R1 changes requested; implementation and test evidence not established. Global completion unknown.**
 
@@ -37,7 +37,7 @@ Latest ARC event: [ARC-006 authorization](events/arc-006-authorized-issue-24.jso
 |---|---|---|
 | AI-ENV-004/005 | VERIFIED STRUCTURAL INTEGRATION / Issue #17 CLOSED COMPLETED | [post-integration acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239610340) |
 | AI-ENV-006 | PARTIAL / R2 reviewed; five criteria deferred | [Owner decision](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/22#issuecomment-7241770235) |
-| AI-ENV-007 | AUTHORIZED CONDITIONAL / preflight NOT_READY | [Issue #25 EXP-R1](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7242159584) |
+| AI-ENV-007 | AUTHORIZED CONDITIONAL / preflight PARTIAL / budget NOT_READY | [Issue #25 preflight review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7242198282) |
 
 PR #19 squash merged at `255bd5e997daab86dd00fe651b77c55e4693008a`; all 13 added files match the approved head `9e7eb60867a1f546177baca211016c2db44aaf70`; no pre-existing files changed. Seven skills, four reviewer definitions, one config, one manual. Owner [authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/19#issuecomment-7239604822). Runtime, duplicate identities, controls and isolation unknown. No delegation until validated. ARC-005 independent; no further integration authorization. [Event](events/ai-env-004-005-integrated-255bd5e997da.jsonl) · [Handoff](handoffs/ai-env-004-005-integrated-255bd5e997da.json).
 
@@ -92,3 +92,7 @@ TL-003 TLOP-1.0-R2-A1 integrated: [acceptance](https://github.com/n1imp/jungle-g
 ## AI-ENV-007 EXP-R1 conditional authorization
 
 [Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7242159584): up to 12 attempts, USD 1/hour; conservative rolling 60-minute cap, no run until safe preflight and preventive budget control verified. Billing mode, version, controls and comparability UNKNOWN. Zero runs. [Handoff](handoffs/ai-env-007-exp-r1-conditional-authorization.json). ARC-006 and AI-ENV-006 preserved.
+
+## AI-ENV-007 EXP-R1 preflight review
+
+[Canonical review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/25#issuecomment-7242198282): version 0.172.0, subscription, read-only controls, independent contexts and tokens/time/USD/quota operator-reported. /usage does not establish preventive USD 1/hour cap or absence of incremental charges. NOT_READY, zero runs; safe billing observation only. [Handoff](handoffs/ai-env-007-exp-r1-preflight-partial.json). ARC-006 and AI-ENV-006 preserved.
