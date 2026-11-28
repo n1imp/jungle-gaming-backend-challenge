@@ -54,10 +54,10 @@ erDiagram
 | Coluna | Tipo | Null | Chave, validação e owner lógico |
 |---|---|---:|---|
 | `id` | `TEXT` | Não | PK; ID opaco gerado pela aplicação. |
-| `player_id` | `TEXT` | Não | Não vazio; comparação exata; parte de unicidade por currency. |
+| `player_id` | `TEXT` | Não | `ck_wallet_player_id_nonempty`: não vazio; comparação exata; parte de unicidade por currency. |
 | `currency` | `TEXT` | Não | CHECK sob collation `C` para 3 letras ASCII maiúsculas; estrutura não prova ISO. Domínio valida código e BRL-only na entrada. |
 | `balance_minor` | `NUMERIC` | Não | Centavos >= 0, <= Money.MAX_MINOR e integral; CHECK local. Escrita financeira pela UoW. |
-| `version` | `BIGINT` | Não | Entre 1 e SAFE_INTEGER_MAX; abertura começa em 1, movimento altera junto ao saldo. |
+| `version` | `BIGINT` | Não | `ck_wallet_version_safe`: entre 1 e SAFE_INTEGER_MAX; abertura começa em 1, movimento altera junto ao saldo. |
 | `created_at` | `TIMESTAMPTZ` | Não | Instante explícito de criação. |
 | `updated_at` | `TIMESTAMPTZ` | Não | Instante explícito da última mutação materializada. |
 
@@ -72,7 +72,7 @@ Chaves: PK `(id)`, `UNIQUE(player_id,currency)`, `UNIQUE(id,player_id,currency)`
 | `requested_player_id` | `TEXT` | Não | Escopo solicitado, também componente da FK composta opcional. |
 | `resolved_wallet_id` | `TEXT` | Sim | FK `MATCH SIMPLE` composta `(resolved_wallet_id,requested_player_id,currency)` -> wallet `(id,player_id,currency)`; CHECK nulo ou igual a `requested_wallet_id`. Pode ser nulo em ausência/incompatibilidade auditável ou FAILED; PROCESSED sempre resolvida. |
 | `currency` | `TEXT` | Não | 3 letras ASCII maiúsculas; currency estrutural. |
-| `amount_minor` | `NUMERIC` | Não | Centavos inteiros no limite Money; >=0 para LOSS e >0 para OPENING/BET/WIN/REFUND/ROLLBACK. |
+| `amount_minor` | `NUMERIC` | Não | `ck_wager_amount_minor`: centavos inteiros, 0..M para LOSS e 1..M para OPENING/BET/WIN/REFUND/ROLLBACK. |
 | `origin` | `TEXT` | Não | CHECK fechado `EXTERNAL` ou `INTERNAL_OPENING`. |
 | `kind` | `TEXT` | Não | CHECK fechado segundo BR: OPENING/BET/WIN/LOSS/REFUND/ROLLBACK. |
 | `status` | `TEXT` | Não | CHECK fechado conforme BR-06; transições protegidas por regra/trigger compatível com BR-06 a validar em ARC-004. |
@@ -84,21 +84,22 @@ Chaves: PK `(id)`, `UNIQUE(player_id,currency)`, `UNIQUE(id,player_id,currency)`
 | `idempotency_key` | `TEXT` | Sim | Obrigatória para EXTERNAL segundo IDE-01; INTERNAL_OPENING nulo. Escopo/reserva final Q-02/ARC-004. |
 | `payload_hash` | `TEXT` | Sim | Obrigatório para EXTERNAL, INTERNAL_OPENING nulo; formato/conflitos ARC-004. |
 | `reference_transaction_id` | `TEXT` | Sim | FK self para `id`; somente referência resolvida aplicável. Sem referência ausente inventada. |
-| `failure_code` | `TEXT` | Sim | REJECTED/FAILED exigem código BR-07; PROCESSED e pendentes nulo. |
+| `failure_code` | `TEXT` | Sim | `ck_wager_status_failure_code`: REJECTED exige código de negócio BR-07; FAILED exige `PERMANENT_PROCESSING_FAILURE`; PROCESSED e pendentes nulo. |
 | `created_at` | `TIMESTAMPTZ` | Não | Recebimento/criação explícitos. |
 | `processed_at` | `TIMESTAMPTZ` | Sim | Presente em PROCESSED; nulo nos demais estados segundo BR-06. |
 
-Constraints/FKs: PK `(id)`; `UNIQUE(id,resolved_wallet_id,currency)` como alvo do FK do ledger; FK composta `MATCH SIMPLE (resolved_wallet_id,requested_player_id,currency) -> wallets(id,player_id,currency)`; self FK `reference_transaction_id -> wager_transactions(id)`, sem cascade. `CHECK(resolved_wallet_id IS NULL OR resolved_wallet_id=requested_wallet_id)`. Criar índice único parcial para OPENING por `resolved_wallet_id` em `origin='INTERNAL_OPENING'`; índice único parcial EXTERNAL `(provider_id,external_transaction_id)` onde `origin='EXTERNAL'`. Identidade externa é independente da key e não resolve aliases/conflitos Q-02.
+Constraints/FKs: `pk_wager_transactions(id)`; `uq_wager_resolved_wallet_currency(id,resolved_wallet_id,currency)` como alvo do FK do ledger; `fk_wager_resolved_wallet_player_currency` composta `MATCH SIMPLE (resolved_wallet_id,requested_player_id,currency) -> wallets(id,player_id,currency)`; `fk_wager_reference_transaction` self FK `reference_transaction_id -> wager_transactions(id)`, sem cascade; `ck_wager_resolved_wallet_is_requested` exige nulo ou igualdade com `requested_wallet_id`. `uq_internal_opening_wallet` é parcial por `resolved_wallet_id` onde `origin='INTERNAL_OPENING'`; `uq_external_provider_transaction` é parcial por `(provider_id,external_transaction_id)` onde `origin='EXTERNAL'`. Identidade externa é independente da key e não resolve aliases/conflitos Q-02. Cada CHECK/FK/UNIQUE e seu owner lógico estão identificados no dicionário; checks abaixo apenas ilustram suas expressões.
 
 | Origem/estado | Requisitos de nullability e coerência |
 |---|---|
 | EXTERNAL, qualquer estado | provider, externalTransactionId, wallet/player/round/game IDs, idempotency key e payloadHash NOT NULL; kind público, nunca OPENING; referência por kind. |
-| INTERNAL_OPENING | kind OPENING, amount >0, wallet resolvida real, provider/external IDs, round/game IDs, key, hash e referências externas/internas nulos; status PROCESSED no commit de criação. Uma abertura por wallet. Abertura zero cria apenas wallet v1, sem linha de transação ou ledger. |
+| INTERNAL_OPENING | kind OPENING, amount >0, wallet resolvida real, provider/external IDs, round/game IDs, key, hash e referências externas/internas nulos; status PROCESSED no commit de criação. Uma abertura por wallet. Abertura zero cria apenas wallet v1, sem linha de transação ou ledger. No domínio OPENING nasce PENDING e transiciona em memória a PROCESSED antes do primeiro INSERT/flush da transação; a UoW persiste somente o snapshot final junto com wallet v1, ledger e outbox. Não inserir PENDING intermediário nem postergar CHECK até commit: PostgreSQL CHECK não é deferrable ([documentação](https://www.postgresql.org/docs/18/sql-set-constraints.html)). Validar ordem de flush/FKs no gate Q-11.
 | PROCESSED (inclui LOSS) | wallet resolvida, processed_at presente, failure_code nulo; OPENING/BET/WIN/REFUND/ROLLBACK produzem exatamente um ledger e LOSS nenhum movimento. Correspondência do efeito é UoW/cross-row, não check isolado. |
-| REJECTED / FAILED | failure_code obrigatório e processed_at nulo; resolved_wallet pode ser nula, preservando IDs solicitados. REJECTED de carteira ausente/incompatível não fabrica vínculo. |
+| REJECTED | `failure_code` obrigatório e pertencente à classe negócio do catálogo BR-07; `processed_at` nulo; `resolved_wallet_id` pode ser nula. Carteira ausente/incompatível não fabrica vínculo. |
+| FAILED | `failure_code='PERMANENT_PROCESSING_FAILURE'` e `processed_at` nulo; `resolved_wallet_id` pode ser nula. |
 | PENDING / PENDING_REFERENCE | processed_at e failure_code nulos; PENDING_REFERENCE exige referência externa fornecida. Referência resolvida permitida apenas onde regra permitir. |
 
-Combinações locais acima são checks sobre as colunas da mesma linha. Origem/kind/status closed-set, regras de referências e nullability devem ser escritas como predicados explícitos, sem depender de UNKNOWN. Não gravar vínculo de referência ou wallet falso só para satisfazer FK. CHECKs não consultam a transação referenciada para provar escopo, status, kind, valor ou elegibilidade; aplicação verifica sob proteção ARC-004. Self-reference é proibida pela regra local quando interna; rejeição auditável de payload self-reference permanece representável sem FK resolvida. Um trigger protege identidade e transições terminais permitidas por BR-06 sem invalidar rehydrate; transições completas são gate ARC-004.
+Combinações locais acima são checks sobre as colunas da mesma linha. Origem/kind/status closed-set, regras de referências e nullability usam predicados explícitos, sem depender de UNKNOWN. IDs internos e externos obrigatórios são não vazios: `id`, `requested_wallet_id`, `requested_player_id` e, quando EXTERNAL, `provider_id`, `external_transaction_id`, `round_id`, `game_id`, `idempotency_key` e `payload_hash`; chaves opcionais presentes também são não vazias. Não gravar vínculo de referência ou wallet falso só para satisfazer FK. CHECKs não consultam a transação referenciada para provar escopo, status, kind, valor ou elegibilidade; aplicação verifica sob proteção ARC-004. Self-reference é proibida pela regra local quando interna; rejeição auditável de payload self-reference permanece representável sem FK resolvida. O trigger de transições protege UPDATEs sem impedir o INSERT do snapshot OPENING final autorizado nem exigir que rehydrate dispare transição; transições completas são gate ARC-004.
 
 ### `wallet_ledger_entries`
 
@@ -109,7 +110,7 @@ Combinações locais acima são checks sobre as colunas da mesma linha. Origem/k
 | `transaction_id` | `TEXT` | Não | FK composta à transação com mesma wallet/currency; UNIQUE(transaction_id), pois uma transação produz no máximo um lançamento. |
 | `currency` | `TEXT` | Não | CHECK estrutural e igualdade via FK. |
 | `direction` | `TEXT` | Não | CHECK `DEBIT` ou `CREDIT`. |
-| `amount_minor` | `NUMERIC` | Não | Centavos inteiros >0 e <= Money.MAX_MINOR. |
+| `amount_minor` | `NUMERIC` | Não | `ck_entry_amount_minor`: centavos inteiros >0 e <= Money.MAX_MINOR. |
 | `balance_before_minor` | `NUMERIC` | Não | Centavos inteiros >=0 e <= máximo. |
 | `balance_after_minor` | `NUMERIC` | Não | Centavos inteiros >=0 e <= máximo. |
 | `wallet_version` | `BIGINT` | Não | 1..SAFE_INTEGER_MAX; versão local do efeito. |
@@ -117,7 +118,20 @@ Combinações locais acima são checks sobre as colunas da mesma linha. Origem/k
 
 PK `(id)`; `UNIQUE(transaction_id)`; `UNIQUE(wallet_id,wallet_version)`; FK `(wallet_id,currency) -> wallets(id,currency)`; FK `(transaction_id,wallet_id,currency) -> wager_transactions(id,resolved_wallet_id,currency)` com alvo UNIQUE correspondente. Todas as colunas de FK do ledger são NOT NULL, então a checagem nunca é omitida. CHECK local exige amount >0 e equação `before - amount = after` em DEBIT ou `before + amount = after` em CREDIT, além de faixas. Isso não prova que o saldo corrente da wallet seja o último after nem que status/kind da transação combine com a entrada.
 
-Índice único parcial `UNIQUE(reference_transaction_id,kind) WHERE status='PROCESSED' AND kind IN ('REFUND','ROLLBACK')`: exige referência resolvida para reversões PROCESSED; pendências/rejeições não consomem limite. Não garante a regra cross-kind REFUND ativo versus ROLLBACK direto, que exige mesma proteção concorrente por walletId. Um índice não único em `reference_transaction_id` é candidato para lookup de referências/filhos.
+`ck_ledger_wallet_version_safe` limita `wallet_version` a 1..9007199254740991; `ck_entry_amount_minor` impõe magnitude integral positiva até M. `ck_ledger_balance_equation` usa `NUMERIC` exato e limita before/after a 0..M:
+
+```sql
+CONSTRAINT ck_ledger_balance_equation CHECK (
+  balance_before_minor BETWEEN 0 AND 99999999999999999999
+  AND balance_after_minor BETWEEN 0 AND 99999999999999999999
+  AND balance_before_minor = trunc(balance_before_minor)
+  AND balance_after_minor = trunc(balance_after_minor)
+  AND ((direction = 'DEBIT' AND balance_before_minor - amount_minor = balance_after_minor)
+       OR (direction = 'CREDIT' AND balance_before_minor + amount_minor = balance_after_minor))
+)
+```
+
+Na tabela `wager_transactions`, índice único parcial `uq_processed_reversal_reference_kind` em `(reference_transaction_id,kind)` com predicado `WHERE status='PROCESSED' AND kind IN ('REFUND','ROLLBACK')`: exige referência resolvida para reversões PROCESSED; pendências/rejeições não consomem limite. Não garante a regra cross-kind REFUND ativo versus ROLLBACK direto, que exige mesma proteção concorrente por walletId. Um índice não único em `reference_transaction_id` é candidato para lookup de referências/filhos.
 
 ### `inbox_messages`
 
@@ -144,7 +158,7 @@ PK composta `(consumer_name,message_id)` é dedup durável; não confundir com i
 | `next_attempt_at` | `TIMESTAMPTZ` | Sim | Metadado de entrega; retry/backoff ARC-005. |
 | `published_at` | `TIMESTAMPTZ` | Sim | Nulo enquanto não confirmado publicado. |
 
-`id`, `aggregate_id`, `event_type`, `payload`, `occurred_at` são imutáveis após enqueue. Só `attempts`, `next_attempt_at`, `published_at` são metadados de entrega mutáveis. Claim/lease, destino, ordering, exaustão e índices finais dependem ARC-005. Índice parcial para poll de `published_at IS NULL` e due time é candidato sem fixar claim semantics.
+`id`, `aggregate_id`, `event_type`, `payload`, `occurred_at` são imutáveis após enqueue. `payload` é objeto JSONB com `CHECK (jsonb_typeof(payload) = 'object')` e `NOT NULL`. Só `attempts`, `next_attempt_at`, `published_at` são metadados de entrega mutáveis. `inbox_messages.payload_hash` é imutável em retries; política de colisão hash/ack ARC-005. Claim/lease, destino, ordering, exaustão e índices finais dependem ARC-005. Índice parcial para poll de `published_at IS NULL` e due time é candidato sem fixar claim semantics.
 
 ## SQL ilustrativo de constraints críticas
 
@@ -152,15 +166,36 @@ Os exemplos abaixo não são um arquivo SQL nem compõem migration executável. 
 
 ```sql
 -- NUMERIC sem typmod: sem arredondamento por coluna antes do CHECK.
-balance_minor NUMERIC NOT NULL,
+-- Exemplos de constraints locais das tabelas indicadas a seguir.
+
+-- wallets
 CONSTRAINT ck_wallet_balance_minor
   CHECK (balance_minor >= 0 AND balance_minor <= 99999999999999999999
-         AND balance_minor = trunc(balance_minor))
+         AND balance_minor = trunc(balance_minor)),
+CONSTRAINT ck_wallet_version_safe
+  CHECK (version BETWEEN 1 AND 9007199254740991)
 
-amount_minor NUMERIC NOT NULL,
+-- wallet_ledger_entries
 CONSTRAINT ck_entry_amount_minor
   CHECK (amount_minor > 0 AND amount_minor <= 99999999999999999999
-         AND amount_minor = trunc(amount_minor))
+         AND amount_minor = trunc(amount_minor)),
+CONSTRAINT ck_ledger_wallet_version_safe
+  CHECK (wallet_version BETWEEN 1 AND 9007199254740991)
+
+-- wager_transactions: quantia da transação, separada da quantia do ledger.
+CONSTRAINT ck_wager_amount_minor CHECK (
+  amount_minor = trunc(amount_minor)
+  AND amount_minor <= 99999999999999999999
+  AND ((kind = 'LOSS' AND amount_minor >= 0)
+       OR (kind IN ('OPENING','BET','WIN','REFUND','ROLLBACK') AND amount_minor > 0))
+),
+CONSTRAINT ck_wager_origin_kind_status CHECK (
+  (origin = 'EXTERNAL' AND kind IN ('BET','WIN','LOSS','REFUND','ROLLBACK'))
+  OR (origin = 'INTERNAL_OPENING' AND kind = 'OPENING')
+),
+CONSTRAINT ck_wager_status_closed_set CHECK (
+  status IN ('PENDING','PENDING_REFERENCE','PROCESSED','REJECTED','FAILED')
+)
 
 -- wallets
 currency TEXT NOT NULL,
@@ -201,6 +236,22 @@ CREATE UNIQUE INDEX uq_internal_opening_wallet
   ON wager_transactions (resolved_wallet_id)
   WHERE origin = 'INTERNAL_OPENING';
 
+CREATE UNIQUE INDEX uq_external_provider_transaction
+  ON wager_transactions (provider_id, external_transaction_id)
+  WHERE origin = 'EXTERNAL';
+
+-- Lookup correspondente ao predicado parcial de identidade EXTERNAL.
+SELECT id FROM wager_transactions
+WHERE origin = 'EXTERNAL'
+  AND provider_id = :provider_id
+  AND external_transaction_id = :external_transaction_id;
+
+-- Lookup de reversões cobertas pelo índice parcial em wager_transactions.
+SELECT id FROM wager_transactions
+WHERE status = 'PROCESSED'
+  AND kind IN ('REFUND','ROLLBACK')
+  AND reference_transaction_id = :reference_transaction_id;
+
 -- Matriz local por origem/estado; todos campos obrigatórios têm NOT NULL
 -- apropriado. Listas de status/kind são closed-set conforme BR-02/06.
 CHECK (
@@ -217,7 +268,17 @@ CHECK (
    AND reference_external_transaction_id IS NULL
    AND reference_transaction_id IS NULL)
 ),
-CHECK (
+CONSTRAINT ck_wager_status_failure_code CHECK (
+  (status = 'REJECTED' AND failure_code IS NOT NULL AND failure_code IN (
+    'WALLET_NOT_FOUND','WALLET_PLAYER_MISMATCH','WALLET_CURRENCY_MISMATCH',
+    'INSUFFICIENT_FUNDS','REVERSAL_INSUFFICIENT_FUNDS','BALANCE_LIMIT_EXCEEDED',
+    'SELF_REFERENCE','REFERENCE_KIND_MISMATCH','REFERENCE_SCOPE_MISMATCH',
+    'REFERENCE_NOT_FOUND','REFERENCE_NOT_PROCESSED_TIMEOUT','REFERENCE_TERMINAL_INVALID',
+    'REVERSAL_AMOUNT_MISMATCH','REVERSAL_ALREADY_APPLIED','BET_ALREADY_COMPENSATED'))
+  OR (status = 'FAILED' AND failure_code = 'PERMANENT_PROCESSING_FAILURE')
+  OR (status IN ('PROCESSED','PENDING','PENDING_REFERENCE') AND failure_code IS NULL)
+),
+CONSTRAINT ck_wager_status_timestamps CHECK (
   (status = 'PROCESSED' AND resolved_wallet_id IS NOT NULL
    AND processed_at IS NOT NULL AND failure_code IS NULL)
   OR (status IN ('REJECTED','FAILED') AND processed_at IS NULL
@@ -234,9 +295,27 @@ CHECK (status <> 'PROCESSED' OR reference_external_transaction_id IS NULL
        OR reference_transaction_id IS NOT NULL),
 CHECK (reference_transaction_id IS NULL OR reference_external_transaction_id IS NOT NULL),
 CHECK (reference_transaction_id IS NULL OR reference_transaction_id <> id)
+
+-- IDs/metadata opcionais: presentes, não vazios; EXTERNAL exige seus campos.
+CONSTRAINT ck_wager_nonempty_optional_ids CHECK (
+  length(id) > 0 AND length(requested_wallet_id) > 0
+  AND length(requested_player_id) > 0
+  AND (resolved_wallet_id IS NULL OR length(resolved_wallet_id) > 0)
+  AND (provider_id IS NULL OR length(provider_id) > 0)
+  AND (external_transaction_id IS NULL OR length(external_transaction_id) > 0)
+  AND (round_id IS NULL OR length(round_id) > 0)
+  AND (game_id IS NULL OR length(game_id) > 0)
+  AND (reference_external_transaction_id IS NULL OR length(reference_external_transaction_id) > 0)
+  AND (idempotency_key IS NULL OR length(idempotency_key) > 0)
+  AND (payload_hash IS NULL OR length(payload_hash) > 0)
+)
+
+-- outbox_messages
+payload JSONB NOT NULL,
+CONSTRAINT ck_outbox_payload_object CHECK (jsonb_typeof(payload) = 'object')
 ```
 
-`NUMERIC(p,s)` arredondaria para escala declarada antes do CHECK; por exemplo, `NUMERIC(20,0)` não rejeita de forma confiável fração de centavo. Sem typmod, `1.5` falha `= trunc(value)`, enquanto `1.000` é matematicamente integral e pode ser aceita; mapper normaliza somente representação SQL exata. Entrada pública continua estrita BR-01. Faixa finita rejeita NaN (PostgreSQL o ordena acima de valores não-NaN) e ±Infinity; `NULL` exige NOT NULL. `BIGINT` SQL max 9223372036854775807 é menor que o limite Money. Não usar float/money/JS Number para moeda.
+`NUMERIC(p,s)` arredondaria para escala declarada antes do CHECK; por exemplo, `NUMERIC(20,0)` não rejeita de forma confiável fração de centavo. Sem typmod, `1.5` falha `= trunc(value)`, enquanto `1.000` é matematicamente integral e pode ser aceita; mapper normaliza somente representação SQL exata. Entrada pública continua estrita BR-01. Faixa finita rejeita NaN (PostgreSQL o ordena acima de valores não-NaN) e ±Infinity; `NULL` exige NOT NULL. `BIGINT` SQL max 9223372036854775807 é menor que o limite Money. Não usar float/money/JS Number para moeda. Cada expressão ilustrativa pertence à tabela/constraint nomeada no dicionário; não representa migration executável. O CHECK de `amount_minor` da transação é `ck_wager_amount_minor`; o CHECK `ck_entry_amount_minor` acima é exclusivamente da entrada do ledger.
 
 | Valor ilustrativo em centavos | Resultado do CHECK de valor não negativo |
 |---:|---|
@@ -282,10 +361,10 @@ PK e UNIQUE criam B-tree; evitar duplicatas. Índices candidatos não garantem p
 | Consulta | Índice já garantido ou candidato | Nota |
 |---|---|---|
 | Wallet por ID; lookup player+currency | PK; UNIQUE da composição | Índices compostos redundantes só servem a FKs compostas. |
-| Wager por id e provider+external | PK; unique parcial EXTERNAL | Busca exata suportada; idempotency continua independente. |
-| Referência e reversões | índice não único `reference_transaction_id`; único parcial para reversões processadas | Parcial não cobre todas as linhas referenciadas. |
+| Wager por id e provider+external | PK; `uq_external_provider_transaction` | Lookup inclui `WHERE origin = 'EXTERNAL'`, igual ao predicado parcial; idempotency continua independente. |
+| Referência e reversões | índice não único `reference_transaction_id`; único parcial em `wager_transactions` para reversões processadas | Lookup usa `status='PROCESSED' AND kind IN ('REFUND','ROLLBACK')`; parcial não cobre todas as linhas referenciadas. Planner precisa reconhecer predicado compatível; não se presume EXPLAIN/desempenho. |
 | Ledger keyset por wallet/versão | UNIQUE `(wallet_id,wallet_version)` | B-tree suporta reverse scan. |
-| Reconciliação | índice por wallet/currency/versão já existe via unique | Plano depende de cardinalidade. |
+| Reconciliação | `UNIQUE(wallet_id,wallet_version)` | `currency` é filtro, não coluna do índice; plano depende de cardinalidade. |
 | Pendente/reference worker | índice parcial candidato por status/referência | Due-time/TTL e predicado ARC-005. |
 | Outbox não publicada | índice parcial candidato por não publicada e due time | Não define claim/locking/destino. |
 
@@ -319,7 +398,7 @@ FROM wallet_ledger_entries
 WHERE wallet_id = :wallet_id AND currency = :currency;
 ```
 
-`SUM(NUMERIC)` e `COALESCE` são exatos; o acumulador é signed e não limitado ao Money individual. COUNT é contador SQL, lido sem perda. Driver deve retornar numeric como texto exato; resultado `number` reprova gate Q-11 e precisão perdida não é recuperável. Mapper valida string/range/integralidade, remove somente zeros fracionários matematicamente equivalentes e monta dígitos em bigint; sem `Number`/`parseFloat`. `difference = stored - calculated` pode ser negativa e exceder máximo individual em ambos os sentidos; projeção separada de Money público serializa decimal string de escala 2 com currency. Não truncar/saturar/rehidratar como Money. Ledger vazio soma zero.
+`SUM(NUMERIC)` e `COALESCE` são exatos; o acumulador é signed e não limitado ao Money individual. COUNT é contador SQL, lido sem perda. Driver deve retornar numeric como texto exato; resultado `number` reprova gate Q-11 e precisão perdida não é recuperável. Mapper de Money individual valida limite de magnitude do campo e integralidade antes de `Money.rehydrate`. Em separado, parser de agregado/diferença valida texto SQL como inteiro finito exato assinado, remove somente zeros fracionários matematicamente equivalentes e monta dígitos em bigint amplo; não aplica limite individual nem chama `Money.rehydrate`. Sem `Number`/`parseFloat`. `difference = stored - calculated` pode ser negativa e exceder máximo individual em ambos os sentidos; projeção separada de Money público serializa decimal string de escala 2 com currency. Exemplo: saldo armazenado `0.00`, calculado `1000000000000000000.00` dá diferença `-1000000000000000000.00`, inconsistent, sem truncar nem falhar apenas por exceder MAX. COUNT sem perda fica limitado ao contrato final ARC-006. Ledger vazio soma zero.
 
 Resultado conceitual: `walletId`, `storedBalance`, `calculatedBalance`, `difference`, `consistent` (difference zero), `checkedEntries`. Soma igual não prova todo histórico semanticamente íntegro; diagnóstico adicional não pode ser ocultado. Log/métrica, sem reparo. Testes cobrem divergência +/-; total amplo; vazio; commit concorrente durante snapshot; contagem. Envelope e teto representacional de checkedEntries ARC-006.
 
