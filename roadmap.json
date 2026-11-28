@@ -274,7 +274,7 @@
       ],
       "priority": null,
       "blockers": [
-        "F01–F04 documentary corrections and exact-head review required before integration gate"
+        "F01-R2/F02-R2 residual documentary corrections and exact-head review before integration gate"
       ],
       "implementation_status": "NOT_IMPLEMENTED",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27",
@@ -297,34 +297,32 @@
       "worktree": "Dedicated sibling worktree, not ARC-006 or AI-ENV; creation/use conditional on verified identity, clean status, branch and safety",
       "stop_condition": "PR opened and documentary evidence submitted; await review and explicit integration authorization",
       "last_verified_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-      "next_action": "Owner launches ARC-007-R2 bounded corrections F01–F04 on existing dedicated worktree, branch and PR #28 under unchanged ARC-007-SPEC-R1; verify exact head/base/contract/authorization/review digests, preflight and scope. Prefer only VERIFICATION-OBSERVABILITY.md; report semantic audit and new head; await review. No backend/executable tests/infra/config/install/subagents/merge/closure.",
+      "next_action": "Owner launches ARC-007-R3 bounded F01-R2/F02-R2 corrections in VERIFICATION-OBSERVABILITY.md only on existing dedicated worktree/branch/PR28; verify exact head/base/contract/authorization/R2 review digests and local preflight, preserve F03/F04 and matrix, show due-versus-overdue counterexamples and row/log oracles, documentary checks/new head; await review. No backend, executable tests, infra, installs, config, subagents, merge or closure.",
       "preflight_report": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242843211",
       "preflight_report_sha256": "ab7822f4ae9ad36b565ef95018a5cb995a93ebf3d67a227c1395213dad082b12",
       "preflight_status": "RECOVERED_EXECUTOR_REPORTED",
       "preflight_recovery_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/27#issuecomment-7242860826",
       "preflight_recovery_sha256": "6718f4078d87eb918da2642c0497b128998f37b0f2840f2751a4efafdba12c0d",
       "local_evidence": "PR #28 body reports dedicated clean worktree, exact base/branch/origin and no active nonstandard hooks; local checks not independently rerun.",
-      "independent_verification": "Exact contract/authorization/recovery digests, main/base/head, complete tree four paths and 33 unchanged blobs, matrix exact prefix and 74 mapped IDs/82 NOT_IMPLEMENTED, two JSON parsed; semantic findings F01–F04; no functional PASS.",
+      "independent_verification": "Exact contract/auth/R1 review digests, main/base/head, complete tree four paths and 33 unchanged, only strategy R2 delta, matrix exact prefix and 74 IDs/82 NOT_IMPLEMENTED, two JSON parsed and four C3/M3 vectors recalculated; F03/F04 closed, F01-R2/F02-R2 residual; no functional PASS.",
       "review_status": "CHANGES_REQUESTED",
-      "review_round": "R1",
+      "review_round": "R2",
       "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28",
-      "head": "95994478405aa68ceab47a0a5abed7866e87b67c",
+      "head": "2d4ec3b6c63ffe6cfa3fbb536245440d6b099d22",
       "reviewed_base": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243024103",
-      "review_comment_sha256": "7e410cdd6811ae36371b98b075d762fd3cad26165c359d906c78125ad932862c",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243268041",
+      "review_comment_sha256": "218b9dd87d1654394f016afb0ce2cfbe7716f0709cb084c91cd05f7f8dfb950a",
       "review_findings": [
-        "F01 semantic traceability TST-05/SCP-01–04/DOC-01 and related row oracles",
-        "F02 per-signal metric semantics, aggregation, logs and future evidence incomplete",
-        "F03 C3/M3 mandatory exact vectors, distinct hash semantics, explicit ARC-006 regression cases",
-        "F04 precommit proof, uncertain commit arbitration, restart/deadline/fencing and scenario instance ambiguity"
+        "F01-R2 MSG-01 exact queue names/source; SCP-04 preserve approved architecture/lock design; BR-A9 version 1 both openings",
+        "F02-R2 overdue vs due predicates, pending_since, blocked alert, poison without required persistence, C2 conflict classification and applicable log IDs"
       ],
       "criteria_review": {
         "A01": "PASS",
-        "A02": "FAIL",
-        "A03": "FAIL",
-        "A04": "FAIL",
-        "A05": "FAIL",
-        "A06": "FAIL",
+        "A02": "PASS",
+        "A03": "PASS",
+        "A04": "PASS",
+        "A05": "PASS",
+        "A06": "PASS",
         "A07": "PASS",
         "A08": "FAIL",
         "A09": "PASS",
@@ -332,9 +330,15 @@
         "A11": "PASS",
         "A12": "PASS"
       },
-      "regression_guard": "FAIL_PROPOSED_VERIFICATION_SEMANTICS; CANONICAL_MATRIX_PRESERVED; FUNCTIONAL_NOT_RUN",
+      "regression_guard": "FAIL_RESIDUAL_DOCUMENTARY_VERIFICATION_SEMANTICS; CANONICAL_MATRIX_PRESERVED; FUNCTIONAL_NOT_RUN",
       "integration_status": "NOT_AUTHORIZED",
-      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28 body; local checks reported not independently rerun"
+      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243232872; local checks reported not independently rerun",
+      "r1_review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/28#issuecomment-7243024103",
+      "r1_review_sha256": "7e410cdd6811ae36371b98b075d762fd3cad26165c359d906c78125ad932862c",
+      "resolved_findings": [
+        "F03",
+        "F04"
+      ]
     },
     {
       "task_id": "PLN-001",

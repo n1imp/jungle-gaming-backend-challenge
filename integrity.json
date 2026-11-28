@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9705c00f3edccac576d378fe6679dbf53dc0de19",
-  "revision": "pcm-000038",
+  "revision": "pcm-000039",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -48,7 +48,8 @@
     "PCM-000034 immutable 27af3abbb4222c537f445ddae8557d5d4d98d79d: nine selected artifact digests match 111-entry inventory; checkpoint/core/decisions coherent. ARC-007 exact canonical main/base and contract/authorization digests unchanged; executor report #7242843211 and recovery #7242860826 read back/digests matched; no ARC-007 remote branch found. Local preflight failed as reported, no independent inspection. AI-ENV state retained.",
     "PCM-000035 immutable f18f36ee0460ce9195d93d3339b2a38a2e8cb843: nine selected hashes match 114-entry inventory; checkpoint matches core and decisions. ARC-007 local recovery reported in PR28; canonical exact head/base, contract/authorization/recovery digests, four paths/33 unchanged blobs, 74 mapped unique IDs, 82 NOT_IMPLEMENTED rows and original matrix prefix, two JSON parsed. R1 review #7243024103 read back; semantic F01–F04 block approval. No functional verification. AI-ENV records preserved.",
     "pcm-000036 immutable head 3672c1640e00dba8caccb67198c4e9fae49cdfc1; 9/9 selected artifacts match checksums; checkpoint/core/decisions coherent; original Issue25, EXP-R1 authorization and prior telemetry review digests match; comment 7243069377 read back. Main advanced under PRODUCT; AGENTS, TLOP and AI-ENGINEERING blobs unchanged vs frozen base. B01-B-R1 content reviewed against frozen sources; two reported attempts counted, second runtime/metrics unknown. ARC-007 and AI-ENV-006 preserved; historical checksums not fully rehashed.",
-    "pcm-000037 immutable head 26322a74a27d7d473379dd023aa4ccca4c4e4e3d; 8/8 selected PCM artifacts matched inventory, checkpoint/core/decisions coherent; Issue25 original contract, EXP-R1 authorization and preceding review digests matched; telemetry review comment 7243200521 read back. Operator reports B01-B-R1 GPT-6.2 Sol high, preflight CONFIRMED, 67s, raw quota -1%, tokens/cost unavailable. Two attempts counted; descriptive latency only. Main and other workstreams preserved; historical checksums not fully rehashed."
+    "pcm-000037 immutable head 26322a74a27d7d473379dd023aa4ccca4c4e4e3d; 8/8 selected PCM artifacts matched inventory, checkpoint/core/decisions coherent; Issue25 original contract, EXP-R1 authorization and preceding review digests matched; telemetry review comment 7243200521 read back. Operator reports B01-B-R1 GPT-6.2 Sol high, preflight CONFIRMED, 67s, raw quota -1%, tokens/cost unavailable. Two attempts counted; descriptive latency only. Main and other workstreams preserved; historical checksums not fully rehashed.",
+    "PCM-000038 immutable 632dd6fb1804900fac1d97729a9813e9ef9656cd: ten selected hashes match 123-entry inventory; checkpoint/core/decisions coherent. ARC-007 R2 exact head/base/contract/auth/R1 review, four paths/33 preserved, only strategy delta, 74 IDs/82 NOT_IMPLEMENTED and original prefix, two JSON and four exact C3/M3 hashes. R2 review #7243268041 read back; F03/F04 closed; F01-R2/F02-R2 block approval. AI-ENV-007 B01 A/B telemetry and C dispatch retained."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -96,7 +97,8 @@
     "ARC-007 local Git object/ref state, origin, checkout/worktree, hooks/startup safety and recovery success not independently observed; owner action pending. No execution/PR/backend results.",
     "ARC-007 local preflight/worktree/hooks, links/duplicate-key validation and git diff checks executor-reported, not independently rerun. Functional verification NOT_RUN; backend tests not applicable to documentary mission.",
     "B01-B-R1 local per-run attribution/controls and telemetry not independently observed; experimental eligibility pending.",
-    "B01 A/B actual per-run version, timing boundaries, quota semantics and billing not independently observed; no general efficiency conclusion. C requires local model identifier and gates."
+    "B01 A/B actual per-run version, timing boundaries, quota semantics and billing not independently observed; no general efficiency conclusion. C requires local model identifier and gates.",
+    "ARC-007 R2 local diff/merge-tree/links/fences/duplicate-key/worktree checks executor-reported; runtime/functional NOT_RUN. Full historical inventory not rehashed."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -105,9 +107,9 @@
     "Verify PCM publication with expected-head and read-back; preserve current main and AI-ENV-006 authorization",
     "Regular execution session permission preference is owner-originated, recorded at GOV-002 comment 7240000397; no retroactive expansion of any diagnostic or mission scope.",
     "Verify PCM expected-head publication/read-back against 5824f73d604704260c79ee188c5f4d9e8d00aa53",
-    "ARC-006 and TL-A14 complete; ARC-007 local preflight recovered per executor; R1 F01–F04 correction and new head review before owner integration gate. Q-11/Q-13 and macro planning gates remain.",
+    "ARC-006 and TL-A14 complete; ARC-007 R2 residual F01-R2/F02-R2 corrections and exact-head review, then owner integration gate; Q11/Q13 remain open.",
     "AI-ENV-006-R2 authorized in Issue #22 comment 7241534817: operator-assisted, read-only metadata/trust and safe startup preflight; interactive diagnosis only if preconditions established; no trust/config changes, installations, subagents, backend, integration or autonomous publication; STOP/PARTIAL if startup safety unknown.",
-    "Verify expected-head publication/readback; ARC-007 R1 bounded corrections under existing authorization.",
+    "Verify expected-head publication/readback; ARC-007 R3 bounded corrections under existing authorization.",
     "Retain AI-ENV-006 PARTIAL, Issue22 open; no R2-03; resume deferred checks only when concrete need/new evidence/owner authorization. AI-ENV-007 requires approved contract and safe evidence surface; no changes or agents.",
     "AI-ENV-007 preparation only; owner review, actual safe surface/model inventory and separate bounded authorization before any trial; no change to AI-ENV006 deferred gates.",
     "AI-ENV-007 operator-only inspection of existing idle safe session, cancel without applying changes; if absent, retain NOT_READY/UNKNOWN. No R2-03 or experiment.",
