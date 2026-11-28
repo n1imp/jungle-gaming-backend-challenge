@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "5824f73d604704260c79ee188c5f4d9e8d00aa53",
-  "revision": "pcm-000026",
+  "revision": "pcm-000027",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -36,7 +36,8 @@
     "PCM-000022 verified immutable 75-entry inventory digest and relevant artifact hashes matched; 33/33 canonical sources; Issue25 body, B01/B02 three body digests and two blobs reverified. Owner accepted preparation, bounded readiness comment 7241871768 published and read back. Official model documentation and versioned /model declaration examined; no local runtime catalog proof. Zero experiments; main and independent development preserved.",
     "PCM-000023 verified immutable 78-entry inventory digest and relevant artifact hashes matched; 33/33 canonical sources; Issue25 contract and prior readiness authorization digests matched. Operator catalog report recorded in comment 7241964027 and read back; no local independent inspection, zero experiments. Development state preserved.",
     "PCM-000024: 8 changed/new entries independently rehashed; 73 unchanged checksum/blob pairs matched immutable pcm-000023 inventory and tree; two additional historical core artifacts checked. Latest checkpoint equals current core. PR26 head/base, exact five paths, authorization/contract digests, 21 JSON parse, three C3/M3 hashes independently verified; 74 criteria/scenarios and 8 rubric rows unchanged; F01–F05 observed, review published and retrieved. No local tests/worktree inspection. AI-ENV-006/007 preserved, no backend or integration authority.",
-    "pcm-000025 immutable head 364e6047f3ed3f5c74ea55493b1b23ae70bad848; 8/8 selected PCM artifacts matched inventory, current checkpoint matches core and decisions; complementary owner inventory canonical comment 7242110139 read back; three pairs, safe idle independent surface and visible telemetry operator-reported only; zero runs. Prior historical checksums retained, not fully rehashed. ARC-006 and AI-ENV-006 unchanged."
+    "pcm-000025 immutable head 364e6047f3ed3f5c74ea55493b1b23ae70bad848; 8/8 selected PCM artifacts matched inventory, current checkpoint matches core and decisions; complementary owner inventory canonical comment 7242110139 read back; three pairs, safe idle independent surface and visible telemetry operator-reported only; zero runs. Prior historical checksums retained, not fully rehashed. ARC-006 and AI-ENV-006 unchanged.",
+    "pcm-000026 immutable head b545235f64199bd5f0695396c64d13ebc222efe9; 8/8 selected PCM artifacts matched inventory, checkpoint matches core and decisions; Issue25 original contract digest verified, EXP-R1 authorization comment 7242159584 read back. Owner budget USD 1/hour, 12 attempts, conditional only. Zero runs. Prior historical checksums retained, not fully rehashed; other workstreams unchanged."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -73,7 +74,8 @@
     "AI-ENV-007 actual account model/effort availability, safe comparable surface, telemetry and run budget unknown; no experimental authorization.",
     "AI-ENV-007 operator reports eight model labels and all reasoning levels; exact pairs, version, safe idle independent surface and telemetry unverified. Benchmark NOT_READY; no authorization.",
     "ARC-006 local executor worktree/preflight, git diff --check, links/fences, semantic fixture execution not independently rerun; no runtime tests; full historic 81-file rehash not done, incremental verification used.",
-    "AI-ENV-007 version/build, exact per-run runtime identity, isolation/control and comparable telemetry semantics not established; no benchmark budget or authorization; no independent runtime inspection."
+    "AI-ENV-007 version/build, exact per-run runtime identity, isolation/control and comparable telemetry semantics not established; no benchmark budget or authorization; no independent runtime inspection.",
+    "AI-ENV-007 EXP-R1 actual billing mode/cap preventive enforcement, version/build, effective read-only controls and independent comparable contexts/telemetry not established; no local runtime inspection."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -89,7 +91,8 @@
     "AI-ENV-007 preparation only; owner review, actual safe surface/model inventory and separate bounded authorization before any trial; no change to AI-ENV006 deferred gates.",
     "AI-ENV-007 operator-only inspection of existing idle safe session, cancel without applying changes; if absent, retain NOT_READY/UNKNOWN. No R2-03 or experiment.",
     "AI-ENV-007 accept partial operator inventory; only clarify already visible observations without changes, otherwise recommend deferral. No new session/experiment or configuration change.",
-    "Owner decision: explicitly authorize bounded benchmark (up to 12 runs, explicit enforceable consumption/quota/cost budget, safe comparable read-only preflight) or defer. No runs or new sessions under current preparation authority; if indispensable evidence cannot be established safely, NOT_RUN/defer; preserve AI-ENV-006 and ARC-006."
+    "Owner decision: explicitly authorize bounded benchmark (up to 12 runs, explicit enforceable consumption/quota/cost budget, safe comparable read-only preflight) or defer. No runs or new sessions under current preparation authority; if indispensable evidence cannot be established safely, NOT_RUN/defer; preserve AI-ENV-006 and ARC-006.",
+    "Owner supplies sanitized static preflight evidence (version/build, billing mode and enforceable USD 1/rolling 60 min cap, effective read-only controls and comparable independent contexts/metrics); no paid prompt or new discovery session. Reverify frozen fixtures and contract before READY; if indispensable evidence cannot be established safely, NOT_RUN/defer; no redundant owner approval within EXP-R1."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
