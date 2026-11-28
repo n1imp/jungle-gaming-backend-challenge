@@ -28,7 +28,7 @@ flowchart LR
   MA -->|PublishPendingOutboxEvents| O[Orquestração de entrega outbox]
   O -->|ler/coordenar registro durável| DB
   O -->|IntegrationEventPublisher| MP["Adapter de publicação outbound"]
-  MP --> ED["Destino de eventos: pendente Q-08 / ARC-005"]
+  MP --> ED["wager-events.fifo (proposta ARC-005)"]
   B[bootstrap / composition roots] -. compõe .-> H
   B -. compõe .-> MI
   B -. compõe .-> RW
@@ -37,12 +37,12 @@ flowchart LR
   B -. injeta adapters .-> MP
 ```
 
-Linhas contínuas representam chamadas/fluxos de execução; setas pontilhadas representam dependências de código e composição. A implementação/adaptador depende da port declarada pelo consumidor; bootstrap compõe as implementações com os consumidores. O destino de eventos é logicamente distinto da fila de comandos e continua em aberto em Q-08/ARC-005. Não há HTTP/RPC entre módulos, nem serviços Nest mutuamente dependentes.
+Linhas contínuas representam chamadas/fluxos de execução; setas pontilhadas representam dependências de código e composição. A implementação/adaptador depende da port declarada pelo consumidor; bootstrap compõe as implementações com os consumidores. O destino de eventos proposto é logicamente distinto da fila de comandos e está descrito em Q-08/ARC-005, condicionado à revisão. Não há HTTP/RPC entre módulos, nem serviços Nest mutuamente dependentes.
 
 | Módulo | Responsabilidade e propriedade | Limite |
 |---|---|---|
 | `financial` | Bounded context financeiro. `domain` possui Money, Wallet, wagering, ledger e eventos/tipos financeiros puros. `application` coordena casos de uso, portas de persistência/transação e contratos de integração. | Wallet é aggregate root para consistência do saldo. WagerTransaction e ledger têm ciclos de vida próprios; não são coleções ilimitadas dentro da Wallet. Domínio não consulta ORM/broker. Não depende de `messaging` concreto. |
-| `messaging` | Suporte de entrega: consumidor, inbox, adapters SQS, publicação de outbox, polling/workers e lifecycle. Sua aplicação define portas de transporte/entrega que consome. | Não é um segundo contexto financeiro e não implementa regras ou mutações de wallet. O worker de referência chama a entrada de aplicação financeira. Inbox SQS e efeitos aplicáveis participam da mesma UoW. |
+| `messaging` | Suporte de entrega: consumidor, inbox, adapters SQS, publicação de outbox, polling/workers e lifecycle. Sua aplicação define portas de transporte/entrega que consome. | Não é um segundo contexto financeiro e não implementa regras ou mutações de wallet. O worker de referência chama a entrada de aplicação financeira. Inbox SQS e efeitos aplicáveis participam da mesma UoW. ARC-005 detalha ack, fencing e recuperação sem novo serviço. |
 | `platform` | Composição de adapters concretos de persistência por feature, mecanismo/conexão transacional, configuração validada, telemetry, health, lifecycle e clock/IDs quando necessários. | Não contém regras financeiras nem é dependência universal. Implementações dependem dos contratos; consumidores não importam implementações `platform`. Não fixa ORM, emulador, versões ou bibliotecas. |
 | `bootstrap` | Composition roots e entrypoints HTTP/SQS/reference/outbox. DI Nest fica na borda e seleciona uma role explícita. | Sem service locator global. Inicializa apenas os loops da role selecionada; subir API não inicia consumidores ou publishers implicitamente. |
 
@@ -50,9 +50,13 @@ Linhas contínuas representam chamadas/fluxos de execução; setas pontilhadas r
 
 As UoWs de escrita financeira usam PostgreSQL `READ COMMITTED` e lock da linha wallet com `SELECT ... FOR NO KEY UPDATE` antes de ler saldo, versão ou fatos financeiros autoritativos. O lock dura até commit/rollback; depois de espera, a aplicação relê a linha atual no mesmo contexto transacional. A linha wallet representa a unidade de concorrência do desafio: operações na mesma wallet serializam, wallets distintas podem progredir em paralelo. A escolha é simples e permite validar saldo, referência, reversões, estado e ledger sob uma única UoW; não promete throughput, FIFO ou ausência de deadlocks. Reconciliação de leitura `REPEATABLE READ READ ONLY` da ARC-003 permanece independente.
 
-Ingresso externo reserva identidade com índice único por `(provider_id,idempotency_key)` e preserva a unicidade existente por `(provider_id,external_transaction_id)`. Um único INSERT concorrente arbitra ambas as identidades; hash canônico v1, resposta inicial imutável e resultado terminal separado sustentam replay sem reexecutar efeitos. Detalhes C1–C10, trade-offs, fluxos e limites estão em [CONCURRENCY-IDEMPOTENCY.md](docs/CONCURRENCY-IDEMPOTENCY.md) e [ADR 0004](docs/adr/0004-wallet-row-locking-and-durable-idempotency.md). São decisões de desenho sujeitas a revisão, não evidência de ORM/driver/DB executado. Claim/ack/TTL e contrato de resposta continuam ARC-005/006/Q-08/Q-12.
+Ingresso externo reserva identidade com índice único por `(provider_id,idempotency_key)` e preserva a unicidade existente por `(provider_id,external_transaction_id)`. Um único INSERT concorrente arbitra ambas as identidades; hash canônico v1, resposta inicial imutável e resultado terminal separado sustentam replay sem reexecutar efeitos. Detalhes C1–C10, trade-offs, fluxos e limites estão em [CONCURRENCY-IDEMPOTENCY.md](docs/CONCURRENCY-IDEMPOTENCY.md) e [ADR 0004](docs/adr/0004-wallet-row-locking-and-durable-idempotency.md). São decisões de desenho ARC-004 integradas, não evidência de ORM/driver/DB executado. ARC-005 propõe política de transporte e recuperação; ARC-006 define contratos finais.
 
 Eventos de integração são contratos serializáveis pertencentes à aplicação financeira e lidos pelo publisher. Não expõem entidades ORM ou instâncias Money. O domínio não conhece DTO HTTP, decorators Nest, SDK SQS ou I/O.
+
+## Mensageria durável e recuperação — ARC-005
+
+A proposta M1–M10 para inbox/ack/DLQ, publishers concorrentes de outbox, fencing de leases, worker persistente de referência/TTL, backoff e shutdown está em [MESSAGING-RECOVERY.md](docs/MESSAGING-RECOVERY.md) e [ADR 0005](docs/adr/0005-durable-messaging-and-recovery.md). Ela usa somente os módulos e roles já descritos acima: não cria serviço, boundary ou contexto financeiro. PostgreSQL segue autoridade; SQS é at-least-once e não oferece promessa de exactly-once. Q-08/Q-12 ficam decididas no desenho, sujeitas à revisão/integração; Q-11 e Q-13 permanecem abertas. Contratos finais são ARC-006 e validação operacional ARC-007.
 
 ## Camadas e direção das dependências
 
@@ -65,7 +69,7 @@ flowchart TD
   BOOT[Bootstrap] -. compõe .-> IN
   BOOT -. injeta .-> OUT
   OUT --> DB[(PostgreSQL)]
-  OUT --> DEST[Destino de eventos: pendente Q-08 / ARC-005]
+  OUT --> DEST["wager-events.fifo (proposta ARC-005)"]
 ```
 
 Adapters inbound chamam application; application usa domain e ports; adapters outbound implementam ports declaradas junto aos consumidores. A seta de implementação aponta do adapter à port; ela não indica que application importa o adapter. Bootstrap conhece ambos e compõe a aplicação. Domain não depende de application. Application usa contratos TypeScript sem Nest, ORM ou SDK; Nest provider factories/tokens ficam na composição. Não exigir interface para cada classe, generic repository, base entity genérica nem framework próprio: introduzir abstrações apenas em fronteiras úteis.
@@ -79,7 +83,7 @@ Uma operação coordenada passa por uma UoW conceitual via port no nível do use
 | HTTP financeiro | `OpenWallet`, `GetWallet`, `ListWalletLedger`, `ProcessWagerTransaction`, `GetWagerTransaction`, `GetProviderWagerTransaction`, `ReconcileWallet` | `ProcessWagerTransaction` é o ingresso comum de HTTP e SQS após validação de transporte. `OPENING` só ocorre em `OpenWallet`; não existe comando público de wagering para ele. |
 | SQS inbound | `ConsumeWagerTransactionRequested` → `ProcessWagerTransaction` | Consumidor valida envelope e invoca a entrada financeira com contexto de transporte; a aplicação coordena inbox e efeitos aplicáveis na única UoW. |
 | `reference-worker` interno | `ReprocessPendingReference` | Sem endpoint HTTP público extra. Continua a transação existente, revalida as regras e compartilha o núcleo protegido do comando, sem reiniciar o ingresso idempotente. |
-| Outbox publisher | `PublishPendingOutboxEvents` | Orquestra leitura/coordenação de registros duráveis e usa `IntegrationEventPublisher` para o destino de eventos ainda pendente em Q-08/ARC-005. |
+| Outbox publisher | `PublishPendingOutboxEvents` | Orquestra leitura/coordenação de registros duráveis e usa `IntegrationEventPublisher` para `wager-events.fifo`, destino proposto em ARC-005. |
 | Plataforma | Health live/ready | Abertos e sem autenticação; readiness considera PostgreSQL e SQS alcançáveis conforme baseline. |
 
 Ports outbound conceituais, a dividir/nomear em ARC-002–006 conforme necessidade: `UnitOfWork`/`TransactionContext`, `WalletRepository`, `WagerTransactionRepository` (identidade, referências, reversões e resultados duráveis sem fixar storage), `LedgerRepository`, `InboxStore`, `OutboxWriter`, `OutboxDeliveryStore`, `MessageReceiver`/`Acknowledger`, `IntegrationEventPublisher`, `Clock`/`IdGenerator`, read ports e futura `ProviderIdentityPort`. Não são assinaturas finais nem prescrição de classes concretas.
@@ -132,7 +136,7 @@ sequenceDiagram
   M->>Q: ack conforme classificação
 ```
 
-Inbox e efeitos aplicáveis compartilham a única UoW coordenada pela aplicação; o consumidor não inicia transação nem faz commit próprio. Identidade de transporte não substitui idempotência de negócio. Rejeição terminal não move saldo; falha transitória não recebe ack prematuro. Política de ack para `PENDING_REFERENCE`, retry, DLQ e classificação permanece Q-08/Q-12. Não se presume ack universal para pendência.
+Inbox e efeitos aplicáveis compartilham a única UoW coordenada pela aplicação; o consumidor não inicia transação nem faz commit próprio. Identidade de transporte não substitui idempotência de negócio. Rejeição terminal não move saldo; falha transitória não recebe ack prematuro. Pela proposta ARC-005, `PENDING_REFERENCE` só recebe ack depois de job/snapshot/evento duráveis no mesmo commit; classificação completa de ack/retry/DLQ consta em [MESSAGING-RECOVERY.md](docs/MESSAGING-RECOVERY.md). Isso é desenho, sem execução de broker.
 
 ### Abertura de wallet
 
@@ -183,7 +187,7 @@ sequenceDiagram
   end
 ```
 
-O worker continua a transação existente; não cria uma nova transação financeira por retry. TTL, claim e backoff permanecem Q-08/Q-12.
+O worker continua a transação existente; não cria uma nova transação financeira por retry. Job persistente, TTL, claim e backoff estão propostos na ARC-005 em [MESSAGING-RECOVERY.md](docs/MESSAGING-RECOVERY.md), sem execução operacional.
 
 ### Outbox e reconciliação
 
@@ -193,7 +197,7 @@ sequenceDiagram
   participant DB as PostgreSQL / outbox
   participant P as Outbox publisher
   participant E as IntegrationEventPublisher / adapter outbound
-  participant D as Destino de eventos (pendente Q-08 / ARC-005)
+  participant D as wager-events.fifo (proposta ARC-005)
   F->>DB: gravar estado financeiro + evento pendente na mesma UoW
   F->>DB: commit
   P->>DB: ler/coordenar registro durável
@@ -206,7 +210,7 @@ sequenceDiagram
   Note over P,DB: Crash após publicar e antes de marcar pode redeliver
 ```
 
-Publisher invoca a orquestração de entrega, que coordena a leitura do registro durável e usa `IntegrationEventPublisher`; não publica por atalho antes da leitura/coordenação. Não chama mutações de wallet. O destino é logicamente distinto da fila de comandos e permanece genérico, pendente Q-08/ARC-005. Crash após publish e antes da marcação pode redeliver; `eventId` estável permite deduplicação do consumidor, sem promessa de exactly-once. Claim, destino, ordering e retry são Q-08. Não publicar externamente dentro da transação financeira.
+Publisher invoca a orquestração de entrega, que coordena a leitura do registro durável e usa `IntegrationEventPublisher`; não publica por atalho antes da leitura/coordenação. Não chama mutações de wallet. O destino `wager-events.fifo` é logicamente distinto da fila de comandos e está proposto em Q-08/ARC-005. Crash após publish e antes da marcação pode redeliver; `eventId` estável permite deduplicação do consumidor, sem promessa de exactly-once. Claim, destino, ordering e retry estão especificados como desenho ARC-005, sem execução de broker. Não publicar externamente dentro da transação financeira.
 
 ### Reconciliação de wallet
 
@@ -249,7 +253,7 @@ flowchart LR
   REF --> PG
   PUB --> PG
   CON --> CQ[Fila de comandos / SQS]
-  PUB --> ED["Destino de eventos (genérico; Q-08 / ARC-005)"]
+  PUB --> ED["wager-events.fifo (proposta ARC-005)"]
 ```
 
 | Role | Trabalho |
@@ -319,13 +323,13 @@ Logs estruturados e métricas seguem OBS-01/02: incluir IDs de correlação apli
 | A2 módulos e propriedade | DOM-01, FIN, MSG, EVT | ARC-002–006 detalham contratos, sem módulos Nest mutuamente dependentes. |
 | A3 camadas e dependências | DOM-01, STK-01/02 | ARC-002–004 detalham ports, persistência e coordenação. |
 | A4 casos de uso e ports | API-01–05, IDE-01/02, TX-01–07, MSG-01–05 | ARC-002–006; nomes/assinaturas finais ainda abertos. |
-| A5 fluxos e atomicidade | BR-01–10, MSG-04/05, EVT-01/02 | ARC-003/004/005; Q-08/Q-12 seguem abertas. |
+| A5 fluxos e atomicidade | BR-01–10, MSG-04/05, EVT-01/02 | ARC-003/004 integradas; proposta ARC-005 resolve Q-08/Q-12 em desenho, condicionada à revisão. |
 | A6 roles e composição | STK-01/02, MSG-03, TST-02–04 | Q-11 e missão técnica específica futura. |
 | A7 estrutura proposta | DOM-01, TST-01–04, DOC-01 | Macro apenas; sem diretórios/código nesta issue. |
 | A8 segurança/observabilidade | SCP-02, API-05, OBS-01/02 | ARC-006/007; sem auth implementada. |
 | A9 questões/gates | TST-02–05, DOC-01, Q-01–13 | Resolver as abertas nas missões indicadas abaixo. |
 
-As decisões de domínio Q-01/04/05/06/10 foram resolvidas em REQ-002; nenhuma questão é fechada por ARC-001. ARC-004 propõe resolver Q-02/03/07 no desenho, condicionado à revisão e integração; Q-08/Q-12 continuam em ARC-005, Q-11 exige compatibilidade real, e Q-13 depende de confirmação do proprietário sobre regras externas/prazo. Q-09 está aprovada e integrada no nível de desenho ARC-003 conforme P9. ARC-002 trata modelagem; ARC-003 persistência/constraints e Q-09; ARC-004 coordenação Q-02/03/07 em conjunto com ARC-003 para unicidade/locks; ARC-005 Q-08/12; ARC-006 envelopes HTTP/SQS/eventos e extensão de auth; ARC-007 testes/observabilidade; PLN-001 backlog/dependências. Não declarar implementação ou verificação operacional nesta missão.
+As decisões de domínio Q-01/04/05/06/10 foram resolvidas em REQ-002; nenhuma questão é fechada por ARC-001. ARC-004 integrada define Q-02/03/07 no desenho. ARC-005 propõe Q-08/Q-12 em desenho, condicionadas à revisão; Q-11 exige compatibilidade real, e Q-13 depende de confirmação do proprietário sobre regras externas/prazo. Q-09 está aprovada e integrada no nível de desenho ARC-003 conforme P9. ARC-002 trata modelagem; ARC-003 persistência/constraints e Q-09; ARC-004 coordenação Q-02/03/07 em conjunto com ARC-003 para unicidade/locks; ARC-005 Q-08/12; ARC-006 envelopes HTTP/SQS/eventos e extensão de auth; ARC-007 testes/observabilidade; PLN-001 backlog/dependências. Não declarar implementação ou verificação operacional nesta missão.
 
 Q-11 requer evidência de compatibilidade real antes de cristalizar versões, ORM, emulador e estratégia de execução. Uma missão específica deve autorizar validação técnica mínima de Bun/Nest, ORM permitido, migrations/transações, emulador SQS e multiprocessos em WSL2 antes de implementação de produção. Não escolher versões nem executar spike aqui. MikroORM continua preferencial, não decisão final. Preservar riscos: hot wallet, at-least-once, commit incerto, duplicata de outbox, recursos locais, compatibilidade e ausência de auth.
 
