@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
-  "committed_revision": "pcm-000050",
+  "committed_revision": "pcm-000051",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000049",
-  "checkpoint_pointer": "checkpoints/tech-001-authorized-issue-30.json",
+  "parent_revision": "pcm-000050",
+  "checkpoint_pointer": "checkpoints/tech-001-review-approved-issue-30.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/tech-001-authorized-issue-30.json",
+  "handoff_pointer": "handoffs/tech-001-review-approved-issue-30.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -367,7 +367,10 @@
     "handoffs/q13-confirmed-tech-001-proposed.json",
     "events/tech-001-authorized-issue-30.jsonl",
     "checkpoints/tech-001-authorized-issue-30.json",
-    "handoffs/tech-001-authorized-issue-30.json"
+    "handoffs/tech-001-authorized-issue-30.json",
+    "events/tech-001-review-approved-issue-30.jsonl",
+    "checkpoints/tech-001-review-approved-issue-30.json",
+    "handoffs/tech-001-review-approved-issue-30.json"
   ],
   "parallel_workstreams": [
     {

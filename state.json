@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
-  "state_revision": "pcm-000050",
+  "state_revision": "pcm-000051",
   "status": "PARTIAL",
-  "phase": "compatibility authorized",
-  "focus": "TECH-001-SPEC-R1 authorized and published Issue30; macro allocation approved; awaiting owner launch and mandatory local preflight. Q-11 open, Q-13 owner confirmed, no production authority; AI_ENV preserved.",
+  "phase": "compatibility reviewed",
+  "focus": "TECH-001 evidence accepted, 8/8 executor probe PASS, independent 13/13 source digests and decoded lockfile verified. Candidate stack recommended; TECH-D01 residual mandatory messaging gate. Await Q-11 owner decision and documentary alignment; no production authority; AI_ENV preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -142,7 +142,8 @@
     "Effective project config in Codex 0.172.0 UNKNOWN",
     "Duplicate skill/agent selection and precedence UNKNOWN",
     "MCP/plugin isolation and agent controls UNKNOWN; no delegation until confirmed",
-    "Efficiency/model measurements pending; CodeGraph/Serena deferred"
+    "Efficiency/model measurements pending; CodeGraph/Serena deferred",
+    "TECH-D01: natural visibility expiry after extension on source FIFO not confirmed; first run failed, explicit source release and event-queue natural expiry observed. Mandatory IMP-006/VAL-001 source natural redelivery, crash/timeout/SIGTERM, retry/DLQ evidence; no silent weakening, bounded correction/fallback if required."
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
@@ -151,20 +152,20 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner launches dedicated TECH-001 worktree/session at exact base 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463 and Issue30 body SHA256 9a7362688aa7e7c61bc7618202706efe94fabede863d343806af7560529123aa. Confirm local identity, clean isolated branch/worktree, effective permissions/runtime, no collisions, resources and dedicated namespaces. Execute only authorized probes A01–A08, report sanitized evidence in Issue30 and stop at completion or 2h checkpoint. No production code/push/PR/merge/closure; Q-11 remains open until review and decision.",
+  "next_eligible_action": "Owner accepts Q-11 candidate stack and TECH-D01 residual gate; explicitly authorizes bounded canonical documentation alignment of Q-11/Q-13 and subsequent review/integration as applicable; prepare separate IMP-001 contract. Issue30 stays open until express closure authorization; no production execution before applicable gates.",
   "active_delivery": {
     "task_id": "TECH-001",
     "phase": "TECH",
-    "status": "AUTHORIZED",
+    "status": "REPORTED_COMPLETE",
     "authorization": "OWNER_EXPLICIT_BOUNDED_LOCAL_PROBE_DEPS_IMAGES_ISOLATED_RESOURCES_EVIDENCE_PCM_ONLY; NO_PRODUCTION_GLOBAL_SUBAGENTS_MERGE_CLOSURE",
-    "acceptance_status": "UNKNOWN",
+    "acceptance_status": "APPROVED",
     "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30",
     "dependencies": [
       "PLN-001"
     ],
     "priority": null,
     "blockers": [
-      "Owner launch and local preflight not observed; Q-11 remains open"
+      "Q-11 owner stack decision and applicable documentation alignment; no closure or production authority"
     ],
     "implementation_status": "NOT_IMPLEMENTED",
     "objective": "Stack compatibility Q-11",
@@ -173,8 +174,8 @@
     "base": "0cf9ca8f1b00af07250f7cdd541083fc8a3a5463",
     "mode": "IMPLEMENTATION",
     "risk": "R2; bounded R3 local resource authorization required",
-    "readiness": "CONDITIONAL_OWNER_LAUNCH_AND_MANDATORY_LOCAL_PREFLIGHT",
-    "next_action": "Owner launches dedicated TECH-001 worktree/session at exact base 0cf9ca8f1b00af07250f7cdd541083fc8a3a5463 and Issue30 body SHA256 9a7362688aa7e7c61bc7618202706efe94fabede863d343806af7560529123aa. Confirm local identity, clean isolated branch/worktree, effective permissions/runtime, no collisions, resources and dedicated namespaces. Execute only authorized probes A01–A08, report sanitized evidence in Issue30 and stop at completion or 2h checkpoint. No production code/push/PR/merge/closure; Q-11 remains open until review and decision.",
+    "readiness": "COMPATIBILITY_REVIEW_APPROVED_AWAIT_OWNER_DECISION",
+    "next_action": "Owner accepts Q-11 candidate stack and TECH-D01 residual gate; explicitly authorizes bounded canonical documentation alignment of Q-11/Q-13 and subsequent review/integration as applicable; prepare separate IMP-001 contract. Issue30 stays open until express closure authorization; no production execution before applicable gates.",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30",
     "issue_status": "OPEN",
     "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30",
@@ -183,7 +184,26 @@
     "branch": "tech/tech-001-stack-compatibility",
     "worktree": "Dedicated sibling jungle-gaming-tech-001; actual path/ownership/clean status conditional on local preflight",
     "acceptance_criteria_ref": "Issue30 TECH-A01–A08",
-    "stop_condition": "Evidence completion or 2h checkpoint; await technical review; no push/PR/merge/closure"
+    "stop_condition": "Evidence completion or 2h checkpoint; await technical review; no push/PR/merge/closure",
+    "review_status": "APPROVED",
+    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244087111",
+    "review_comment_sha256": "c627b1620692cb1ca45758ac7a1f567452f649d9e9161a05199ccf2e4a16c7e5",
+    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244055494",
+    "executor_evidence_sha256": "def52286452cc84a7ef4e818bfbd47685c4e7aec5a6d06a409365c1cb0b755f0",
+    "criteria_review": {
+      "TECH-A01": "ACCEPTED_REPORTED_PASS",
+      "TECH-A02": "ACCEPTED_REPORTED_PASS",
+      "TECH-A03": "ACCEPTED_REPORTED_PASS",
+      "TECH-A04": "ACCEPTED_REPORTED_PASS",
+      "TECH-A05": "ACCEPTED_REPORTED_PASS",
+      "TECH-A06": "ACCEPTED_REPORTED_PASS",
+      "TECH-A07": "ACCEPTED_REPORTED_PASS",
+      "TECH-A08": "ACCEPTED_REPORTED_PASS"
+    },
+    "independent_verification": "13/13 source file digests and exact decoded 68042-byte bun.lock SHA256 2c72e0e15a087176468846db9786c550a1cf21a7c5243c59a2d4ebccc67e1b6f verified. Local tests/cleanup executor-reported; production NOT_RUN.",
+    "regression_guard": "PASS_DOCUMENTARY; CANONICAL_MATRIX_PRESERVED; PRODUCT_FUNCTIONAL_NOT_RUN",
+    "review_findings": [],
+    "integration_status": "NOT_AUTHORIZED"
   },
   "parallel_workstreams": [
     {
