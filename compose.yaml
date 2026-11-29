@@ -1,0 +1,23 @@
+name: jungle-imp-002
+services:
+  postgres:
+    image: postgres@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777
+    environment:
+      POSTGRES_DB: jungle_imp_002
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${JUNGLE_DB_ADMIN_PASSWORD:?set a disposable admin password}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8 --auth-host=scram-sha-256 --auth-local=scram-sha-256"
+      JUNGLE_DB_MIGRATOR_PASSWORD: ${JUNGLE_DB_MIGRATOR_PASSWORD:?set a disposable migration password}
+      JUNGLE_DB_RUNTIME_PASSWORD: ${JUNGLE_DB_RUNTIME_PASSWORD:?set a disposable runtime password}
+    ports:
+      - "127.0.0.1::5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./src/shared/infrastructure/persistence/setup/init-roles.sh:/docker-entrypoint-initdb.d/01-jungle-roles.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-d", "jungle_imp_002", "-U", "jungle_runtime"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+volumes:
+  db:

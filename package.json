@@ -5,16 +5,24 @@
   "packageManager": "bun@1.4.5",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "bun test tests/unit"
+    "test": "bun test tests/unit",
+    "db:up": "bun src/shared/infrastructure/persistence/setup/migrate.ts up",
+    "db:down": "bun src/shared/infrastructure/persistence/setup/migrate.ts down",
+    "test:integration": "bash tests/integration/run-postgres.sh"
   },
   "dependencies": {
+    "@mikro-orm/core": "6.6.2",
+    "@mikro-orm/postgresql": "6.6.2",
     "@nestjs/common": "11.1.6",
     "@nestjs/core": "11.1.6",
+    "knex": "3.1.0",
+    "pg": "8.16.3",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },
   "devDependencies": {
     "@types/bun": "1.3.11",
+    "@types/pg": "8.15.5",
     "typescript": "5.9.3"
   }
 }
