@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "3470d05065bf1031d45fcbc38832dbe27b3a49f9",
-  "committed_revision": "pcm-000077",
+  "committed_revision": "pcm-000078",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000076",
-  "checkpoint_pointer": "checkpoints/imp006-r3-blocked-pg-pr43.json",
+  "parent_revision": "pcm-000077",
+  "checkpoint_pointer": "checkpoints/imp006-diag-r1-authorized.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/imp006-r3-blocked-pg-pr43.json",
+  "handoff_pointer": "handoffs/imp006-diag-r1-authorized.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -448,7 +448,10 @@
     "handoffs/imp006-r2-reproducibility-pending-pr43.json",
     "events/imp006-r3-blocked-pg-pr43.jsonl",
     "checkpoints/imp006-r3-blocked-pg-pr43.json",
-    "handoffs/imp006-r3-blocked-pg-pr43.json"
+    "handoffs/imp006-r3-blocked-pg-pr43.json",
+    "events/imp006-diag-r1-authorized.jsonl",
+    "checkpoints/imp006-diag-r1-authorized.json",
+    "handoffs/imp006-diag-r1-authorized.json"
   ],
   "parallel_workstreams": [
     {

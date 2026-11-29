@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `3470d05065bf1031d45fcbc38832dbe27b3a49f9` | Logical revision: `pcm-000077`
+Read-only derived projection | Source main: `3470d05065bf1031d45fcbc38832dbe27b3a49f9` | Logical revision: `pcm-000078`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–005 integrated verified; 167 unit and 116 PostgreSQL integration tests reported; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `3470d05065bf1031d45fcbc38832dbe27b3
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp006-r3-blocked-pg-pr43.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp006-diag-r1-authorized.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -294,3 +294,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-006 R3 — BLOCKED PG regression
 
 [PR43](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43) head `30e4fa27b06d507907a5f19b8296986a8aa967a6`; [executor evidence](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260570126); [review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260909865). F04 aggregate13/13 accepted, TECH-D01 natural redelivery accepted. 177 unit reported PASS; PG 115/116 three consecutive FAIL, F05 BLOCKED, root cause NOT_ESTABLISHED; recovery exhausted conservatively. Two test-only paths,28 baseline test blobs unchanged. Proposed IMP-006-DIAG-R1 A/B pair max2 PG runs, owner gate; no remediation or merge. AI_ENV preserved. [Handoff](handoffs/imp006-r3-blocked-pg-pr43.json).
+
+## IMP-006-DIAG-R1 — authorized diagnostic only
+
+[Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260957078) SHA256 `3c9cca5fbac78d6bd437e04ef1f21abe94bbf8aa4fbe4d78bec0afd90dc26b91`; baseline `3470d05065bf1031d45fcbc38832dbe27b3a49f9`, candidate `30e4fa27b06d507907a5f19b8296986a8aa967a6`. F05/A08 remain BLOCKED; max2 PG runs total, one per revision; zero runs at authorization checkpoint, no retries/remediation/integration. Prior aggregate13/13 and TECH-D01 retained. Local preflight/owner resume required. AI_ENV preserved. [Handoff](handoffs/imp006-diag-r1-authorized.json).

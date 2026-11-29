@@ -1482,7 +1482,7 @@
       ],
       "priority": null,
       "blockers": [
-        "F05-R3 HIGH/BLOCKER A08: three sequential PG runs 115/116 exit1 (delayed REFUND expired instead of observed-terminal; M7 expired instead of rejected; C8 10129.87ms unexpected cause); root cause NOT_ESTABLISHED, clock sampling not causal proof, shared changes cannot exclude regression. GOV-002 recovery exhausted conservatively. No rerun without explicit diagnostic budget."
+        "F05-R3 HIGH/BLOCKER A08: three sequential PG runs 115/116 exit1 (delayed REFUND expired instead of observed-terminal; M7 expired instead of rejected; C8 10129.87ms unexpected cause); root cause NOT_ESTABLISHED, clock sampling not causal proof, shared changes cannot exclude regression. GOV-002 recovery exhausted conservatively. Separate owner-authorized A/B diagnostic budget max2 runs, no ordinary rerun/remediation; F05 remains blocked."
       ],
       "implementation_status": "IMPLEMENTED",
       "objective": "Durable messaging",
@@ -1492,8 +1492,8 @@
       "base": "3470d05065bf1031d45fcbc38832dbe27b3a49f9",
       "mode": "IMPLEMENTATION",
       "risk": "CRITICAL High; R2 and bounded R3 exclusive disposable resources/process tests owner authorized",
-      "readiness": "BLOCKED_OWNER_RESERVED_DIAGNOSTIC_BUDGET",
-      "next_action": "Owner explicitly authorizes IMP-006-DIAG-R1 proposed in https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260909865 SHA256 7db8f35e88c1952c4d4c4de8e2abbacbed361b54c1bafc8b5af5a904a5dcae02: only one matched A/B pair, exact base 3470d05065bf1031d45fcbc38832dbe27b3a49f9 and candidate 30e4fa27b06d507907a5f19b8296986a8aa967a6, two total PG runs (one each), dedicated temporary detached baseline worktree and existing candidate worktree, frozen respective lockfiles and pinned environment, fresh exclusive PG per run, sequential identical passive sanitized clock/resource observations; no ordinary rerun, no automatic retry, no remediation/production/test/timeout/dependency/global/schema changes, no other workload control, no merge/closure/delegation/IMP-007. Preserve logs and worktree, clean only owned temporary resources, report even inconclusive, stop for cause-specific decision. Terra Medium recommended subject to local supported runtime, not benchmarked. No execution before owner approval.",
+      "readiness": "DIAGNOSTIC_AUTHORIZED_CONDITIONAL_LOCAL_PREFLIGHT_OWNER_RESUME",
+      "next_action": "Owner resumes existing jungle-gaming-imp-006 session in candidate worktree with IMP-006-DIAG-R1 https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260957078 SHA256 3c9cca5fbac78d6bd437e04ef1f21abe94bbf8aa4fbe4d78bec0afd90dc26b91; verify exact base 3470d05065bf1031d45fcbc38832dbe27b3a49f9, candidate 30e4fa27b06d507907a5f19b8296986a8aa967a6, Issue42/review/owner authorization, TL-P15/P17, effective controls, clean ownership and no conflicting workload. Review existing evidence first. One sequential A/B pair only: A detached dedicated temporary baseline worktree, B existing candidate worktree; frozen respective lockfiles, same pinned Bun/PG, unchanged 116-test PG runner, fresh exclusive PG per run, identical passive sanitized host monotonic/wall/PG elapsed and available resource observations. Max2 PG invocations total, one per revision, no retry even if failed/uncertain; no reset of prior GOV-002 budget. Preserve historical failures, exact results, exits and ownership; clean only owned temporary resources/worktree; no code/tests/timeouts/dependencies/schema/global changes, production, remediation, additional aggregate, subagents, merge/closure or IMP-007. Publish comparative evidence even if inconclusive, stop for review and cause-specific decision. Terra Medium recommended subject to local support; no proven cost savings. F05/A08 remain BLOCKED.",
       "prior_contract_revision": "IMP-006-SPEC-R1",
       "prior_contract_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7256730341",
       "prior_contract_sha256": "d278777f0f0beb2600f71790a7afa2ec741329c5b5f9a4e9be40710ffdbd65e2",
@@ -1545,13 +1545,22 @@
       "r2_review_sha256": "4c1a95bfe7cb49ef78075808e925358330c70eba58adcc548789ccc714174501",
       "proposed_diagnostic": {
         "id": "IMP-006-DIAG-R1",
-        "status": "PROPOSED_NOT_AUTHORIZED",
+        "status": "AUTHORIZED_PENDING_LOCAL_PREFLIGHT_OWNER_RESUME",
         "contract": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260909865",
         "sha256": "7db8f35e88c1952c4d4c4de8e2abbacbed361b54c1bafc8b5af5a904a5dcae02",
         "max_total_pg_runs": 2,
         "base": "3470d05065bf1031d45fcbc38832dbe27b3a49f9",
         "candidate": "30e4fa27b06d507907a5f19b8296986a8aa967a6",
-        "remediation_authorized": false
+        "remediation_authorized": false,
+        "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260957078",
+        "authorization_comment_sha256": "3c9cca5fbac78d6bd437e04ef1f21abe94bbf8aa4fbe4d78bec0afd90dc26b91",
+        "owner_text_sha256": "065c46dc7a3181460f4e63a18cb72fa7deb8944bcd63fd8cea3bfd131f8f4a79",
+        "pg_runs_executed": 0,
+        "retries_authorized": 0,
+        "preflight": "LOCAL_NOT_OBSERVED",
+        "recommended_model": "gpt-6.1-terra",
+        "reasoning_effort": "medium",
+        "scope": "Matched baseline/candidate diagnostic only; no tracked changes, no remediation or integration."
       }
     },
     {
