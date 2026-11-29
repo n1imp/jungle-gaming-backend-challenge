@@ -13,6 +13,7 @@ import {
   TransactionDeadlineExceeded, UnconfirmedCommit, UnconfirmedRollback,
 } from "../../../shared/infrastructure/persistence/postgres-database";
 import { InvalidWireJson } from "../../../shared/infrastructure/wire/strict-json";
+import { observe, type OperationalObserver } from "../../../shared/application/operational-observer";
 import { encodeCursor, ledgerOptions } from "./ledger-cursor";
 import { publicLedgerEntry, publicWager, publicWallet } from "./representations";
 import { header, HttpInputError, jsonBody, noBody, queryParams, readCorrelation, routeId, splitTarget } from "./request";
@@ -32,6 +33,15 @@ export type FinancialHttpServices = Readonly<{
   openWallet: OpenWallet;
   financialEngine: FinancialEngine;
   reads: FinancialReads;
+}>;
+
+type HttpOutcome = "success" | "invalid" | "conflict" | "missing" | "rejected" | "unavailable" | "error";
+export type HttpOperations = Readonly<{
+  ready(): Promise<boolean>;
+  draining(): boolean;
+  track<T>(work: Promise<T>): Promise<T>;
+  observer: OperationalObserver;
+  log(outcome: HttpOutcome, correlationId: string): void;
 }>;
 
 function result(status: number, body: unknown): HttpResult {
@@ -84,7 +94,7 @@ function openingMoney(value: unknown): Money {
   }
 }
 
-export function financialHttp(services: FinancialHttpServices, diagnostics: FinancialHttpDiagnostics) {
+export function financialHttp(services: FinancialHttpServices, diagnostics: FinancialHttpDiagnostics, operations?: HttpOperations) {
   const { openWallet, financialEngine, reads } = services;
   const reconciliationLabels = { role: "api", outcome: "mismatch" } as const;
   async function dispatch(request: IncomingMessage, correlationId: string): Promise<HttpResult> {
@@ -157,6 +167,9 @@ export function financialHttp(services: FinancialHttpServices, diagnostics: Fina
         try {
           diagnostics.add("reconciliation_mismatches_total", reconciliationLabels, reconciliation.consistent ? 0 : 1);
         } catch { /* The sink owns its delivery failures. */ }
+        observe(operations?.observer, {
+          event: "reconciliation", outcome: reconciliation.consistent ? "consistent" : "mismatch", correlationId, walletId,
+        });
         return result(200, reconciliation);
       }
       const wallet = await reads.getWallet(walletId);
@@ -181,11 +194,24 @@ export function financialHttp(services: FinancialHttpServices, diagnostics: Fina
     let output: HttpResult;
     try {
       correlationId = readCorrelation(request) ?? correlationId;
-      output = await dispatch(request, correlationId);
+      const [path, rawQuery] = splitTarget(request.url ?? "");
+      if (operations && request.method === "GET" && (path === "/health/live" || path === "/health/ready")) {
+        queryParams(rawQuery, []);
+        await noBody(request);
+        const ready = path === "/health/live" || (await operations.ready() && !operations.draining());
+        output = ready ? result(200, { status: "ok", correlationId }) :
+          result(503, { status: "unavailable", code: "INFRASTRUCTURE_UNAVAILABLE", correlationId });
+      } else if (operations?.draining()) {
+        output = errorResult(503, "INFRASTRUCTURE_UNAVAILABLE", correlationId);
+      } else {
+        const work = dispatch(request, correlationId);
+        output = await (operations ? operations.track(work) : work);
+      }
     } catch (error) {
       output = mapError(error, correlationId);
     }
 
+    try { operations?.log(httpOutcome(output.status), correlationId); } catch { /* Logs never control the response. */ }
     if (response.destroyed) return;
     if (!request.readableEnded) {
       response.setHeader("Connection", "close");
@@ -196,4 +222,15 @@ export function financialHttp(services: FinancialHttpServices, diagnostics: Fina
     response.setHeader("X-Correlation-ID", Buffer.from(correlationId).toString("latin1"));
     response.end(JSON.stringify(output.body));
   };
+}
+
+function httpOutcome(status: number): HttpOutcome {
+  switch (status) {
+    case 400: return "invalid";
+    case 404: return "missing";
+    case 409: return "conflict";
+    case 422: return "rejected";
+    case 503: return "unavailable";
+    default: return status < 400 ? "success" : "error";
+  }
 }

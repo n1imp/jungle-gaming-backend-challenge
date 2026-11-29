@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 import { FinancialTransactionError, type OperationBudget } from "../../financial/application/operation-recovery";
 import type { ResultSnapshot } from "../../financial/application/persistence";
+import { observe, type OperationalObserver, type ProcessingOutcome, type RetryReason, type TraceIds } from "../../shared/application/operational-observer";
 import { decideWager, InvalidReversalEvidence, persistWagerTerminal } from "../../financial/application/wager-transition";
 import { pendingTrace, ReferenceIntegrity, verifyTerminal } from "./reference-evidence";
 import type {
@@ -11,11 +12,11 @@ import { referenceDelayMs, referenceDueAt } from "./reference-timing";
 
 type Stopped = "stale" | "expired" | "observed-terminal";
 type Result = Stopped | "idle" | "recheck" | "processed" | "rejected" | "released" | "recoverable" | "blocked";
-export type ReferenceDiagnostic =
+export type ReferenceDiagnostic = TraceIds & (
   | Readonly<{ outcome: Result | "claimed" | "overdue" | "uncertain-claim"; phase: "claim" | "continuation" }>
   | Readonly<{ outcome: "uncertain"; phase: "continuation"; boundary: "commit" | "rollback" | "unconfirmed" }>
   | Readonly<{ outcome: "retry"; phase: "continuation"; attempt: number; code: "40P01" | "40001" | "55P03" }>
-  | Readonly<{ outcome: "integrity"; phase: "continuation"; code: ReferenceIntegrityCode }>;
+  | Readonly<{ outcome: "integrity"; phase: "continuation"; code: ReferenceIntegrityCode }>);
 
 type Runtime = Readonly<{ now(): number; random(): number; sleep(ms: number): Promise<void> }>;
 const runtime: Runtime = { now: () => performance.now(), random: Math.random, sleep };
@@ -74,6 +75,7 @@ export class ReferenceWorker {
     private readonly uow: ReferenceUnitOfWork,
     private readonly diagnostics: (event: ReferenceDiagnostic) => void = () => {},
     private readonly clock = runtime,
+    private readonly observer?: OperationalObserver,
   ) {}
 
   async backlog(): Promise<Readonly<{ status: "available"; values: ReferenceBacklog }> | Readonly<{ status: "unknown" }>> {
@@ -87,26 +89,43 @@ export class ReferenceWorker {
   }
 
   async runOnce(mayProcess = () => true): Promise<Result> {
-    const deadline = this.clock.now() + 10_000;
+    const started = this.clock.now();
+    const deadline = started + 10_000;
     const budget = { remaining: () => deadline - this.clock.now() };
+    let next: ReferenceClaim | undefined;
+    let claimRetry: { reason: RetryReason; attempt: string } | undefined;
+    let uncertainAt: number | undefined;
+    const markUncertain = () => { uncertainAt ??= this.clock.now(); };
     const result = (outcome: Result, phase: "claim" | "continuation" = "continuation") => {
-      this.emit({ outcome, phase });
+      this.emit({ outcome, phase, ...(this.observer && next && { transactionId: next.transactionId }) });
+      if (outcome === "stale" || outcome === "expired") observe(this.observer, {
+        event: "lease_rejected", component: "reference", transactionId: next?.transactionId,
+      });
+      if (this.observer && (next || uncertainAt !== undefined)) {
+        const classification: ProcessingOutcome = uncertainAt !== undefined ? "unknown" : outcome === "recoverable" ? "retryable"
+          : outcome === "stale" || outcome === "expired" || outcome === "blocked" ? "permanent" : "confirmed";
+        observe(this.observer, { event: "duration", component: "reference", outcome: classification,
+          seconds: ((uncertainAt ?? this.clock.now()) - started) / 1000 });
+      }
       return outcome;
     };
     if (!mayProcess()) return "idle";
 
     const token = randomUUID();
-    let next: ReferenceClaim | undefined;
     try {
       await this.uow.run(async ({ jobs }) => {
         if (!mayProcess()) return;
         const job = await jobs.claim(token);
-        if (job) next = { transactionId: job.transactionId, token };
+        if (job) {
+          next = { transactionId: job.transactionId, token };
+          if (job.attempts > 1n) claimRetry = { reason: job.retryReason ?? "lease_expired", attempt: job.attempts.toString() };
+        }
       }, budget);
     } catch (error) {
       if (!(error instanceof FinancialTransactionError) || error.kind !== "commit-unknown") {
         return result("recoverable", "claim");
       }
+      if (this.observer) markUncertain();
       this.emit({ outcome: "uncertain-claim", phase: "claim" });
       if (!next || budget.remaining() <= 0) return result("recoverable", "claim");
       const provisional = next;
@@ -118,7 +137,7 @@ export class ReferenceWorker {
       }
     }
     if (!next) return "idle";
-    this.emit({ outcome: "claimed", phase: "claim" });
+    this.emit({ outcome: "claimed", phase: "claim", ...(this.observer && { transactionId: next.transactionId }) });
 
     if (!mayProcess()) {
       const claim = next;
@@ -130,12 +149,19 @@ export class ReferenceWorker {
         return result("recoverable");
       }
     }
-    return result(await this.continueClaim(next, budget));
+    if (claimRetry) observe(this.observer, {
+      ...claimRetry, event: "retry", component: "reference", transactionId: next.transactionId,
+    });
+    return result(await this.continueClaim(next, budget, () => { if (this.observer) markUncertain(); }));
   }
 
-  private async continueClaim(claim: ReferenceClaim, budget: OperationBudget): Promise<Result> {
+  private async continueClaim(claim: ReferenceClaim, budget: OperationBudget, markUncertain: () => void): Promise<Result> {
     let unresolved = false;
+    let retry: RetryReason | undefined;
     for (let attempt = 1; attempt <= 3 && budget.remaining() > 0; attempt++) {
+      if (retry) observe(this.observer, {
+        event: "retry", component: "reference", reason: retry, attempt, transactionId: claim.transactionId,
+      });
       try {
         let overdue = false;
         try {
@@ -159,16 +185,19 @@ export class ReferenceWorker {
           const wait = this.clock.random() * (attempt === 1 ? 50 : 100);
           if (wait >= budget.remaining()) return "recoverable";
           await this.clock.sleep(wait);
+          retry = code;
           continue;
         }
 
         unresolved = true;
+        markUncertain();
         const boundary = error instanceof FinancialTransactionError && error.kind === "commit-unknown" ? "commit"
           : error instanceof FinancialTransactionError && error.kind === "rollback-unknown" ? "rollback"
           : "unconfirmed";
         this.emit({ outcome: "uncertain", phase: "continuation", boundary });
         const observed = await this.observe(claim, budget);
         if (observed !== "arbitrate") return observed;
+        retry = "commit_unknown";
       }
     }
     return "recoverable";

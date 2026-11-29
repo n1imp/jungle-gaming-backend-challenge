@@ -1,12 +1,15 @@
 import { setTimeout as sleep } from "node:timers/promises";
 import { FinancialTransactionError } from "../../financial/application/operation-recovery";
 import { isBusinessId } from "../../financial/application/wager-command";
+import { observe, type OperationalObserver, type ProcessingOutcome, type TraceIds } from "../../shared/application/operational-observer";
 import { emitDiagnostic, type MessagingDiagnostic, type MessagingDiagnostics } from "./messaging-diagnostics";
 import { drainWithin, retryDelay, workerGrace, workerSlots } from "./messaging-runtime";
 import type { OutboxClaim, OutboxDeliveryRepository, OutboxUnitOfWork } from "./outbox-persistence";
 import type { EventQueue } from "./sqs-transport";
 
-export type PublisherOptions = Readonly<{ slots?: number; graceMs?: number; diagnostics?: MessagingDiagnostics }>;
+export type PublisherOptions = Readonly<{
+  slots?: number; graceMs?: number; diagnostics?: MessagingDiagnostics; observer?: OperationalObserver;
+}>;
 
 export class OutboxPublisher {
   private readonly stopping = new AbortController();
@@ -52,10 +55,16 @@ export class OutboxPublisher {
           const exhausted = await this.transaction(repo => repo.sweepExhausted(free));
           for (let i = 0; i < exhausted; i++) this.report("exhausted");
           if (!signal.aborted) {
+            const started = performance.now();
             const claims = await this.claim(free);
             for (const claim of claims) {
               if (signal.aborted) break;
-              const task = this.publish(claim).catch(() => this.report("poll-failed")).finally(() => this.tasks.delete(task));
+              const task = this.publish(claim).catch(() => {
+                this.report("poll-failed");
+                return "unknown" as const;
+              }).then(outcome => observe(this.options.observer, {
+                event: "duration", component: "outbox", outcome, seconds: (performance.now() - started) / 1000,
+              })).finally(() => this.tasks.delete(task));
               this.tasks.add(task);
             }
           }
@@ -82,43 +91,51 @@ export class OutboxPublisher {
     }
   }
 
-  private async publish(claim: OutboxClaim): Promise<void> {
+  private async publish(claim: OutboxClaim): Promise<ProcessingOutcome> {
     const event = await this.transaction(repo => repo.verify(claim));
-    if (!event) { this.report("stale"); return; }
-    this.report("claimed");
-    if (this.stopping.signal.aborted) return;
+    const ids = { eventId: claim.id, correlationId: event?.correlationId };
+    const report = (outcome: Parameters<OutboxPublisher["report"]>[0]) => this.report(outcome, ids, claim.attempts);
+    if (!event) { report("stale"); return "permanent"; }
+    report("claimed");
+    if (this.stopping.signal.aborted) return "retryable";
+    if (claim.attempts > 1) observe(this.options.observer, {
+      ...ids, event: "retry", component: "outbox", reason: claim.retryReason ?? "lease_expired", attempt: claim.attempts,
+    });
 
     try {
       await this.queue.send(event);
     } catch {
-      this.report("send-unknown");
-      await this.reschedule(claim);
-      return;
+      report("send-unknown");
+      await this.reschedule(claim, report);
+      return "unknown";
     }
 
     try {
-      this.report(await this.transaction(repo => repo.markPublished(claim)) ? "published" : "stale");
+      const marked = await this.transaction(repo => repo.markPublished(claim));
+      report(marked ? "published" : "stale");
+      return marked ? "confirmed" : "permanent";
     } catch {
-      this.report("mark-unknown");
+      report("mark-unknown");
       try {
         const status = await this.transaction(repo => repo.publicationStatus(claim));
-        if (status === "published") this.report("published");
-        else if (status === "stale") this.report("stale");
-        else this.report(await this.transaction(repo => repo.markPublished(claim)) ? "published" : "stale");
+        if (status === "published") report("published");
+        else if (status === "stale") report("stale");
+        else report(await this.transaction(repo => repo.markPublished(claim)) ? "published" : "stale");
       } catch {
-        this.report("mark-unknown");
+        report("mark-unknown");
       }
+      return "unknown";
     }
   }
 
-  private async reschedule(claim: OutboxClaim): Promise<void> {
+  private async reschedule(claim: OutboxClaim, report: (outcome: "stale" | "exhausted" | "retry" | "send-unknown") => void): Promise<void> {
     try {
-      if (await this.transaction(repo => repo.publicationStatus(claim)) !== "owned") { this.report("stale"); return; }
+      if (await this.transaction(repo => repo.publicationStatus(claim)) !== "owned") { report("stale"); return; }
       const seconds = retryDelay(claim.attempts, 300);
       const changed = await this.transaction(repo => repo.reschedule(claim, seconds));
-      this.report(changed ? (claim.attempts === 8 ? "exhausted" : "retry") : "stale");
+      report(changed ? (claim.attempts === 8 ? "exhausted" : "retry") : "stale");
     } catch {
-      this.report("send-unknown");
+      report("send-unknown");
     }
   }
 
@@ -126,8 +143,11 @@ export class OutboxPublisher {
     return this.storage.run(({ deliveries }) => work(deliveries), budget());
   }
 
-  private report(outcome: Exclude<Extract<MessagingDiagnostic, { role: "publisher" }>["outcome"], "backlog">): void {
-    emitDiagnostic(this.options.diagnostics, { role: "publisher", outcome });
+  private report(outcome: Exclude<Extract<MessagingDiagnostic, { role: "publisher" }>["outcome"], "backlog">,
+    ids?: TraceIds, attempt?: number): void {
+    emitDiagnostic(this.options.diagnostics, { role: "publisher", outcome,
+      ...(this.options.observer && { ...ids, attempt }) });
+    if (outcome === "stale") observe(this.options.observer, { ...ids, event: "lease_rejected", component: "outbox" });
   }
 }
 

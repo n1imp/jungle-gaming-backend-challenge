@@ -2,7 +2,8 @@ import type { OperationBudget } from "../../financial/application/operation-reco
 import type { OutboxBacklog } from "./messaging-diagnostics";
 import type { OutboundMessage } from "./sqs-transport";
 
-export type OutboxClaim = Readonly<{ id: string; token: string; generation: bigint; attempts: number }>;
+export type OutboxClaim = Readonly<{ id: string; token: string; generation: bigint; attempts: number;
+  retryReason?: "send_unconfirmed" | "lease_expired" }>;
 
 export interface OutboxDeliveryRepository {
   claim(limit: number): Promise<readonly OutboxClaim[]>;

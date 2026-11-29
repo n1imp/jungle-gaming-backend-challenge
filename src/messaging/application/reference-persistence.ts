@@ -10,6 +10,7 @@ export type ReferenceJob = Readonly<{
   leaseUntil: number | null;
   completedAt: number | null;
   blockedAt: number | null;
+  retryReason?: "reference_recheck" | "reference_infrastructure" | "lease_expired";
 }>;
 
 export type ReferenceClaim = Readonly<{ transactionId: string; token: string }>;

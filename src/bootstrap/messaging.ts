@@ -2,7 +2,8 @@ import { InboxConsumer } from "../messaging/application/inbox-consumer";
 import { emitDiagnostic, type MessagingDiagnostics } from "../messaging/application/messaging-diagnostics";
 import { OutboxPublisher } from "../messaging/application/outbox-publisher";
 import { WagerConsumer } from "../messaging/application/wager-consumer";
-import { connectLocalSqs } from "../messaging/infrastructure/sqs/local-sqs";
+import { connectLocalSqs, type openLocalSqs } from "../messaging/infrastructure/sqs/local-sqs";
+import type { OperationalObserver } from "../shared/application/operational-observer";
 import { createPostgresPersistence } from "./postgres";
 
 type Role = "sqs-consumer" | "outbox-publisher";
@@ -18,6 +19,17 @@ type Worker = {
   stop(): Promise<boolean>;
   waitForIdle(): Promise<void>;
 };
+
+export function createMessagingWorker(
+  role: Role, persistence: Awaited<ReturnType<typeof createPostgresPersistence>>,
+  broker: ReturnType<typeof openLocalSqs>, options: Pick<Options, "slots" | "graceMs" | "diagnostics"> &
+    { observer?: OperationalObserver },
+) {
+  const { unitOfWork, financialEngine } = persistence;
+  return role === "sqs-consumer"
+    ? new WagerConsumer(broker.inbound, new InboxConsumer(unitOfWork, financialEngine, options.diagnostics, options.observer), options)
+    : new OutboxPublisher(unitOfWork, broker.outbound, options);
+}
 
 export function stopOnSigterm(worker: Worker, release: () => Promise<void>) {
   let shutdown: Promise<void> | undefined;
@@ -42,10 +54,8 @@ export async function startMessagingRole(role: Role, options: Options) {
     throw error;
   });
   try {
-    const { unitOfWork, financialEngine } = persistence;
-    const worker = role === "sqs-consumer"
-      ? new WagerConsumer(broker.inbound, new InboxConsumer(unitOfWork, financialEngine, options.diagnostics), options)
-      : new OutboxPublisher(unitOfWork, broker.outbound, options);
+    const { unitOfWork } = persistence;
+    const worker = createMessagingWorker(role, persistence, broker, options);
     let draining = false;
     let sampling: ReturnType<typeof setInterval> | undefined;
     let sample: Promise<void> | undefined;

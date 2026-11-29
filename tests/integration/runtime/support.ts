@@ -1,0 +1,182 @@
+import assert from "node:assert/strict";
+import { Client } from "pg";
+import {
+  DeleteMessageCommand, GetQueueAttributesCommand, GetQueueUrlCommand, ReceiveMessageCommand, SendMessageCommand, SQSClient,
+  type Message,
+} from "@aws-sdk/client-sqs";
+import { createHash } from "node:crypto";
+
+const project = process.env.JUNGLE_RUNTIME_PROJECT ?? "";
+assert.match(project, /^jungle-imp-007-[a-f0-9]{16}$/);
+const connectionString = process.env.JUNGLE_DB_RUNTIME_URL;
+assert.equal(new URL(connectionString ?? "").hostname, "127.0.0.1");
+assert.equal(new URL(connectionString ?? "").pathname, "/jungle_imp_002");
+assert.match(process.env.JUNGLE_SQS_ENDPOINT ?? "", /^http:\/\/127\.0\.0\.1:[0-9]+$/);
+
+type RecordLine = Record<string, any>;
+export const actors = new Set<Actor>();
+export const allActors: Actor[] = [];
+
+export async function eventually<T>(description: string, check: () => T | Promise<T>, timeout = 10_000): Promise<NonNullable<T>> {
+  const deadline = performance.now() + timeout;
+  do {
+    const result = await check();
+    if (result) return result;
+    await Bun.sleep(30);
+  } while (performance.now() < deadline);
+  throw new Error("Timed out waiting for " + description);
+}
+
+export class Actor {
+  readonly logs: RecordLine[] = [];
+  readonly raw: string[] = [];
+  readonly pid: number;
+  private readonly child;
+  private readonly output;
+  private readonly errors;
+  private signaled = false;
+
+  constructor(readonly role: string, extras: Record<string, string> = {}, fixture = false) {
+    this.child = Bun.spawn([process.execPath, fixture ? "tests/integration/runtime/actor.ts" : "src/main.ts", role], {
+      env: { ...process.env, JUNGLE_HTTP_PORT: "0", JUNGLE_WORKER_SLOTS: "1",
+        JUNGLE_OBSERVE_SHARED: role === "sqs-consumer" || role === "outbox-publisher" ? "1" : "0", ...extras },
+      stdin: "ignore", stdout: "pipe", stderr: "pipe",
+    });
+    this.pid = this.child.pid;
+    this.output = this.readOutput();
+    this.errors = new Response(this.child.stderr).text();
+    actors.add(this);
+    allActors.push(this);
+  }
+
+  state(state: string, since = 0): Promise<RecordLine> {
+    return this.wait("state " + state, line => line.event === "runtime_state" && line.state === state, since);
+  }
+
+  wait(description: string, condition: (line: RecordLine) => boolean, since = 0, timeout?: number) {
+    return eventually(this.role + " " + description, () => this.logs.slice(since).find(condition), timeout);
+  }
+
+  signal(): void {
+    if (!this.signaled && this.child.exitCode === null) this.child.kill("SIGTERM");
+    this.signaled = true;
+  }
+
+  async close(expected = 0): Promise<void> {
+    this.signal();
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    const status = await Promise.race([this.child.exited, new Promise<undefined>(resolve => {
+      timeout = setTimeout(resolve, 46_000, undefined);
+    })]).finally(() => clearTimeout(timeout));
+    if (status === undefined && this.child.exitCode === null) {
+      this.child.kill("SIGKILL");
+      await this.child.exited;
+    }
+    actors.delete(this);
+    await this.output;
+    assert.equal(await this.errors, "", this.role + " stderr");
+    assert.equal(status, expected, this.role + " process exit");
+  }
+
+  private async readOutput() {
+    const reader = this.child.stdout.pipeThrough(new TextDecoderStream()).getReader();
+    let buffered = "";
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffered += value;
+        const lines = buffered.split("\n");
+        buffered = lines.pop() ?? "";
+        for (const line of lines) {
+          this.raw.push(line);
+          try { this.logs.push(JSON.parse(line)); } catch { /* Assert all lines are JSON after shutdown. */ }
+        }
+      }
+      if (buffered) this.raw.push(buffered);
+    } finally {
+      reader.releaseLock();
+    }
+  }
+}
+
+export function client() {
+  return new Client({ connectionString, connectionTimeoutMillis: 2_000, statement_timeout: 4_000 });
+}
+
+export async function query<T extends Record<string, any> = Record<string, any>>(sql: string, values: unknown[] = []): Promise<T[]> {
+  const db = client();
+  try {
+    await db.connect();
+    return (await db.query<T>(sql, values)).rows;
+  } finally {
+    await db.end();
+  }
+}
+
+export async function command(args: string[]): Promise<string> {
+  const child = Bun.spawn(args, { stdin: "ignore", stderr: "pipe", stdout: "pipe" });
+  const [stdout, , code] = await Promise.all([
+    new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited,
+  ]);
+  assert.equal(code, 0, args.slice(0, 2).join(" "));
+  return stdout.trim();
+}
+
+export async function setDependency(service: "postgres" | "localstack", action: "stop" | "start"): Promise<void> {
+  const id = service === "postgres" ? process.env.JUNGLE_RUNTIME_POSTGRES : process.env.JUNGLE_RUNTIME_LOCALSTACK;
+  assert.match(id ?? "", /^[0-9a-f]{64}$/);
+  const ownership = await command(["docker", "inspect", "--format",
+    '{{index .Config.Labels "com.docker.compose.project"}} {{index .Config.Labels "com.docker.compose.service"}}', id!]);
+  assert.equal(ownership, project + " " + service);
+  await command(action === "stop" ? ["docker", "stop", "--time", "1", id!] : ["docker", "start", id!]);
+  console.log("Owned dependency action", service, action, id!.slice(0, 12));
+}
+
+export async function brokerOracle(endpoint: string) {
+  const sqs = new SQSClient({ endpoint, region: "us-east-1", maxAttempts: 1,
+    useQueueUrlAsEndpoint: false, credentials: { accessKeyId: "test", secretAccessKey: "test" } });
+  const request = () => ({ abortSignal: AbortSignal.timeout(5_000) });
+  const digest = (value: string) => createHash("sha256").update(value).digest("hex");
+  const getQueue = async (name: string) => {
+    const { QueueUrl } = await sqs.send(new GetQueueUrlCommand({ QueueName: name }), request());
+    assert.ok(QueueUrl);
+    assert.equal(new URL(QueueUrl).origin, endpoint);
+    return QueueUrl;
+  };
+  try {
+    const [source, dlq, events] = await Promise.all([
+      getQueue("wager-transactions.fifo"), getQueue("wager-transactions-dlq.fifo"), getQueue("wager-events.fifo"),
+    ]);
+    return {
+      source, dlq, events, close: () => sqs.destroy(),
+      async send(body: string, walletId: string, group = "wallet:" + digest(walletId), dedup = digest(body)) {
+        return sqs.send(new SendMessageCommand({ QueueUrl: source, MessageBody: body, MessageGroupId: group,
+          MessageDeduplicationId: dedup }), request());
+      },
+      async attrs(url: string) {
+        const { Attributes } = await sqs.send(new GetQueueAttributesCommand({ QueueUrl: url, AttributeNames: ["All"] }), request());
+        return Attributes ?? {};
+      },
+      async read(url: string) {
+        return (await sqs.send(new ReceiveMessageCommand({ QueueUrl: url, MaxNumberOfMessages: 1, WaitTimeSeconds: 0 }),
+          request())).Messages?.[0];
+      },
+      async remove(url: string, message: Message) {
+        assert.ok(message.ReceiptHandle);
+        await sqs.send(new DeleteMessageCommand({ QueueUrl: url, ReceiptHandle: message.ReceiptHandle }), request());
+      },
+    };
+  } catch (error) {
+    sqs.destroy();
+    throw error;
+  }
+}
+
+export function counter(snapshot: RecordLine, name: string, labels: Record<string, string> = {}): bigint {
+  return snapshot.counters.filter((row: RecordLine) => row.name === name &&
+    Object.entries(labels).every(([key, value]) => row.labels[key] === value))
+    .reduce((sum: bigint, row: RecordLine) => sum + BigInt(row.value), 0n);
+}
+
+export const latestMetrics = (actor: Actor) => actor.logs.filter(line => line.event === "metrics_snapshot").at(-1)!;

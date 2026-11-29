@@ -16,6 +16,7 @@ export type OutboundMessage = Readonly<{
   body: string;
   groupId: string;
   dedupId: string;
+  correlationId?: string;
 }>;
 
 export interface EventQueue {

@@ -1,6 +1,9 @@
 import type { EntityManager, MikroORM } from "@mikro-orm/postgresql";
 import type { Knex } from "knex";
 import type { Client } from "pg";
+import {
+  lockConflict, observe, type OperationalObserver, type ProcessingOutcome,
+} from "../../application/operational-observer";
 
 type Budget = Readonly<{ remaining(): number; signal?: AbortSignal }>;
 type PgConnection = Client & { processID: number; __knex__disposed?: Error };
@@ -34,13 +37,21 @@ export class TransactionDeadlineExceeded extends Error {
 }
 
 export class PostgresDatabase {
-  constructor(private readonly orm: MikroORM, private readonly boundary?: TransactionBoundary) {}
+  constructor(
+    private readonly orm: MikroORM,
+    private readonly boundary?: TransactionBoundary,
+    private readonly observer?: OperationalObserver,
+    private readonly commitComponent: "sql" | "outbox" | "reference" = "sql",
+  ) {}
 
   async transaction<T>(
     mode: "write" | "snapshot",
     work: (em: EntityManager, sql: Knex.Transaction) => Promise<T>,
     budget?: Budget,
+    observed = true,
   ): Promise<T> {
+    const observer = observed ? this.observer : undefined;
+    const started = observer ? performance.now() : 0;
     const em = this.orm.em.fork({ clear: true, useContext: false });
     const knex = em.getConnection("write").getKnex();
     const pool = knex.client.pool;
@@ -56,6 +67,7 @@ export class PostgresDatabase {
     let closing: Promise<void> | undefined;
     let deadlineReached = false;
     let committing = false;
+    let durationOutcome: ProcessingOutcome = "retryable";
     const discard = (cause: unknown) => {
       if (!connection) {
         lease.abort();
@@ -99,12 +111,17 @@ export class PostgresDatabase {
       checkBudget();
       committing = true;
       await this.finish(sql, "COMMIT", acquired.processID, checkBudget);
+      durationOutcome = "confirmed";
       return outcome;
     } catch (error) {
       if (committing) {
+        durationOutcome = "unknown";
+        observe(observer, { event: "commit_unknown", component: this.commitComponent });
         discard(error);
         throw new UnconfirmedCommit(error);
       }
+      const sqlstate_class = lockConflict(error);
+      if (sqlstate_class) observe(observer, { event: "lock_conflict", sqlstate_class });
       if (closing || !sql || !connection) {
         if (connection) discard(error);
         checkBudget();
@@ -112,7 +129,9 @@ export class PostgresDatabase {
       }
       try {
         await this.finish(sql, "ROLLBACK", connection.processID);
+        durationOutcome = "rollback";
       } catch (rollbackError) {
+        durationOutcome = "unknown";
         discard(rollbackError);
         checkBudget();
         throw new UnconfirmedRollback(error, rollbackError);
@@ -121,6 +140,9 @@ export class PostgresDatabase {
       if (budget) throw new ConfirmedRollback(error);
       throw error;
     } finally {
+      if (observer) observe(observer, {
+        event: "duration", component: "sql", outcome: durationOutcome, seconds: (performance.now() - started) / 1000,
+      });
       clearTimeout(timer);
       budget?.signal?.removeEventListener("abort", abort);
       em.resetTransactionContext();

@@ -1,4 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
+import { lockConflict, observe, type OperationalObserver, type RetryReason } from "../../shared/application/operational-observer";
 
 export type OperationBudget = Readonly<{
   remaining(): number;
@@ -51,21 +52,22 @@ type Operation<T> = Readonly<{
 }>;
 
 function transient(cause: unknown): boolean {
-  return typeof cause === "object" && cause !== null && "code" in cause &&
-    (cause.code === "40P01" || cause.code === "40001" || cause.code === "55P03");
+  return lockConflict(cause) !== undefined;
 }
 
 export async function runFinancialOperation<T>(
-  operation: Operation<T>, signal?: AbortSignal, runtime = system,
+  operation: Operation<T>, signal?: AbortSignal, runtime = system, observer?: OperationalObserver,
 ): Promise<T> {
   const deadline = runtime.now() + 10_000;
   const budget: OperationBudget = { remaining: () => deadline - runtime.now(), signal };
   let lastError: unknown;
   let unresolvedCommit: unknown[] | undefined;
   let perform = operation.attempt;
+  let retry: RetryReason | undefined;
   for (let attempt = 1; attempt <= 3; attempt++) {
     signal?.throwIfAborted();
     if (budget.remaining() <= 0) break;
+    if (retry) observe(observer, { event: "retry", component: "sql", reason: retry, attempt });
     try {
       return await perform(budget);
     } catch (error) {
@@ -91,6 +93,7 @@ export async function runFinancialOperation<T>(
           if (lookupError.kind === "rolled-back" && !transient(lookupError.cause)) break;
         }
         // A missing row is inconclusive. Only the same unique reservation can retry.
+        retry = "commit_unknown";
         continue;
       }
 
@@ -98,6 +101,7 @@ export async function runFinancialOperation<T>(
       if (!unresolvedCommit && error.cause instanceof DiagnosedPermanentFailure &&
           operation.recordFailure && perform !== operation.recordFailure) {
         perform = operation.recordFailure;
+        retry = "diagnosed_permanent";
         continue;
       }
       if (!(error.cause instanceof UnresolvedWagerReservation) && !transient(error.cause)) {
@@ -109,6 +113,7 @@ export async function runFinancialOperation<T>(
       if (backoff >= budget.remaining()) break;
       try {
         await runtime.sleep(backoff, signal);
+        retry = lockConflict(error.cause) ?? "reservation_unresolved";
       } catch (sleepError) {
         signal?.throwIfAborted();
         if (unresolvedCommit) {
