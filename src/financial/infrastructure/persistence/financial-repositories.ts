@@ -24,6 +24,10 @@ export function walletRepository(em: EntityManager, sql: Knex.Transaction): Wall
         throw error;
       }
     },
+    async findByOwner(playerId, currency) {
+      const row = await wallets().where({ player_id: playerId, currency }).first();
+      return row && walletFromRecord(row);
+    },
     async lockAndRead(id) {
       const locked = await wallets().select("id").where({ id }).forNoKeyUpdate().first();
       if (!locked) return undefined;
@@ -91,6 +95,10 @@ export function wagerRepository(sql: Knex.Transaction): WagerRepository & { asse
     },
     async findById(id) {
       const row = await wagers().where({ id }).first();
+      return row && wagerFromRecord(row);
+    },
+    async findByProviderReference(providerId, externalTransactionId) {
+      const row = await externalWagers(sql, providerId).andWhere({ external_transaction_id: externalTransactionId }).first();
       return row && wagerFromRecord(row);
     },
     async findProcessedReversals(referenceTransactionId) {

@@ -2,6 +2,7 @@ import "reflect-metadata";
 import { Module, type DynamicModule } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { OpenWallet } from "../financial/application/open-wallet";
+import { FinancialEngine } from "../financial/application/financial-engine";
 
 export const FINANCIAL_READS = Symbol("FINANCIAL_READS");
 const POSTGRES_PERSISTENCE = Symbol("POSTGRES_PERSISTENCE");
@@ -14,6 +15,11 @@ export class BootstrapModule {
     return {
       module: BootstrapModule,
       providers: [
+        {
+          provide: FinancialEngine,
+          inject: [POSTGRES_PERSISTENCE],
+          useFactory: (persistence: PostgresPersistence) => persistence.financialEngine,
+        },
         {
           provide: POSTGRES_PERSISTENCE,
           useFactory: async () => {
@@ -33,7 +39,7 @@ export class BootstrapModule {
           useFactory: (persistence: PostgresPersistence) => persistence.reads,
         },
       ],
-      exports: [OpenWallet, FINANCIAL_READS],
+      exports: [OpenWallet, FinancialEngine, FINANCIAL_READS],
     };
   }
 }

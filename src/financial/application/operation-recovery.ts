@@ -1,0 +1,103 @@
+import { setTimeout as delay } from "node:timers/promises";
+
+export type OperationBudget = Readonly<{
+  remaining(): number;
+  signal?: AbortSignal;
+}>;
+
+export class FinancialTransactionError extends Error {
+  constructor(
+    readonly kind: "rolled-back" | "commit-unknown" | "rollback-unknown" | "deadline",
+    cause: unknown,
+  ) {
+    super("Financial transaction " + kind, { cause });
+  }
+}
+
+export class InfrastructureUnavailable extends Error {
+  readonly code = "INFRASTRUCTURE_UNAVAILABLE";
+  readonly retryable = true;
+
+  constructor(cause?: unknown) {
+    super("Financial operation could not be confirmed within its retry budget", { cause });
+  }
+}
+
+// Reserved for an explicit application diagnosis. SQL, mapping and unknown
+// failures do not acquire this type. No production classifier is wired.
+export class DiagnosedPermanentFailure extends Error {}
+
+type Runtime = Readonly<{
+  now(): number;
+  random(): number;
+  sleep(ms: number, signal?: AbortSignal): Promise<void>;
+}>;
+const system: Runtime = {
+  now: () => performance.now(),
+  random: Math.random,
+  sleep: (ms, signal) => delay(ms, undefined, { signal }),
+};
+
+type Operation<T> = Readonly<{
+  attempt(budget: OperationBudget): Promise<T>;
+  recover?(budget: OperationBudget): Promise<T | undefined>;
+  recordFailure?(budget: OperationBudget): Promise<T>;
+}>;
+
+function transient(cause: unknown): boolean {
+  return typeof cause === "object" && cause !== null && "code" in cause &&
+    (cause.code === "40P01" || cause.code === "40001" || cause.code === "55P03");
+}
+
+export async function runFinancialOperation<T>(
+  operation: Operation<T>, signal?: AbortSignal, runtime = system,
+): Promise<T> {
+  const deadline = runtime.now() + 10_000;
+  const budget: OperationBudget = { remaining: () => deadline - runtime.now(), signal };
+  let lastError: unknown;
+  let perform = operation.attempt;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    signal?.throwIfAborted();
+    if (budget.remaining() <= 0) break;
+    try {
+      return await perform(budget);
+    } catch (error) {
+      signal?.throwIfAborted();
+      if (!(error instanceof FinancialTransactionError)) throw error;
+      lastError = error;
+      if (error.kind === "deadline") break;
+      if (error.kind === "rollback-unknown") throw error;
+      if (error.kind === "commit-unknown") {
+        if (budget.remaining() <= 0 || !operation.recover) break;
+        try {
+          const recovered = await operation.recover(budget);
+          if (recovered !== undefined) return recovered;
+        } catch (lookupError) {
+          signal?.throwIfAborted();
+          lastError = new AggregateError([error, lookupError], "Primary could not confirm uncertain commit");
+          if (!(lookupError instanceof FinancialTransactionError)) break;
+          if (lookupError.kind === "deadline") break;
+          if (lookupError.kind === "rolled-back" && !transient(lookupError.cause)) break;
+        }
+        // A missing row is inconclusive. Only the same unique reservation can retry.
+        continue;
+      }
+
+      if (error.cause instanceof DiagnosedPermanentFailure && operation.recordFailure && perform !== operation.recordFailure) {
+        perform = operation.recordFailure;
+        continue;
+      }
+      if (!transient(error.cause)) throw error.cause;
+      if (attempt === 3) break;
+      const backoff = runtime.random() * (attempt === 1 ? 50 : 100);
+      if (backoff >= budget.remaining()) break;
+      try {
+        await runtime.sleep(backoff, signal);
+      } catch (sleepError) {
+        signal?.throwIfAborted();
+        throw sleepError;
+      }
+    }
+  }
+  throw new InfrastructureUnavailable(lastError);
+}

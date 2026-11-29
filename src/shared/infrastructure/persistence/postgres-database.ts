@@ -1,6 +1,13 @@
-import { IsolationLevel } from "@mikro-orm/core";
 import type { EntityManager, MikroORM } from "@mikro-orm/postgresql";
 import type { Knex } from "knex";
+import type { Client } from "pg";
+
+type Budget = Readonly<{ remaining(): number; signal?: AbortSignal }>;
+type PgConnection = Client & { processID: number; __knex__disposed?: Error };
+type Finish = "COMMIT" | "ROLLBACK";
+
+// Allows a controlled test to interrupt the acknowledgment boundary of a real transaction.
+export type TransactionBoundary = (verb: Finish, finish: () => Promise<void>, backendPid: number) => Promise<void>;
 
 export class UnconfirmedCommit extends Error {
   constructor(cause: unknown) {
@@ -8,41 +15,149 @@ export class UnconfirmedCommit extends Error {
   }
 }
 
+export class UnconfirmedRollback extends AggregateError {
+  constructor(workError: unknown, rollbackError: unknown) {
+    super([workError, rollbackError], "PostgreSQL rollback was not confirmed");
+  }
+}
+
+export class ConfirmedRollback extends Error {
+  constructor(cause: unknown) {
+    super("PostgreSQL rolled back the transaction", { cause });
+  }
+}
+
+export class TransactionDeadlineExceeded extends Error {
+  constructor() {
+    super("PostgreSQL transaction exceeded the operation deadline");
+  }
+}
+
 export class PostgresDatabase {
-  constructor(private readonly orm: MikroORM) {}
+  constructor(private readonly orm: MikroORM, private readonly boundary?: TransactionBoundary) {}
 
   async transaction<T>(
     mode: "write" | "snapshot",
     work: (em: EntityManager, sql: Knex.Transaction) => Promise<T>,
+    budget?: Budget,
   ): Promise<T> {
-    const readOnly = mode === "snapshot";
     const em = this.orm.em.fork({ clear: true, useContext: false });
-    await em.begin({
-      isolationLevel: readOnly ? IsolationLevel.REPEATABLE_READ : IsolationLevel.READ_COMMITTED,
-      readOnly,
-    });
+    const knex = em.getConnection("write").getKnex();
+    const pool = knex.client.pool;
+    if (!pool) throw new Error("Missing PostgreSQL connection pool");
+    budget?.signal?.throwIfAborted();
+    if (budget && budget.remaining() <= 0) throw new TransactionDeadlineExceeded();
+
+    // Own the pool lease until we have checked the server acknowledgment. Knex
+    // must not return an uncertain connection to the pool on its own.
+    const lease = pool.acquire();
+    let connection: PgConnection | undefined;
+    let sql: Knex.Transaction | undefined;
+    let closing: Promise<void> | undefined;
+    let deadlineReached = false;
     let committing = false;
+    const discard = (cause: unknown) => {
+      if (!connection) {
+        lease.abort();
+        return;
+      }
+      connection.__knex__disposed = cause instanceof Error ? cause : new Error("Unusable PostgreSQL connection");
+      closing ??= connection.end();
+    };
+    const abort = () => discard(budget?.signal?.reason);
+    const timer = budget && setTimeout(() => {
+      deadlineReached = true;
+      discard(new TransactionDeadlineExceeded());
+    }, Math.ceil(budget.remaining()));
+    budget?.signal?.addEventListener("abort", abort, { once: true });
+    const checkBudget = () => {
+      budget?.signal?.throwIfAborted();
+      if (deadlineReached || (budget && budget.remaining() <= 0)) throw new TransactionDeadlineExceeded();
+    };
+
     try {
-      const sql = em.getTransactionContext<Knex.Transaction>();
-      if (!sql) throw new Error("Missing PostgreSQL transaction context");
+      const acquired: PgConnection = await lease.promise;
+      connection = acquired;
+      checkBudget();
+      sql = await knex.transaction({ connection });
+      // Handle executionPromise together with the wire response when finishing.
+      // Knex can reject it first, for example if a connection drops during BEGIN.
+      void sql.executionPromise.catch(() => {});
+      await sql.raw(mode === "snapshot"
+        ? "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"
+        : "SET TRANSACTION ISOLATION LEVEL READ COMMITTED");
+      if (budget) {
+        await sql.raw("SET LOCAL lock_timeout = '2s'");
+        await sql.raw("SET LOCAL statement_timeout = '5s'");
+      }
+      em.setTransactionContext(sql);
       const outcome = await work(em, sql);
-      // Detect a statement failure that the callback caught before a COMMIT can silently roll back.
+      await em.flush();
+      // A callback that caught a statement failure cannot turn an aborted UoW
+      // into a success when PostgreSQL accepts COMMIT as ROLLBACK.
       await sql.raw("SELECT 1");
+      checkBudget();
       committing = true;
-      await em.commit();
+      await this.finish(sql, "COMMIT", acquired.processID, checkBudget);
       return outcome;
     } catch (error) {
-      if (committing) throw new UnconfirmedCommit(error);
-      try {
-        await em.rollback();
-      } catch (rollbackError) {
-        throw new AggregateError([error, rollbackError], "PostgreSQL rollback was not confirmed");
+      if (committing) {
+        discard(error);
+        throw new UnconfirmedCommit(error);
       }
+      if (closing || !sql || !connection) {
+        if (connection) discard(error);
+        checkBudget();
+        throw error;
+      }
+      try {
+        await this.finish(sql, "ROLLBACK", connection.processID);
+      } catch (rollbackError) {
+        discard(rollbackError);
+        checkBudget();
+        throw new UnconfirmedRollback(error, rollbackError);
+      }
+      checkBudget();
+      if (budget) throw new ConfirmedRollback(error);
       throw error;
     } finally {
+      clearTimeout(timer);
+      budget?.signal?.removeEventListener("abort", abort);
       em.resetTransactionContext();
       em.clear();
+      if (connection) {
+        try {
+          await closing;
+        } finally {
+          await knex.client.releaseConnection(connection);
+        }
+      }
     }
+  }
+
+  private async finish(sql: Knex.Transaction, verb: Finish, pid: number, beforeSend?: () => void): Promise<void> {
+    let sent = false;
+    let acknowledged = false;
+    const send = async () => {
+      if (sent) throw new Error("PostgreSQL transaction finish already sent");
+      beforeSend?.();
+      sent = true;
+      // Knex suppresses the wire response for rollback() with no argument.
+      // A private marker preserves the response without hiding a server failure.
+      const rolledBack = new Error("Explicit PostgreSQL rollback");
+      const completion = sql.executionPromise.catch(error => {
+        if (verb === "ROLLBACK" && error === rolledBack) return;
+        throw error;
+      });
+      const [query] = await Promise.all([verb === "COMMIT" ? sql.commit() : sql.rollback(rolledBack), completion]);
+      // The pinned Knex PG dialect returns its low-level query wrapper here.
+      const result = query as { response?: { command: string } } | undefined;
+      if (result?.response?.command !== verb) throw new Error("Unexpected PostgreSQL transaction acknowledgment");
+      acknowledged = true;
+    };
+    if (this.boundary) await this.boundary(verb, send, pid);
+    else await send();
+    if (!acknowledged) throw new Error("Missing PostgreSQL transaction acknowledgment");
   }
 }
 
