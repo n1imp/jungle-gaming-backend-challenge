@@ -15,6 +15,7 @@
     "@mikro-orm/postgresql": "6.6.2",
     "@nestjs/common": "11.1.6",
     "@nestjs/core": "11.1.6",
+    "@nestjs/platform-express": "11.1.6",
     "knex": "3.1.0",
     "pg": "8.16.3",
     "reflect-metadata": "0.2.2",
