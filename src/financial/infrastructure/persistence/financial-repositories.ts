@@ -98,6 +98,14 @@ export function wagerRepository(sql: Knex.Transaction): WagerRepository & { asse
       const row = await wagers().where({ id }).first();
       return row && wagerFromRecord(row);
     },
+    async findRequestedWallet(id) {
+      const row = await wagers().where({ id }).first("requested_wallet_id");
+      return row?.requested_wallet_id;
+    },
+    async lockAndRead(id) {
+      const row = await wagers().where({ id }).forNoKeyUpdate().first();
+      return row && wagerFromRecord(row);
+    },
     async findByProviderReference(providerId, externalTransactionId) {
       const row = await externalWagers(sql, providerId).andWhere({ external_transaction_id: externalTransactionId }).first();
       return row && wagerFromRecord(row);

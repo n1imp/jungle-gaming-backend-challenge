@@ -1,3 +1,4 @@
+import type { Knex } from "knex";
 import { types } from "pg";
 
 export function integerFromDatabase(value: unknown): bigint {
@@ -41,4 +42,11 @@ export function instantFromDatabase(value: unknown): number {
     throw new RangeError("Expected a finite PostgreSQL timestamp");
   }
   return date.getTime();
+}
+
+export const databaseClock = "date_trunc('milliseconds', clock_timestamp())";
+
+export async function databaseNow(sql: Knex.Transaction): Promise<number> {
+  const { rows: [row] } = await sql.raw<{ rows: { now: unknown }[] }>(`SELECT ${databaseClock} AS now`);
+  return instantFromDatabase(row.now);
 }
