@@ -101,7 +101,11 @@ export class WalletAlreadyExists extends Error {
 }
 
 export type LedgerCursor = Readonly<{ walletId: string; highWater: number; lastVersion: number }>;
-export type LedgerPage = Readonly<{ entries: readonly WalletLedgerEntrySnapshot[]; nextCursor: LedgerCursor | null }>;
+export class InvalidLedgerCursor extends RangeError {}
+export class IntegrityRepresentationError extends RangeError {}
+
+export type WagerRead = PersistedWager & Readonly<{ openingBalance?: MoneyProps }>;
+export type LedgerPage = Readonly<{ highWater: number; entries: readonly WalletLedgerEntrySnapshot[]; nextCursor: LedgerCursor | null }>;
 export type WalletReconciliation = Readonly<{
   walletId: string;
   storedBalance: MoneyProps;
@@ -113,8 +117,8 @@ export type WalletReconciliation = Readonly<{
 
 export interface FinancialReads {
   getWallet(walletId: string): Promise<WalletSnapshot | undefined>;
-  getWager(transactionId: string): Promise<PersistedWager | undefined>;
-  getProviderWager(providerId: string, externalTransactionId: string): Promise<PersistedWager | undefined>;
+  getWager(transactionId: string): Promise<WagerRead | undefined>;
+  getProviderWager(providerId: string, externalTransactionId: string): Promise<WagerRead | undefined>;
   listLedger(walletId: string, limit?: number, cursor?: LedgerCursor): Promise<LedgerPage | undefined>;
   reconcile(walletId: string): Promise<WalletReconciliation | undefined>;
 }
