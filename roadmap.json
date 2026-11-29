@@ -1409,14 +1409,14 @@
       "phase": "IMP",
       "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_HTTP_ADAPTER_MINIMAL_LOCK_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_POSTGRES_DOCKER_EXISTING_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_CLEANUP_BRANCH_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION_IMP006",
-      "acceptance_status": "CHANGES_REQUESTED",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41#issuecomment-7257107365",
+      "acceptance_status": "APPROVED",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41#issuecomment-7257262524",
       "dependencies": [
         "IMP-004"
       ],
       "priority": null,
       "blockers": [
-        "F01-R1 HIGH A07/A08: application FinancialTransactionError rollback-unknown escapes unchanged recovery and is missed by HTTP isUnavailable; incorrectly returns generic 500/nonretryable instead of 503/retryable; source-proven mapping defect, no independent runtime execution. Bounded HTTP fix and real PG acknowledgment-loss regression required."
+        "Owner exact-head integration and closure authorization pending"
       ],
       "implementation_status": "IMPLEMENTED",
       "objective": "HTTP contracts",
@@ -1426,8 +1426,8 @@
       "base": "929201477f2abfa65fbea2a680efde9133d997e8",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD Medium; R2 and bounded R3 exclusive disposable resources owner authorized",
-      "readiness": "BOUNDED_CORRECTION_WITHIN_EXISTING_CONTRACT_OWNER_RESUME_LOCAL_PREFLIGHT_REQUIRED",
-      "next_action": "Owner resumes existing jungle-gaming-imp-005 worktree/session for IMP-005-R2, same branch and PR41 exact head 779121832e02586ae79a06b1030cb16ccaf79208, base 929201477f2abfa65fbea2a680efde9133d997e8; verify Issue40/auth/proposal digests and review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41#issuecomment-7257107365 SHA256 eb5b01e93139bd2407eeb2d4534666d2ff622ff9061976e43ffb0f804c6b6a83, effective controls, ownership, no conflict and exclusive disposable resources. Fix F01-R1 only in HTTP boundary plus additive tests: typed FinancialTransactionError rollback-unknown => 503 retryable, no transaction, preserve confirmed technical 500, no retry/FAILED invention. Real HTTP/PG lost rollback acknowledgment regression through existing TransactionBoundary, independent DB oracle unchanged effects and healthy same-key retry. Preserve all 167 unit/115 PG integration cases/assertions plus original84 and prior142/104, frozen install/typecheck, migrations 7/0/7 and owned cleanup. Publish new head and criterion-linked evidence, await exact-head review. Sol Medium recommended; local support/preflight mandatory. No new dependencies, engine/schema/global changes, IMP-006, delegation, merge or closure.",
+      "readiness": "EXACT_HEAD_REVIEW_APPROVED_AWAIT_OWNER_INTEGRATION",
+      "next_action": "Owner authorizes exact squash merge PR41 head 542a937fb54b3d53470fc1fa56cecbce4ab0684c, reviewed base 929201477f2abfa65fbea2a680efde9133d997e8, review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41#issuecomment-7257262524 SHA256 a912960bb86b45ba033734e8d274ff549c5e639946c29265f12ff6bccfd8c3fd; postmerge verify approved tree and preserved baseline, publish evidence and close Issue40 only if authorized and verified. Revalidate IMP-006 prepared contract against integrated main, shared decoder, dependencies and cross-transport criteria under TL-P17; no execution authority. Preserve TECH-D01 and AI_ENV.",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/40",
       "issue_status": "OPEN",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/40",
@@ -1438,18 +1438,16 @@
       "stop_condition": "Publish scoped PR and criterion-linked evidence; await exact-head technical review; no merge/closure",
       "integration_status": "NOT_AUTHORIZED",
       "preflight_status": "EXECUTOR_REPORTED_MODEL_EFFORT_UNKNOWN",
-      "review_status": "CHANGES_REQUESTED",
-      "review_round": "R1",
+      "review_status": "APPROVED",
+      "review_round": "R2",
       "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41",
-      "head": "779121832e02586ae79a06b1030cb16ccaf79208",
+      "head": "542a937fb54b3d53470fc1fa56cecbce4ab0684c",
       "reviewed_base": "929201477f2abfa65fbea2a680efde9133d997e8",
-      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41#issuecomment-7257107365",
-      "review_comment_sha256": "eb5b01e93139bd2407eeb2d4534666d2ff622ff9061976e43ffb0f804c6b6a83",
-      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41",
-      "executor_evidence_sha256": "9e5d035e1cf98caa401e9a26ee9bc67759473ac5ce9870533957144634bf4a66",
-      "review_findings": [
-        "F01-R1 HIGH A07/A08: application FinancialTransactionError rollback-unknown escapes unchanged recovery and is missed by HTTP isUnavailable; incorrectly returns generic 500/nonretryable instead of 503/retryable; source-proven mapping defect, no independent runtime execution. Bounded HTTP fix and real PG acknowledgment-loss regression required."
-      ],
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41#issuecomment-7257262524",
+      "review_comment_sha256": "a912960bb86b45ba033734e8d274ff549c5e639946c29265f12ff6bccfd8c3fd",
+      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41#issuecomment-7257199486",
+      "executor_evidence_sha256": "c7ec5a7658f4c77b22891ee9a18fec9067ded8f934f466a74d62c328f5625bd2",
+      "review_findings": [],
       "criteria_review": {
         "IMP5-A01": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
         "IMP5-A02": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
@@ -1457,11 +1455,16 @@
         "IMP5-A04": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
         "IMP5-A05": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
         "IMP5-A06": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
-        "IMP5-A07": "CHANGES_REQUESTED",
-        "IMP5-A08": "PARTIAL"
+        "IMP5-A07": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP5-A08": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE"
       },
-      "regression_guard": "PARTIAL_SCOPE_SOURCE_PASS_F01_OPEN_RUNTIME_REPORTED_ONLY",
-      "independent_verification": "TL-P17 three digests reproduced; exact nontruncated trees 105→114, 101 unchanged, four modified, nine additions, zero deletions, 13 allowlisted paths; 25/25 prior test/fixture/runner blobs identical. Adapter exact 11.1.6, lock185 additions/0 removals. Source-proven F01. Executor frozen install/typecheck, 84/435,142/609,167/639 unit,104/1188 base PG,11/195 directed HTTP,115/1384 integral PG, migrations7/0/7 and cleanup reported; COUNT overflow simulated projector, independent runtime NOT_RUN, actual model/effort UNKNOWN; no product matrix PASS."
+      "regression_guard": "PARTIAL_SCOPE_SOURCE_PASS_RUNTIME_REPORTED_ONLY",
+      "independent_verification": "TL-P17 five body digests independently reproduced; R1→R2 114/114 blobs, 112 unchanged, two modified, exact byte prefix prior HTTP tests, one additive regression; base→R2 105→114, 101 unchanged, four modified, nine added, zero deleted, 25/25 baseline test blobs identical, 13 allowlisted paths. F01 source and reported red-green accepted. Executor frozen install/typecheck, 84/435,142/609,167/639 unit,116/1390 PG, directed 3/61, migrations7/0/7 and cleanup reported; independent runtime NOT_RUN, actual model/effort UNKNOWN, COUNT overflow simulation and acknowledgment loss in-process; no product matrix PASS.",
+      "r1_review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41#issuecomment-7257107365",
+      "r1_review_sha256": "eb5b01e93139bd2407eeb2d4534666d2ff622ff9061976e43ffb0f804c6b6a83",
+      "resolved_findings": [
+        "F01-R1 RESOLVED: typed FinancialTransactionError rollback-unknown mapped to HTTP 503 retryable/no transaction, with real HTTP/PG injected rollback acknowledgment loss regression, one rollback and unchanged effects, healthy same-key acceptance; engine unchanged."
+      ]
     },
     {
       "task_id": "IMP-006",

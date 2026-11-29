@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `929201477f2abfa65fbea2a680efde9133d997e8` | Logical revision: `pcm-000071`
+Read-only derived projection | Source main: `929201477f2abfa65fbea2a680efde9133d997e8` | Logical revision: `pcm-000072`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–004 integrated verified; 142 unit and 104 PostgreSQL integration tests reported; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `929201477f2abfa65fbea2a680efde9133d
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp005-r1-changes-requested-pr41.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp005-r2-approved-pr41.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -270,3 +270,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-005 R1 — changes requested
 
 [PR41](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41) head `779121832e02586ae79a06b1030cb16ccaf79208`; [technical review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41#issuecomment-7257107365). A01–A06 accepted; F01 HIGH A07 rollback-unknown HTTP 500 vs required 503, A08 partial. 167 unit/115 PostgreSQL integration reported, prior 25 test blobs and 13-path scope verified, independent runtime NOT_RUN. Same worktree/PR R2 HTTP boundary and additive tests only. TECH-D01, IMP-006 and AI_ENV preserved; no merge/closure. [Handoff](handoffs/imp005-r1-changes-requested-pr41.json).
+
+## IMP-005 R2 — technically approved
+
+[PR41](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41) head `542a937fb54b3d53470fc1fa56cecbce4ab0684c`; [executor evidence](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41#issuecomment-7257199486); [technical review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/41#issuecomment-7257262524). F01 resolved, eight criteria accepted on source and reported evidence. 167 unit/116 PG integration, migrations7/0/7 reported; independent runtime NOT_RUN. Exact two-path R2 delta, prior HTTP test exact prefix, TECH-D01/AI_ENV preserved. Owner integration/closure authorization pending. [Handoff](handoffs/imp005-r2-approved-pr41.json).
