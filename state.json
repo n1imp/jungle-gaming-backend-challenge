@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "3470d05065bf1031d45fcbc38832dbe27b3a49f9",
-  "state_revision": "pcm-000073",
+  "state_revision": "pcm-000074",
   "status": "PARTIAL",
-  "phase": "durable messaging R2 proposed after HTTP integration",
-  "focus": "IMP-005 exact-head squash integrated verified, Issue40 closed completed; IMP-006-SPEC-R2 base revalidated and proposed, awaiting separate owner authorization. Existing strict decoder, HTTP behavior, pinned dependencies and 167 unit/116 PG regression baseline preserved; TECH-D01 remains mandatory. AI_ENV unchanged.",
+  "phase": "durable messaging implementation authorized",
+  "focus": "IMP-006-SPEC-R2 owner authorized and Issue42 created/read back, three exact SHA-256 digests matched; IMP-004/005 integrated verified. Ready for owner launch conditional on mandatory local preflight; no implementation started. TECH-D01 mandatory and unresolved; AI_ENV preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -104,7 +104,7 @@
   "preserved_locks": [
     "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
     "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
-    "PLN-001 approved; TECH-001 accepted, Q-11/Q-13 aligned, IMP-001–005 integrated verified; IMP-006-SPEC-R2 revalidated, proposed only; further execution/integration require separate authorization",
+    "PLN-001 approved; TECH-001 accepted, Q-11/Q-13 aligned, IMP-001–005 integrated verified; IMP-006 only active authorized PRODUCT implementation; TECH-D01 mandatory; all further execution/integration require separate authorization",
     "Q-11 selected stack per Issue30 owner decision; preserve TECH-D01 mandatory IMP-006/VAL-001, Q-13 owner-confirmed; no functional PASS",
     "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
     "PCM never modifies development branches/issues/PRs or grants authorization",
@@ -151,21 +151,21 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner approves IMP-006-SPEC-R2 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7257338896 SHA256 18f47a5ff68b387eed4c61604c7e964c6c386afaa59a70cd59e119b62f8bc5e6, exact base 3470d05065bf1031d45fcbc38832dbe27b3a49f9, IMP6-A01–A08 and bounded R3 operations: canonical issue, dedicated worktree, pinned AWS SDK SQS 3.922.0/minimal lock update, necessary dependencies/images, exclusive disposable PG/LocalStack/Docker/queues, existing reversible migrations, negative fixtures and controlled fault injection, only mission-owned processes start/kill/SIGTERM/restart, scoped cleanup, PR and PCM. No merge/closure/delegation/global/schema changes or production resources. Then TL-P15/P17 readiness and owner launch. TECH-D01 mandatory; no weakening.",
+  "next_eligible_action": "Owner launches supported Codex GPT-6.2 Sol High in dedicated sibling jungle-gaming-imp-006, branch feat/imp-006-durable-messaging at exact main 3470d05065bf1031d45fcbc38832dbe27b3a49f9. Before mutation verify Issue42 body SHA256 2f5e2b94e4af43ec6b1e4dcd13e5929ebadf9de110748c1c6913525a6ab2718b, proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7257338896 SHA256 18f47a5ff68b387eed4c61604c7e964c6c386afaa59a70cd59e119b62f8bc5e6, owner text SHA256 36ef83cf6e4438762255ef0c70d0b7f6ebcaf52f010cb8e6f52a6795f9b4dca6, TL-P15/P17, actual runtime/effort/effective controls, clean ownership/no conflict and exclusive disposable resources/processes. Prioritize TECH-D01 real source FIFO natural expiry after extension as early infrastructure diagnostic; mandatory full safe redelivery/effect evidence for acceptance, bounded GOV-002 recovery, no substitute or weakening. Execute IMP6-A01–A08, exact SDK @aws-sdk/client-sqs@3.922.0, minimal lock update, preserve 167 unit/639 and 116 PG/1390 assertions plus original84 and prior baselines, add actual PG/LocalStack/process/cross-transport cases, migrations7/0/7, audited internal rearm only disposable tests, owned cleanup. Publish PR and criterion-linked evidence or report blocked mandatory gate; await exact-head review. No merge/closure/subagents/global/schema/production/scope expansion.",
   "active_delivery": {
     "task_id": "IMP-006",
     "phase": "IMP",
-    "status": "PROPOSED",
-    "authorization": "NOT_AUTHORIZED; PREPARATION_ONLY",
+    "status": "AUTHORIZED",
+    "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_SQS_SDK_MINIMAL_LOCK_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_PG_LOCALSTACK_DOCKER_QUEUES_EXISTING_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_PROCESS_START_KILL_SIGTERM_RESTART_AUDITED_INTERNAL_REARM_TEST_ONLY_OWNED_CLEANUP_BRANCH_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_PRODUCTION_SCOPE_EXPANSION",
     "acceptance_status": "UNKNOWN",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7257338896",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/42",
     "dependencies": [
       "IMP-004",
       "IMP-005"
     ],
     "priority": null,
     "blockers": [
-      "Separate owner authorization and mandatory local preflight required",
+      "Mandatory local preflight and owner Codex launch pending",
       "TECH-D01: natural visibility expiry after extension on source FIFO not confirmed; first run failed, explicit source release and event-queue natural expiry observed. Mandatory IMP-006/VAL-001 source natural redelivery, crash/timeout/SIGTERM, retry/DLQ evidence; no silent weakening, bounded correction/fallback if required."
     ],
     "implementation_status": "NOT_IMPLEMENTED",
@@ -175,13 +175,23 @@
     "branch": "feat/imp-006-durable-messaging",
     "base": "3470d05065bf1031d45fcbc38832dbe27b3a49f9",
     "mode": "IMPLEMENTATION",
-    "risk": "CRITICAL High; R2 and bounded R3 resources/process tests pending owner approval",
-    "readiness": "BASE_REVALIDATED_AWAIT_OWNER_AUTHORIZATION_AND_LOCAL_PREFLIGHT",
-    "next_action": "Owner approves IMP-006-SPEC-R2 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7257338896 SHA256 18f47a5ff68b387eed4c61604c7e964c6c386afaa59a70cd59e119b62f8bc5e6, exact base 3470d05065bf1031d45fcbc38832dbe27b3a49f9, IMP6-A01–A08 and bounded R3 operations: canonical issue, dedicated worktree, pinned AWS SDK SQS 3.922.0/minimal lock update, necessary dependencies/images, exclusive disposable PG/LocalStack/Docker/queues, existing reversible migrations, negative fixtures and controlled fault injection, only mission-owned processes start/kill/SIGTERM/restart, scoped cleanup, PR and PCM. No merge/closure/delegation/global/schema changes or production resources. Then TL-P15/P17 readiness and owner launch. TECH-D01 mandatory; no weakening.",
+    "risk": "CRITICAL High; R2 and bounded R3 exclusive disposable resources/process tests owner authorized",
+    "readiness": "READY_FOR_OWNER_LAUNCH_CONDITIONAL_LOCAL_PREFLIGHT_TECH_D01_MANDATORY_ACCEPTANCE",
+    "next_action": "Owner launches supported Codex GPT-6.2 Sol High in dedicated sibling jungle-gaming-imp-006, branch feat/imp-006-durable-messaging at exact main 3470d05065bf1031d45fcbc38832dbe27b3a49f9. Before mutation verify Issue42 body SHA256 2f5e2b94e4af43ec6b1e4dcd13e5929ebadf9de110748c1c6913525a6ab2718b, proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7257338896 SHA256 18f47a5ff68b387eed4c61604c7e964c6c386afaa59a70cd59e119b62f8bc5e6, owner text SHA256 36ef83cf6e4438762255ef0c70d0b7f6ebcaf52f010cb8e6f52a6795f9b4dca6, TL-P15/P17, actual runtime/effort/effective controls, clean ownership/no conflict and exclusive disposable resources/processes. Prioritize TECH-D01 real source FIFO natural expiry after extension as early infrastructure diagnostic; mandatory full safe redelivery/effect evidence for acceptance, bounded GOV-002 recovery, no substitute or weakening. Execute IMP6-A01–A08, exact SDK @aws-sdk/client-sqs@3.922.0, minimal lock update, preserve 167 unit/639 and 116 PG/1390 assertions plus original84 and prior baselines, add actual PG/LocalStack/process/cross-transport cases, migrations7/0/7, audited internal rearm only disposable tests, owned cleanup. Publish PR and criterion-linked evidence or report blocked mandatory gate; await exact-head review. No merge/closure/subagents/global/schema/production/scope expansion.",
     "prior_contract_revision": "IMP-006-SPEC-R1",
     "prior_contract_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7256730341",
     "prior_contract_sha256": "d278777f0f0beb2600f71790a7afa2ec741329c5b5f9a4e9be40710ffdbd65e2",
-    "regression_baseline": "167 unit/639 assertions, 116 real PG integration/1390 assertions reported; 84 original, 142/104 prior preserved; independent runtime NOT_RUN"
+    "regression_baseline": "167 unit/639 assertions, 116 real PG integration/1390 assertions reported; 84 original, 142/104 prior preserved; independent runtime NOT_RUN",
+    "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/42",
+    "issue_status": "OPEN",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/42",
+    "issue_body_sha256": "2f5e2b94e4af43ec6b1e4dcd13e5929ebadf9de110748c1c6913525a6ab2718b",
+    "authorization_text_sha256": "36ef83cf6e4438762255ef0c70d0b7f6ebcaf52f010cb8e6f52a6795f9b4dca6",
+    "worktree": "Dedicated sibling jungle-gaming-imp-006; actual path/ownership/clean state mandatory preflight",
+    "acceptance_criteria_ref": "Issue42 IMP6-A01–A08",
+    "stop_condition": "Publish scoped PR and criterion-linked evidence, or blocked mandatory gate after bounded recovery; await exact-head review; no merge/closure",
+    "integration_status": "NOT_AUTHORIZED",
+    "preflight_status": "LOCAL_NOT_OBSERVED"
   },
   "parallel_workstreams": [
     {
