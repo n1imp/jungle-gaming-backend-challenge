@@ -1,5 +1,6 @@
 import type { EntityManager } from "@mikro-orm/postgresql";
 import type { Knex } from "knex";
+import { UnresolvedWagerReservation } from "../../application/operation-recovery";
 import {
   WalletAlreadyExists, type LedgerRepository, type WagerRepository, type WalletRepository,
 } from "../../application/persistence";
@@ -87,7 +88,7 @@ export function wagerRepository(sql: Knex.Transaction): WagerRepository & { asse
         return { inserted: true };
       }
       const matches = await findIdentities(origin);
-      if (!matches.byKey && !matches.byExternalId) throw new Error("Wager conflict without a matching provider identity");
+      if (!matches.byKey && !matches.byExternalId) throw new UnresolvedWagerReservation();
       if (matches.byKey?.transaction.status === "PENDING" || matches.byExternalId?.transaction.status === "PENDING") {
         throw new Error("Conflicting wager is incomplete");
       }

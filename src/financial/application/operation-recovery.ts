@@ -27,6 +27,12 @@ export class InfrastructureUnavailable extends Error {
 // failures do not acquire this type. No production classifier is wired.
 export class DiagnosedPermanentFailure extends Error {}
 
+export class UnresolvedWagerReservation extends Error {
+  constructor() {
+    super("Wager conflict without a matching provider identity");
+  }
+}
+
 type Runtime = Readonly<{
   now(): number;
   random(): number;
@@ -55,6 +61,7 @@ export async function runFinancialOperation<T>(
   const deadline = runtime.now() + 10_000;
   const budget: OperationBudget = { remaining: () => deadline - runtime.now(), signal };
   let lastError: unknown;
+  let unresolvedCommit: unknown[] | undefined;
   let perform = operation.attempt;
   for (let attempt = 1; attempt <= 3; attempt++) {
     signal?.throwIfAborted();
@@ -63,10 +70,14 @@ export async function runFinancialOperation<T>(
       return await perform(budget);
     } catch (error) {
       signal?.throwIfAborted();
-      if (!(error instanceof FinancialTransactionError)) throw error;
+      if (error instanceof FinancialTransactionError && error.kind === "commit-unknown") unresolvedCommit ??= [];
+      unresolvedCommit?.push(error);
+      if (!(error instanceof FinancialTransactionError) || error.kind === "rollback-unknown") {
+        if (unresolvedCommit) break;
+        throw error;
+      }
       lastError = error;
       if (error.kind === "deadline") break;
-      if (error.kind === "rollback-unknown") throw error;
       if (error.kind === "commit-unknown") {
         if (budget.remaining() <= 0 || !operation.recover) break;
         try {
@@ -74,7 +85,7 @@ export async function runFinancialOperation<T>(
           if (recovered !== undefined) return recovered;
         } catch (lookupError) {
           signal?.throwIfAborted();
-          lastError = new AggregateError([error, lookupError], "Primary could not confirm uncertain commit");
+          unresolvedCommit?.push(lookupError);
           if (!(lookupError instanceof FinancialTransactionError)) break;
           if (lookupError.kind === "deadline") break;
           if (lookupError.kind === "rolled-back" && !transient(lookupError.cause)) break;
@@ -83,11 +94,16 @@ export async function runFinancialOperation<T>(
         continue;
       }
 
-      if (error.cause instanceof DiagnosedPermanentFailure && operation.recordFailure && perform !== operation.recordFailure) {
+      // A later rollback cannot establish that the earlier COMMIT had no effect.
+      if (!unresolvedCommit && error.cause instanceof DiagnosedPermanentFailure &&
+          operation.recordFailure && perform !== operation.recordFailure) {
         perform = operation.recordFailure;
         continue;
       }
-      if (!transient(error.cause)) throw error.cause;
+      if (!(error.cause instanceof UnresolvedWagerReservation) && !transient(error.cause)) {
+        if (unresolvedCommit) break;
+        throw error.cause;
+      }
       if (attempt === 3) break;
       const backoff = runtime.random() * (attempt === 1 ? 50 : 100);
       if (backoff >= budget.remaining()) break;
@@ -95,9 +111,16 @@ export async function runFinancialOperation<T>(
         await runtime.sleep(backoff, signal);
       } catch (sleepError) {
         signal?.throwIfAborted();
+        if (unresolvedCommit) {
+          unresolvedCommit.push(sleepError);
+          break;
+        }
         throw sleepError;
       }
     }
   }
-  throw new InfrastructureUnavailable(lastError);
+  const cause = unresolvedCommit && unresolvedCommit.length > 1
+    ? new AggregateError(unresolvedCommit, "Financial COMMIT remains unresolved")
+    : lastError;
+  throw new InfrastructureUnavailable(cause);
 }
