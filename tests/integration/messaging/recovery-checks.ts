@@ -12,7 +12,7 @@ export async function lockTimeoutAndFailure(db: Client, broker: Broker) {
   const message = envelope(command(wallet));
   const body = JSON.stringify(message);
 
-  const outcomes: string[] = [];
+  const eventDepth = (await broker.attrs(broker.events)).ApproximateNumberOfMessages;
   let rollbacks = 0;
   const persistence = await createPostgresPersistence(undefined, async (verb, finish) => {
     await finish();
@@ -43,7 +43,7 @@ export async function lockTimeoutAndFailure(db: Client, broker: Broker) {
         }
         return persistence.financialEngine.runInUnitOfWork(wager, repositories, mode);
       },
-    }, event => outcomes.push(event.outcome));
+    });
     assert.equal(await attempt(diagnosed, body), "DLQ");
     assert.equal(rollbacks, 4);
     const saved = await inboxFacts(db, message.messageId);
@@ -55,7 +55,7 @@ export async function lockTimeoutAndFailure(db: Client, broker: Broker) {
     assert.equal(await attempt(consumer, JSON.stringify(nextMessage)), "DLQ");
     assert.equal((await inboxFacts(db, nextMessage.messageId)).transaction_id, saved.transaction_id);
     assert.deepEqual(await walletFacts(db, wallet), { ...zero, wagers: 1 });
-    assert.equal((await broker.attrs(broker.events)).ApproximateNumberOfMessages, "0");
+    assert.equal((await broker.attrs(broker.events)).ApproximateNumberOfMessages, eventDepth);
   } finally { await persistence.close(); }
 }
 

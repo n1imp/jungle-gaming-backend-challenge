@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import type { provisionBroker } from "./broker";
 
 export type Broker = Awaited<ReturnType<typeof provisionBroker>>;
-type WorkerMode = "consumer" | "consumer-crash" | "consumer-redelivery" | "consumer-shutdown" | "consumer-ack-loss"
+type WorkerMode = "consumer" | "consumer-paused" | "consumer-crash" | "consumer-redelivery" | "consumer-shutdown" | "consumer-ack-loss"
   | "reference" | "publisher" | "publisher-crash" | "publisher-claim-crash" | "publisher-mark-loss";
 
 export class TestProcesses {

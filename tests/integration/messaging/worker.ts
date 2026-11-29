@@ -53,7 +53,7 @@ async function run() {
     report("ready");
     return;
   }
-  if (!["consumer-crash", "consumer-redelivery", "consumer-shutdown", "consumer-ack-loss", "publisher-crash", "publisher-claim-crash", "publisher-mark-loss"].includes(mode)) {
+  if (!["consumer-paused", "consumer-crash", "consumer-redelivery", "consumer-shutdown", "consumer-ack-loss", "publisher-crash", "publisher-claim-crash", "publisher-mark-loss"].includes(mode)) {
     throw new Error("Unknown test worker");
   }
   let commits = 0;
@@ -96,7 +96,7 @@ async function run() {
             report("delete-not-sent");
             throw new Error("Injected interruption before DeleteMessage");
           }
-          if (mode !== "consumer-redelivery") await pause("before-delete");
+          if (mode === "consumer-crash" || mode === "consumer-shutdown") await pause("before-delete");
         }
         await broker.inbound.acknowledge(receipt, signal);
       },
@@ -117,6 +117,10 @@ async function run() {
     await persistence.close();
     process.disconnect?.();
   });
+  if (mode === "consumer-paused") {
+    await unitOfWork.run(repositories => repositories.databaseNow());
+    await pause("before-receive");
+  }
   worker.start();
   report("ready");
 }

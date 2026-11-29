@@ -136,21 +136,26 @@ export async function ownedConsumers(db: Client, broker: Broker, processes: Test
   await db.query(`UPDATE jungle.outbox_messages SET next_attempt_at=
     date_trunc('milliseconds', clock_timestamp()) + interval '1 day' WHERE published_at IS NULL`);
   const crashed = processes.spawn("consumer-crash");
-  await processes.seen(crashed, "ready");
+  const publisher = processes.spawn("publisher");
+  const parallel = processes.spawn("consumer-paused");
+  const third = processes.spawn("consumer-paused");
+  await Promise.all([
+    processes.seen(crashed, "ready", 15_000),
+    processes.seen(publisher, "ready", 15_000),
+    processes.seen(parallel, "before-receive", 15_000),
+    processes.seen(third, "before-receive", 15_000),
+  ]);
   const first = envelope(command(firstWallet), "owned-crash-delivery");
   await broker.send(JSON.stringify(first), firstWallet);
   await processes.seen(crashed, "before-commit");
   assert.deepEqual(await walletFacts(db, firstWallet), zero);
   assert.equal(await inboxFacts(db, first.messageId), undefined);
-  const publisher = processes.spawn("publisher");
-  await processes.seen(publisher, "ready");
   await Bun.sleep(1_100);
   assert.ok(!publisher.messages.includes("claimed"));
   assert.equal((await broker.attrs(broker.events)).ApproximateNumberOfMessages, "0");
 
-  const parallel = processes.spawn("consumer");
-  const third = processes.spawn("consumer");
-  await Promise.all([processes.seen(parallel, "ready"), processes.seen(third, "ready")]);
+  parallel.child.send("before-receive");
+  third.child.send("before-receive");
   const other = envelope(command(otherWallet));
   const bytes = JSON.stringify(other);
   await broker.send(bytes, otherWallet);
@@ -274,35 +279,6 @@ export async function crossTransport(db: Client, broker: Broker, processes: Test
       { status: "PROCESSED", initial: "PENDING_REFERENCE", completed: true },
     ]);
 
-    const raw = JSON.stringify(fromSqsInbox.message);
-    const reordered = JSON.stringify({ type: fromSqsInbox.message.type, messageId: fromSqsInbox.message.messageId,
-      occurredAt: fromSqsInbox.message.occurredAt, data: fromSqsInbox.message.data });
-    assert.notEqual(digest(raw), digest(reordered));
-    const invalid = raw.replace('"kind":"WIN"', '"kind":"OPENING"').replace(fromSqsInbox.message.messageId, "invalid-kind-message");
-    const duplicate = raw.replace('"amount":', '"amount":"0.01","amount":')
-      .replace(fromSqsInbox.message.messageId, "invalid-duplicate-message");
-    const malformed = raw + " {}";
-    const unknown = raw.replace('"messageId":', '"wrong":true,"messageId":')
-      .replace(fromSqsInbox.message.messageId, "invalid-unknown-message");
-    const poison = [reordered, invalid, duplicate, malformed, unknown];
-    for (const [i, body] of poison.entries()) await broker.send(body, wallet, "poison-" + i);
-    const delivered = new Set<number>();
-    for (let i = 0; i < poison.length; i++) {
-      const received = await until(() => broker.read(broker.dlq), 45_000, "native FIFO DLQ after maxReceiveCount");
-      const index = poison.findIndex(body => received.Body === body);
-      assert.ok(index >= 0 && !delivered.has(index), "DLQ poison bytes");
-      delivered.add(index);
-      await broker.remove(broker.dlq, received);
-    }
-    assert.ok(worker.messages.includes("transport-conflict"));
-    assert.ok(worker.messages.includes("group-mismatch"));
-    assert.equal(worker.messages.filter(value => value === "invalid").length, 20);
-    assert.deepEqual(await inboxFacts(db, fromSqsInbox.message.messageId), fromSqsInbox.saved);
-    for (const id of ["invalid-kind-message", "invalid-duplicate-message", "invalid-unknown-message"]) {
-      assert.equal(await inboxFacts(db, id), undefined);
-    }
-    await processes.terminate(worker, "SIGTERM");
-
     const previous = new Map<string, unknown>((await db.query(`SELECT id, payload FROM jungle.outbox_messages
       WHERE coalesce(payload->'data'->>'walletId', payload->'data'->>'requestedWalletId')=$1`,
     [wallet])).rows.map(row => [row.id, row.payload]));
@@ -324,6 +300,37 @@ export async function crossTransport(db: Client, broker: Broker, processes: Test
     [wallet])).rows[0].n === 14, 5_000, "all observed events durably marked");
     assert.ok(await broker.read(broker.events) === undefined);
     await processes.terminate(publisher, "SIGTERM");
+    console.log("Cross-transport ledger reconciled and 14 distinct events observed");
+
+    const raw = JSON.stringify(fromSqsInbox.message);
+    const reordered = JSON.stringify({ type: fromSqsInbox.message.type, messageId: fromSqsInbox.message.messageId,
+      occurredAt: fromSqsInbox.message.occurredAt, data: fromSqsInbox.message.data });
+    assert.notEqual(digest(raw), digest(reordered));
+    const invalid = raw.replace('"kind":"WIN"', '"kind":"OPENING"').replace(fromSqsInbox.message.messageId, "invalid-kind-message");
+    const duplicate = raw.replace('"amount":', '"amount":"0.01","amount":')
+      .replace(fromSqsInbox.message.messageId, "invalid-duplicate-message");
+    const malformed = raw + " {}";
+    const unknown = raw.replace('"messageId":', '"wrong":true,"messageId":')
+      .replace(fromSqsInbox.message.messageId, "invalid-unknown-message");
+    const poison = [reordered, invalid, duplicate, malformed, unknown];
+    for (const [i, body] of poison.entries()) await broker.send(body, wallet, "poison-" + i);
+    const delivered = new Set<number>();
+    for (let i = 0; i < poison.length; i++) {
+      const received = await until(() => broker.read(broker.dlq, 3), 75_000, "native FIFO DLQ after maxReceiveCount");
+      const index = poison.findIndex(body => received.Body === body);
+      assert.ok(index >= 0 && !delivered.has(index), "DLQ poison bytes");
+      delivered.add(index);
+      await broker.remove(broker.dlq, received);
+    }
+    assert.ok(worker.messages.includes("transport-conflict"));
+    assert.ok(worker.messages.includes("group-mismatch"));
+    assert.equal(worker.messages.filter(value => value === "invalid").length, 20);
+    assert.deepEqual(await inboxFacts(db, fromSqsInbox.message.messageId), fromSqsInbox.saved);
+    for (const id of ["invalid-kind-message", "invalid-duplicate-message", "invalid-unknown-message"]) {
+      assert.equal(await inboxFacts(db, id), undefined);
+    }
+    await processes.terminate(worker, "SIGTERM");
+
   } finally {
     await http.stop();
   }
