@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `99352b18d925a380277cf20512be9556fc1c2e84` | Logical revision: `pcm-000057`
+Read-only derived projection | Source main: `99352b18d925a380277cf20512be9556fc1c2e84` | Logical revision: `pcm-000058`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001 integrated verified; 84 unit tests reported; product integration evidence pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `99352b18d925a380277cf20512be9556fc1
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp002-authorized-issue34.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp002-r1-changes-requested-pr35.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -214,3 +214,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-002 authorized
 
 [Issue34](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/34) IMP-002-SPEC-R1 SHA256 `eb3cdf23e87c8914d044fdba30b71e81748f456dc9343cd20605ae4951d0b5ff`; eight criteria authorized with bounded isolated local DB resources, migrations/negative tests and exclusive cleanup. Owner launch/preflight pending. No merge/closure/subagents/global changes. TECH-D01 and AI_ENV preserved. [Handoff](handoffs/imp002-authorized-issue34.json).
+
+## IMP-002 R1 — changes requested
+
+[PR35](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/35) head `be75a281288a5403e350c10bf5899847a00943ba`; [technical review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/35#issuecomment-7250928158). F01 rejection resolution/snapshot coherence; F02 H optional FAILED balance. Reported 86 unit/15 integration tests and migration 7/0/7; not independently rerun. 31 allowlisted paths; matrix, domain, original tests, TECH-D01 and AI_ENV preserved. Same worktree/PR R2 only; no merge or closure. [Handoff](handoffs/imp002-r1-changes-requested-pr35.json).
