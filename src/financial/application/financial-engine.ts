@@ -62,8 +62,10 @@ export class FinancialEngine {
   }
 
   // The caller owns the transaction and can compose other writes before its commit.
-  runInUnitOfWork(command: ValidatedWagerCommand, repositories: WagerRepositories): Promise<WagerOutcome> {
-    return this.process(command, repositories, "process");
+  runInUnitOfWork(
+    command: ValidatedWagerCommand, repositories: WagerRepositories, mode: "process" | "record-failure" = "process",
+  ): Promise<WagerOutcome> {
+    return this.process(command, repositories, mode);
   }
 
   private async process(

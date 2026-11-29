@@ -1,12 +1,7 @@
+import type { InboxOutcome } from "../../application/inbox-persistence";
 import {
   instantFromDatabase, operationalCounter, safeCounter,
 } from "../../../shared/infrastructure/persistence/postgres-values";
-
-export type InboxIdentity = Readonly<{ consumerName: string; messageId: string }>;
-export type InboxOutcome = Readonly<{
-  disposition: "ACK";
-  outcomeCode: "PROCESSED" | "PENDING_REFERENCE" | "REJECTED" | "IDEMPOTENCY_CONFLICT" | "EXTERNAL_TRANSACTION_CONFLICT";
-}> | Readonly<{ disposition: "DLQ"; outcomeCode: "PERMANENT_PROCESSING_FAILURE" }>;
 
 export interface InboxRecord {
   consumer_name: string;

@@ -9,6 +9,7 @@ import { walletEntity } from "../financial/infrastructure/persistence/wallet-rec
 import {
   inboxRepository, outboxRepository, pendingReferenceRepository,
 } from "../messaging/infrastructure/persistence/messaging-repositories";
+import { outboxDeliveryRepository } from "../messaging/infrastructure/persistence/outbox-delivery";
 import { referenceJobs } from "../messaging/infrastructure/persistence/reference-jobs";
 import { ReferenceWorker, type ReferenceDiagnostic } from "../messaging/application/reference-worker";
 import { ReferenceScheduler, type ReferenceSchedule } from "../messaging/application/reference-scheduler";
@@ -23,6 +24,7 @@ type Repositories = Omit<FinancialRepositories, "outbox"> & {
   readonly inbox: Omit<ReturnType<typeof inboxRepository>, "assertComplete">;
   readonly outbox: ReturnType<typeof outboxRepository>;
   readonly pendingReferences: ReturnType<typeof pendingReferenceRepository>;
+  readonly deliveries: ReturnType<typeof outboxDeliveryRepository>;
   readonly jobs: ReturnType<typeof referenceJobs>;
   databaseNow(): Promise<number>;
 };
@@ -49,7 +51,7 @@ export async function createPostgresPersistence(
           const result = await work({
             wallets: walletRepository(em, sql), wagers, ledger: ledgerRepository(sql),
             inbox, outbox: outboxRepository(sql), pendingReferences: pendingReferenceRepository(sql),
-            jobs: referenceJobs(sql), databaseNow: () => databaseNow(sql),
+            jobs: referenceJobs(sql), deliveries: outboxDeliveryRepository(sql), databaseNow: () => databaseNow(sql),
           });
           await wagers.assertComplete();
           await inbox.assertComplete();

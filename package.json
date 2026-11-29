@@ -11,6 +11,7 @@
     "test:integration": "bash tests/integration/run-postgres.sh"
   },
   "dependencies": {
+    "@aws-sdk/client-sqs": "3.922.0",
     "@mikro-orm/core": "6.6.2",
     "@mikro-orm/postgresql": "6.6.2",
     "@nestjs/common": "11.1.6",
