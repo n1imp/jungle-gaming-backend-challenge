@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000082`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000083`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-tlp15-docker-blocked.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-env-fix-r1-authorized.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -314,3 +314,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-007 — TL-P15 blocked
 
 [Executor evidence](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7263676898); [review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7263735372). Native Linux Docker CLI unavailable intermittently, Windows daemon accessible. Resource Saver plausible, cause UNKNOWN. Partial preflight52/102.136s, no implementation/tests/PR. Bounded setting mitigation proposed, owner approval pending; preserve worktree, original VAL-R5 gates and AI_ENV. [Handoff](handoffs/imp007-tlp15-docker-blocked.json).
+
+## IMP-007-ENV-FIX-R1 authorized
+
+[Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7263825647); disable only Resource Saver, one conditional Desktop restart, verify recovery and one fresh complete VAL-R5 preflight in existing session. Owner execution pending; implementation remains blocked. [Handoff](handoffs/imp007-env-fix-r1-authorized.json).
