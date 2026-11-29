@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "929201477f2abfa65fbea2a680efde9133d997e8",
-  "state_revision": "pcm-000069",
+  "state_revision": "pcm-000070",
   "status": "PARTIAL",
-  "phase": "financial HTTP contract proposed; messaging prepared",
-  "focus": "IMP-004 exact-head squash integrated and verified; Issue38 closed completed. IMP-005 contract proposed, IMP-006 prepared awaiting IMP-005 integration/base revalidation; sequential execution avoids shared lockfile/composition overlap. No next execution authority; TECH-D01 and AI_ENV preserved.",
+  "phase": "financial HTTP implementation authorized",
+  "focus": "IMP-005-SPEC-R1 owner authorized and Issue40 created/read back, three exact SHA-256 digests matched. IMP-004 integrated verified. Ready for owner launch conditional on mandatory local preflight; no implementation started. IMP-006 not authorized; TECH-D01 and AI_ENV preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -104,7 +104,7 @@
   "preserved_locks": [
     "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
     "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
-    "PLN-001 approved; TECH-001 accepted, Q-11/Q-13 aligned, IMP-001/002/003/004 integrated verified; IMP-005 and IMP-006 proposals only; all further execution/integration require separate authorization",
+    "PLN-001 approved; TECH-001 accepted, Q-11/Q-13 aligned, IMP-001/002/003/004 integrated verified; IMP-005 only active authorized PRODUCT implementation; IMP-006 prepared but not authorized; all further execution/integration require separate authorization",
     "Q-11 selected stack per Issue30 owner decision; preserve TECH-D01 mandatory IMP-006/VAL-001, Q-13 owner-confirmed; no functional PASS",
     "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
     "PCM never modifies development branches/issues/PRs or grants authorization",
@@ -151,20 +151,20 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner approves IMP-005-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7256729867, exact UTF-8 body SHA256 8a63952fcd72a8838b4b16ad191700dfa3c33603ccf12e05d3715c9717116dcf, base 929201477f2abfa65fbea2a680efde9133d997e8, IMP5-A01–A08, issue creation, dedicated worktree, pinned @nestjs/platform-express@11.1.6 minimal lock update/dependency and image acquisition, exclusive disposable PostgreSQL/Docker, existing reversible migrations, negative SQL/controlled faults on owned resources, cleanup, branch PR and PCM. Then revalidate readiness and owner launch. IMP-006 draft awaits IMP-005 integration/base revalidation and separate authorization; no execution/merge/closure/subagents/global/schema changes authorized now.",
+  "next_eligible_action": "Owner prepares or resumes dedicated sibling jungle-gaming-imp-005, branch feat/imp-005-http-contracts at exact main 929201477f2abfa65fbea2a680efde9133d997e8, and launches supported Codex GPT-6.2 Sol Medium (verify actual runtime/effort; no config change). Before local mutations verify Issue40 exact body SHA256 97080cafc51f848657dfaa54d6efd74e8173813031832747993740eb8f3eea93, proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7256729867 SHA256 8a63952fcd72a8838b4b16ad191700dfa3c33603ccf12e05d3715c9717116dcf, verbatim owner text SHA256 b53cad3972ae6d48451f4a1ddef7c774298329288836260d3a1fd59a5b84aa87, governance TL-P15/P17, clean ownership/no conflicting execution, effective controls, exclusive disposable PG/Docker and pinned adapter @nestjs/platform-express@11.1.6. Execute only IMP5-A01–A08, minimal lock change, preserve 84 original/142 unit/104 integration assertions plus new tests, migrations 7/0/7, owned cleanup; publish PR and criterion-linked evidence. No merge/closure/subagents/global/schema changes or IMP-006 execution.",
   "active_delivery": {
     "task_id": "IMP-005",
     "phase": "IMP",
-    "status": "PROPOSED",
-    "authorization": "NOT_AUTHORIZED; PREPARATION_ONLY",
+    "status": "AUTHORIZED",
+    "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_HTTP_ADAPTER_MINIMAL_LOCK_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_POSTGRES_DOCKER_EXISTING_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_CLEANUP_BRANCH_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION_IMP006",
     "acceptance_status": "UNKNOWN",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7256729867",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/40",
     "dependencies": [
       "IMP-004"
     ],
     "priority": null,
     "blockers": [
-      "Separate owner authorization including pinned HTTP adapter and exclusive disposable PG resources; mandatory local preflight"
+      "Mandatory local preflight and owner Codex launch pending"
     ],
     "implementation_status": "NOT_IMPLEMENTED",
     "objective": "HTTP contracts",
@@ -173,9 +173,19 @@
     "branch": "feat/imp-005-http-contracts",
     "base": "929201477f2abfa65fbea2a680efde9133d997e8",
     "mode": "IMPLEMENTATION",
-    "risk": "STANDARD Medium; R2 and bounded R3 resources pending owner approval",
-    "readiness": "NOT_READY_OWNER_AUTHORIZATION_AND_LOCAL_PREFLIGHT",
-    "next_action": "Owner approves IMP-005-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7256729867, exact UTF-8 body SHA256 8a63952fcd72a8838b4b16ad191700dfa3c33603ccf12e05d3715c9717116dcf, base 929201477f2abfa65fbea2a680efde9133d997e8, IMP5-A01–A08, issue creation, dedicated worktree, pinned @nestjs/platform-express@11.1.6 minimal lock update/dependency and image acquisition, exclusive disposable PostgreSQL/Docker, existing reversible migrations, negative SQL/controlled faults on owned resources, cleanup, branch PR and PCM. Then revalidate readiness and owner launch. IMP-006 draft awaits IMP-005 integration/base revalidation and separate authorization; no execution/merge/closure/subagents/global/schema changes authorized now."
+    "risk": "STANDARD Medium; R2 and bounded R3 exclusive disposable resources owner authorized",
+    "readiness": "READY_FOR_OWNER_LAUNCH_CONDITIONAL_LOCAL_PREFLIGHT",
+    "next_action": "Owner prepares or resumes dedicated sibling jungle-gaming-imp-005, branch feat/imp-005-http-contracts at exact main 929201477f2abfa65fbea2a680efde9133d997e8, and launches supported Codex GPT-6.2 Sol Medium (verify actual runtime/effort; no config change). Before local mutations verify Issue40 exact body SHA256 97080cafc51f848657dfaa54d6efd74e8173813031832747993740eb8f3eea93, proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7256729867 SHA256 8a63952fcd72a8838b4b16ad191700dfa3c33603ccf12e05d3715c9717116dcf, verbatim owner text SHA256 b53cad3972ae6d48451f4a1ddef7c774298329288836260d3a1fd59a5b84aa87, governance TL-P15/P17, clean ownership/no conflicting execution, effective controls, exclusive disposable PG/Docker and pinned adapter @nestjs/platform-express@11.1.6. Execute only IMP5-A01–A08, minimal lock change, preserve 84 original/142 unit/104 integration assertions plus new tests, migrations 7/0/7, owned cleanup; publish PR and criterion-linked evidence. No merge/closure/subagents/global/schema changes or IMP-006 execution.",
+    "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/40",
+    "issue_status": "OPEN",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/40",
+    "issue_body_sha256": "97080cafc51f848657dfaa54d6efd74e8173813031832747993740eb8f3eea93",
+    "authorization_text_sha256": "b53cad3972ae6d48451f4a1ddef7c774298329288836260d3a1fd59a5b84aa87",
+    "worktree": "Dedicated sibling jungle-gaming-imp-005; actual path/ownership/clean state mandatory preflight",
+    "acceptance_criteria_ref": "Issue40 IMP5-A01–A08",
+    "stop_condition": "Publish scoped PR and criterion-linked evidence; await exact-head technical review; no merge/closure",
+    "integration_status": "NOT_AUTHORIZED",
+    "preflight_status": "LOCAL_NOT_OBSERVED"
   },
   "parallel_workstreams": [
     {
