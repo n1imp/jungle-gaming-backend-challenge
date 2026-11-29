@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `3470d05065bf1031d45fcbc38832dbe27b3a49f9` | Logical revision: `pcm-000074`
+Read-only derived projection | Source main: `3470d05065bf1031d45fcbc38832dbe27b3a49f9` | Logical revision: `pcm-000075`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–005 integrated verified; 167 unit and 116 PostgreSQL integration tests reported; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `3470d05065bf1031d45fcbc38832dbe27b3
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp006-authorized-issue42.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp006-r1-changes-requested-pr43.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -282,3 +282,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-006 authorized
 
 [Issue42](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/42) IMP-006-SPEC-R2 SHA256 `2f5e2b94e4af43ec6b1e4dcd13e5929ebadf9de110748c1c6913525a6ab2718b`; exact base `3470d05065bf1031d45fcbc38832dbe27b3a49f9`; eight criteria authorized, pinned SDK/minimal lock, exclusive disposable PG/LocalStack/Docker/queues, controlled faults and owned processes, audited rearm test-only, existing reversible migrations, owned cleanup. Owner launch and mandatory local preflight pending. TECH-D01 mandatory; no merge/closure/subagents/global/schema/production/scope changes. AI_ENV preserved. [Handoff](handoffs/imp006-authorized-issue42.json).
+
+## IMP-006 R1 — changes requested
+
+[PR43](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43) head `b69bb32b8e0a8f05f91ffa57a83fcabbbfd52fa3`; [technical review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7259604724). TECH-D01 specific source FIFO evidence accepted at this head, rerun R2/VAL-001 mandatory. F01 HIGH event causation, F02 HIGH C8/M3 uncertainty classification, F03 MEDIUM actual heartbeat/failed visibility evidence. 173 unit/116 PG isolated, eleven messaging phases reported; initial overlap PG114/116 failed, root cause NOT_ESTABLISHED, independent runtime NOT_RUN. 28 baseline test blobs unchanged, 29 scoped paths. No matrix promotion, 5min actual dedup NOT_RUN; bounded downstream evidence accepted A05. Same worktree/PR correction, AI_ENV preserved; no merge/closure. [Handoff](handoffs/imp006-r1-changes-requested-pr43.json).

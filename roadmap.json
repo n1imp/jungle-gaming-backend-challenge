@@ -1472,20 +1472,22 @@
     {
       "task_id": "IMP-006",
       "phase": "IMP",
-      "status": "AUTHORIZED",
+      "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_SQS_SDK_MINIMAL_LOCK_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_PG_LOCALSTACK_DOCKER_QUEUES_EXISTING_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_PROCESS_START_KILL_SIGTERM_RESTART_AUDITED_INTERNAL_REARM_TEST_ONLY_OWNED_CLEANUP_BRANCH_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_PRODUCTION_SCOPE_EXPANSION",
-      "acceptance_status": "UNKNOWN",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/42",
+      "acceptance_status": "CHANGES_REQUESTED",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7259604724",
       "dependencies": [
         "IMP-004",
         "IMP-005"
       ],
       "priority": null,
       "blockers": [
-        "Mandatory local preflight and owner Codex launch pending",
-        "TECH-D01: natural visibility expiry after extension on source FIFO not confirmed; first run failed, explicit source release and event-queue natural expiry observed. Mandatory IMP-006/VAL-001 source natural redelivery, crash/timeout/SIGTERM, retry/DLQ evidence; no silent weakening, bounded correction/fallback if required."
+        "F01-R1 HIGH A07/A08: SQS decoder omits validator metadata; event causation falls back to transactionId instead of application messageId; generate per-delivery opaque correlation and preserve C3/M3, add real cross-transport oracle.",
+        "F02-R1 HIGH A02/A03/A08: generic uncertain exception bypasses fresh exact inbox read and confirmed unexpected technical rollback retries indiscriminately; classify per M3/C8, prevent false FAILED, red-green real PG/broker evidence.",
+        "F03-R1 MEDIUM A03/A06/A08: actual WagerConsumer active heartbeat/failed visibility path not exercised; TECH-D01 manual extension separate; add bounded real LocalStack/PG directed tests without changing budgets.",
+        "TECH-D01 source FIFO natural expiry after extension ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE at exact R1 head; actual runtime independently NOT_RUN; rerun corrected head and VAL-001 mandatory, no silent weakening. Earlier failures preserved; not an AWS equivalence/SLA claim."
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "IMPLEMENTED",
       "objective": "Durable messaging",
       "contract_revision": "IMP-006-SPEC-R2",
       "contract_comment_sha256": "18f47a5ff68b387eed4c61604c7e964c6c386afaa59a70cd59e119b62f8bc5e6",
@@ -1493,8 +1495,8 @@
       "base": "3470d05065bf1031d45fcbc38832dbe27b3a49f9",
       "mode": "IMPLEMENTATION",
       "risk": "CRITICAL High; R2 and bounded R3 exclusive disposable resources/process tests owner authorized",
-      "readiness": "READY_FOR_OWNER_LAUNCH_CONDITIONAL_LOCAL_PREFLIGHT_TECH_D01_MANDATORY_ACCEPTANCE",
-      "next_action": "Owner launches supported Codex GPT-6.2 Sol High in dedicated sibling jungle-gaming-imp-006, branch feat/imp-006-durable-messaging at exact main 3470d05065bf1031d45fcbc38832dbe27b3a49f9. Before mutation verify Issue42 body SHA256 2f5e2b94e4af43ec6b1e4dcd13e5929ebadf9de110748c1c6913525a6ab2718b, proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7257338896 SHA256 18f47a5ff68b387eed4c61604c7e964c6c386afaa59a70cd59e119b62f8bc5e6, owner text SHA256 36ef83cf6e4438762255ef0c70d0b7f6ebcaf52f010cb8e6f52a6795f9b4dca6, TL-P15/P17, actual runtime/effort/effective controls, clean ownership/no conflict and exclusive disposable resources/processes. Prioritize TECH-D01 real source FIFO natural expiry after extension as early infrastructure diagnostic; mandatory full safe redelivery/effect evidence for acceptance, bounded GOV-002 recovery, no substitute or weakening. Execute IMP6-A01–A08, exact SDK @aws-sdk/client-sqs@3.922.0, minimal lock update, preserve 167 unit/639 and 116 PG/1390 assertions plus original84 and prior baselines, add actual PG/LocalStack/process/cross-transport cases, migrations7/0/7, audited internal rearm only disposable tests, owned cleanup. Publish PR and criterion-linked evidence or report blocked mandatory gate; await exact-head review. No merge/closure/subagents/global/schema/production/scope expansion.",
+      "readiness": "BOUNDED_CORRECTION_WITHIN_EXISTING_CONTRACT_OWNER_RESUME_LOCAL_PREFLIGHT_REQUIRED",
+      "next_action": "Owner resumes existing jungle-gaming-imp-006 worktree/session, same branch and PR43 exact head b69bb32b8e0a8f05f91ffa57a83fcabbbfd52fa3, base 3470d05065bf1031d45fcbc38832dbe27b3a49f9; verify Issue42/auth/proposal digests and review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7259604724 SHA256 618c4befb95b5f3f794081bfff747143ca784d16e7f03ec1984cdd9fb8aaed55, effective controls and exclusive resources. Resolve F01 SQS event causation/correlation without C3/M3 changes; F02 exact inbox resolution for generic uncertainty and bounded known-transient-only business retries, no false FAILED; F03 real active heartbeat/visibility failure coverage. Preserve accepted publisher/rearm and all prior 173 unit/681,116 PG/1390, eleven messaging phases incl TECH-D01, 28 baseline test blobs; targeted red-green then sequential regression/real messaging, frozen install/typecheck, migrations7/0/7, scoped cleanup. Preserve overlapping 114/116 initial failed run and isolated pass, root cause NOT_ESTABLISHED. No wider scope, merge/closure, subagents, global/schema/production, new deps, IMP-007. Sol High recommended; owner resume after preflight. Publish exact head and evidence or report blocker.",
       "prior_contract_revision": "IMP-006-SPEC-R1",
       "prior_contract_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7256730341",
       "prior_contract_sha256": "d278777f0f0beb2600f71790a7afa2ec741329c5b5f9a4e9be40710ffdbd65e2",
@@ -1508,7 +1510,34 @@
       "acceptance_criteria_ref": "Issue42 IMP6-A01–A08",
       "stop_condition": "Publish scoped PR and criterion-linked evidence, or blocked mandatory gate after bounded recovery; await exact-head review; no merge/closure",
       "integration_status": "NOT_AUTHORIZED",
-      "preflight_status": "LOCAL_NOT_OBSERVED"
+      "preflight_status": "EXECUTOR_REPORTED_MODEL_EFFORT_UNKNOWN",
+      "review_status": "CHANGES_REQUESTED",
+      "review_round": "R1",
+      "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43",
+      "head": "b69bb32b8e0a8f05f91ffa57a83fcabbbfd52fa3",
+      "reviewed_base": "3470d05065bf1031d45fcbc38832dbe27b3a49f9",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7259604724",
+      "review_comment_sha256": "618c4befb95b5f3f794081bfff747143ca784d16e7f03ec1984cdd9fb8aaed55",
+      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43",
+      "executor_evidence_sha256": "613c57d775aeeeca06907e47f3e3556b1829017202735cca2d644c975819a79c",
+      "review_findings": [
+        "F01-R1 HIGH A07/A08: SQS decoder omits validator metadata; event causation falls back to transactionId instead of application messageId; generate per-delivery opaque correlation and preserve C3/M3, add real cross-transport oracle.",
+        "F02-R1 HIGH A02/A03/A08: generic uncertain exception bypasses fresh exact inbox read and confirmed unexpected technical rollback retries indiscriminately; classify per M3/C8, prevent false FAILED, red-green real PG/broker evidence.",
+        "F03-R1 MEDIUM A03/A06/A08: actual WagerConsumer active heartbeat/failed visibility path not exercised; TECH-D01 manual extension separate; add bounded real LocalStack/PG directed tests without changing budgets."
+      ],
+      "criteria_review": {
+        "IMP6-A01": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP6-A02": "PARTIAL_F02",
+        "IMP6-A03": "PARTIAL_F02_F03_TECH_D01_ACCEPTED",
+        "IMP6-A04": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP6-A05": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP6-A06": "PARTIAL_F03",
+        "IMP6-A07": "CHANGES_REQUESTED_F01",
+        "IMP6-A08": "PARTIAL"
+      },
+      "regression_guard": "PARTIAL_SCOPE_SOURCE_PASS_F01_F02_F03_OPEN_RUNTIME_REPORTED_ONLY",
+      "tech_d01_evidence": "TECH-D01 source FIFO natural expiry after extension ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE at exact R1 head; actual runtime independently NOT_RUN; rerun corrected head and VAL-001 mandatory, no silent weakening. Earlier failures preserved; not an AWS equivalence/SLA claim.",
+      "independent_verification": "TL-P17 three digests reproduced; exact nontruncated trees 114→137, 108 unchanged, six modified, 23 added, zero deleted, 29 allowlisted paths; 28/28 prior test/fixture/runner blobs identical. SDK3.922.0, lock139 additions/0 removals. Executor frozen install/typecheck, 84/435,167/639 baseline,173/681 unit,116/1390 PG isolated rerun, TECH-D01 + ten real messaging scenarios, migrations7/0/7, owned cleanup reported. Initial overlapping PG 114/116 failed two timing cases; isolated rerun passed, root cause NOT_ESTABLISHED. Real 5-minute dedup window NOT_RUN; bounded downstream SQLite reopen accepted A05 only. Independent runtime NOT_RUN; actual model/effort UNKNOWN; no product matrix PASS."
     },
     {
       "task_id": "IMP-007",
