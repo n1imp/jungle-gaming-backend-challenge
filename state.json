@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "0c58b7aea1c9316003174db227246832669eb096",
-  "state_revision": "pcm-000060",
+  "state_revision": "pcm-000061",
   "status": "PARTIAL",
-  "phase": "financial engine proposed",
-  "focus": "IMP-002 integrated verified, Issue34 closed completed; IMP-003-SPEC-R1 proposed only, owner authorization pending; TECH-D01 and AI_ENV preserved.",
+  "phase": "financial engine authorized",
+  "focus": "IMP-003-SPEC-R1 authorized Issue36; IMP-002 integrated verified. Await owner launch and mandatory local preflight; isolated disposable PostgreSQL and controlled fault injection authorized. TECH-D01 and AI_ENV preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -104,7 +104,7 @@
   "preserved_locks": [
     "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
     "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
-    "PLN-001 approved; TECH-001 accepted, Q-11/Q-13 aligned, IMP-001 and IMP-002 integrated verified; IMP-003 and all further implementation/merge require separate authorization",
+    "PLN-001 approved; TECH-001 accepted, Q-11/Q-13 aligned, IMP-001/002 integrated verified; IMP-003 only active authorized implementation, all further missions/integration require separate authorization",
     "Q-11 selected stack per Issue30 owner decision; preserve TECH-D01 mandatory IMP-006/VAL-001, Q-13 owner-confirmed; no functional PASS",
     "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
     "PCM never modifies development branches/issues/PRs or grants authorization",
@@ -151,20 +151,20 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner approves IMP-003-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7251148639, exact UTF-8 body SHA256 9b5a7020190d33250fc106922e2b40965b918e6efdcea0d589adc6bf3062eda3, base 0c58b7aea1c9316003174db227246832669eb096, IMP3-A01–A08, canonical issue creation, bounded financial engine/recovery implementation, locked dependency/image acquisition, exclusive disposable PostgreSQL resources/migrations/negative tests/fault injection and owned cleanup, branch PR and PCM. Then revalidate readiness and owner launch. No implementation, merge, closure, subagents, global or schema changes authorized now.",
+  "next_eligible_action": "Owner launches dedicated IMP-003 worktree/session at exact base 0c58b7aea1c9316003174db227246832669eb096, Issue36 body UTF-8 SHA256 2a125cfb4a1965e84e11b417a800a98616d779a0875a45a207886919e67c8eaa, owner authorization text SHA256 e8410db0690899ce6663989a806c9b5b4db07a9b06065cbccf8affe1429fba04, approved proposal 7251148639 SHA256 9b5a7020190d33250fc106922e2b40965b918e6efdcea0d589adc6bf3062eda3. Verify local repo/remote, base, branch/worktree ownership, effective controls and supported runtime, exclusive disposable PostgreSQL resources and no conflicting execution before mutation. Execute only IMP3-A01–A08; frozen dependencies, isolated resources, existing reversible migrations, negative SQL/fault injection only on disposable DB, owned cleanup, branch PR/evidence. Stop for exact-head review; no merge/closure/subagents/global/schema changes or scope expansion.",
   "active_delivery": {
     "task_id": "IMP-003",
     "phase": "IMP",
-    "status": "PROPOSED",
-    "authorization": "NOT_AUTHORIZED; PREPARATION_ONLY",
+    "status": "AUTHORIZED",
+    "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_LOCKED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_POSTGRES_DOCKER_EXISTING_MIGRATIONS_NEGATIVE_TESTS_FAULT_INJECTION_OWNED_CLEANUP_BRANCH_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCOPE_EXPANSION",
     "acceptance_status": "UNKNOWN",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7251148639",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/36",
     "dependencies": [
       "IMP-002"
     ],
     "priority": null,
     "blockers": [
-      "Separate owner authorization including exclusive disposable PostgreSQL resources, fault injection and tests; mandatory local preflight"
+      "Owner launch and mandatory local preflight not observed"
     ],
     "implementation_status": "NOT_IMPLEMENTED",
     "objective": "Transactional processing and idempotency",
@@ -173,9 +173,17 @@
     "branch": "feat/imp-003-financial-engine",
     "base": "0c58b7aea1c9316003174db227246832669eb096",
     "mode": "IMPLEMENTATION",
-    "risk": "CRITICAL; R2 and bounded R3 disposable resources pending approval",
-    "readiness": "NOT_READY_OWNER_AUTHORIZATION_AND_LOCAL_PREFLIGHT",
-    "next_action": "Owner approves IMP-003-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7251148639, exact UTF-8 body SHA256 9b5a7020190d33250fc106922e2b40965b918e6efdcea0d589adc6bf3062eda3, base 0c58b7aea1c9316003174db227246832669eb096, IMP3-A01–A08, canonical issue creation, bounded financial engine/recovery implementation, locked dependency/image acquisition, exclusive disposable PostgreSQL resources/migrations/negative tests/fault injection and owned cleanup, branch PR and PCM. Then revalidate readiness and owner launch. No implementation, merge, closure, subagents, global or schema changes authorized now."
+    "risk": "CRITICAL; R2 and bounded R3 exclusive disposable resources owner authorized",
+    "readiness": "CONDITIONAL_OWNER_LAUNCH_AND_MANDATORY_LOCAL_PREFLIGHT",
+    "next_action": "Owner launches dedicated IMP-003 worktree/session at exact base 0c58b7aea1c9316003174db227246832669eb096, Issue36 body UTF-8 SHA256 2a125cfb4a1965e84e11b417a800a98616d779a0875a45a207886919e67c8eaa, owner authorization text SHA256 e8410db0690899ce6663989a806c9b5b4db07a9b06065cbccf8affe1429fba04, approved proposal 7251148639 SHA256 9b5a7020190d33250fc106922e2b40965b918e6efdcea0d589adc6bf3062eda3. Verify local repo/remote, base, branch/worktree ownership, effective controls and supported runtime, exclusive disposable PostgreSQL resources and no conflicting execution before mutation. Execute only IMP3-A01–A08; frozen dependencies, isolated resources, existing reversible migrations, negative SQL/fault injection only on disposable DB, owned cleanup, branch PR/evidence. Stop for exact-head review; no merge/closure/subagents/global/schema changes or scope expansion.",
+    "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/36",
+    "issue_status": "OPEN",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/36",
+    "issue_body_sha256": "2a125cfb4a1965e84e11b417a800a98616d779a0875a45a207886919e67c8eaa",
+    "authorization_text_sha256": "e8410db0690899ce6663989a806c9b5b4db07a9b06065cbccf8affe1429fba04",
+    "worktree": "Dedicated sibling jungle-gaming-imp-003; actual path/ownership/clean state mandatory preflight",
+    "acceptance_criteria_ref": "Issue36 IMP3-A01–A08",
+    "stop_condition": "Publish scoped PR and evidence, await exact-head review; no merge/closure"
   },
   "parallel_workstreams": [
     {
