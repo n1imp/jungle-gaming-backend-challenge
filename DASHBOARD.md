@@ -1,8 +1,8 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `fed773ba5dda8ca65c475eb8867e99b4ea764e11` | Logical revision: `pcm-000068`
+Read-only derived projection | Source main: `929201477f2abfa65fbea2a680efde9133d997e8` | Logical revision: `pcm-000069`
 
-**12 verified documentary tasks including TL-003 and ARC-007; IMP-001, IMP-002 and IMP-003 integrated verified; 137 unit and 63 PostgreSQL integration tests reported; independent runtime rerun and full product acceptance pending. Global completion unknown.**
+**12 verified documentary tasks including TL-003 and ARC-007; IMP-001–004 integrated verified; 142 unit and 104 PostgreSQL integration tests reported; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
 | Task | Documentary status | Evidence |
 |---|---|---|
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `fed773ba5dda8ca65c475eb8867e99b4ea7
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp004-r2-approved-pr39.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp004-integrated-imp005-006-proposed.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -258,3 +258,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-004 R2 — technically approved
 
 [PR39](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39) head `b73f9f4ef352263e9584bc7c2e9e5009ed1c66b1`; [executor evidence](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39#issuecomment-7256568215); [technical review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39#issuecomment-7256617975). F01/F02 resolved, 8/8 criteria accepted on source and reported evidence. Historical stale root cause NOT_ESTABLISHED. 142 unit/104 integration, 3x19 directed tests, two full suites, migrations 7/0/7 and seven cleanup runs reported; independent runtime NOT_RUN. Exact three-path R2 delta, matrix/TECH-D01/AI_ENV preserved. Owner integration/closure authorization pending. [Handoff](handoffs/imp004-r2-approved-pr39.json).
+
+## IMP-004 integrated / IMP-005 and IMP-006 proposed
+
+[Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39#issuecomment-7256670268); [postmerge verification](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39#issuecomment-7256679283); [Issue38 closed](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/38). Main `929201477f2abfa65fbea2a680efde9133d997e8`; 105/105 approved blobs, 88 unchanged, seven modified, ten additions, zero deletions. 142 unit/104 integration, migrations 7/0/7 reported; independent runtime NOT_RUN; no product matrix PASS. [IMP-005-SPEC-R1](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7256729867) SHA256 `8a63952fcd72a8838b4b16ad191700dfa3c33603ccf12e05d3715c9717116dcf`, awaiting separate owner authorization. [IMP-006-SPEC-R1](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7256730341) SHA256 `d278777f0f0beb2600f71790a7afa2ec741329c5b5f9a4e9be40710ffdbd65e2`, prepared only; schedule after IMP-005 integrated and revalidate base/contract, then separate approval. TECH-D01 and AI_ENV preserved. [Handoff](handoffs/imp004-integrated-imp005-006-proposed.json).
