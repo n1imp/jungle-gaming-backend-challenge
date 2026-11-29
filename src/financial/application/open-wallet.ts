@@ -3,7 +3,10 @@ import { Money, MoneyError } from "../domain/money";
 import { Wallet, type WalletSnapshot } from "../domain/wallet";
 import { WalletLedgerEntry } from "../domain/wallet-ledger-entry";
 import { WagerTransaction } from "../domain/wager-transaction";
-import type { FinancialUnitOfWork } from "./persistence";
+import { balanceChangedData, integrationEvent } from "./integration-events";
+import { runFinancialOperation } from "./operation-recovery";
+import { WalletAlreadyExists, type FinancialUnitOfWork } from "./persistence";
+import { isBusinessId } from "./wager-command";
 
 type OpenWalletCommand = Readonly<{
   playerId: string;
@@ -12,10 +15,7 @@ type OpenWalletCommand = Readonly<{
 }>;
 
 function businessId(value: string): string {
-  if (typeof value !== "string" || !/^[\p{L}\p{N}][\p{L}\p{N}._:-]*(?![\s\S])/u.test(value) ||
-      Buffer.byteLength(value, "utf8") > 128) {
-    throw new RangeError("Invalid business identifier");
-  }
+  if (!isBusinessId(value)) throw new RangeError("Invalid business identifier");
   return value;
 }
 
@@ -26,7 +26,7 @@ export class OpenWallet {
     private readonly now: () => number = Date.now,
   ) {}
 
-  async execute(command: OpenWalletCommand): Promise<WalletSnapshot> {
+  async execute(command: OpenWalletCommand, signal?: AbortSignal): Promise<WalletSnapshot> {
     const { initialBalance } = command;
     // OPENING emits the H v1 financial events, whose currency is BRL.
     if (initialBalance.currency !== "BRL") throw new MoneyError("UNSUPPORTED_CURRENCY");
@@ -34,34 +34,38 @@ export class OpenWallet {
     const playerId = businessId(command.playerId);
     const createdAt = this.now();
     const { wallet, initialEffect } = Wallet.open({ id: walletId, playerId, initialBalance, createdAt });
+    const snapshot = wallet.toSnapshot();
 
-    return this.unitOfWork.run(async ({ wallets, wagers, ledger, outbox }) => {
-      await wallets.insert(wallet);
-      if (!initialEffect) return wallet.toSnapshot();
+    const result = await runFinancialOperation<WalletSnapshot | null>({
+      attempt: budget => this.unitOfWork.run(async ({ wallets, wagers, ledger, outbox }) => {
+        await wallets.insert(wallet);
+        if (!initialEffect) return snapshot;
 
-      const transactionId = businessId(this.nextId());
-      const correlationId = businessId(command.correlationId ?? walletId);
-      const occurredAt = new Date(createdAt).toISOString();
-      if (!/^[0-9]{4}-/.test(occurredAt)) throw new RangeError("Event instant outside v1 timestamp format");
+        const transactionId = businessId(this.nextId());
+        const correlationId = businessId(command.correlationId ?? walletId);
+        const opening = WagerTransaction.createOpening({ id: transactionId, walletId, playerId, createdAt, money: initialBalance });
+        opening.markProcessed(undefined, createdAt);
+        await wagers.insertOpening(opening);
+        await ledger.append(WalletLedgerEntry.create(businessId(this.nextId()), transactionId, initialEffect));
 
-      const opening = WagerTransaction.createOpening({ id: transactionId, walletId, playerId, createdAt, money: initialBalance });
-      opening.markProcessed(undefined, createdAt);
-      await wagers.insertOpening(opening);
-      await ledger.append(WalletLedgerEntry.create(businessId(this.nextId()), transactionId, initialEffect));
+        const envelope = { aggregateId: walletId, correlationId, causationId: transactionId };
+        await outbox.enqueue(integrationEvent("WagerTransactionProcessed", {
+          transactionId, origin: "INTERNAL_OPENING", status: "PROCESSED", kind: "OPENING",
+          playerId, walletId, money: initialBalance.toJSON(),
+        }, { ...envelope, eventId: this.nextId() }, createdAt), walletId);
+        await outbox.enqueue(integrationEvent("WalletBalanceChanged", balanceChangedData(transactionId, initialEffect),
+          { ...envelope, eventId: this.nextId() }, createdAt), walletId);
+        return snapshot;
+      }, budget),
 
-      const envelope = { aggregateId: walletId, correlationId, causationId: transactionId, occurredAt, version: 1 } as const;
-      const money = initialBalance.toJSON();
-      await outbox.enqueue({
-        ...envelope, eventId: businessId(this.nextId()), eventType: "WagerTransactionProcessed",
-        data: { transactionId, origin: "INTERNAL_OPENING", status: "PROCESSED", kind: "OPENING", playerId, walletId, money },
-      }, walletId);
-      await outbox.enqueue({
-        ...envelope, eventId: businessId(this.nextId()), eventType: "WalletBalanceChanged",
-        data: { walletId, transactionId, direction: initialEffect.direction, money,
-          balanceBefore: initialEffect.balanceBefore.toJSON(), balanceAfter: initialEffect.balanceAfter.toJSON(),
-          walletVersion: initialEffect.walletVersion },
-      }, walletId);
-      return wallet.toSnapshot();
-    });
+      recover: async budget => {
+        const existing = await this.unitOfWork.run(({ wallets }) => wallets.findByOwner(playerId, initialBalance.currency), budget);
+        if (!existing) return undefined;
+        if (existing.id === walletId && existing.createdAt === createdAt) return snapshot;
+        return null;
+      },
+    }, signal);
+    if (result === null) throw new WalletAlreadyExists();
+    return result;
   }
 }

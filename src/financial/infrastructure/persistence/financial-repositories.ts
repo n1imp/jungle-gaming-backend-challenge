@@ -1,5 +1,6 @@
 import type { EntityManager } from "@mikro-orm/postgresql";
 import type { Knex } from "knex";
+import { UnresolvedWagerReservation } from "../../application/operation-recovery";
 import {
   WalletAlreadyExists, type LedgerRepository, type WagerRepository, type WalletRepository,
 } from "../../application/persistence";
@@ -23,6 +24,10 @@ export function walletRepository(em: EntityManager, sql: Knex.Transaction): Wall
         if (isPgViolation(error, "23505", "uq_wallet_player_currency")) throw new WalletAlreadyExists();
         throw error;
       }
+    },
+    async findByOwner(playerId, currency) {
+      const row = await wallets().where({ player_id: playerId, currency }).first();
+      return row && walletFromRecord(row);
     },
     async lockAndRead(id) {
       const locked = await wallets().select("id").where({ id }).forNoKeyUpdate().first();
@@ -83,7 +88,7 @@ export function wagerRepository(sql: Knex.Transaction): WagerRepository & { asse
         return { inserted: true };
       }
       const matches = await findIdentities(origin);
-      if (!matches.byKey && !matches.byExternalId) throw new Error("Wager conflict without a matching provider identity");
+      if (!matches.byKey && !matches.byExternalId) throw new UnresolvedWagerReservation();
       if (matches.byKey?.transaction.status === "PENDING" || matches.byExternalId?.transaction.status === "PENDING") {
         throw new Error("Conflicting wager is incomplete");
       }
@@ -91,6 +96,10 @@ export function wagerRepository(sql: Knex.Transaction): WagerRepository & { asse
     },
     async findById(id) {
       const row = await wagers().where({ id }).first();
+      return row && wagerFromRecord(row);
+    },
+    async findByProviderReference(providerId, externalTransactionId) {
+      const row = await externalWagers(sql, providerId).andWhere({ external_transaction_id: externalTransactionId }).first();
       return row && wagerFromRecord(row);
     },
     async findProcessedReversals(referenceTransactionId) {

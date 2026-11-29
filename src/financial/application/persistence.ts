@@ -2,6 +2,7 @@ import type { MoneyProps } from "../domain/money";
 import type { WalletLedgerEntry, WalletLedgerEntrySnapshot } from "../domain/wallet-ledger-entry";
 import type { Wallet, WalletSnapshot } from "../domain/wallet";
 import type { WagerTransaction, WagerTransactionSnapshot } from "../domain/wager-transaction";
+import type { OperationBudget } from "./operation-recovery";
 
 type FailureCode = NonNullable<WagerTransactionSnapshot["failureCode"]>;
 type RejectionCode = Exclude<FailureCode, "PERMANENT_PROCESSING_FAILURE">;
@@ -24,7 +25,7 @@ export type PersistedWager = WagerMetadata & Readonly<{
   hashVersion: 1 | null;
 }>;
 
-type Identity = Readonly<{ providerId: string; externalTransactionId: string; idempotencyKey: string }>;
+export type WagerIdentity = Readonly<{ providerId: string; externalTransactionId: string; idempotencyKey: string }>;
 export type IdentityReservation = Readonly<{ inserted: true }> | Readonly<{
   inserted: false;
   byKey: PersistedWager | undefined;
@@ -33,6 +34,7 @@ export type IdentityReservation = Readonly<{ inserted: true }> | Readonly<{
 
 export interface WalletRepository {
   insert(wallet: Wallet): Promise<void>;
+  findByOwner(playerId: string, currency: string): Promise<Wallet | undefined>;
   lockAndRead(id: string): Promise<Wallet | undefined>;
   update(wallet: Wallet): Promise<void>;
 }
@@ -40,7 +42,8 @@ export interface WalletRepository {
 export interface WagerRepository {
   insertOpening(transaction: WagerTransaction): Promise<void>;
   reserveExternal(transaction: WagerTransaction): Promise<IdentityReservation>;
-  findIdentities(identity: Identity): Promise<Pick<Extract<IdentityReservation, { inserted: false }>, "byKey" | "byExternalId">>;
+  findIdentities(identity: WagerIdentity): Promise<Pick<Extract<IdentityReservation, { inserted: false }>, "byKey" | "byExternalId">>;
+  findByProviderReference(providerId: string, externalTransactionId: string): Promise<PersistedWager | undefined>;
   findById(id: string): Promise<PersistedWager | undefined>;
   findProcessedReversals(referenceTransactionId: string): Promise<readonly PersistedWager[]>;
   update(transaction: WagerTransaction, expectedStatus: "PENDING" | "PENDING_REFERENCE", metadata: WagerMetadata): Promise<void>;
@@ -75,7 +78,15 @@ export interface FinancialRepositories {
 }
 
 export interface FinancialUnitOfWork {
-  run<T>(work: (repositories: FinancialRepositories) => Promise<T>): Promise<T>;
+  run<T>(work: (repositories: FinancialRepositories) => Promise<T>, budget?: OperationBudget): Promise<T>;
+}
+
+export interface WagerRepositories extends FinancialRepositories {
+  readonly pendingReferences: { create(transactionId: string): Promise<void> };
+}
+
+export interface WagerUnitOfWork {
+  run<T>(work: (repositories: WagerRepositories) => Promise<T>, budget?: OperationBudget): Promise<T>;
 }
 
 export class WalletAlreadyExists extends Error {
