@@ -4,7 +4,7 @@
   "baseline_status": "INCOMPLETE",
   "weights": null,
   "progress_percentage": null,
-  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. PR31 and IMP-001–005 integrated verified; Issues32/34/36/38/40 closed completed. IMP-006-SPEC-R2 authorized Issue42 conditional on mandatory local preflight; TECH-D01 mandatory. Unit and PostgreSQL integration evidence reported; full product integration pending. IMP-006 integrated and verified at 6479549814c2149bd49454fb8e5f03ddfff8ff3e; VAL-R5 verified logs, no matrix promotion; IMP-007-SPEC-R1 proposed only, owner gate.",
+  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. PR31 and IMP-001–005 integrated verified; Issues32/34/36/38/40 closed completed. IMP-006-SPEC-R2 authorized Issue42 conditional on mandatory local preflight; TECH-D01 mandatory. Unit and PostgreSQL integration evidence reported; full product integration pending. IMP-006 integrated and verified at 6479549814c2149bd49454fb8e5f03ddfff8ff3e; VAL-R5 verified logs, no matrix promotion; IMP-007-SPEC-R1 proposed only, owner gate. IMP-007-SPEC-R1 authorized in Issue44; owner launch/local readiness required.",
   "tasks": [
     {
       "task_id": "GOV-001",
@@ -1594,17 +1594,17 @@
     {
       "task_id": "IMP-007",
       "phase": "IMP",
-      "status": "PROPOSED",
-      "authorization": "NOT_AUTHORIZED; OWNER_SPEC_APPROVAL_REQUIRED",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
       "acceptance_status": "NOT_IMPLEMENTED",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7262841326",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
       "dependencies": [
         "IMP-005",
         "IMP-006"
       ],
       "priority": null,
       "blockers": [
-        "Owner approval and local Mission Readiness Gate pending"
+        "Mandatory local Mission Readiness Gate and owner launch pending"
       ],
       "implementation_status": "NOT_IMPLEMENTED",
       "objective": "Operations and observability",
@@ -1614,10 +1614,20 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "OWNER_RESERVED_GATE",
-      "next_action": "Owner approves IMP-007-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7262841326 SHA256 dffcb90ef7b5ce472d5c96adea194e5e4f3775143718c98d87318d3ea4c22774, base 6479549814c2149bd49454fb8e5f03ddfff8ff3e, criteria IMP7-A01–A08, explicit scope and operation permissions. Then create canonical Issue and revalidate readiness before owner Codex launch. No IMP-007 execution or further integration/closure yet.",
+      "readiness": "CANONICAL_GATES_PASS_LOCAL_PREFLIGHT_PENDING",
+      "next_action": "Owner launches regular Codex session in dedicated sibling jungle-gaming-imp-007 at exact base 6479549814c2149bd49454fb8e5f03ddfff8ff3e; verify Issue44 body SHA256 1689ce0ec7eb3c44c8289d32ac7526a05f788b22dc8344e74a2ce36f27b6a281, proposal and owner authorization digests, effective permissions/model, clean worktree, Docker and clock gates, pinned runtime/resources and isolation before mutations. Implement only approved IMP7-A01–A08; stop at PR/evidence or blocking gate; no merge/closure/subagents/VAL-001 execution.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
-      "worktree": "Proposed dedicated sibling jungle-gaming-imp-007; verify actual path and ownership"
+      "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
+      "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
+      "issue_status": "OPEN",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
+      "issue_body_sha256": "1689ce0ec7eb3c44c8289d32ac7526a05f788b22dc8344e74a2ce36f27b6a281",
+      "authorization_text_sha256": "3384d9bed3b3805fd09d81f1ec75acfe8df4bdd6e7ccaab8840915473fca93f1",
+      "stop_condition": "Publish scoped PR and criterion-linked evidence, or stop on unresolved gate; no merge/closure",
+      "integration_status": "NOT_AUTHORIZED",
+      "preflight_status": "NOT_RUN",
+      "recommended_model": "gpt-6.2-sol",
+      "reasoning_effort": "high"
     },
     {
       "task_id": "VAL-001",

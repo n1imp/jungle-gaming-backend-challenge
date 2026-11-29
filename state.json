@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000080",
+  "state_revision": "pcm-000081",
   "status": "PARTIAL",
-  "phase": "IMP-006 integrated verified; IMP-007 specification proposed",
-  "focus": "PRODUCT IMP-001–006 integrated verified; IMP-007-SPEC-R1 proposed against exact new main, no execution authorized. VAL-R5 passed unchanged PostgreSQL runner; historical root cause UNKNOWN; TECH-D01/VAL-001 retained.",
+  "phase": "IMP-007 authorized; owner launch and local preflight pending",
+  "focus": "PRODUCT IMP-001–006 integrated verified; IMP-007-SPEC-R1 authorized in Issue44; local readiness and owner launch pending; TECH-D01, VAL-001 and AI_ENV preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -104,7 +104,7 @@
   "preserved_locks": [
     "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
     "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
-    "PLN-001 approved; TECH-001 accepted, Q-11/Q-13 aligned; IMP-001–006 integrated verified; IMP-007-SPEC-R1 proposed only; TECH-D01/VAL-001 mandatory; all further execution/integration require separate authorization",
+    "PLN-001 approved; TECH-001 accepted, Q-11/Q-13 aligned; IMP-001–006 integrated verified; IMP-007-SPEC-R1 authorized in Issue44, conditional on local readiness; no further mission execution authorized; TECH-D01/VAL-001 mandatory; all further execution/integration require separate authorization",
     "Q-11 selected stack per Issue30 owner decision; preserve TECH-D01 mandatory IMP-006/VAL-001, Q-13 owner-confirmed; no functional PASS",
     "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
     "PCM never modifies development branches/issues/PRs or grants authorization",
@@ -151,21 +151,21 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner approves IMP-007-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7262841326 SHA256 dffcb90ef7b5ce472d5c96adea194e5e4f3775143718c98d87318d3ea4c22774, base 6479549814c2149bd49454fb8e5f03ddfff8ff3e, criteria IMP7-A01–A08, explicit scope and operation permissions. Then create canonical Issue and revalidate readiness before owner Codex launch. No IMP-007 execution or further integration/closure yet.",
+  "next_eligible_action": "Owner launches regular Codex session in dedicated sibling jungle-gaming-imp-007 at exact base 6479549814c2149bd49454fb8e5f03ddfff8ff3e; verify Issue44 body SHA256 1689ce0ec7eb3c44c8289d32ac7526a05f788b22dc8344e74a2ce36f27b6a281, proposal and owner authorization digests, effective permissions/model, clean worktree, Docker and clock gates, pinned runtime/resources and isolation before mutations. Implement only approved IMP7-A01–A08; stop at PR/evidence or blocking gate; no merge/closure/subagents/VAL-001 execution.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
-    "status": "PROPOSED",
-    "authorization": "NOT_AUTHORIZED; OWNER_SPEC_APPROVAL_REQUIRED",
+    "status": "AUTHORIZED",
+    "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
     "acceptance_status": "NOT_IMPLEMENTED",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7262841326",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
     "dependencies": [
       "IMP-005",
       "IMP-006"
     ],
     "priority": null,
     "blockers": [
-      "Owner approval and local Mission Readiness Gate pending"
+      "Mandatory local Mission Readiness Gate and owner launch pending"
     ],
     "implementation_status": "NOT_IMPLEMENTED",
     "objective": "Operations and observability",
@@ -175,10 +175,20 @@
     "branch": "feat/imp-007-operations-observability",
     "mode": "IMPLEMENTATION",
     "risk": "STANDARD High",
-    "readiness": "OWNER_RESERVED_GATE",
-    "next_action": "Owner approves IMP-007-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7262841326 SHA256 dffcb90ef7b5ce472d5c96adea194e5e4f3775143718c98d87318d3ea4c22774, base 6479549814c2149bd49454fb8e5f03ddfff8ff3e, criteria IMP7-A01–A08, explicit scope and operation permissions. Then create canonical Issue and revalidate readiness before owner Codex launch. No IMP-007 execution or further integration/closure yet.",
+    "readiness": "CANONICAL_GATES_PASS_LOCAL_PREFLIGHT_PENDING",
+    "next_action": "Owner launches regular Codex session in dedicated sibling jungle-gaming-imp-007 at exact base 6479549814c2149bd49454fb8e5f03ddfff8ff3e; verify Issue44 body SHA256 1689ce0ec7eb3c44c8289d32ac7526a05f788b22dc8344e74a2ce36f27b6a281, proposal and owner authorization digests, effective permissions/model, clean worktree, Docker and clock gates, pinned runtime/resources and isolation before mutations. Implement only approved IMP7-A01–A08; stop at PR/evidence or blocking gate; no merge/closure/subagents/VAL-001 execution.",
     "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
-    "worktree": "Proposed dedicated sibling jungle-gaming-imp-007; verify actual path and ownership"
+    "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
+    "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
+    "issue_status": "OPEN",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
+    "issue_body_sha256": "1689ce0ec7eb3c44c8289d32ac7526a05f788b22dc8344e74a2ce36f27b6a281",
+    "authorization_text_sha256": "3384d9bed3b3805fd09d81f1ec75acfe8df4bdd6e7ccaab8840915473fca93f1",
+    "stop_condition": "Publish scoped PR and criterion-linked evidence, or stop on unresolved gate; no merge/closure",
+    "integration_status": "NOT_AUTHORIZED",
+    "preflight_status": "NOT_RUN",
+    "recommended_model": "gpt-6.2-sol",
+    "reasoning_effort": "high"
   },
   "parallel_workstreams": [
     {
