@@ -66,8 +66,10 @@ export function outboxDeliveryRepository(sql: Knex.Transaction, observeDetails =
       if (!await lockClaim(claim)) return false;
       return await owned(claim).update({ ...clearLease, published_at: sql.raw(databaseClock), last_error_code: null }) === 1;
     },
-    async reschedule(claim, seconds) {
+    async reschedule(claim, seconds, stopping) {
+      if (stopping?.aborted) return;
       if (!await lockClaim(claim)) return false;
+      if (stopping?.aborted) return;
       const fields = { ...clearLease, last_error_code: "SEND_UNCONFIRMED" };
       const patch = claim.attempts === 8
         ? { ...fields, exhausted_at: sql.raw(databaseClock) }

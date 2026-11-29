@@ -106,7 +106,7 @@ export class OutboxPublisher {
       await this.queue.send(event);
     } catch {
       report("send-unknown");
-      await this.reschedule(claim, report);
+      if (!this.stopping.signal.aborted) await this.reschedule(claim, report);
       return "unknown";
     }
 
@@ -132,7 +132,8 @@ export class OutboxPublisher {
     try {
       if (await this.transaction(repo => repo.publicationStatus(claim)) !== "owned") { report("stale"); return; }
       const seconds = retryDelay(claim.attempts, 300);
-      const changed = await this.transaction(repo => repo.reschedule(claim, seconds));
+      const changed = await this.transaction(repo => repo.reschedule(claim, seconds, this.stopping.signal));
+      if (changed === undefined) return;
       report(changed ? (claim.attempts === 8 ? "exhausted" : "retry") : "stale");
     } catch {
       report("send-unknown");

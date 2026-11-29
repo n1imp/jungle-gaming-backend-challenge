@@ -139,7 +139,7 @@ try {
     body: JSON.stringify({ playerId, initialBalance: { amount: "100.00", currency: "BRL" } }),
   });
   assert.equal(opening.status, 201);
-  walletId = (await opening.json()).walletId;
+  walletId = (await opening.json()).id;
   assert.equal(typeof walletId, "string");
   const refund = wager("late-refund", "REFUND", "late-bet");
   const refundMessage = body("refund-delivery", refund);

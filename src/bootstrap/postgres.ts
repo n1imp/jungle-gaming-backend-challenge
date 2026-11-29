@@ -39,6 +39,7 @@ export type PostgresApplicationOptions = Readonly<{
 }>;
 
 type Transition = Extract<OperationalEvent, { event: "wager_transition" }> & { transactionId: string };
+const discardDriverLog = () => {};
 
 export async function createPostgresPersistence(
   runtimeUrl = databaseUrl("runtime"), boundary?: TransactionBoundary, options: PostgresApplicationOptions = {},
@@ -46,7 +47,14 @@ export async function createPostgresPersistence(
   const orm = await MikroORM.init({
     clientUrl: databaseUrl("runtime", { JUNGLE_DB_RUNTIME_URL: runtimeUrl }),
     entities: [walletEntity], allowGlobalContext: false, debug: false,
-    ...(options.runtime && { connect: false }),
+    ...(options.runtime && {
+      connect: false,
+      // Knex's default sink logs raw driver messages, including SQL. Runtime
+      // diagnostics are emitted by the classified observer instead.
+      driverOptions: { log: {
+        debug: discardDriverLog, warn: discardDriverLog, error: discardDriverLog, deprecate: discardDriverLog,
+      } },
+    }),
   });
   const observer = options.runtime?.observer;
   const database = new PostgresDatabase(orm, boundary, observer, options.runtime?.component);
