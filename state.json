@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "0c58b7aea1c9316003174db227246832669eb096",
-  "state_revision": "pcm-000063",
+  "state_revision": "pcm-000064",
   "status": "PARTIAL",
-  "phase": "financial engine R1 corrections",
-  "focus": "IMP-003 R1 PR37 CHANGES_REQUESTED F01/F02/F03; bounded R2 correction in existing worktree/PR; IMP-002 integrated; TECH-D01 and AI_ENV preserved.",
+  "phase": "financial engine technically approved",
+  "focus": "IMP-003 R2 PR37 technically APPROVED, F01/F02/F03 closed; owner integration gate pending; IMP-002 integrated; TECH-D01 and AI_ENV preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -151,23 +151,19 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner resumes existing IMP-003 worktree/session for IMP-003-R2 at exact PR37 head a89644852682984ca7e9da2e7214e1c198fade24, base 0c58b7aea1c9316003174db227246832669eb096; verify original Issue36/auth/proposal digests, review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37#issuecomment-7255448818 SHA256 e2b3904c9f290ed0ac89033c8731ce2c1c61f05c63d3ef0774a3101772577ec5, local ownership/clean state/effective controls/no conflicting execution and exclusive disposable resources. Correct F01–F03 only within original allowlist, no schema/domain/dependency/config/transport/worker expansion. Add regressions red-before-green where feasible, complete frozen install/typecheck, original 84 and preserved R1 126 unit/60 integration plus additive tests, actual PostgreSQL existing migrations up/down/up and owned cleanup. Publish new head/evidence in PR37, await exact-head review. No merge/closure/subagents/global changes.",
+  "next_eligible_action": "Owner explicit integration authorization required for squash merge PR37 exact head a95bfe43ec155570ad8dc95c15d7951fed1bb2d1, reviewed base 0c58b7aea1c9316003174db227246832669eb096, review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37#issuecomment-7255653114 SHA256 2928c6ea1779ed56ecbb74ccac1b6d2d1e5f3816132aa64517a28824bc0cd6c9; post-integration verification, evidence publication, Issue36 closure only after successful verification, PCM derived SYNC and preparation (not execution) of IMP-004 contract. Revalidate exact head/base, authorization and mergeability before integration; no merge/closure now.",
   "active_delivery": {
     "task_id": "IMP-003",
     "phase": "IMP",
     "status": "REPORTED_COMPLETE",
     "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_LOCKED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_POSTGRES_DOCKER_EXISTING_MIGRATIONS_NEGATIVE_TESTS_FAULT_INJECTION_OWNED_CLEANUP_BRANCH_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCOPE_EXPANSION",
-    "acceptance_status": "CHANGES_REQUESTED",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37#issuecomment-7255448818",
+    "acceptance_status": "APPROVED",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37#issuecomment-7255653114",
     "dependencies": [
       "IMP-002"
     ],
     "priority": null,
-    "blockers": [
-      "F01-R1 HIGH A02/A06: C4 unresolved reservation without K/E match must roll back and retry bounded in fresh UoW, not generic error.",
-      "F02-R1 HIGH A06/A07: unresolved earlier COMMIT uncertainty lost on later pre-arbitration error; preserve uncertainty and retryable 503 unless durably resolved or disproved.",
-      "F03-R1 MEDIUM A05: EVT-02 abstract IntegrationEvent and concrete subclasses absent; interface/type aliases only; preserve exact H v1 wire."
-    ],
+    "blockers": [],
     "implementation_status": "IMPLEMENTED",
     "objective": "Transactional processing and idempotency",
     "contract_revision": "IMP-003-SPEC-R1",
@@ -176,8 +172,8 @@
     "base": "0c58b7aea1c9316003174db227246832669eb096",
     "mode": "IMPLEMENTATION",
     "risk": "CRITICAL; R2 and bounded R3 exclusive disposable resources owner authorized",
-    "readiness": "BOUNDED_CORRECTIONS_WITHIN_EXISTING_CONTRACT_OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
-    "next_action": "Owner resumes existing IMP-003 worktree/session for IMP-003-R2 at exact PR37 head a89644852682984ca7e9da2e7214e1c198fade24, base 0c58b7aea1c9316003174db227246832669eb096; verify original Issue36/auth/proposal digests, review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37#issuecomment-7255448818 SHA256 e2b3904c9f290ed0ac89033c8731ce2c1c61f05c63d3ef0774a3101772577ec5, local ownership/clean state/effective controls/no conflicting execution and exclusive disposable resources. Correct F01–F03 only within original allowlist, no schema/domain/dependency/config/transport/worker expansion. Add regressions red-before-green where feasible, complete frozen install/typecheck, original 84 and preserved R1 126 unit/60 integration plus additive tests, actual PostgreSQL existing migrations up/down/up and owned cleanup. Publish new head/evidence in PR37, await exact-head review. No merge/closure/subagents/global changes.",
+    "readiness": "OWNER_INTEGRATION_GATE",
+    "next_action": "Owner explicit integration authorization required for squash merge PR37 exact head a95bfe43ec155570ad8dc95c15d7951fed1bb2d1, reviewed base 0c58b7aea1c9316003174db227246832669eb096, review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37#issuecomment-7255653114 SHA256 2928c6ea1779ed56ecbb74ccac1b6d2d1e5f3816132aa64517a28824bc0cd6c9; post-integration verification, evidence publication, Issue36 closure only after successful verification, PCM derived SYNC and preparation (not execution) of IMP-004 contract. Revalidate exact head/base, authorization and mergeability before integration; no merge/closure now.",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/36",
     "issue_status": "OPEN",
     "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/36",
@@ -186,34 +182,37 @@
     "worktree": "Dedicated sibling jungle-gaming-imp-003; actual path/ownership/clean state mandatory preflight",
     "acceptance_criteria_ref": "Issue36 IMP3-A01–A08",
     "stop_condition": "Publish scoped PR and evidence, await exact-head review; no merge/closure",
-    "review_status": "CHANGES_REQUESTED",
-    "review_round": "R1",
+    "review_status": "APPROVED",
+    "review_round": "R2",
     "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37",
-    "head": "a89644852682984ca7e9da2e7214e1c198fade24",
+    "head": "a95bfe43ec155570ad8dc95c15d7951fed1bb2d1",
     "reviewed_base": "0c58b7aea1c9316003174db227246832669eb096",
-    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37#issuecomment-7255448818",
-    "review_comment_sha256": "e2b3904c9f290ed0ac89033c8731ce2c1c61f05c63d3ef0774a3101772577ec5",
-    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37",
-    "executor_evidence_sha256": "13b13d58ec8803b4ea84684a4d38a6bebb0e891f382a66b610730af9460db48a",
-    "review_findings": [
-      "F01-R1 HIGH A02/A06: C4 unresolved reservation without K/E match must roll back and retry bounded in fresh UoW, not generic error.",
-      "F02-R1 HIGH A06/A07: unresolved earlier COMMIT uncertainty lost on later pre-arbitration error; preserve uncertainty and retryable 503 unless durably resolved or disproved.",
-      "F03-R1 MEDIUM A05: EVT-02 abstract IntegrationEvent and concrete subclasses absent; interface/type aliases only; preserve exact H v1 wire."
-    ],
+    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37#issuecomment-7255653114",
+    "review_comment_sha256": "2928c6ea1779ed56ecbb74ccac1b6d2d1e5f3816132aa64517a28824bc0cd6c9",
+    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37#issuecomment-7255618758",
+    "executor_evidence_sha256": "6e8514c430406395b3270bf0f9be09e06cb49cd0f39dcd99d3b886a5dc406d34",
+    "review_findings": [],
     "criteria_review": {
       "IMP3-A01": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
-      "IMP3-A02": "CHANGES_REQUESTED",
+      "IMP3-A02": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
       "IMP3-A03": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
       "IMP3-A04": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
-      "IMP3-A05": "CHANGES_REQUESTED",
-      "IMP3-A06": "CHANGES_REQUESTED",
-      "IMP3-A07": "CHANGES_REQUESTED",
-      "IMP3-A08": "PARTIAL"
+      "IMP3-A05": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+      "IMP3-A06": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+      "IMP3-A07": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+      "IMP3-A08": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE"
     },
-    "regression_guard": "PARTIAL_SCOPE_SOURCE_PRESERVED; F01_F02_F03_OPEN; LOCAL_TESTS_REPORTED_NOT_RERUN",
+    "regression_guard": "PARTIAL_INDEPENDENT_RUNTIME_NOT_RUN; SOURCE_SCOPE_PASS; ALL_8_CRITERIA_ACCEPTED_ON_SOURCE_AND_REPORTED_EVIDENCE",
     "integration_status": "NOT_AUTHORIZED",
     "preflight_status": "EXECUTOR_REPORTED_MODEL_EFFORT_UNKNOWN",
-    "independent_verification": "TL-P17 three hashes reproduced; exact recursive trees 83 base, 92 head, 77 unchanged, six modified, nine additions, no deletion, 15 allowlisted paths; all original test blobs preserved. Three static findings. Executor reported frozen install/typecheck, 84 original/435, 126 unit/538, 60 PG integration/579, migrations 7/0/7 baseline/final and cleanup; no independent runtime rerun."
+    "independent_verification": "TL-P17 four hashes reproduced; exact recursive trees base/R1/R2 83/92/95, 89 R1 unchanged, three scoped modifications, three new test files, 19 prior tests/runner exact; cumulative 77 unchanged, six modified, twelve additions, zero deletion, 18 allowlisted paths. F01/F02/F03 closed by static inspection and reported red-green. 84 original/435 assertions, 137 unit/585, 63 PG integration/613, 11 red-green regressions, migrations 7/0/7 and cleanup reported; no independent rerun.",
+    "r1_review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37#issuecomment-7255448818",
+    "r1_review_sha256": "e2b3904c9f290ed0ac89033c8731ce2c1c61f05c63d3ef0774a3101772577ec5",
+    "resolved_findings": [
+      "F01-R1",
+      "F02-R1",
+      "F03-R1"
+    ]
   },
   "parallel_workstreams": [
     {
