@@ -1341,18 +1341,19 @@
     {
       "task_id": "IMP-004",
       "phase": "IMP",
-      "status": "AUTHORIZED",
+      "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_LOCKED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_POSTGRES_DOCKER_EXISTING_MIGRATIONS_NEGATIVE_TESTS_FAULT_INJECTION_RESTART_OWNED_CLEANUP_BRANCH_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCOPE_EXPANSION",
-      "acceptance_status": "UNKNOWN",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/38",
+      "acceptance_status": "CHANGES_REQUESTED",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39#issuecomment-7256267361",
       "dependencies": [
         "IMP-003"
       ],
       "priority": null,
       "blockers": [
-        "Owner launch and mandatory local preflight not observed"
+        "F01-R1 HIGH A04/A05: observed-terminal recovery does not verify economic direction against kind/original movement; constraint-valid inconsistent historical evidence could be accepted.",
+        "F02-R1 HIGH A03/A05/A08: intermediate restart stale unexplained; evidence blocker, production root cause NOT_ESTABLISHED; isolate eligible queue, trace both claims and fence, deterministic proof and bounded validation."
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "IMPLEMENTED",
       "objective": "Reference worker and recovery",
       "contract_revision": "IMP-004-SPEC-R1",
       "contract_comment_sha256": "17804025544b41b4101e551edb1871b7de31dc9b119fd2a072431eefe5e66712",
@@ -1360,8 +1361,8 @@
       "base": "fed773ba5dda8ca65c475eb8867e99b4ea764e11",
       "mode": "IMPLEMENTATION",
       "risk": "CRITICAL; R2 and bounded R3 exclusive disposable resources owner authorized",
-      "readiness": "CONDITIONAL_OWNER_LAUNCH_AND_MANDATORY_LOCAL_PREFLIGHT",
-      "next_action": "Owner launches dedicated IMP-004 worktree/session at exact base fed773ba5dda8ca65c475eb8867e99b4ea764e11, Issue38 body UTF-8 SHA256 a4a7572175898bee4bb8ab710dab4b7e0437f37aa5936444f8e90600b6277909, owner authorization text SHA256 f3b5c0bc6cac209eeae9ba7006cf4d42add7bed4ec992f92753fa58820bc598e, approved proposal 7255750331 SHA256 17804025544b41b4101e551edb1871b7de31dc9b119fd2a072431eefe5e66712. Mandatory local preflight: repository/remote, exact base/branch/worktree ownership, supported model/effort, effective controls, exclusive disposable PostgreSQL resources and no conflicting execution. Execute only IMP4-A01–A08; frozen dependencies, existing migrations, negative SQL/controlled fault injection/restart only in exclusive disposable resources, owned cleanup, branch PR/evidence. Stop for exact-head review; no merge/closure/subagents/global/schema changes or scope expansion.",
+      "readiness": "BOUNDED_CORRECTIONS_WITHIN_EXISTING_CONTRACT_OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
+      "next_action": "Owner resumes existing IMP-004 worktree/session for IMP-004-R2 at exact PR39 head b9ee9542ce72309819f5dcb9f45f50ed668bea4b, base fed773ba5dda8ca65c475eb8867e99b4ea764e11; verify Issue38/auth/proposal hashes and review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39#issuecomment-7256267361 SHA256 e8704afe7c802a2bb85e2a306388d339408a35756f2d6154b1935961de3e9267, clean worktree/ownership/effective controls/no conflicting execution and exclusive disposable resources. Correct F01–F02 only, preserve historical direction invariants and deterministic restart proof without masking stale or inventing root cause. Frozen install/typecheck, original84, integrated137/63 and R1 142 unit/93 integration assertions preserved plus additive regressions, existing migrations up/down/up and owned cleanup. Publish new head and evidence in PR39; await exact-head review. No merge/closure/subagents/global/schema/transport expansion.",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/38",
       "issue_status": "OPEN",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/38",
@@ -1369,7 +1370,34 @@
       "authorization_text_sha256": "f3b5c0bc6cac209eeae9ba7006cf4d42add7bed4ec992f92753fa58820bc598e",
       "worktree": "Dedicated sibling jungle-gaming-imp-004; actual path/ownership/clean state mandatory preflight",
       "acceptance_criteria_ref": "Issue38 IMP4-A01–A08",
-      "stop_condition": "Publish scoped PR and evidence, await exact-head review; no merge/closure"
+      "stop_condition": "Publish scoped PR and evidence, await exact-head review; no merge/closure",
+      "review_status": "CHANGES_REQUESTED",
+      "review_round": "R1",
+      "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39",
+      "head": "b9ee9542ce72309819f5dcb9f45f50ed668bea4b",
+      "reviewed_base": "fed773ba5dda8ca65c475eb8867e99b4ea764e11",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39#issuecomment-7256267361",
+      "review_comment_sha256": "e8704afe7c802a2bb85e2a306388d339408a35756f2d6154b1935961de3e9267",
+      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39",
+      "executor_evidence_sha256": "9e1e62665004dca9f360a85019802eb4d9a5b5a239b4fa294899f0bc1c4bf4d5",
+      "review_findings": [
+        "F01-R1 HIGH A04/A05: observed-terminal recovery does not verify economic direction against kind/original movement; constraint-valid inconsistent historical evidence could be accepted.",
+        "F02-R1 HIGH A03/A05/A08: intermediate restart stale unexplained; evidence blocker, production root cause NOT_ESTABLISHED; isolate eligible queue, trace both claims and fence, deterministic proof and bounded validation."
+      ],
+      "criteria_review": {
+        "IMP4-A01": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP4-A02": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP4-A03": "PARTIAL",
+        "IMP4-A04": "CHANGES_REQUESTED",
+        "IMP4-A05": "CHANGES_REQUESTED",
+        "IMP4-A06": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP4-A07": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP4-A08": "PARTIAL"
+      },
+      "regression_guard": "PARTIAL_SCOPE_SOURCE_PRESERVED; F01_F02_OPEN; LOCAL_TESTS_REPORTED_NOT_RERUN",
+      "integration_status": "NOT_AUTHORIZED",
+      "preflight_status": "EXECUTOR_REPORTED_MODEL_EFFORT_UNKNOWN",
+      "independent_verification": "TL-P17 three hashes matched; recursive trees base95/head105, 88 unchanged, seven modified, ten additions, zero deletions, 17 allowlisted paths, all prior tests preserved. F01 static economic evidence gap and F02 unresolved restart evidence; production root cause not established. Frozen install/typecheck, 84 original/435, 142 unit/609, 93 PG integration/924, two complete suites, migrations 7/0/7 and six exclusive cleanup runs executor-reported; no independent runtime rerun. Config limits accepted as bounded choices, not SLA/capacity."
     },
     {
       "task_id": "IMP-005",
