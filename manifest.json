@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "0c58b7aea1c9316003174db227246832669eb096",
-  "committed_revision": "pcm-000062",
+  "committed_revision": "pcm-000063",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000061",
-  "checkpoint_pointer": "checkpoints/imp003-r1-changes-requested-pr37.json",
+  "parent_revision": "pcm-000062",
+  "checkpoint_pointer": "checkpoints/ai-env-007-b01-a-r2-documentary-pass.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/imp003-r1-changes-requested-pr37.json",
+  "handoff_pointer": "handoffs/ai-env-007-b01-a-r2-documentary-pass.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -403,7 +403,10 @@
     "handoffs/imp003-authorized-issue36.json",
     "events/imp003-r1-changes-requested-pr37.jsonl",
     "checkpoints/imp003-r1-changes-requested-pr37.json",
-    "handoffs/imp003-r1-changes-requested-pr37.json"
+    "handoffs/imp003-r1-changes-requested-pr37.json",
+    "events/ai-env-007-b01-a-r2-documentary-pass.jsonl",
+    "checkpoints/ai-env-007-b01-a-r2-documentary-pass.json",
+    "handoffs/ai-env-007-b01-a-r2-documentary-pass.json"
   ],
   "parallel_workstreams": [
     {
