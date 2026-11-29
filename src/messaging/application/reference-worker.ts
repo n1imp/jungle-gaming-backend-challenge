@@ -48,8 +48,7 @@ async function lockedState(repos: ReferenceRepositories, claim: ReferenceClaim) 
   }
 
   if (transaction.isTerminal() && job.completedAt !== null) {
-    const ledger = await repos.ledger.findByTransactionId(transaction.id);
-    verifyTerminal(wager, await repos.outbox.referenceEvents(transaction.id), ledger);
+    await verifyTerminal(repos, wager, job.expiresAt);
     throw new StopContinuation("observed-terminal");
   }
   if (transaction.status !== "PENDING_REFERENCE" || job.completedAt !== null || wager.terminalResult !== null) {

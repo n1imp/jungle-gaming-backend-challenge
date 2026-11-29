@@ -3,7 +3,7 @@ import { createPostgresPersistence, type PostgresApplicationOptions } from "../.
 import { REFERENCE_WORKER, createApplicationContext } from "../../src/bootstrap/application-context";
 import { integrationEvent } from "../../src/financial/application/integration-events";
 import { validateWagerCommand } from "../../src/financial/application/wager-command";
-import type { ReferenceRepositories } from "../../src/messaging/application/reference-persistence";
+import type { ReferenceJob, ReferenceRepositories, ReferenceUpdate } from "../../src/messaging/application/reference-persistence";
 import { ReferenceWorker, type ReferenceDiagnostic } from "../../src/messaging/application/reference-worker";
 import type { TransactionBoundary } from "../../src/shared/infrastructure/persistence/postgres-database";
 import { insertWallet, newClient, sqlViolation, waitForLock } from "./fixtures";
@@ -134,6 +134,68 @@ async function events(id: string, wallet: string) {
 
 const injected = (persistence: Persistence, change: (repos: ReferenceRepositories) => ReferenceRepositories) =>
   new ReferenceWorker({ run: (work, budget) => persistence.unitOfWork.run(repos => work(change(repos)), budget) });
+
+function observedWorker(
+  persistence: Persistence,
+  change: (repos: ReferenceRepositories) => ReferenceRepositories = repos => repos,
+  previousToken?: string,
+) {
+  const claims: Array<{
+    id: string; at: number; leaseUntil: number | null; tokenMatches: boolean; replacesPrevious: boolean | undefined;
+  }> = [];
+  const locks: Array<{
+    id: string; at: number; leaseUntil: number | null; status: string | undefined; tokenMatches: boolean;
+  }> = [];
+  const fences: Array<{ id: string; action: ReferenceUpdate["action"]; applied: boolean; tokenMatches: boolean }> = [];
+  let ownToken: string | undefined;
+  const worker = injected(persistence, repos => {
+    let lockedJob: ReferenceJob | undefined;
+    let lockedStatus: string | undefined;
+    return change({
+      ...repos,
+      wagers: { ...repos.wagers, async lockAndRead(id) {
+        const wager = await repos.wagers.lockAndRead(id);
+        lockedStatus = wager?.transaction.status;
+        return wager;
+      } },
+      jobs: {
+        ...repos.jobs,
+        async claim(token) {
+          const job = await repos.jobs.claim(token);
+          ownToken = token;
+          if (job) claims.push({
+            id: job.transactionId, leaseUntil: job.leaseUntil, at: await repos.databaseNow(),
+            tokenMatches: job.leaseToken === token, replacesPrevious: previousToken === undefined ? undefined : token !== previousToken,
+          });
+          return job;
+        },
+        async lockAndRead(id) {
+          lockedJob = await repos.jobs.lockAndRead(id);
+          return lockedJob;
+        },
+        async update(claim, update) {
+          const applied = await repos.jobs.update(claim, update);
+          fences.push({ id: claim.transactionId, action: update.action, applied, tokenMatches: claim.token === ownToken });
+          return applied;
+        },
+      },
+      async databaseNow() {
+        const at = await repos.databaseNow();
+        if (lockedJob) locks.push({
+          id: lockedJob.transactionId, at, leaseUntil: lockedJob.leaseUntil, status: lockedStatus,
+          tokenMatches: lockedJob.leaseToken === ownToken,
+        });
+        return at;
+      },
+    });
+  });
+  return { worker, claims, locks, fences };
+}
+
+function expectActiveSample(sample: { id: string; at: number; leaseUntil: number | null; tokenMatches: boolean }, id: string) {
+  expect(sample).toMatchObject({ id, tokenMatches: true });
+  expect(sample.leaseUntil).toBeGreaterThan(sample.at);
+}
 
 test("IMP4 real claim skips held due rows, uses due index, excludes blocked/completed/future/overdue-not-due and keeps bigint exact", async () => {
   const wallet = "rw-claim";
@@ -483,32 +545,53 @@ test("IMP4 stale claim loses to takeover before the wallet lock and a later leas
   await insertWallet(observer, wallet, "1000");
   const { transactionId } = await pending(command(wallet, "takeover", "WIN", "arrived"));
   await submit(command(wallet, "arrived", "BET"));
-  const ready = Promise.withResolvers<void>();
-  const resume = Promise.withResolvers<void>();
-  const first = injected(await instance(), repos => ({
-    ...repos, wallets: { ...repos.wallets, async lockAndRead(id) {
-      // The paused actor has entered continuation but holds no wallet/job lock.
-      ready.resolve();
-      await resume.promise;
-      return repos.wallets.lockAndRead(id);
-    } },
-  }));
-  const underway = first.runOnce();
-  try {
-    await ready.promise;
+  await withClaimQueue(transactionId, async assertOnlyDue => {
+    const ready = Promise.withResolvers<void>();
+    const resume = Promise.withResolvers<void>();
+    const first = observedWorker(await instance(), repos => ({
+      ...repos, wallets: { ...repos.wallets, async lockAndRead(id) {
+        // The paused actor has entered continuation but holds no wallet/job lock.
+        ready.resolve();
+        await resume.promise;
+        return repos.wallets.lockAndRead(id);
+      } },
+    }));
+    await assertOnlyDue();
+    const underway = first.worker.runOnce();
+    try {
+      await ready.promise;
+      const held = await readJob(transactionId);
+      expectActiveSample(first.claims[0], transactionId);
+      expect(first.claims[0].leaseUntil).toBe(+held.lease_until);
+      await expireLease(transactionId);
+      expect(+(await readJob(transactionId)).lease_until).toBeLessThanOrEqual(await dbNow());
+      await assertOnlyDue();
+      const claimant = await instance();
+      const replacement = await claimant.unitOfWork.run(({ jobs: repo }) => repo.claim("replacement"));
+      expect(replacement?.transactionId).toBe(transactionId);
+      const replacementEvidence = {
+        id: replacement?.transactionId, activeAt: await dbNow(), leaseUntil: replacement?.leaseUntil,
+        tokenMatches: replacement?.leaseToken === "replacement", changedToken: replacement?.leaseToken !== held.lease_token,
+      };
+      expect(replacementEvidence).toMatchObject({ id: transactionId, tokenMatches: true, changedToken: true });
+      expect(replacementEvidence.leaseUntil).toBeGreaterThan(replacementEvidence.activeAt);
+      console.log("Takeover claim", replacementEvidence);
+    } finally {
+      resume.resolve();
+      await underway;
+    }
+    console.log("Stale owner observed after takeover", { claims: first.claims, locks: first.locks, fences: first.fences });
+    expect(await underway).toBe("stale");
+    expect(first.claims).toHaveLength(1);
+    expect(first.locks).toEqual([expect.objectContaining({ id: transactionId, status: "PENDING_REFERENCE", tokenMatches: false })]);
+    expect(first.locks[0].leaseUntil).toBeGreaterThan(first.locks[0].at);
+    expect(first.fences).toEqual([]);
+    expect(await oracle(transactionId)).toMatchObject({ status: "PENDING_REFERENCE", lease_token: "replacement", movements: 0 });
     await expireLease(transactionId);
-    const claimant = await instance();
-    const replacement = await claimant.unitOfWork.run(({ jobs: repo }) => repo.claim("replacement"));
-    expect(replacement?.transactionId).toBe(transactionId);
-  } finally {
-    resume.resolve();
-    await underway;
-  }
-  expect(await underway).toBe("stale");
-  expect(await oracle(transactionId)).toMatchObject({ status: "PENDING_REFERENCE", lease_token: "replacement", movements: 0 });
-  await expireLease(transactionId);
-  expect(await new ReferenceWorker((await instance()).unitOfWork).runOnce()).toBe("processed");
-  expect(await oracle(transactionId)).toMatchObject({ status: "PROCESSED", movements: 1, attempts: "3" });
+    await assertOnlyDue();
+    expect(await new ReferenceWorker((await instance()).unitOfWork).runOnce()).toBe("processed");
+    expect(await oracle(transactionId)).toMatchObject({ status: "PROCESSED", movements: 1, attempts: "3" });
+  });
 });
 
 test("IMP4 expires the lease between financial writes and the actual fence, so PostgreSQL rolls them all back", async () => {
@@ -516,39 +599,50 @@ test("IMP4 expires the lease between financial writes and the actual fence, so P
   await insertWallet(observer, wallet, "1000");
   const { transactionId } = await pending(command(wallet, "fence", "WIN", "target"));
   await submit(command(wallet, "target", "BET"));
-  const before = await oracle(transactionId);
-  const gate = Promise.withResolvers<void>();
-  const worker = injected(await instance(), repos => ({
-    ...repos,
-    wallets: { ...repos.wallets, async lockAndRead(id) {
-      // Alter only the mutable lease before any financial lock has been taken.
-      await observer.query(`
-        UPDATE jungle.pending_reference_jobs SET lease_until=date_trunc('milliseconds',clock_timestamp()) + interval '1 second'
-        WHERE transaction_id=$1
-      `, [transactionId]);
-      gate.resolve();
-      return repos.wallets.lockAndRead(id);
-    } },
-    jobs: { ...repos.jobs, async update(claim, update) {
-      await gate.promise;
-      expect((await oracle(transactionId)).status).toBe("PENDING_REFERENCE");
-      const lease = +(await readJob(transactionId)).lease_until;
-      const until = performance.now() + 2500;
-      while (await dbNow() < lease) {
-        if (performance.now() > until) throw new Error("DB lease did not expire");
-        await Bun.sleep(10);
-      }
-      const applied = await repos.jobs.update(claim, update);
-      expect(applied).toBe(false);
-      return applied;
-    } },
-  }));
-  expect(await worker.runOnce()).toBe("stale");
-  const rolledBack = await oracle(transactionId);
-  expect(rolledBack).toEqual({ ...before, attempts: "1", lease_token: expect.any(String) });
-  expect(await events(transactionId, wallet)).toHaveLength(1);
-  expect(await new ReferenceWorker((await instance()).unitOfWork).runOnce()).toBe("processed");
-  expect(await oracle(transactionId)).toMatchObject({ attempts: "2", movements: 1, balance: "1000" });
+  await withClaimQueue(transactionId, async assertOnlyDue => {
+    const before = await oracle(transactionId);
+    let fenceClock: { leaseUntil: number; at: number } | undefined;
+    const attempt = observedWorker(await instance(), repos => ({
+      ...repos,
+      wallets: { ...repos.wallets, async lockAndRead(id) {
+        // Alter only the mutable lease before any financial lock has been taken.
+        await observer.query(`
+          UPDATE jungle.pending_reference_jobs SET lease_until=date_trunc('milliseconds',clock_timestamp()) + interval '1 second'
+          WHERE transaction_id=$1
+        `, [transactionId]);
+        return repos.wallets.lockAndRead(id);
+      } },
+      jobs: { ...repos.jobs, async update(claim, update) {
+        expect((await oracle(transactionId)).status).toBe("PENDING_REFERENCE");
+        const lease = +(await readJob(transactionId)).lease_until;
+        const until = performance.now() + 2500;
+        while (await dbNow() < lease) {
+          if (performance.now() > until) throw new Error("DB lease did not expire");
+          await Bun.sleep(10);
+        }
+        fenceClock = { leaseUntil: lease, at: await dbNow() };
+        const applied = await repos.jobs.update(claim, update);
+        expect(applied).toBe(false);
+        return applied;
+      } },
+    }));
+    await assertOnlyDue();
+    const result = await attempt.worker.runOnce();
+    console.log("Expired lease at fence", { claims: attempt.claims, locks: attempt.locks, clock: fenceClock, fences: attempt.fences });
+    expect(result).toBe("stale");
+    expect(attempt.locks).toHaveLength(1);
+    expect(attempt.locks[0].status).toBe("PENDING_REFERENCE");
+    expectActiveSample(attempt.locks[0], transactionId);
+    expect(fenceClock).toBeDefined();
+    expect(fenceClock!.leaseUntil).toBeLessThanOrEqual(fenceClock!.at);
+    expect(attempt.fences).toEqual([{ id: transactionId, action: "complete", applied: false, tokenMatches: true }]);
+    const rolledBack = await oracle(transactionId);
+    expect(rolledBack).toEqual({ ...before, attempts: "1", lease_token: expect.any(String) });
+    expect(await events(transactionId, wallet)).toHaveLength(1);
+    await assertOnlyDue();
+    expect(await new ReferenceWorker((await instance()).unitOfWork).runOnce()).toBe("processed");
+    expect(await oracle(transactionId)).toMatchObject({ attempts: "2", movements: 1, balance: "1000" });
+  });
 });
 
 test.each(["status", "wallet", "ledger", "outbox-first", "outbox-second", "fence"] as const)(
@@ -560,70 +654,92 @@ test.each(["status", "wallet", "ledger", "outbox-first", "outbox-second", "fence
     const initial = await pending(request);
     const id = initial.transactionId;
     await submit(command(wallet, "target", "BET"));
-    const unchanged = await oracle(id);
-    const initialEvents = await events(id, wallet);
-    const source = await instance();
-    let injectedFailures = 0;
-    let outboxes = 0;
-    const fail = async () => {
-      expect(await oracle(id)).toMatchObject({ status: "PENDING_REFERENCE", balance: "900", movements: 0 });
-      expect(await events(id, wallet)).toEqual(initialEvents);
-      injectedFailures++;
-      throw new Error("controlled stage failure");
-    };
-    const worker = injected(source, repos => ({
-      ...repos,
-      wagers: { ...repos.wagers, async update(...args) {
-        await repos.wagers.update(...args);
-        if (stage === "status") await fail();
-      } },
-      wallets: { ...repos.wallets, async update(...args) {
-        await repos.wallets.update(...args);
-        if (stage === "wallet") await fail();
-      } },
-      ledger: { ...repos.ledger, async append(...args) {
-        await repos.ledger.append(...args);
-        if (stage === "ledger") await fail();
-      } },
-      outbox: { ...repos.outbox, async enqueue(...args) {
-        await repos.outbox.enqueue(...args);
-        outboxes++;
-        if ((stage === "outbox-first" && outboxes === 1) || (stage === "outbox-second" && outboxes === 2)) await fail();
-      } },
-      jobs: { ...repos.jobs, async update(...args) {
-        const count = await repos.jobs.update(...args);
-        if (stage === "fence") {
-          expect(count).toBe(true);
-          await fail();
-        }
-        return count;
-      } },
-    }));
-    expect(await worker.runOnce()).toBe("recoverable");
-    expect(injectedFailures).toBe(1);
-    expect(await oracle(id)).toEqual({ ...unchanged, attempts: "1", lease_token: expect.any(String) });
-    await source.close();
-    await expireLease(id);
-    let reclaimedId: string | undefined;
-    const restart = injected(await instance(), repos => ({
-      ...repos, jobs: { ...repos.jobs, async claim(token) {
-        const claimed = await repos.jobs.claim(token);
-        reclaimedId = claimed?.transactionId;
-        return claimed;
-      } },
-    }));
-    const result = await restart.runOnce();
-    if (result !== "processed") {
-      const job = await readJob(id);
-      console.log("Restart claim diagnostic", {
-        expectedJob: reclaimedId === id, result, attempts: job.attempts, lease: job.lease_until, now: new Date(await dbNow()),
+    await withClaimQueue(id, async assertOnlyDue => {
+      const unchanged = await oracle(id);
+      const initialEvents = await events(id, wallet);
+      let confirmedRollbacks = 0;
+      const source = await instance({}, async (verb, finish) => {
+        await finish();
+        if (verb === "ROLLBACK") confirmedRollbacks++;
       });
-    }
-    expect(reclaimedId).toBe(id);
-    expect(result).toBe("processed");
-    expect(await oracle(id)).toMatchObject({ status: "PROCESSED", balance: "1000", movements: 1, attempts: "2", lease_token: null });
-    expect(await events(id, wallet)).toHaveLength(3);
-    expect(await db.financialEngine.execute(request)).toEqual({ outcome: "accepted", snapshot: initial, idempotentReplay: true });
+      let injectedFailures = 0;
+      let outboxes = 0;
+      const fail = async () => {
+        expect(await oracle(id)).toMatchObject({ status: "PENDING_REFERENCE", balance: "900", movements: 0 });
+        expect(await events(id, wallet)).toEqual(initialEvents);
+        injectedFailures++;
+        throw new Error("controlled stage failure");
+      };
+      const first = observedWorker(source, repos => ({
+        ...repos,
+        wagers: { ...repos.wagers, async update(...args) {
+          await repos.wagers.update(...args);
+          if (stage === "status") await fail();
+        } },
+        wallets: { ...repos.wallets, async update(...args) {
+          await repos.wallets.update(...args);
+          if (stage === "wallet") await fail();
+        } },
+        ledger: { ...repos.ledger, async append(...args) {
+          await repos.ledger.append(...args);
+          if (stage === "ledger") await fail();
+        } },
+        outbox: { ...repos.outbox, async enqueue(...args) {
+          await repos.outbox.enqueue(...args);
+          outboxes++;
+          if ((stage === "outbox-first" && outboxes === 1) || (stage === "outbox-second" && outboxes === 2)) await fail();
+        } },
+        jobs: { ...repos.jobs, async update(...args) {
+          const count = await repos.jobs.update(...args);
+          if (stage === "fence") {
+            expect(count).toBe(true);
+            await fail();
+          }
+          return count;
+        } },
+      }));
+      await assertOnlyDue();
+      const initialOutcome = await first.worker.runOnce();
+      const beforeRestart = await oracle(id);
+      expect(initialOutcome).toBe("recoverable");
+      expect(confirmedRollbacks).toBe(1);
+      expect(first.claims).toHaveLength(1);
+      expectActiveSample(first.claims[0], id);
+      expect(first.locks).toHaveLength(1);
+      expect(first.locks[0].status).toBe("PENDING_REFERENCE");
+      expectActiveSample(first.locks[0], id);
+      expect(first.fences).toEqual(stage === "fence" ? [{ id, action: "complete", applied: true, tokenMatches: true }] : []);
+      expect(injectedFailures).toBe(1);
+      expect(beforeRestart).toEqual({ ...unchanged, attempts: "1", lease_token: expect.any(String) });
+      await source.close();
+      await expireLease(id);
+      const expiredJob = await readJob(id);
+      expect(expiredJob.lease_until).toBeInstanceOf(Date);
+      expect(expiredJob.lease_token === beforeRestart.lease_token).toBe(true);
+      const expired = { at: await dbNow(), until: +expiredJob.lease_until };
+      expect(expired.until).toBeLessThanOrEqual(expired.at);
+      const resumed = observedWorker(await instance(), undefined, beforeRestart.lease_token);
+      await assertOnlyDue();
+      const result = await resumed.worker.runOnce();
+      if (stage === "status" || result !== "processed") {
+        console.log("Restart evidence", JSON.stringify({
+          stage, initialOutcome, confirmedRollbacks, expired, result,
+          initial: { claims: first.claims, locks: first.locks, fences: first.fences },
+          restart: { claims: resumed.claims, locks: resumed.locks, fences: resumed.fences },
+        }));
+      }
+      expect(resumed.claims).toHaveLength(1);
+      expectActiveSample(resumed.claims[0], id);
+      expect(resumed.claims[0].replacesPrevious).toBe(true);
+      expect(resumed.locks).toHaveLength(1);
+      expect(resumed.locks[0].status).toBe("PENDING_REFERENCE");
+      expectActiveSample(resumed.locks[0], id);
+      expect(resumed.fences).toEqual([{ id, action: "complete", applied: true, tokenMatches: true }]);
+      expect(result).toBe("processed");
+      expect(await oracle(id)).toMatchObject({ status: "PROCESSED", balance: "1000", movements: 1, attempts: "2", lease_token: null });
+      expect(await events(id, wallet)).toHaveLength(3);
+      expect(await db.financialEngine.execute(request)).toEqual({ outcome: "accepted", snapshot: initial, idempotentReplay: true });
+    });
   },
 );
 
@@ -885,3 +1001,181 @@ test("IMP4 continuation owns the wallet before waiting on its wager and leaves t
   }
   expect(await working).toBe("processed");
 });
+
+// Exclude unrelated rows from SKIP LOCKED without altering their schedules.
+// The working session locks only its own candidate and there is no scheduler.
+async function withClaimQueue<T>(id: string, work: (assertOnlyDue: () => Promise<void>) => Promise<T>): Promise<T> {
+  const isolation = newClient();
+  await isolation.connect();
+  try {
+    await isolation.query("BEGIN");
+    await isolation.query(`
+      SELECT transaction_id FROM jungle.pending_reference_jobs
+      WHERE transaction_id<>$1 AND completed_at IS NULL AND blocked_at IS NULL FOR UPDATE NOWAIT
+    `, [id]);
+    const assertOnlyDue = async () => {
+      const { rows } = await observer.query(`
+        SELECT transaction_id FROM jungle.pending_reference_jobs
+        WHERE completed_at IS NULL AND blocked_at IS NULL AND attempts < 9223372036854775807
+          AND next_attempt_at <= date_trunc('milliseconds',statement_timestamp())
+          AND (lease_until IS NULL OR lease_until <= date_trunc('milliseconds',statement_timestamp()))
+        FOR UPDATE SKIP LOCKED
+      `);
+      expect(rows).toEqual([{ transaction_id: id }]);
+    };
+    return await work(assertOnlyDue);
+  } finally {
+    await isolation.query("ROLLBACK");
+    await isolation.end();
+  }
+}
+
+async function recordTerminalFixture(
+  input: ReturnType<typeof command> & { kind: "WIN" | "REFUND" | "ROLLBACK" }, id: string, targetId: string,
+  direction: "DEBIT" | "CREDIT", before: string, after: string,
+) {
+  const wallet = input.walletId;
+  const money = (amount: string) => ({ amount, currency: "BRL" });
+  const balanceBefore = money(before);
+  const balanceAfter = money(after);
+  const at = new Date(await dbNow());
+  const signed = direction === "DEBIT" ? -100 : 100;
+  await observer.query("BEGIN");
+  try {
+    const { rows: [effect] } = await observer.query(`
+      UPDATE jungle.wallets SET balance_minor=balance_minor+$2, version=version+1, updated_at=$3
+      WHERE id=$1 RETURNING version, balance_minor
+    `, [wallet, signed, at]);
+    const version = Number(effect.version);
+    await observer.query(`
+      UPDATE jungle.wager_transactions SET status='PROCESSED', processed_at=$2, reference_transaction_id=$3,
+        terminal_result=$4 WHERE id=$1 AND status='PENDING_REFERENCE'
+    `, [id, at, targetId, { snapshotVersion: 1, transactionId: id, status: "PROCESSED", result: "SUCCESS", balance: balanceAfter }]);
+    await observer.query(`
+      INSERT INTO jungle.wallet_ledger_entries
+        (id, wallet_id, transaction_id, currency, direction, amount_minor, balance_before_minor, balance_after_minor,
+         wallet_version, created_at)
+      VALUES ($1, $2, $3, 'BRL', $4, 100, $5::numeric-$6::numeric, $5, $7, $8)
+    `, [wallet + "-wrong-ledger", wallet, id, direction, effect.balance_minor, signed, version, at]);
+    const envelopes = [
+      integrationEvent("WagerTransactionProcessed", {
+        origin: "EXTERNAL", status: "PROCESSED", transactionId: id, walletId: wallet, playerId: wallet,
+        providerId: input.providerId, externalTransactionId: input.externalTransactionId, kind: input.kind,
+        money: input.money, roundId: input.roundId, gameId: input.gameId,
+        referenceExternalTransactionId: input.referenceExternalTransactionId,
+      }, { ...trace, eventId: wallet + "-wrong-processed", aggregateId: wallet }, +at),
+      integrationEvent("WalletBalanceChanged", {
+        transactionId: id, direction, money: input.money, walletId: wallet, walletVersion: version, balanceBefore, balanceAfter,
+      }, { ...trace, eventId: wallet + "-wrong-balance", aggregateId: wallet }, +at),
+    ];
+    for (const event of envelopes) {
+      await observer.query(`
+        INSERT INTO jungle.outbox_messages (id, event_type, aggregate_id, payload, occurred_at, destination, message_group_id, dedup_id)
+        VALUES ($1, $2, $3, $4, $5, 'wager-events.fifo', 'wallet:'||encode(sha256(convert_to($3,'UTF8')),'hex'),
+                encode(sha256(convert_to($1,'UTF8')),'hex'))
+      `, [event.eventId, event.eventType, wallet, event, at]);
+    }
+    await observer.query(`
+      UPDATE jungle.pending_reference_jobs SET completed_at=$2, lease_token=NULL, lease_until=NULL
+      WHERE transaction_id=$1
+    `, [id, at]);
+    await observer.query("COMMIT");
+  } catch (error) {
+    await observer.query("ROLLBACK");
+    throw error;
+  }
+}
+
+test.each([
+  ["direction", "WIN", "BET", "DEBIT", "9.00", "8.00"],
+  ["direction", "REFUND", "BET", "DEBIT", "9.00", "8.00"],
+  ["direction", "ROLLBACK", "WIN", "CREDIT", "11.00", "12.00"],
+  ["direction", "ROLLBACK", "BET", "DEBIT", "9.00", "8.00"],
+  ["identity", "WIN", "BET", "CREDIT", "9.00", "10.00"],
+  ["amount", "REFUND", "BET", "CREDIT", "8.00", "9.00"],
+] as const)("IMP4-R2 F01 rejects wrong %s for %s of %s on terminal observation",
+  async (mismatch, kind, targetKind, direction, before, after) => {
+    const wallet = `rw-r2-${mismatch}-${kind}-${targetKind}`;
+    await insertWallet(observer, wallet, "1000");
+    const input = { ...command(wallet, "waiting", kind, "target"), kind };
+    const { transactionId: id } = await pending(input);
+    const target = await submit(command(wallet, "target", targetKind, undefined, mismatch === "amount" ? "2.00" : "1.00"));
+    const linkedId = mismatch === "identity"
+      ? (await submit(command(wallet, "unrelated", "LOSS"))).transactionId : target.transactionId;
+    let durable: Awaited<ReturnType<typeof oracle>> | undefined;
+    let durableEvents: Awaited<ReturnType<typeof events>> | undefined;
+    const diagnostics: ReferenceDiagnostic[] = [];
+    const persistence = await instance({}, async (verb, finish) => {
+      await finish();
+      if (verb !== "COMMIT" || durable) return;
+      await recordTerminalFixture(input, id, linkedId, direction, before, after);
+      durable = await oracle(id);
+      durableEvents = await events(id, wallet);
+    });
+    const result = await withClaimQueue(id, async assertOnlyDue => {
+      await assertOnlyDue();
+      return new ReferenceWorker(persistence.unitOfWork, event => diagnostics.push(event)).runOnce();
+    });
+    if (!durable || !durableEvents) throw new Error("Terminal fixture did not commit");
+    expect(durable).toMatchObject({
+      status: "PROCESSED", direction, movements: 1, amount: "100", completed_at: expect.any(Date),
+      terminal_result: { balance: { amount: after, currency: "BRL" } },
+    });
+    expect(durableEvents).toHaveLength(3);
+    expect(durableEvents.find(event => event.event_type === "WalletBalanceChanged")?.payload.data).toMatchObject({
+      direction, balanceBefore: { amount: before }, balanceAfter: { amount: after },
+    });
+    expect(result).toBe("recoverable");
+    expect(diagnostics).toContainEqual({ outcome: "integrity", phase: "continuation", code: "REFERENCE_EFFECT_MISMATCH" });
+    expect(diagnostics.some(event => event.outcome === "observed-terminal")).toBe(false);
+    expect(await oracle(id)).toEqual(durable);
+    expect(await events(id, wallet)).toEqual(durableEvents);
+  },
+);
+
+test.each([
+  ["WIN", "BET", "CREDIT", "1000", "1100"],
+  ["REFUND", "BET", "CREDIT", "1000", "900"],
+  ["ROLLBACK", "WIN", "DEBIT", "1000", "1100"],
+  ["ROLLBACK", "BET", "CREDIT", "1000", "1100"],
+  ["ROLLBACK", "REFUND", "DEBIT", "900", "1000"],
+] as const)("IMP4-R2 F01 observes delayed %s of %s after a lost COMMIT response and later wallet movement",
+  async (kind, targetKind, direction, terminalBalance, currentBalance) => {
+    const wallet = `rw-r2-delayed-${kind}-${targetKind}`;
+    await insertWallet(observer, wallet, "1000");
+    const input = command(wallet, "waiting", kind, "target");
+    const initial = await pending(input);
+    const id = initial.transactionId;
+    if (targetKind === "REFUND") await submit(command(wallet, "bet", "BET"));
+    await submit(command(wallet, "target", targetKind, targetKind === "REFUND" ? "bet" : undefined));
+    let commits = 0;
+    let durable: Awaited<ReturnType<typeof oracle>> | undefined;
+    let durableEvents: Awaited<ReturnType<typeof events>> | undefined;
+    const diagnostics: ReferenceDiagnostic[] = [];
+    const persistence = await instance({}, async (verb, finish) => {
+      await finish();
+      if (verb !== "COMMIT" || ++commits !== 2) return;
+      expect(await oracle(id)).toMatchObject({ balance: terminalBalance, status: "PROCESSED", direction, movements: 1 });
+      // A later valid rollback of the refund changes both balance and reversal facts.
+      const subsequent = kind === "REFUND" ? command(wallet, "later", "ROLLBACK", "waiting") : command(wallet, "later", "WIN");
+      expect(await submit(subsequent)).toMatchObject({ status: "PROCESSED" });
+      durable = await oracle(id);
+      durableEvents = await events(id, wallet);
+      throw new Error("controlled lost terminal acknowledgment");
+    });
+    const result = await withClaimQueue(id, async assertOnlyDue => {
+      await assertOnlyDue();
+      return new ReferenceWorker(persistence.unitOfWork, event => diagnostics.push(event)).runOnce();
+    });
+    expect(result).toBe("observed-terminal");
+    expect(diagnostics).toContainEqual({ outcome: "uncertain", phase: "continuation", boundary: "commit" });
+    if (!durable || !durableEvents) throw new Error("Delayed observation fixture did not commit");
+    expect(durable).toMatchObject({
+      status: "PROCESSED", balance: currentBalance, movements: 1, direction, initial_result: initial,
+      completed_at: expect.any(Date), blocked_at: null, lease_token: null,
+    });
+    expect(durableEvents).toHaveLength(3);
+    expect(await oracle(id)).toEqual(durable);
+    expect(await events(id, wallet)).toEqual(durableEvents);
+  },
+);
