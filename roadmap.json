@@ -1179,16 +1179,13 @@
       "phase": "IMP",
       "status": "REPORTED_COMPLETE",
       "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_LOCAL_DEPS_IMAGES_ISOLATED_POSTGRES_DOCKER_DISPOSABLE_MIGRATIONS_NEGATIVE_TESTS_OWNED_CLEANUP_BRANCH_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL",
-      "acceptance_status": "CHANGES_REQUESTED",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/35#issuecomment-7250928158",
+      "acceptance_status": "APPROVED",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/35#issuecomment-7251083963",
       "dependencies": [
         "IMP-001"
       ],
       "priority": null,
-      "blockers": [
-        "F01-R1 HIGH A02/A03/A04: missing local rejection-code/resolution/snapshot coherence for WALLET_NOT_FOUND, WALLET_PLAYER_MISMATCH, WALLET_CURRENCY_MISMATCH; C5/H require null resolved link and absent balance.",
-        "F02-R1 HIGH A02/A03: FAILED optional historical balance with verified compatible wallet allowed by H but prohibited by DDL/mapper/ResultSnapshot; ensure first-terminal snapshot equality including FAILED."
-      ],
+      "blockers": [],
       "implementation_status": "IMPLEMENTED",
       "objective": "Persistence and financial integrity",
       "contract_revision": "IMP-002-SPEC-R1",
@@ -1197,8 +1194,8 @@
       "base": "99352b18d925a380277cf20512be9556fc1c2e84",
       "mode": "IMPLEMENTATION",
       "risk": "CRITICAL; R2 and bounded R3 disposable resources owner authorized",
-      "readiness": "BOUNDED_CORRECTIONS_WITHIN_EXISTING_CONTRACT_OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
-      "next_action": "Owner resumes existing IMP-002 worktree/session for IMP-002-R2 at exact PR35 head be75a281288a5403e350c10bf5899847a00943ba, base 99352b18d925a380277cf20512be9556fc1c2e84; verify original Issue34 body/auth/proposal digests, review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/35#issuecomment-7250928158 UTF-8 SHA256 83211a095218e81b2c7c7e2ce78cac32aae4a41d7913978a981792de6a308556, local ownership/clean state/no active execution and new exclusive disposable resources. Correct F01/F02 only in 001.up.sql, persistence.ts, wager-record.ts and necessary additive tests; no new issue or PR. GOV-002 bounded recovery; rerun frozen install/typecheck, 84 original tests, full unit/integration actual PostgreSQL, migration up/down/up, regression evidence SQLSTATE/unchanged state, exclusive cleanup. Publish new head/evidence in PR35 and await exact-head review; no merge/closure/subagents/global changes or scope expansion.",
+      "readiness": "OWNER_INTEGRATION_GATE",
+      "next_action": "Owner explicit integration authorization required for squash merge PR35 exact head 4b9c62d4fcb14eb1105d250edb2b5319b1e7638f, reviewed base 99352b18d925a380277cf20512be9556fc1c2e84, review https://github.com/n1imp/jungle-gaming-backend-challenge/pull/35#issuecomment-7251083963 SHA256 3156ee32c81e9dab9bc67f673794b9744740d123966d82ee26fd249e0d5b856a; post-integration verification, evidence publication, Issue34 closure only after successful verification, PCM derived SYNC and preparation (not execution) of IMP-003 contract. Revalidate exact head/base, authorization and mergeability before any integration; no merge/closure now.",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/34",
       "issue_status": "OPEN",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/34",
@@ -1207,33 +1204,36 @@
       "worktree": "Dedicated sibling jungle-gaming-imp-002; actual path/ownership/clean state mandatory preflight",
       "acceptance_criteria_ref": "Issue34 IMP2-A01–A08",
       "stop_condition": "Publish scoped PR and evidence, await exact-head review; no merge/closure",
-      "review_status": "CHANGES_REQUESTED",
-      "review_round": "R1",
+      "review_status": "APPROVED",
+      "review_round": "R2",
       "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/35",
-      "head": "be75a281288a5403e350c10bf5899847a00943ba",
+      "head": "4b9c62d4fcb14eb1105d250edb2b5319b1e7638f",
       "reviewed_base": "99352b18d925a380277cf20512be9556fc1c2e84",
-      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/35#issuecomment-7250928158",
-      "review_comment_sha256": "83211a095218e81b2c7c7e2ce78cac32aae4a41d7913978a981792de6a308556",
-      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/35",
-      "executor_evidence_sha256": "bc96103a091e40c7dcd280e2ce2e65067c422fdff09d1f66b116df4630bbbfb8",
-      "review_findings": [
-        "F01-R1 HIGH A02/A03/A04: missing local rejection-code/resolution/snapshot coherence for WALLET_NOT_FOUND, WALLET_PLAYER_MISMATCH, WALLET_CURRENCY_MISMATCH; C5/H require null resolved link and absent balance.",
-        "F02-R1 HIGH A02/A03: FAILED optional historical balance with verified compatible wallet allowed by H but prohibited by DDL/mapper/ResultSnapshot; ensure first-terminal snapshot equality including FAILED."
-      ],
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/35#issuecomment-7251083963",
+      "review_comment_sha256": "3156ee32c81e9dab9bc67f673794b9744740d123966d82ee26fd249e0d5b856a",
+      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/35#issuecomment-7251043547",
+      "executor_evidence_sha256": "555c891ff477bb71d282b0bbb78a10a9355cf44dfba9536240f2f64d0b7015ba",
+      "review_findings": [],
       "criteria_review": {
         "IMP2-A01": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
-        "IMP2-A02": "CHANGES_REQUESTED",
-        "IMP2-A03": "CHANGES_REQUESTED",
-        "IMP2-A04": "CHANGES_REQUESTED",
+        "IMP2-A02": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP2-A03": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
+        "IMP2-A04": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
         "IMP2-A05": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
         "IMP2-A06": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
         "IMP2-A07": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
-        "IMP2-A08": "PARTIAL"
+        "IMP2-A08": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE"
       },
-      "regression_guard": "PARTIAL_SCOPE_SOURCE_PRESERVED; F01_F02_OPEN; LOCAL_TESTS_REPORTED_NOT_RERUN",
+      "regression_guard": "PARTIAL_INDEPENDENT_RUNTIME_NOT_RUN; SOURCE_SCOPE_PASS; ALL_8_CRITERIA_ACCEPTED_ON_SOURCE_AND_REPORTED_EVIDENCE",
       "integration_status": "NOT_AUTHORIZED",
       "preflight_status": "EXECUTOR_REPORTED_MODEL_EFFORT_UNKNOWN",
-      "independent_verification": "TL-P17 three hashes reproduced; exact trees 56 base, 83 head, 52 unchanged, 4 modified, 27 additions, zero deleted paths; 31 allowlisted paths; source/test review, two static findings. PR reported 84 original/435 assertions, 86 unit/471, 15 PostgreSQL integration/222, migrations 7/0/7 and cleanup; not independently rerun."
+      "independent_verification": "TL-P17 four hashes reproduced; exact trees R1 83 to R2 83, 79 unchanged, four scoped modifications; previous schema tests preserved plus 5 new. Cumulative 56 base, 83 head, 52 unchanged, 4 modified, 27 added, zero deleted; 31 allowlisted paths. F01/F02 closed by static inspection and reported PostgreSQL red-green. 84 original/435 assertions, 86 unit/471, 20 integration/306, migrations 7/0/7 twice and cleanup reported; no independent rerun.",
+      "r1_review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/35#issuecomment-7250928158",
+      "r1_review_sha256": "83211a095218e81b2c7c7e2ce78cac32aae4a41d7913978a981792de6a308556",
+      "resolved_findings": [
+        "F01-R1",
+        "F02-R1"
+      ]
     },
     {
       "task_id": "IMP-003",
