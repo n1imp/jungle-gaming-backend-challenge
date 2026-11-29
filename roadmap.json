@@ -4,7 +4,7 @@
   "baseline_status": "INCOMPLETE",
   "weights": null,
   "progress_percentage": null,
-  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. PR31 and IMP-001–005 integrated verified; Issues32/34/36/38/40 closed completed. IMP-006-SPEC-R2 authorized Issue42 conditional on mandatory local preflight; TECH-D01 mandatory. Unit and PostgreSQL integration evidence reported; full product integration pending. IMP-006 integrated and verified at 6479549814c2149bd49454fb8e5f03ddfff8ff3e; VAL-R5 verified logs, no matrix promotion; IMP-007-SPEC-R1 proposed only, owner gate. IMP-007-SPEC-R1 authorized in Issue44; owner launch/local readiness required. IMP-007 TL-P15 blocked; owner recovery approval pending. IMP-007-ENV-FIX-R1 authorized; owner execution pending.",
+  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. PR31 and IMP-001–005 integrated verified; Issues32/34/36/38/40 closed completed. IMP-006-SPEC-R2 authorized Issue42 conditional on mandatory local preflight; TECH-D01 mandatory. Unit and PostgreSQL integration evidence reported; full product integration pending. IMP-006 integrated and verified at 6479549814c2149bd49454fb8e5f03ddfff8ff3e; VAL-R5 verified logs, no matrix promotion; IMP-007-SPEC-R1 proposed only, owner gate. IMP-007-SPEC-R1 authorized in Issue44; owner launch/local readiness required. IMP-007 TL-P15 blocked; owner recovery approval pending. IMP-007-ENV-FIX-R1 authorized; owner execution pending. IMP-007 second preflight failed at IO PSI 15.84%; phased readiness amendment proposed.",
   "tasks": [
     {
       "task_id": "GOV-001",
@@ -1597,15 +1597,15 @@
       "status": "BLOCKED",
       "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
       "acceptance_status": "NOT_IMPLEMENTED",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7263735372",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264029399",
       "dependencies": [
         "IMP-005",
         "IMP-006"
       ],
       "priority": null,
       "blockers": [
-        "Native Docker CLI intermittent; root cause UNKNOWN.",
-        "Authorized Resource Saver mitigation and recovery verification pending; complete local preflight pending."
+        "VAL-R5 preflight failed: IO PSI some avg10 15.84% >10%; cause UNKNOWN; new budget consumed 1/1.",
+        "Owner approval of proposed phased readiness amendment pending."
       ],
       "implementation_status": "NOT_IMPLEMENTED",
       "objective": "Operations and observability",
@@ -1615,8 +1615,8 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "BLOCKED_TL_P15_INTERMITTENT_NATIVE_DOCKER",
-      "next_action": "Owner executes bounded Resource Saver mitigation per https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7263825647, verifies native Docker/Compose, versions, empty containers and synchronized clock; only after recovery resume exact existing IMP-007 session and one complete VAL-R5 preflight. Stop if failure; no extra retries/remediation.",
+      "readiness": "BLOCKED_TL_P15_IO_PSI",
+      "next_action": "Owner approves IMP-007-SPEC-R1-A1 phased readiness amendment per https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264029399, SHA256 c5378bff6dd5a0db9bcbeb83652b638346c75a4cf12e7a0814951212233c87dc; Stage A source implementation, static/typecheck/non-temporal unit checks only after remaining local gates; Stage B one unchanged passive VAL-R5 preflight before temporal/real integration suites, all original limits and evidence obligations retained. No additional execution until approval.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -1626,18 +1626,18 @@
       "authorization_text_sha256": "3384d9bed3b3805fd09d81f1ec75acfe8df4bdd6e7ccaab8840915473fca93f1",
       "stop_condition": "Publish scoped PR and criterion-linked evidence, or stop on unresolved gate; no merge/closure",
       "integration_status": "NOT_AUTHORIZED",
-      "preflight_status": "INCOMPLETE_52_SAMPLES_102_136S",
+      "preflight_status": "FAIL_55_SAMPLES_108_038S_IO_PSI_15_84",
       "recommended_model": "gpt-6.2-sol",
       "reasoning_effort": "high",
-      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7263676898",
-      "executor_evidence_sha256": "a85a9d4708b83d7cc70c339dfed0188459cc7024cd00a5541ba4212df41db694",
-      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7263735372",
-      "review_comment_sha256": "d712b480ef57757805c050d2ff87e93b9a4f9fc82940ad2f63721a2a16605c05",
+      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264004666",
+      "executor_evidence_sha256": "64069e36959f11a9c0ff169ca0e628aa1042af8b74b509e77e0e580f880095be",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264029399",
+      "review_comment_sha256": "c5378bff6dd5a0db9bcbeb83652b638346c75a4cf12e7a0814951212233c87dc",
       "head": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
       "observed_runtime": "Executor reports Codex CLI 0.172.0, gpt-6.2-sol High, danger-full-access/never; not independently observed.",
       "environment_recovery": {
         "id": "IMP-007-ENV-FIX-R1",
-        "status": "AUTHORIZED_OWNER_EXECUTION_PENDING",
+        "status": "NATIVE_DOCKER_RECOVERY_REPORTED_PREFLIGHT_FAILED",
         "root_cause": "UNKNOWN",
         "hypothesis": "Resource Saver; Docker Desktop4.83.0 release notes document matching WSL CLI correction; installed4.82.0",
         "partial_preflight": {
@@ -1652,7 +1652,23 @@
         "pr": "NOT_CREATED",
         "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7263825647",
         "authorization_comment_sha256": "8d6068ca481b8b1f4aa28c197f4da8ccd9039dda836ee83280c463c2c824253f",
-        "new_preflight_budget": 1
+        "new_preflight_budget": 1,
+        "new_preflight_budget_consumed": 1,
+        "new_preflight": {
+          "samples": 55,
+          "elapsed_monotonic_seconds": 108.038001,
+          "exit": 1,
+          "io_psi": 15.84,
+          "io_limit": 10,
+          "sha256": "929fb8e0087d0ec2199eee9424bce68692e19f3d1bb684934a41e14e21d2c68a"
+        },
+        "resource_saver_setting_verified": false
+      },
+      "proposed_amendment": {
+        "id": "IMP-007-SPEC-R1-A1",
+        "status": "PROPOSED_NOT_AUTHORIZED",
+        "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264029399",
+        "sha256": "c5378bff6dd5a0db9bcbeb83652b638346c75a4cf12e7a0814951212233c87dc"
       }
     },
     {

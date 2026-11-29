@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "committed_revision": "pcm-000083",
+  "committed_revision": "pcm-000084",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000082",
-  "checkpoint_pointer": "checkpoints/imp007-env-fix-r1-authorized.json",
+  "parent_revision": "pcm-000083",
+  "checkpoint_pointer": "checkpoints/imp007-io-blocked-phased-readiness-proposed.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/imp007-env-fix-r1-authorized.json",
+  "handoff_pointer": "handoffs/imp007-io-blocked-phased-readiness-proposed.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -466,7 +466,10 @@
     "handoffs/imp007-tlp15-docker-blocked.json",
     "events/imp007-env-fix-r1-authorized.jsonl",
     "checkpoints/imp007-env-fix-r1-authorized.json",
-    "handoffs/imp007-env-fix-r1-authorized.json"
+    "handoffs/imp007-env-fix-r1-authorized.json",
+    "events/imp007-io-blocked-phased-readiness-proposed.jsonl",
+    "checkpoints/imp007-io-blocked-phased-readiness-proposed.json",
+    "handoffs/imp007-io-blocked-phased-readiness-proposed.json"
   ],
   "parallel_workstreams": [
     {

@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000083`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000084`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-env-fix-r1-authorized.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-io-blocked-phased-readiness-proposed.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -318,3 +318,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-007-ENV-FIX-R1 authorized
 
 [Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7263825647); disable only Resource Saver, one conditional Desktop restart, verify recovery and one fresh complete VAL-R5 preflight in existing session. Owner execution pending; implementation remains blocked. [Handoff](handoffs/imp007-env-fix-r1-authorized.json).
+
+## IMP-007 second preflight failed
+
+[Executor evidence](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264004666); [proposed phased readiness](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264029399). Docker recovery reported, IO PSI15.84% >10%, exit1 at55/108.038s; no code/tests/PR. New preflight budget consumed. Owner approval pending; original thresholds and all acceptance criteria retained. [Handoff](handoffs/imp007-io-blocked-phased-readiness-proposed.json).
