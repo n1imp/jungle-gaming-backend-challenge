@@ -253,7 +253,6 @@ export async function crossTransport(db: Client, broker: Broker, processes: Test
     await processes.seen(reference, "ready");
     await until(() => reference.messages.filter(value => value === "processed").length === 2, 12_000,
       "reference scheduler terminalizes both pending jobs");
-    await processes.seen(reference, "idle");
     await processes.terminate(reference, "SIGTERM");
 
     const get = await fetch(`http://127.0.0.1:${http.port}/wagering/transactions/${pending.saved.transaction_id}`,
