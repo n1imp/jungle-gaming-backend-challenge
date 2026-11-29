@@ -231,10 +231,17 @@ export async function crossTransport(db: Client, broker: Broker, processes: Test
     };
 
     const fromSqsInbox = await enqueue(fromSqs);
+    const sqsEventsBeforeReplay = (await db.query(
+      "SELECT id, payload FROM jungle.outbox_messages WHERE payload->'data'->>'transactionId'=$1 ORDER BY id",
+      [fromSqsInbox.saved.transaction_id])).rows;
+    assert.equal(sqsEventsBeforeReplay.length, 2);
     const fromSqsHttp = await post(fromSqs);
     assert.ok(fromSqsHttp.status >= 200 && fromSqsHttp.status < 300);
     assert.equal(fromSqsHttp.body.transactionId, fromSqsInbox.saved.transaction_id);
     assert.equal((await enqueue(fromSqs)).saved.transaction_id, fromSqsInbox.saved.transaction_id);
+    assert.deepEqual((await db.query(
+      "SELECT id, payload FROM jungle.outbox_messages WHERE payload->'data'->>'transactionId'=$1 ORDER BY id",
+      [fromSqsInbox.saved.transaction_id])).rows, sqsEventsBeforeReplay);
     const fromHttpResponse = await post(fromHttp);
     const fromHttpInbox = await enqueue(fromHttp);
     assert.equal(fromHttpInbox.saved.transaction_id, fromHttpResponse.body.transactionId);
@@ -278,6 +285,19 @@ export async function crossTransport(db: Client, broker: Broker, processes: Test
       { status: "PROCESSED", initial: "PENDING_REFERENCE", completed: true },
       { status: "PROCESSED", initial: "PENDING_REFERENCE", completed: true },
     ]);
+
+    // Check SQS causation independently against the input application IDs.
+    for (const item of [fromSqsInbox, pending, rollback]) {
+      const { rows } = await db.query(`SELECT event_type, payload FROM jungle.outbox_messages
+        WHERE payload->'data'->>'transactionId'=$1 ORDER BY event_type`, [item.saved.transaction_id]);
+      assert.ok(rows.length >= 2);
+      const correlation = rows[0].payload.correlationId;
+      assert.match(correlation, /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/);
+      for (const row of rows) {
+        assert.equal(row.payload.causationId, item.message.messageId);
+        assert.equal(row.payload.correlationId, correlation);
+      }
+    }
 
     const previous = new Map<string, unknown>((await db.query(`SELECT id, payload FROM jungle.outbox_messages
       WHERE coalesce(payload->'data'->>'walletId', payload->'data'->>'requestedWalletId')=$1`,

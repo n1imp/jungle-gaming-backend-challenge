@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { isBusinessId, validateWagerCommand } from "../../financial/application/wager-command";
 import { parseJsonObject } from "../../shared/infrastructure/wire/strict-json";
 
@@ -32,7 +32,7 @@ export function decodeWagerDelivery(body: string) {
         new Date(occurredAt).toISOString() !== occurredAt) {
       throw new InvalidWagerDelivery();
     }
-    return { messageId, transportHash, hashVersion: 1 as const, command: validateWagerCommand(data) };
+    return { messageId, transportHash, hashVersion: 1 as const, command: validateWagerCommand(data, { correlationId: randomUUID(), causationId: messageId }) };
   } catch {
     throw new InvalidWagerDelivery();
   }

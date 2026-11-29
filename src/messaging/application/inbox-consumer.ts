@@ -1,7 +1,7 @@
 import { setTimeout as sleep } from "node:timers/promises";
 import type { FinancialEngine } from "../../financial/application/financial-engine";
 import {
-  DiagnosedPermanentFailure, FinancialTransactionError, type OperationBudget,
+  DiagnosedPermanentFailure, FinancialTransactionError, UnresolvedWagerReservation, type OperationBudget,
 } from "../../financial/application/operation-recovery";
 import { IncompleteInbox, type InboxEntry, type InboxOutcome, type InboxUnitOfWork } from "./inbox-persistence";
 import { emitDiagnostic, type MessagingDiagnostic, type MessagingDiagnostics } from "./messaging-diagnostics";
@@ -32,12 +32,9 @@ export class InboxConsumer {
       if (stopStarting.aborted && !recover) break;
       try {
         if (recover) {
-          recover = false;
           const entry = await this.unitOfWork.run(({ inbox }) => inbox.find(identity), budget);
-          if (entry) {
-            const result = this.inspect(entry, delivery);
-            if (result !== "RETRY") return result;
-          }
+          recover = false;
+          if (entry) return this.inspect(entry, delivery);
           // Absence is inconclusive. The next attempt must arbitrate both identities.
           continue;
         }
@@ -56,19 +53,29 @@ export class InboxConsumer {
           return outcome.disposition;
         }, budget);
       } catch (error) {
-        if (error instanceof FinancialTransactionError) {
-          if (error.kind === "commit-unknown" || error.kind === "rollback-unknown") {
+        if (recover) {
+          // Failed lookup cannot authorize a new reservation.
+          break;
+        }
+        if (!(error instanceof FinancialTransactionError) ||
+            error.kind === "commit-unknown" || error.kind === "rollback-unknown") {
+          this.report("transaction-unknown");
+          unresolved = recover = true;
+          recordFailure = false;
+          continue;
+        }
+        if (error.kind === "deadline") break;
+        if (error.cause instanceof ExistingInbox) return this.inspect(error.cause.entry, delivery);
+        if (error.cause instanceof IncompleteInbox) this.report("inbox-anomaly");
+        if (error.cause instanceof DiagnosedPermanentFailure && !unresolved && !recordFailure) {
+          recordFailure = true;
+        } else {
+          const cause = error.cause;
+          const sqlState = typeof cause === "object" && cause !== null && "code" in cause ? cause.code : undefined;
+          if (!(cause instanceof IncompleteInbox) && !(cause instanceof UnresolvedWagerReservation) &&
+              sqlState !== "40P01" && sqlState !== "40001" && sqlState !== "55P03") {
             this.report("transaction-unknown");
-            unresolved = recover = true;
-            recordFailure = false;
-            continue;
-          }
-          if (error.kind === "deadline") break;
-          if (error.cause instanceof ExistingInbox) return this.inspect(error.cause.entry, delivery);
-          if (error.cause instanceof IncompleteInbox) this.report("inbox-anomaly");
-          if (error.cause instanceof DiagnosedPermanentFailure && !unresolved) {
-            if (recordFailure) break;
-            recordFailure = true;
+            break;
           }
         }
         if (attempt < 3 && budget.remaining() > 100 && !stopStarting.aborted) {

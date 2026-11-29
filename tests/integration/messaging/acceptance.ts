@@ -3,6 +3,7 @@ import { disposableEnvironment, provisionBroker } from "./broker";
 import { crossTransport, naturalRedelivery, ownedConsumers, rollbackAndUncertainty } from "./consumer-checks";
 import { exhaustionAndRearm, ownedPublishers, uncertainClaim, uncertainSendAndMark } from "./publisher-checks";
 import { ackFailure, databaseOutage, lockTimeoutAndFailure } from "./recovery-checks";
+import { heartbeatR2, uncertaintyR2 } from "./review-r2-checks";
 import { TestProcesses } from "./support";
 
 const { endpoint, runtimeUrl } = disposableEnvironment();
@@ -11,7 +12,7 @@ await db.connect();
 let failed = false;
 const selected = new Set(process.argv.slice(2));
 const available = new Set(["TECH-D01", "INBOX", "CONSUMERS", "C8", "ACK-FAILURE", "OUTAGE", "CROSS",
-  "PUBLISHERS", "REARM", "CLAIM", "SEND-MARK"]);
+  "PUBLISHERS", "REARM", "CLAIM", "SEND-MARK", "R2-RECOVERY", "R2-HEARTBEAT"]);
 if ([...selected].some(id => !available.has(id))) {
   await db.end();
   throw new Error("Unknown messaging acceptance phase");
@@ -38,6 +39,8 @@ async function run(id: string, name: string, check: (processes: TestProcesses) =
 try {
   const broker = await provisionBroker(endpoint);
   try {
+    await run("R2-RECOVERY", "F02-R1 uncertainty and rollback classification", () => uncertaintyR2(db, broker));
+    await run("R2-HEARTBEAT", "F03-R1 consumer heartbeat and visibility failure", () => heartbeatR2(db, broker));
     await run("TECH-D01", "IMP6-A01/A03 natural source FIFO redelivery and independent SQL", () => naturalRedelivery(db, broker));
     await run("INBOX", "IMP6-A02/A03 backend termination, uncertain COMMIT and atomicity", () => rollbackAndUncertainty(db, broker));
     await run("CONSUMERS", "IMP6-A02/A06 concurrent inbox, owned crash and SIGTERM", workers => ownedConsumers(db, broker, workers));
