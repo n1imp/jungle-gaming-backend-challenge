@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { FinancialEngine } from "../../application/financial-engine";
 import type { OpenWallet } from "../../application/open-wallet";
-import { InfrastructureUnavailable } from "../../application/operation-recovery";
+import { FinancialTransactionError, InfrastructureUnavailable } from "../../application/operation-recovery";
 import {
   IntegrityRepresentationError, InvalidLedgerCursor, WalletAlreadyExists, type FinancialReads,
 } from "../../application/persistence";
@@ -46,6 +46,7 @@ function errorResult(status: number, code: string, correlationId: string, transa
 }
 
 function isUnavailable(error: unknown): boolean {
+  if (error instanceof FinancialTransactionError && error.kind === "rollback-unknown") return true;
   if (error instanceof InfrastructureUnavailable || error instanceof UnconfirmedCommit ||
       error instanceof UnconfirmedRollback || error instanceof TransactionDeadlineExceeded) return true;
   if (!(error instanceof Error)) return false;

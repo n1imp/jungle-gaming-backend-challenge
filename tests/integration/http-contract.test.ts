@@ -576,3 +576,44 @@ test("IMP5-A07 real PostgreSQL lock timeouts exercise all three C8 attempts with
     transactionId: expect.any(String), status: "PROCESSED", balance: money("9.00"), idempotentReplay: false,
   });
 }, 14_000);
+
+test("IMP5-A07 F01-R1 lost ROLLBACK acknowledgment returns 503 after one attempt", async () => {
+  const wallet = "http-rollback-unknown";
+  await insertWallet(db, wallet, "1000");
+  const before = await effects(wallet);
+  expect(before).toEqual({ balance: "1000", wagers: 0, ledger: 0, events: 0, jobs: 0 });
+  const finishes: string[] = [];
+  const listener = await startFinancialHttp({ diagnostics: reporter, transactionBoundary: async (verb, finish) => {
+    finishes.push(verb);
+    await finish();
+    if (verb === "ROLLBACK") throw new Error("Injected loss of ROLLBACK acknowledgment");
+  } });
+  const locker = newClient();
+  const command = wager(wallet, wallet, "http-rollback-unknown-bet");
+  const response = await (async () => {
+    try {
+      await locker.connect();
+      await locker.query("BEGIN");
+      await locker.query("SELECT id FROM jungle.wallets WHERE id=$1 FOR NO KEY UPDATE", [wallet]);
+      const received = postWager(command, command.externalTransactionId, listener.port);
+      void received.catch(() => {});
+      await waitForLock(db, "for no key update");
+      const result = await received;
+      expect(finishes).toEqual(["ROLLBACK"]);
+      expect(await effects(wallet)).toEqual(before);
+      return result;
+    } finally {
+      try {
+        await locker.end();
+      } finally {
+        await listener.stop();
+      }
+    }
+  })();
+
+  expect(await postWager(command)).toEqual({ status: 200, correlation: "http-test-corr", body: {
+    transactionId: expect.any(String), status: "PROCESSED", balance: money("9.00"), idempotentReplay: false,
+  } });
+  expect(await effects(wallet)).toEqual({ balance: "900", wagers: 1, ledger: 1, events: 2, jobs: 0 });
+  expect(response).toEqual(error(503, "INFRASTRUCTURE_UNAVAILABLE"));
+}, 14_000);
