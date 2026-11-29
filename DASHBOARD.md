@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `0c58b7aea1c9316003174db227246832669eb096` | Logical revision: `pcm-000061`
+Read-only derived projection | Source main: `0c58b7aea1c9316003174db227246832669eb096` | Logical revision: `pcm-000062`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001 and IMP-002 integrated verified; 86 unit and 20 PostgreSQL integration tests reported; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `0c58b7aea1c9316003174db227246832669
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp003-authorized-issue36.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp003-r1-changes-requested-pr37.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -230,3 +230,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-003 authorized
 
 [Issue36](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/36) IMP-003-SPEC-R1 SHA256 `2a125cfb4a1965e84e11b417a800a98616d779a0875a45a207886919e67c8eaa`; eight criteria authorized, exclusive disposable PostgreSQL resources and controlled fault injection, existing reversible migrations, owned cleanup. Owner launch/preflight pending. No merge/closure/subagents/global changes/scope expansion. TECH-D01 and AI_ENV preserved. [Handoff](handoffs/imp003-authorized-issue36.json).
+
+## IMP-003 R1 — changes requested
+
+[PR37](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37) head `a89644852682984ca7e9da2e7214e1c198fade24`; [technical review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/37#issuecomment-7255448818). F01 C4 anomaly retry, F02 unresolved COMMIT recovery, F03 EVT-02 hierarchy. Reported 126 unit/60 integration tests, 7/0/7 migrations; no independent runtime rerun. 15 allowlisted paths, original tests/domain/schema/config/matrix preserved. Same worktree/PR R2 only; TECH-D01 and AI_ENV preserved; no merge/closure. [Handoff](handoffs/imp003-r1-changes-requested-pr37.json).
