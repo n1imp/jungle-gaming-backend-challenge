@@ -45,6 +45,8 @@ export interface WagerRepository {
   findIdentities(identity: WagerIdentity): Promise<Pick<Extract<IdentityReservation, { inserted: false }>, "byKey" | "byExternalId">>;
   findByProviderReference(providerId: string, externalTransactionId: string): Promise<PersistedWager | undefined>;
   findById(id: string): Promise<PersistedWager | undefined>;
+  findRequestedWallet(id: string): Promise<string | undefined>;
+  lockAndRead(id: string): Promise<PersistedWager | undefined>;
   findProcessedReversals(referenceTransactionId: string): Promise<readonly PersistedWager[]>;
   update(transaction: WagerTransaction, expectedStatus: "PENDING" | "PENDING_REFERENCE", metadata: WagerMetadata): Promise<void>;
 }
@@ -82,7 +84,8 @@ export interface FinancialUnitOfWork {
 }
 
 export interface WagerRepositories extends FinancialRepositories {
-  readonly pendingReferences: { create(transactionId: string): Promise<void> };
+  readonly pendingReferences: { create(transactionId: string, ttlMs?: number): Promise<number> };
+  databaseNow(): Promise<number>;
 }
 
 export interface WagerUnitOfWork {

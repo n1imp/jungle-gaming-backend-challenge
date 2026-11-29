@@ -9,6 +9,10 @@ import { walletEntity } from "../financial/infrastructure/persistence/wallet-rec
 import {
   inboxRepository, outboxRepository, pendingReferenceRepository,
 } from "../messaging/infrastructure/persistence/messaging-repositories";
+import { referenceJobs } from "../messaging/infrastructure/persistence/reference-jobs";
+import { ReferenceWorker, type ReferenceDiagnostic } from "../messaging/application/reference-worker";
+import { ReferenceScheduler, type ReferenceSchedule } from "../messaging/application/reference-scheduler";
+import { databaseNow } from "../shared/infrastructure/persistence/postgres-values";
 import { databaseUrl } from "../shared/infrastructure/persistence/database-config";
 import {
   ConfirmedRollback, PostgresDatabase, TransactionDeadlineExceeded, UnconfirmedCommit, UnconfirmedRollback,
@@ -19,9 +23,18 @@ type Repositories = Omit<FinancialRepositories, "outbox"> & {
   readonly inbox: Omit<ReturnType<typeof inboxRepository>, "assertComplete">;
   readonly outbox: ReturnType<typeof outboxRepository>;
   readonly pendingReferences: ReturnType<typeof pendingReferenceRepository>;
+  readonly jobs: ReturnType<typeof referenceJobs>;
+  databaseNow(): Promise<number>;
 };
 
-export async function createPostgresPersistence(runtimeUrl = databaseUrl("runtime"), boundary?: TransactionBoundary) {
+export type PostgresApplicationOptions = Readonly<{
+  pendingReferenceTtlMs?: number;
+  referenceWorker?: ReferenceSchedule & Readonly<{ diagnostics?(event: ReferenceDiagnostic): void }>;
+}>;
+
+export async function createPostgresPersistence(
+  runtimeUrl = databaseUrl("runtime"), boundary?: TransactionBoundary, options: PostgresApplicationOptions = {},
+) {
   const orm = await MikroORM.init({
     clientUrl: databaseUrl("runtime", { JUNGLE_DB_RUNTIME_URL: runtimeUrl }),
     entities: [walletEntity], allowGlobalContext: false, debug: false,
@@ -36,6 +49,7 @@ export async function createPostgresPersistence(runtimeUrl = databaseUrl("runtim
           const result = await work({
             wallets: walletRepository(em, sql), wagers, ledger: ledgerRepository(sql),
             inbox, outbox: outboxRepository(sql), pendingReferences: pendingReferenceRepository(sql),
+            jobs: referenceJobs(sql), databaseNow: () => databaseNow(sql),
           });
           await wagers.assertComplete();
           await inbox.assertComplete();
@@ -51,9 +65,25 @@ export async function createPostgresPersistence(runtimeUrl = databaseUrl("runtim
       }
     },
   } satisfies FinancialUnitOfWork;
-  return {
-    unitOfWork, reads: financialReads(database), openWallet: new OpenWallet(unitOfWork),
-    financialEngine: new FinancialEngine(unitOfWork),
-    close: () => orm.close(),
-  };
+  try {
+    const financialEngine = new FinancialEngine(unitOfWork, undefined, undefined, options.pendingReferenceTtlMs);
+    const worker = options.referenceWorker && new ReferenceWorker(unitOfWork, options.referenceWorker.diagnostics);
+    const scheduler = worker && new ReferenceScheduler(worker, options.referenceWorker);
+    const references = worker && scheduler ? { worker, scheduler } : undefined;
+    let close: Promise<void> | undefined;
+    return {
+      unitOfWork, reads: financialReads(database), openWallet: new OpenWallet(unitOfWork), financialEngine, references,
+      close: () => close ??= (async () => {
+        if (scheduler && !await scheduler.stop()) {
+          // Keep the pool available for in-flight work beyond a short custom grace.
+          void scheduler.waitForIdle().then(() => orm.close()).catch(() => {});
+          return;
+        }
+        await orm.close();
+      })(),
+    };
+  } catch (error) {
+    await orm.close();
+    throw error;
+  }
 }

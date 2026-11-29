@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { Knex } from "knex";
 import type { OutboxWriter } from "../../../financial/application/persistence";
-import { instantToDatabase } from "../../../shared/infrastructure/persistence/postgres-values";
+import { databaseClock, instantFromDatabase, instantToDatabase } from "../../../shared/infrastructure/persistence/postgres-values";
 import {
   inboxFromRecord, outboxFromRecord, pendingReferenceFromRecord,
   type InboxIdentity, type InboxOutcome, type InboxRecord, type OutboxRecord, type PendingReferenceRecord,
@@ -65,6 +65,16 @@ export function outboxRepository(sql: Knex.Transaction) {
   };
   return {
     enqueue,
+    async referenceEvents(transactionId: string) {
+      return outbox().where(part => part
+        .where({ event_type: "WagerTransactionPendingReference", aggregate_id: transactionId })
+        .orWhereRaw("payload #>> '{data,transactionId}' = ?", [transactionId]))
+        .select("id", "event_type", "aggregate_id", "payload", "occurred_at")
+        .then(rows => rows.map(row => ({
+          id: row.id, type: row.event_type, aggregateId: row.aggregate_id,
+          payload: row.payload, occurredAt: instantFromDatabase(row.occurred_at),
+        })));
+    },
     async find(id: string) {
       const row = await outbox().where({ id }).first();
       return row && outboxFromRecord(row);
@@ -76,11 +86,13 @@ export function pendingReferenceRepository(sql: Knex.Transaction) {
   return {
     async create(transactionId: string, ttlMs = 900_000) {
       if (!Number.isSafeInteger(ttlMs) || ttlMs <= 0) throw new RangeError("Invalid pending reference TTL");
-      await sql.raw(`
-        WITH stamp AS (SELECT date_trunc('milliseconds', clock_timestamp()) AS recorded_at)
+      const { rows: [row] } = await sql.raw<{ rows: { pending_since: unknown }[] }>(`
+        WITH stamp AS (SELECT ${databaseClock} AS recorded_at)
         INSERT INTO jungle.pending_reference_jobs (transaction_id, pending_since, expires_at, created_at, next_attempt_at)
         SELECT ?, recorded_at, recorded_at + ?::bigint * interval '1 millisecond', recorded_at, recorded_at FROM stamp
+        RETURNING pending_since
       `, [transactionId, ttlMs]);
+      return instantFromDatabase(row.pending_since);
     },
     async find(transactionId: string) {
       const row = await sql<PendingReferenceRecord>("jungle.pending_reference_jobs").where({ transaction_id: transactionId }).first();
