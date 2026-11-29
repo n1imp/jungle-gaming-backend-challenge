@@ -58,7 +58,7 @@ function readResult(value: unknown, row: WagerRecord, status: Exclude<Status, "P
 
   if (Object.hasOwn(data, "balance")) {
     const balance = objectValue(data.balance);
-    if (status === "FAILED" || row.resolved_wallet_id === null || balance.currency !== row.currency ||
+    if (row.resolved_wallet_id === null || balance.currency !== row.currency ||
         Object.keys(balance).length !== 2 || typeof balance.amount !== "string") {
       throw new RangeError("Invalid historical snapshot balance");
     }
@@ -70,6 +70,11 @@ function readResult(value: unknown, row: WagerRecord, status: Exclude<Status, "P
 export function wagerFromRecord(row: WagerRecord): PersistedWager {
   if (row.resolved_wallet_id !== null && row.resolved_wallet_id !== row.requested_wallet_id) {
     throw new RangeError("Resolved wallet differs from requested wallet");
+  }
+  if (row.resolved_wallet_id !== null && row.status === "REJECTED" &&
+      (row.failure_code === "WALLET_NOT_FOUND" || row.failure_code === "WALLET_PLAYER_MISMATCH" ||
+       row.failure_code === "WALLET_CURRENCY_MISMATCH")) {
+    throw new RangeError("Wallet resolution rejection has a resolved wallet");
   }
 
   let origin: WagerTransactionSnapshot["origin"];
@@ -97,8 +102,7 @@ export function wagerFromRecord(row: WagerRecord): PersistedWager {
       initialResult = readResult(row.initial_result, row, initialStatus);
       if (row.status !== "PENDING_REFERENCE") {
         terminalResult = readResult(row.terminal_result, row, row.status);
-        if (initialStatus !== "PENDING_REFERENCE" && initialResult.status !== "FAILED" && terminalResult.status !== "FAILED" &&
-            initialResult.balance?.amount !== terminalResult.balance?.amount) {
+        if (initialStatus !== "PENDING_REFERENCE" && initialResult.balance?.amount !== terminalResult.balance?.amount) {
           throw new RangeError("First terminal acceptance has differing snapshots");
         }
       }

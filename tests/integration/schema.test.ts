@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import type { Client } from "pg";
 import { createPostgresPersistence } from "../../src/bootstrap/postgres";
+import type { ResultSnapshot } from "../../src/financial/application/persistence";
 import { wagerFromRecord, type WagerRecord } from "../../src/financial/infrastructure/persistence/wager-record";
 import { amount, external, hash, insertWallet, newClient, pending, sqlViolation, success, timestamp } from "./fixtures";
 
@@ -293,4 +294,202 @@ test("ledger and audit protect UPDATE, DELETE and TRUNCATE even if table-owner p
   );
   expect(audit).toEqual({ actor_id: "audit-actor", reason: "disposable fixture", previous_generation: "0", new_generation: "1" });
   expect((await db.query("SELECT direction FROM jungle.wallet_ledger_entries WHERE wallet_id = $1", [opened.id])).rows).toEqual([{ direction: "CREDIT" }]);
+});
+
+const walletRejectionCodes = ["WALLET_NOT_FOUND", "WALLET_PLAYER_MISMATCH", "WALLET_CURRENCY_MISMATCH"] as const;
+const observedBalance = { amount: "1.23", currency: "BRL" };
+
+function walletRejection(id: string, failureCode: typeof walletRejectionCodes[number]) {
+  return { snapshotVersion: 1, transactionId: id, status: "REJECTED", result: "BUSINESS_REJECTION", failureCode } as const;
+}
+
+function failedResult(id: string) {
+  return {
+    snapshotVersion: 1, transactionId: id, status: "FAILED",
+    result: "PERMANENT_FAILURE", failureCode: "PERMANENT_PROCESSING_FAILURE",
+  } as const;
+}
+
+async function readWagerRecord(id: string): Promise<WagerRecord> {
+  const { rows: [record] } = await db.query<WagerRecord>("SELECT * FROM jungle.wager_transactions WHERE id = $1", [id]);
+  return record;
+}
+
+function acceptWager(id: string, resolvedWalletId: string | null, terminal: ResultSnapshot, initial = terminal) {
+  return db.query(`
+    UPDATE jungle.wager_transactions
+    SET status = $2, failure_code = $3, resolved_wallet_id = $4, initial_result = $5, terminal_result = $6
+    WHERE id = $1
+  `, [id, terminal.status, "failureCode" in terminal ? terminal.failureCode : null, resolvedWalletId, initial, terminal]);
+}
+
+async function expectNoWagerEffects(walletId: string) {
+  const { rows: [effects] } = await owner.query(`
+    SELECT balance_minor, version,
+      (SELECT count(*) FROM jungle.wallet_ledger_entries WHERE wallet_id = $1) AS ledger_count,
+      (SELECT count(*) FROM jungle.outbox_messages WHERE aggregate_id = $1) AS outbox_count
+    FROM jungle.wallets WHERE id = $1
+  `, [walletId]);
+  expect(effects).toEqual({ balance_minor: "999", version: "1", ledger_count: "0", outbox_count: "0" });
+}
+
+test("F01-R1 runtime rejects wallet rejection INSERTs and UPDATEs with a resolved link or a balance", async () => {
+  const walletId = "wallet-rejection-sql";
+  await insertWallet(db, walletId, "999");
+
+  for (const failureCode of walletRejectionCodes) {
+    const insertId = `insert-${failureCode}`;
+    const updateId = `update-${failureCode}`;
+    await insertWager(db, updateId, walletId);
+    const reserved = await readWagerRecord(updateId);
+    for (const [resolvedWalletId, balance, constraint] of [
+      [walletId, undefined, "ck_wager_status"],
+      [walletId, observedBalance, "ck_wager_status"],
+      [null, observedBalance, "ck_wager_snapshots"],
+    ] as const) {
+      const insertion = { ...walletRejection(insertId, failureCode), ...(balance && { balance }) };
+      await sqlViolation(insertWager(db, insertId, walletId, {
+        status: "REJECTED", failure_code: failureCode, resolved_wallet_id: resolvedWalletId,
+        initial_result: insertion, terminal_result: insertion,
+      }), "23514", constraint);
+      expect(await readWagerRecord(insertId)).toBeUndefined();
+
+      const update = { ...walletRejection(updateId, failureCode), ...(balance && { balance }) };
+      await sqlViolation(acceptWager(updateId, resolvedWalletId, update), "23514", constraint);
+      expect(await readWagerRecord(updateId)).toEqual(reserved);
+    }
+
+    const requestedWallet = failureCode === "WALLET_NOT_FOUND" ? "wallet-rejection-absent" : walletId;
+    const legitimate = walletRejection(insertId, failureCode);
+    await insertWager(db, insertId, requestedWallet, {
+      requested_player_id: failureCode === "WALLET_PLAYER_MISMATCH" ? "different-player" : walletId,
+      currency: failureCode === "WALLET_CURRENCY_MISMATCH" ? "USD" : "BRL",
+      status: "REJECTED", failure_code: failureCode, initial_result: legitimate, terminal_result: legitimate,
+    });
+    expect(await persistence.reads.getWager(insertId)).toMatchObject({
+      resolvedWalletId: null, initialResult: legitimate, terminalResult: legitimate,
+    });
+  }
+  await expectNoWagerEffects(walletId);
+});
+
+test("F01-R1 mapper accepts wallet rejections without resolution and rejects corrupted records read from PostgreSQL", async () => {
+  for (const failureCode of walletRejectionCodes) {
+    const id = `mapped-${failureCode}`;
+    const snapshot = walletRejection(id, failureCode);
+    await insertWager(db, id, "wallet-rejection-mapper", {
+      status: "REJECTED", failure_code: failureCode, initial_result: snapshot, terminal_result: snapshot,
+    });
+    const record = await readWagerRecord(id);
+    expect(wagerFromRecord(record)).toMatchObject({ resolvedWalletId: null, initialResult: snapshot, terminalResult: snapshot });
+    const withBalance = { ...snapshot, balance: observedBalance };
+    for (const corrupted of [
+      { ...record, resolved_wallet_id: record.requested_wallet_id },
+      { ...record, resolved_wallet_id: record.requested_wallet_id, initial_result: withBalance, terminal_result: withBalance },
+      { ...record, initial_result: withBalance, terminal_result: withBalance },
+      { ...record, initial_result: { ...pending(id), balance: observedBalance } },
+    ]) {
+      expect(() => wagerFromRecord(corrupted)).toThrow(RangeError);
+    }
+  }
+});
+
+test("F02-R1 runtime and read mapper preserve optional FAILED balances and pending acceptance history", async () => {
+  const walletId = "failed-with-history";
+  await insertWallet(db, walletId, "999");
+  const firstId = "failed-first-acceptance";
+  const first = { ...failedResult(firstId), balance: observedBalance };
+  await insertWager(db, firstId, walletId, {
+    resolved_wallet_id: walletId, status: "FAILED", failure_code: first.failureCode,
+    initial_result: first, terminal_result: first,
+  });
+  expect(await persistence.reads.getWager(firstId)).toMatchObject({ resolvedWalletId: walletId, initialResult: first, terminalResult: first });
+
+  for (const resolvedWalletId of [null, walletId]) {
+    const id = resolvedWalletId === null ? "failed-unresolved" : "failed-resolved-no-balance";
+    const snapshot = failedResult(id);
+    await insertWager(db, id, walletId);
+    await acceptWager(id, resolvedWalletId, snapshot);
+    const wager = await persistence.reads.getWager(id);
+    expect(wager?.resolvedWalletId).toBe(resolvedWalletId);
+    expect(wager?.initialResult).toEqual(snapshot);
+    expect(wager?.terminalResult).toEqual(snapshot);
+  }
+
+  const pendingId = "failed-after-pending-reference";
+  const initial = { ...pending(pendingId), balance: { amount: "0.00", currency: "BRL" } };
+  const terminal = { ...failedResult(pendingId), balance: observedBalance };
+  await insertWager(db, pendingId, walletId, {
+    status: "PENDING_REFERENCE", resolved_wallet_id: walletId,
+    reference_external_transaction_id: "failed-missing-reference", initial_result: initial,
+  });
+  const reserved = await readWagerRecord(pendingId);
+  await sqlViolation(acceptWager(pendingId, walletId, terminal, terminal), "23514", "trg_wager_history");
+  expect(await readWagerRecord(pendingId)).toEqual(reserved);
+  await acceptWager(pendingId, walletId, terminal, initial);
+  expect((await readWagerRecord(pendingId)).initial_result).toEqual(reserved.initial_result);
+  const wager = await persistence.reads.getWager(pendingId);
+  expect(wager?.initialResult).toEqual(initial);
+  expect(wager?.terminalResult).toEqual(terminal);
+  await expectNoWagerEffects(walletId);
+});
+
+test("F02-R1 runtime rejects unverified or mismatched FAILED snapshots and preserves the reserved record", async () => {
+  const walletId = "failed-snapshot-guard-wallet";
+  await insertWallet(db, walletId, "999");
+  const id = "failed-snapshot-guard";
+  const withoutBalance = failedResult(id);
+  const snapshot = { ...withoutBalance, balance: observedBalance };
+  await insertWager(db, id, walletId);
+  const reserved = await readWagerRecord(id);
+  await sqlViolation(acceptWager(id, null, snapshot), "23514", "ck_wager_snapshots");
+  expect(await readWagerRecord(id)).toEqual(reserved);
+  await sqlViolation(acceptWager(id, walletId, snapshot, withoutBalance), "23514", "trg_wager_history");
+  expect(await readWagerRecord(id)).toEqual(reserved);
+  const otherBalance = { ...snapshot, balance: { ...observedBalance, amount: "1.24" } };
+  await sqlViolation(acceptWager(id, walletId, snapshot, otherBalance), "23514", "trg_wager_history");
+  expect(await readWagerRecord(id)).toEqual(reserved);
+
+  const mismatchId = "failed-incompatible-link";
+  const mismatch = { ...failedResult(mismatchId), balance: observedBalance };
+  for (const identity of [
+    { requested_player_id: "different-player" },
+    { currency: "USD" },
+  ]) {
+    const balance = { ...observedBalance, currency: identity.currency ?? "BRL" };
+    const result = { ...mismatch, balance };
+    await sqlViolation(insertWager(db, mismatchId, walletId, {
+      ...identity, resolved_wallet_id: walletId, status: "FAILED", failure_code: result.failureCode,
+      initial_result: result, terminal_result: result,
+    }), "23503", "fk_wager_resolved_wallet_player_currency");
+    expect(await readWagerRecord(mismatchId)).toBeUndefined();
+  }
+  await expectNoWagerEffects(walletId);
+});
+
+test("F02-R1 mapper rejects corrupted FAILED balances and compares both first-acceptance snapshots", async () => {
+  const walletId = "failed-mapper-wallet";
+  await insertWallet(db, walletId, "999");
+  const id = "failed-for-mapper";
+  const withoutBalance = failedResult(id);
+  await insertWager(db, id, walletId, {
+    resolved_wallet_id: walletId, status: "FAILED", failure_code: withoutBalance.failureCode,
+    initial_result: withoutBalance, terminal_result: withoutBalance,
+  });
+  const record = await readWagerRecord(id);
+  const snapshot = { ...withoutBalance, balance: observedBalance };
+  expect(() => wagerFromRecord({ ...record, terminal_result: snapshot })).toThrow("First terminal acceptance has differing snapshots");
+  expect(() => wagerFromRecord({
+    ...record, initial_result: snapshot, terminal_result: { ...snapshot, balance: { ...observedBalance, amount: "1.24" } },
+  })).toThrow("First terminal acceptance has differing snapshots");
+  for (const [resolvedWalletId, balance] of [
+    [null, observedBalance],
+    [walletId, null],
+    [walletId, { ...observedBalance, currency: "USD" }],
+  ] as const) {
+    const corrupted = { ...withoutBalance, balance };
+    expect(() => wagerFromRecord({
+      ...record, resolved_wallet_id: resolvedWalletId, initial_result: corrupted, terminal_result: corrupted,
+    })).toThrow(RangeError);
+  }
 });

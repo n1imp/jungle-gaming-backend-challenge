@@ -38,7 +38,7 @@ AS $$
     END)
     AND CASE WHEN code IS NULL THEN NOT (value ? 'failureCode') ELSE value->'failureCode' = to_jsonb(code) END
     AND (NOT (value ? 'balance') OR (
-      resolved_wallet_id IS NOT NULL AND expected_status <> 'FAILED'
+      resolved_wallet_id IS NOT NULL
       AND jsonb_typeof(value->'balance') = 'object'
       AND (value->'balance') - ARRAY['amount', 'currency'] = '{}'::jsonb
       AND value->'balance'->'currency' = to_jsonb(currency)
@@ -136,7 +136,10 @@ CREATE TABLE wager_transactions (
   CONSTRAINT ck_wager_status CHECK (
     (status IN ('PENDING', 'PENDING_REFERENCE') AND failure_code IS NULL AND processed_at IS NULL)
     OR (status = 'PROCESSED' AND resolved_wallet_id IS NOT NULL AND failure_code IS NULL AND processed_at IS NOT NULL)
-    OR (status = 'REJECTED' AND failure_code IS NOT NULL AND valid_rejection_code(failure_code) AND processed_at IS NULL)
+    OR (status = 'REJECTED' AND failure_code IS NOT NULL AND valid_rejection_code(failure_code) AND processed_at IS NULL
+      AND (resolved_wallet_id IS NULL OR failure_code NOT IN (
+        'WALLET_NOT_FOUND', 'WALLET_PLAYER_MISMATCH', 'WALLET_CURRENCY_MISMATCH'
+      )))
     OR (status = 'FAILED' AND failure_code IS NOT NULL AND failure_code = 'PERMANENT_PROCESSING_FAILURE' AND processed_at IS NULL)
   ),
   CONSTRAINT ck_wager_snapshots CHECK (

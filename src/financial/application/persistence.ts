@@ -10,7 +10,7 @@ export type ResultSnapshot = Readonly<{ snapshotVersion: 1; transactionId: strin
   | Readonly<{ status: "PENDING_REFERENCE"; result: "ACCEPTED"; balance?: MoneyProps }>
   | Readonly<{ status: "PROCESSED"; result: "SUCCESS"; balance?: MoneyProps }>
   | Readonly<{ status: "REJECTED"; result: "BUSINESS_REJECTION"; failureCode: RejectionCode; balance?: MoneyProps }>
-  | Readonly<{ status: "FAILED"; result: "PERMANENT_FAILURE"; failureCode: "PERMANENT_PROCESSING_FAILURE" }>
+  | Readonly<{ status: "FAILED"; result: "PERMANENT_FAILURE"; failureCode: "PERMANENT_PROCESSING_FAILURE"; balance?: MoneyProps }>
 );
 
 export type WagerMetadata = Readonly<{
