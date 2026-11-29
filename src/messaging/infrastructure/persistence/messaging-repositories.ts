@@ -1,10 +1,11 @@
-import { createHash } from "node:crypto";
+import { messageDigest, walletMessageGroup } from "../../application/wager-delivery";
+import { IncompleteInbox, type InboxIdentity, type InboxOutcome } from "../../application/inbox-persistence";
 import type { Knex } from "knex";
 import type { OutboxWriter } from "../../../financial/application/persistence";
 import { databaseClock, instantFromDatabase, instantToDatabase } from "../../../shared/infrastructure/persistence/postgres-values";
 import {
   inboxFromRecord, outboxFromRecord, pendingReferenceFromRecord,
-  type InboxIdentity, type InboxOutcome, type InboxRecord, type OutboxRecord, type PendingReferenceRecord,
+  type InboxRecord, type OutboxRecord, type PendingReferenceRecord,
 } from "./messaging-records";
 
 export function inboxRepository(sql: Knex.Transaction) {
@@ -29,7 +30,7 @@ export function inboxRepository(sql: Knex.Transaction) {
       }
 
       const row = await byIdentity(identity).first();
-      if (!row?.disposition) throw new Error("Conflicting inbox is absent or incomplete");
+      if (!row?.disposition) throw new IncompleteInbox("Conflicting inbox is absent or incomplete");
       return { inserted: false, existing: inboxFromRecord(row) } as const;
     },
     async complete(identity: InboxIdentity, outcome: InboxOutcome, transactionId: string | null) {
@@ -49,8 +50,6 @@ export function inboxRepository(sql: Knex.Transaction) {
   };
 }
 
-const sha256 = (value: string) => createHash("sha256").update(value, "utf8").digest("hex");
-
 export function outboxRepository(sql: Knex.Transaction) {
   const outbox = () => sql<OutboxRecord>("jungle.outbox_messages");
   const enqueue: OutboxWriter["enqueue"] = async (event, walletId) => {
@@ -60,7 +59,7 @@ export function outboxRepository(sql: Knex.Transaction) {
     }
     await outbox().insert({
       id: event.eventId, aggregate_id: event.aggregateId, event_type: event.eventType, payload: event, occurred_at: occurredAt,
-      destination: "wager-events.fifo", message_group_id: `wallet:${sha256(walletId)}`, dedup_id: sha256(event.eventId),
+      destination: "wager-events.fifo", message_group_id: walletMessageGroup(walletId), dedup_id: messageDigest(event.eventId),
     });
   };
   return {
