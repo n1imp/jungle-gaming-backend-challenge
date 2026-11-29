@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `fed773ba5dda8ca65c475eb8867e99b4ea764e11` | Logical revision: `pcm-000067`
+Read-only derived projection | Source main: `fed773ba5dda8ca65c475eb8867e99b4ea764e11` | Logical revision: `pcm-000068`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001, IMP-002 and IMP-003 integrated verified; 137 unit and 63 PostgreSQL integration tests reported; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `fed773ba5dda8ca65c475eb8867e99b4ea7
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp004-r1-changes-requested-pr39.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp004-r2-approved-pr39.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -254,3 +254,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-004 R1 — changes requested
 
 [PR39](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39) head `b9ee9542ce72309819f5dcb9f45f50ed668bea4b`; [technical review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39#issuecomment-7256267361). F01 economic direction evidence, F02 unexplained intermediate restart stale (root cause not established). Reported 142 unit/93 integration, two full runs, migrations 7/0/7; independent runtime NOT_RUN. 17 allowlisted paths; previous tests and matrix preserved. Same worktree/PR R2 only; TECH-D01 and AI_ENV preserved; no merge/closure. [Handoff](handoffs/imp004-r1-changes-requested-pr39.json).
+
+## IMP-004 R2 — technically approved
+
+[PR39](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39) head `b73f9f4ef352263e9584bc7c2e9e5009ed1c66b1`; [executor evidence](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39#issuecomment-7256568215); [technical review](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/39#issuecomment-7256617975). F01/F02 resolved, 8/8 criteria accepted on source and reported evidence. Historical stale root cause NOT_ESTABLISHED. 142 unit/104 integration, 3x19 directed tests, two full suites, migrations 7/0/7 and seven cleanup runs reported; independent runtime NOT_RUN. Exact three-path R2 delta, matrix/TECH-D01/AI_ENV preserved. Owner integration/closure authorization pending. [Handoff](handoffs/imp004-r2-approved-pr39.json).
