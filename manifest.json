@@ -4,13 +4,13 @@
   "project": "Jungle Gaming",
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
-  "canonical_revision": "929201477f2abfa65fbea2a680efde9133d997e8",
-  "committed_revision": "pcm-000072",
+  "canonical_revision": "3470d05065bf1031d45fcbc38832dbe27b3a49f9",
+  "committed_revision": "pcm-000073",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000071",
-  "checkpoint_pointer": "checkpoints/imp005-r2-approved-pr41.json",
+  "parent_revision": "pcm-000072",
+  "checkpoint_pointer": "checkpoints/imp005-integrated-imp006-r2-proposed.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/imp005-r2-approved-pr41.json",
+  "handoff_pointer": "handoffs/imp005-integrated-imp006-r2-proposed.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -433,7 +433,10 @@
     "handoffs/imp005-r1-changes-requested-pr41.json",
     "events/imp005-r2-approved-pr41.jsonl",
     "checkpoints/imp005-r2-approved-pr41.json",
-    "handoffs/imp005-r2-approved-pr41.json"
+    "handoffs/imp005-r2-approved-pr41.json",
+    "events/imp005-integrated-imp006-r2-proposed.jsonl",
+    "checkpoints/imp005-integrated-imp006-r2-proposed.json",
+    "handoffs/imp005-integrated-imp006-r2-proposed.json"
   ],
   "parallel_workstreams": [
     {
