@@ -1472,18 +1472,17 @@
     {
       "task_id": "IMP-006",
       "phase": "IMP",
-      "status": "REPORTED_COMPLETE",
+      "status": "BLOCKED",
       "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_SQS_SDK_MINIMAL_LOCK_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_PG_LOCALSTACK_DOCKER_QUEUES_EXISTING_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_PROCESS_START_KILL_SIGTERM_RESTART_AUDITED_INTERNAL_REARM_TEST_ONLY_OWNED_CLEANUP_BRANCH_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_PRODUCTION_SCOPE_EXPANSION",
-      "acceptance_status": "CHANGES_REQUESTED",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260197784",
+      "acceptance_status": "BLOCKED",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260909865",
       "dependencies": [
         "IMP-004",
         "IMP-005"
       ],
       "priority": null,
       "blockers": [
-        "F04-R2 HIGH A03/A06/A08: reproducibility pending; shared harness continues across failed phases without fresh queues/DB, residual interference possible not proven; full13 run9 PASS/4 FAIL, isolated retries all reported passing, PG115/116 initial then116/116; root cause NOT_ESTABLISHED; bounded test-only independent-phase aggregate, diagnosis and clean exact-head run required.",
-        "TECH-D01 isolated source FIFO natural expiry after extension accepted on source and reported evidence at exact R2 head; function byte-identical R1→R2; full batch TECH-D01 FAIL preserved; mandatory aggregate and VAL-001 rerun. No AWS SLA, independent runtime NOT_RUN."
+        "F05-R3 HIGH/BLOCKER A08: three sequential PG runs 115/116 exit1 (delayed REFUND expired instead of observed-terminal; M7 expired instead of rejected; C8 10129.87ms unexpected cause); root cause NOT_ESTABLISHED, clock sampling not causal proof, shared changes cannot exclude regression. GOV-002 recovery exhausted conservatively. No rerun without explicit diagnostic budget."
       ],
       "implementation_status": "IMPLEMENTED",
       "objective": "Durable messaging",
@@ -1493,8 +1492,8 @@
       "base": "3470d05065bf1031d45fcbc38832dbe27b3a49f9",
       "mode": "IMPLEMENTATION",
       "risk": "CRITICAL High; R2 and bounded R3 exclusive disposable resources/process tests owner authorized",
-      "readiness": "BOUNDED_TEST_HARNESS_RECOVERY_OWNER_RESUME_LOCAL_PREFLIGHT_REQUIRED",
-      "next_action": "Owner resumes existing jungle-gaming-imp-006 worktree/session for IMP-006-R3, same branch/PR43 exact head db23fdce1dd86fa335c18c09dd82809bdf0bca52, base 3470d05065bf1031d45fcbc38832dbe27b3a49f9, verify Issue42/proposal/owner/review digests and TL-P15/P17, effective controls and owned resources. F04-R2 only: diagnose existing failures/clock observations without unsupported cause inference; one deterministic sequential fail-visible aggregate over all 13 phases, fresh exclusively owned disposable pinned PG/LocalStack per phase, no automatic retry, retain exact existing run.sh/phase assertions/deadlines/TECH-D01 and heartbeat; record each exit/IDs/clocks/cleanup and nonzero aggregate on any failure. Test harness only, no production code changes, dependencies/timeouts/schema/global/production/subagents/merge/closure/IMP-007. Frozen install/typecheck, 177 unit/692, 116 PG/1390, sequential aggregate and migrations7/0/7 each phase. No resetting GOV-002 recovery count per cause; stop BLOCKED on recurrence beyond allowance, scope conflict or product defect. Preserve historical failures, actual five-minute window NOT_RUN, AI_ENV; publish exact candidate evidence and await review. GPT-6.1 Terra Medium recommended, supported runtime locally verified; not benchmarked.",
+      "readiness": "BLOCKED_OWNER_RESERVED_DIAGNOSTIC_BUDGET",
+      "next_action": "Owner explicitly authorizes IMP-006-DIAG-R1 proposed in https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260909865 SHA256 7db8f35e88c1952c4d4c4de8e2abbacbed361b54c1bafc8b5af5a904a5dcae02: only one matched A/B pair, exact base 3470d05065bf1031d45fcbc38832dbe27b3a49f9 and candidate 30e4fa27b06d507907a5f19b8296986a8aa967a6, two total PG runs (one each), dedicated temporary detached baseline worktree and existing candidate worktree, frozen respective lockfiles and pinned environment, fresh exclusive PG per run, sequential identical passive sanitized clock/resource observations; no ordinary rerun, no automatic retry, no remediation/production/test/timeout/dependency/global/schema changes, no other workload control, no merge/closure/delegation/IMP-007. Preserve logs and worktree, clean only owned temporary resources, report even inconclusive, stop for cause-specific decision. Terra Medium recommended subject to local supported runtime, not benchmarked. No execution before owner approval.",
       "prior_contract_revision": "IMP-006-SPEC-R1",
       "prior_contract_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7256730341",
       "prior_contract_sha256": "d278777f0f0beb2600f71790a7afa2ec741329c5b5f9a4e9be40710ffdbd65e2",
@@ -1509,38 +1508,51 @@
       "stop_condition": "Publish scoped PR and criterion-linked evidence, or blocked mandatory gate after bounded recovery; await exact-head review; no merge/closure",
       "integration_status": "NOT_AUTHORIZED",
       "preflight_status": "EXECUTOR_REPORTED_MODEL_EFFORT_UNKNOWN",
-      "review_status": "CHANGES_REQUESTED",
-      "review_round": "R2",
+      "review_status": "BLOCKED",
+      "review_round": "R3",
       "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43",
-      "head": "db23fdce1dd86fa335c18c09dd82809bdf0bca52",
+      "head": "30e4fa27b06d507907a5f19b8296986a8aa967a6",
       "reviewed_base": "3470d05065bf1031d45fcbc38832dbe27b3a49f9",
-      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260197784",
-      "review_comment_sha256": "4c1a95bfe7cb49ef78075808e925358330c70eba58adcc548789ccc714174501",
-      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260147087",
-      "executor_evidence_sha256": "43579f80d28d3649c62c75dfc29ceecfa8684d6a618a9f663f6a344a38faa26f",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260909865",
+      "review_comment_sha256": "7db8f35e88c1952c4d4c4de8e2abbacbed361b54c1bafc8b5af5a904a5dcae02",
+      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260570126",
+      "executor_evidence_sha256": "0a5765f50aa64e60cf1ef61e13125b29ac3b578e7f540e62fb470f4fb8cb8a42",
       "review_findings": [
-        "F04-R2 HIGH A03/A06/A08: reproducibility pending; shared harness continues across failed phases without fresh queues/DB, residual interference possible not proven; full13 run9 PASS/4 FAIL, isolated retries all reported passing, PG115/116 initial then116/116; root cause NOT_ESTABLISHED; bounded test-only independent-phase aggregate, diagnosis and clean exact-head run required."
+        "F05-R3 HIGH/BLOCKER A08: three sequential PG runs 115/116 exit1 (delayed REFUND expired instead of observed-terminal; M7 expired instead of rejected; C8 10129.87ms unexpected cause); root cause NOT_ESTABLISHED, clock sampling not causal proof, shared changes cannot exclude regression. GOV-002 recovery exhausted conservatively. No rerun without explicit diagnostic budget."
       ],
       "criteria_review": {
         "IMP6-A01": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
         "IMP6-A02": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
-        "IMP6-A03": "CORRECTIVE_EVIDENCE_ACCEPTED_REPRODUCIBILITY_PENDING_F04",
+        "IMP6-A03": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
         "IMP6-A04": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
         "IMP6-A05": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
-        "IMP6-A06": "CORRECTIVE_EVIDENCE_ACCEPTED_REPRODUCIBILITY_PENDING_F04",
+        "IMP6-A06": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
         "IMP6-A07": "ACCEPTED_SOURCE_AND_REPORTED_EVIDENCE",
-        "IMP6-A08": "PARTIAL_F04"
+        "IMP6-A08": "FAIL_BLOCKED_F05"
       },
-      "regression_guard": "PARTIAL_STATIC_SCOPE_PASS_FULL_BATCH_FAIL_RUNTIME_REPORTED_ONLY",
-      "tech_d01_evidence": "TECH-D01 isolated source FIFO natural expiry after extension accepted on source and reported evidence at exact R2 head; function byte-identical R1→R2; full batch TECH-D01 FAIL preserved; mandatory aggregate and VAL-001 rerun. No AWS SLA, independent runtime NOT_RUN.",
-      "independent_verification": "TL-P17 five prior body digests independently reproduced; R1→R2 137→140 blobs 133 unchanged, four modified three added zero removed, seven scoped paths; base114→140 108 unchanged six modified26 added, 28/28 prior test blobs identical. TECH-D01 function byte-identical. F01/F02/F03 source and reported directed evidence accepted. R2 executor frozen install/typecheck, 173/681 prior,177/692 unit, PG115/116 initial FAIL then116/1390 PASS; full messaging nine PASS/four FAIL, all13 phases individually PASS across runs; heartbeat earlier FAIL then PASS after additive receipt assertion. Root cause NOT_ESTABLISHED; F04 pending, model/effort UNKNOWN, independent runtime NOT_RUN, real five-minute dedup NOT_RUN; F02 constraint RETRY fixture removed manually in harness, not product ACK; no product matrix PASS.",
+      "regression_guard": "FAIL_REPORTED_PG_3X115_OF_116_STATIC_SCOPE_PASS",
+      "tech_d01_evidence": "TECH-D01 accepted on source/reported aggregate R3: natural source redelivery62044ms after extension, same body/new receipt/count2/one durable effect; unchanged test; mandatory VAL-001 retained. Independent runtime NOT_RUN.",
+      "independent_verification": "TL-P17 four body digests independently reproduced; R2→R3 140→141 blobs,139 unchanged, one modified one added, no removals; base114→141,108 unchanged six modified27 added,28/28 baseline test blobs unchanged. Production/old runner/phase assertions preserved. R3 executor frozen install/typecheck,177/692 unit, aggregate13/13 distinct projects each migrations7/0/7 and cleanup, TECH-D01 62044ms natural redelivery PASS; PG three115/116 FAIL. Terra runtime reported, effort UNKNOWN. Clock sampling insufficient to establish cause; independent runtime NOT_RUN; actual five-minute dedup NOT_RUN; no matrix PASS.",
       "r1_review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7259604724",
       "r1_review_sha256": "618c4befb95b5f3f794081bfff747143ca784d16e7f03ec1984cdd9fb8aaed55",
       "resolved_findings": [
         "F01-R1 HIGH A07/A08 RESOLVED_SOURCE_AND_REPORTED_EVIDENCE",
         "F02-R1 HIGH A02/A03/A08 RESOLVED_SOURCE_AND_REPORTED_EVIDENCE",
-        "F03-R1 MEDIUM A03/A06/A08 RESOLVED_SOURCE_AND_REPORTED_EVIDENCE"
-      ]
+        "F03-R1 MEDIUM A03/A06/A08 RESOLVED_SOURCE_AND_REPORTED_EVIDENCE",
+        "F04-R2 messaging reproducibility RESOLVED_SOURCE_AND_REPORTED_EVIDENCE"
+      ],
+      "r2_review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260197784",
+      "r2_review_sha256": "4c1a95bfe7cb49ef78075808e925358330c70eba58adcc548789ccc714174501",
+      "proposed_diagnostic": {
+        "id": "IMP-006-DIAG-R1",
+        "status": "PROPOSED_NOT_AUTHORIZED",
+        "contract": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/43#issuecomment-7260909865",
+        "sha256": "7db8f35e88c1952c4d4c4de8e2abbacbed361b54c1bafc8b5af5a904a5dcae02",
+        "max_total_pg_runs": 2,
+        "base": "3470d05065bf1031d45fcbc38832dbe27b3a49f9",
+        "candidate": "30e4fa27b06d507907a5f19b8296986a8aa967a6",
+        "remediation_authorized": false
+      }
     },
     {
       "task_id": "IMP-007",
