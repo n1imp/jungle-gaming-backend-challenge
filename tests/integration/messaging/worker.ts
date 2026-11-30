@@ -53,14 +53,18 @@ async function run() {
     report("ready");
     return;
   }
-  if (!["consumer-paused", "consumer-crash", "consumer-redelivery", "consumer-shutdown", "consumer-ack-loss", "publisher-crash", "publisher-claim-crash", "publisher-mark-loss"].includes(mode)) {
+  if (!["consumer-paused", "consumer-crash", "consumer-redelivery", "consumer-shutdown", "consumer-ack-loss", "consumer-val-overlap", "publisher-crash", "publisher-claim-crash", "publisher-mark-loss"].includes(mode)) {
     throw new Error("Unknown test worker");
   }
   let commits = 0;
-  const boundary: TransactionBoundary = async (verb, finish) => {
+  const boundary: TransactionBoundary = async (verb, finish, backendPid) => {
     if (verb === "COMMIT") {
       commits++;
       if (commits === 1 && mode === "consumer-crash") await pause("before-commit");
+      if (commits === 1 && mode === "consumer-val-overlap") {
+        report(`val-backend:${backendPid}`);
+        await pause("val-before-commit");
+      }
     }
     await finish();
     // Publisher transactions: sweep, claim, verify, mark.

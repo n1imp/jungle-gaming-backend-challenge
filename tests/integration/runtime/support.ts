@@ -95,6 +95,7 @@ export class Actor {
   private readonly output;
   private readonly errors;
   private signaled = false;
+  private interrupted = false;
 
   constructor(readonly role: string, extras: Record<string, string> = {}, fixture = false) {
     this.child = Bun.spawn([process.execPath, fixture ? "tests/integration/runtime/actor.ts" : "src/main.ts", role], {
@@ -123,7 +124,14 @@ export class Actor {
     return eventually(this.role + " " + description, () => this.logs.slice(since).find(condition), timeout);
   }
 
+  interruptForRestart(): void {
+    assert.ok(this.role === "sqs-consumer" && this.child.exitCode === null && this.child.signalCode === null);
+    this.interrupted = true;
+    this.child.kill("SIGKILL");
+  }
+
   signal(): void {
+    if (this.interrupted) return;
     if (!this.signaled && this.child.exitCode === null) this.child.kill("SIGTERM");
     this.signaled = true;
   }
@@ -141,7 +149,12 @@ export class Actor {
     actors.delete(this);
     await this.output;
     assert.equal(await this.errors, "", this.role + " stderr");
-    assert.equal(status, expected, this.role + " process exit");
+    if (this.interrupted) {
+      assert.notEqual(status, undefined, this.role + " interrupted process must exit");
+      assert.equal(this.child.signalCode, "SIGKILL", this.role + " restart signal");
+    } else {
+      assert.equal(status, expected, this.role + " process exit");
+    }
   }
 
   private async readOutput() {

@@ -6,7 +6,9 @@ import { validateWagerCommand } from "../../src/financial/application/wager-comm
 import type { ReferenceJob, ReferenceRepositories, ReferenceUpdate } from "../../src/messaging/application/reference-persistence";
 import { ReferenceWorker, type ReferenceDiagnostic } from "../../src/messaging/application/reference-worker";
 import type { TransactionBoundary } from "../../src/shared/infrastructure/persistence/postgres-database";
-import { insertWallet, newClient, sqlViolation, waitForLock } from "./fixtures";
+import { OpenWallet } from "../../src/financial/application/open-wallet";
+import { amount, insertWallet, newClient, sqlViolation, waitForLock } from "./fixtures";
+import { inspectWallet } from "./val001-oracle";
 
 type Persistence = Awaited<ReturnType<typeof createPostgresPersistence>>;
 type Kind = "BET" | "WIN" | "LOSS" | "REFUND" | "ROLLBACK";
@@ -1179,3 +1181,49 @@ test.each([
     expect(await events(id, wallet)).toEqual(durableEvents);
   },
 );
+
+test.each([
+  ["WIN", "BET", 10000n],
+  ["REFUND", "BET", 10000n],
+  ["ROLLBACK", "BET", 10000n],
+  ["ROLLBACK", "WIN", 10000n],
+  ["ROLLBACK", "REFUND", 9900n],
+] as const)("VAL-001 %s of %s uses the persisted target instant at the strict deadline", async (kind, targetKind, finalBalance) => {
+  for (const [relation, delta] of [["before", 1], ["equal", 0], ["after", -1]] as const) {
+    const wallet = `val-ref-${kind}-${targetKind}-${relation}`;
+    let sequence = 0;
+    const opening = new OpenWallet(db.unitOfWork, () => sequence++ === 0 ? wallet : `${wallet}-${sequence}`);
+    await opening.execute({ playerId: wallet, initialBalance: amount("100.00") });
+    if (targetKind === "REFUND") await submit(command(wallet, "bet", "BET"));
+    const targetInput = command(wallet, "target", targetKind, targetKind === "REFUND" ? "bet" : undefined);
+    const target = await submit(targetInput);
+    const processedAt = (await db.reads.getWager(target.transactionId))?.transaction.processedAt;
+    if (processedAt === undefined) throw new Error("Expected persisted target instant");
+    const expiry = processedAt + delta;
+    const initialWallet = await inspectWallet(observer, wallet);
+    const continuation = wallet + "-pending";
+    await historic(wallet, continuation, kind, "target", expiry);
+    expect(await dbNow()).toBeGreaterThan(expiry);
+    const worker = new ReferenceWorker(db.unitOfWork);
+    const resolves = relation === "before";
+    expect(await worker.runOnce()).toBe(resolves ? "processed" : "rejected");
+    expect(+(await readJob(continuation)).expires_at).toBe(expiry);
+    const terminal = await oracle(continuation);
+    expect(terminal).toMatchObject({
+      status: resolves ? "PROCESSED" : "REJECTED",
+      failure_code: resolves ? null : "REFERENCE_NOT_PROCESSED_TIMEOUT",
+      movements: resolves ? 1 : 0,
+      completed_at: expect.any(Date),
+    });
+    const durable = await inspectWallet(observer, wallet);
+    expect(durable).toMatchObject({
+      consistent: true, stored: resolves ? finalBalance : initialWallet.stored,
+      version: initialWallet.version + (resolves ? 1n : 0n), transactions: initialWallet.transactions + 1,
+    });
+    if (!resolves) expect(durable.effects).toEqual(initialWallet.effects);
+    expect((await submit(targetInput)).transactionId).toBe(target.transactionId);
+    await worker.runOnce();
+    expect(await oracle(continuation)).toEqual(terminal);
+    expect(await inspectWallet(observer, wallet)).toEqual(durable);
+  }
+}, 30_000);

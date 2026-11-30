@@ -1,8 +1,10 @@
-import { SendMessageCommand, SQSClient } from "@aws-sdk/client-sqs";
-import { existsSync } from "node:fs";
+import { DeleteMessageCommand, SendMessageCommand, SQSClient } from "@aws-sdk/client-sqs";
+import { existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { runRuntime } from "../../../src/bootstrap/runtime";
 import { readRuntimeConfig } from "../../../src/bootstrap/runtime-config";
+import { OutboxPublisher } from "../../../src/messaging/application/outbox-publisher";
+import { ReferenceScheduler } from "../../../src/messaging/application/reference-scheduler";
 import { OperationalTelemetry } from "../../../src/shared/infrastructure/observability/operational-telemetry";
 import { PostgresDatabase } from "../../../src/shared/infrastructure/persistence/postgres-database";
 import type { OutboxTraceEntry } from "./support";
@@ -12,7 +14,10 @@ const mode = process.env.JUNGLE_RUNTIME_FIXTURE_MODE;
 const project = process.env.JUNGLE_RUNTIME_PROJECT;
 if (!dir || !/^\/tmp\/jungle-imp007-actors-[^/]+\//.test(dir) ||
     !/^jungle-imp-007-[a-f0-9]{16}$/.test(project ?? "") ||
-    (mode !== "consumer" && mode !== "publisher" && mode !== "outbox-timing")) throw new Error("Expected a disposable runtime fixture");
+    (mode !== "consumer" && mode !== "publisher" && mode !== "outbox-timing" &&
+      mode !== "val001-before-ack" && mode !== "val001-before-work")) {
+  throw new Error("Expected a disposable runtime fixture");
+}
 
 async function traceOutbox(directory: string) {
   const config = readRuntimeConfig(process.argv.slice(2), process.env);
@@ -111,7 +116,47 @@ async function traceOutbox(directory: string) {
 }
 
 if (mode === "outbox-timing") await traceOutbox(dir);
+else if (mode === "val001-before-ack") await stopBeforeAcknowledgement(dir);
+else if (mode === "val001-before-work") await stopBeforeWork(dir);
 else await runBarrier(dir, mode);
+
+async function stopBeforeWork(directory: string) {
+  const config = readRuntimeConfig(process.argv.slice(2), process.env);
+  if (config.role !== "reference-worker" && config.role !== "outbox-publisher") throw new Error("Expected a durable worker");
+  const worker = config.role === "reference-worker" ? ReferenceScheduler.prototype : OutboxPublisher.prototype;
+  const start = worker.start;
+  // Let the real role reach readiness, then stop before the first claim.
+  // Its replacement uses the regular worker start and recovers from durable storage.
+  worker.start = () => writeFileSync(resolve(directory, config.role), String(process.pid));
+  try {
+    await runRuntime(config);
+  } finally {
+    worker.start = start;
+  }
+}
+
+async function stopBeforeAcknowledgement(directory: string) {
+  const config = readRuntimeConfig(process.argv.slice(2), process.env);
+  if (config.role !== "sqs-consumer" || config.slots !== 1) throw new Error("Expected one consumer slot");
+  const sdk = SQSClient.prototype;
+  const ownSend = Object.getOwnPropertyDescriptor(sdk, "send");
+  sdk.send = new Proxy(sdk.send, { apply(original, receiver, args) {
+    if (!(args[0] instanceof DeleteMessageCommand)) return Reflect.apply(original, receiver, args);
+    // The production consumer calls DeleteMessage only after the inbox and wager COMMIT.
+    // Leave the receipt with SQS for its normal visibility expiry when this actor dies.
+    return (async () => {
+      await Bun.write(resolve(directory, "before-ack"), String(process.pid));
+      await Bun.sleep(10_000);
+      throw new Error("VAL-001 consumer was not interrupted at the acknowledgement barrier");
+    })();
+  } });
+  try {
+    await runRuntime(config);
+  } finally {
+    if (ownSend) Object.defineProperty(sdk, "send", ownSend);
+    else Reflect.deleteProperty(sdk, "send");
+  }
+}
 
 async function runBarrier(dir: string, mode: "consumer" | "publisher") {
   let commits = 0;

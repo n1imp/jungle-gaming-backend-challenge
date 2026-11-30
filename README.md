@@ -1,9 +1,15 @@
 # jungle-gaming-backend-challenge
 Distributed Wagering Processor - Jungle Gaming Technical Challenge
 
+O processador usa um monólito modular com portas e adaptadores, PostgreSQL
+como fonte de verdade e centavos em `bigint`. A atualização do saldo usa
+lock por wallet e a trilha financeira passa pelo ledger. Inbox, outbox e jobs
+de referência persistem o trabalho assíncrono. A entrega SQS é pelo menos uma
+vez, com deduplicação durável por identidade. [Arquitetura](ARCHITECTURE.md) · [ADRs](docs/adr/) · [Contratos HTTP e SQS](docs/COMMUNICATION-CONTRACTS.md)
+
 ## Execução local
 
-Pré-requisitos: Bun 1.4.5, Docker com Compose e um terminal local com Bash,
+Use Bun 1.4.5, Docker com Compose e um terminal local com Bash,
 `curl` e `openssl`. O setup reutiliza o PostgreSQL 16.14 e o LocalStack
 4.8.1 com digests fixados nos arquivos Compose existentes. Os serviços e a
 API escutam no loopback. Use somente para desenvolvimento e testes locais.
@@ -50,12 +56,14 @@ os recibos e leases incertos permanecem sujeitos à expiração normal. As roles
 são processos no host. Para um supervisor externo, reserve ao menos o grace
 configurado mais 5 segundos antes de enviar um sinal forçado.
 
-Envie SIGTERM aos PIDs dos processos do projeto e aguarde o encerramento antes
-de descartar a infraestrutura do projeto:
+Envie SIGTERM somente aos PIDs desse projeto e aguarde todos encerrarem.
+O comando `down` remove os volumes descartáveis do projeto selecionado.
 
 ```bash
 kill -TERM "$api_pid" "$consumer_pid" "$reference_pid" "$publisher_pid"
-wait "$api_pid" "$consumer_pid" "$reference_pid" "$publisher_pid"
+for pid in "$api_pid" "$consumer_pid" "$reference_pid" "$publisher_pid"; do
+  wait "$pid" || printf 'PID %s exit=%s\n' "$pid" "$?" >&2
+done
 bash scripts/local-runtime.sh down
 ```
 
@@ -83,3 +91,8 @@ As validações descartáveis podem ser executadas com
 `bash tests/integration/messaging/run-aggregate.sh` e `bun run test:runtime`.
 Execute-as em sequência em um ambiente local isolado. O emulador local
 exercita a integração, o redrive e a recuperação para esta configuração.
+
+O guia VAL-001 reúne exemplos HTTP/SQS, a sequência de validação integral e a
+coleta de evidências. O runner integral requer autorização vinculada ao head,
+preflight VAL-R5 aplicável e orçamento aprovado. A execução funcional VAL-001
+está `NOT_RUN` nesta preparação. [Guia de entrega](docs/VAL-001-DELIVERY.md) · [Mapa de evidências](docs/VAL-001-EVIDENCE.md)
