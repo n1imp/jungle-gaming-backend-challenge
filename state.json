@@ -2,7 +2,7 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000115",
+  "state_revision": "pcm-000116",
   "status": "PARTIAL",
   "phase": "IMP-007 validation recovery; OCI capacity blocked",
   "focus": "IMP-007 blocked: hosted R3 VAL-R5 FAIL and route closed; OCI AD-1 out of capacity, ARM64 artifact metadata accepted, native runtime NOT_RUN. No new execution authority.",
@@ -151,7 +151,7 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Await OCI capacity or separately authorized alternative host. Independent documentary VAL-001 planning may proceed under approved macro plan; no runtime execution until IMP-007 integration and owner authorization. No OCI retry/provision/transfer/install/test authority. Preserve exact candidate, unchanged VAL-R5 and TECH-D01.",
+  "next_eligible_action": "Await OCI capacity or separately authorized alternative host. Independent documentary VAL-001 planning may proceed under approved macro plan; no runtime execution until IMP-007 integration and owner authorization. No OCI retry/provision/transfer/install/test authority. Preserve exact candidate, unchanged VAL-R5 and TECH-D01. VAL-001-PREP documentary proposal published in https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272409927; 74-ID map, provisional README and six proposed test extensions recorded; runtime NOT_AUTHORIZED. Revalidate integrated IMP-007 base, exact allowlist and viable environment, then obtain owner execution authorization. No VAL dispatch.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
