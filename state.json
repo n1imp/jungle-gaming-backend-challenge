@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000124",
+  "state_revision": "pcm-000125",
   "status": "PARTIAL",
-  "phase": "IMP-007 A02 phase oracle stopped at static typecheck",
-  "focus": "IMP-007-A02-PHASE-ORACLE-FIX-R1 stopped at static typecheck, exit 2; Review the preserved test-only patch and authorize the bounded TypeScript fixes before continuing local checks and validation.",
+  "phase": "IMP-007 A02 phase oracle continuation FAIL",
+  "focus": "IMP-007-A02-PHASE-ORACLE-FIX-R1 continuation FAIL; Tech Lead and owner review the exact local candidate and Docker loopback setup failure. Remaining validation allowance exhausted.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -152,23 +152,23 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "VAL-001-PREP-R2 static review APPROVED; F03 resolved by operator-reported strict typecheck PASS on exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be; preserve worktree and patches, no further prep dispatch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, rerun typecheck on integrated head and obtain owner runtime authorization. No push, PR, merge, closure, installation or functional execution. IMP-007-A02-BINDING-FIX-R1 validation FAIL; Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision. IMP-007-A02-SQS-ORACLE-R1 diagnostic runtime DIAGNOSTIC_PASS_ONLY; Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision. IMP-007-A02-PHASE-ORACLE-FIX-R1 stopped at static typecheck, exit 2; Review the preserved test-only patch and authorize the bounded TypeScript fixes before continuing local checks and validation.",
+  "next_eligible_action": "VAL-001-PREP-R2 static review APPROVED; F03 resolved by operator-reported strict typecheck PASS on exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be; preserve worktree and patches, no further prep dispatch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, rerun typecheck on integrated head and obtain owner runtime authorization. No push, PR, merge, closure, installation or functional execution. IMP-007-A02-BINDING-FIX-R1 validation FAIL; Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision. IMP-007-A02-SQS-ORACLE-R1 diagnostic runtime DIAGNOSTIC_PASS_ONLY; Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision. IMP-007-A02-PHASE-ORACLE-FIX-R1 stopped at static typecheck, exit 2; Review the preserved test-only patch and authorize the bounded TypeScript fixes before continuing local checks and validation. IMP-007-A02-PHASE-ORACLE-FIX-R1 continuation FAIL; Tech Lead and owner review the exact local candidate and Docker loopback setup failure. Remaining validation allowance exhausted.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
     "status": "BLOCKED",
     "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
     "acceptance_status": "PARTIAL",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277259396",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277781391",
     "dependencies": [
       "IMP-005",
       "IMP-006"
     ],
     "priority": null,
     "blockers": [
-      "Review the preserved test-only patch and authorize the bounded TypeScript fixes before continuing local checks and validation."
+      "Tech Lead and owner review the exact local candidate and Docker loopback setup failure. Remaining validation allowance exhausted."
     ],
-    "implementation_status": "LOCAL_PHASE_ORACLE_PATCH_UNCOMMITTED",
+    "implementation_status": "LOCAL_TEST_ONLY_PHASE_ORACLE_COMMITTED_NO_PR",
     "objective": "Operations and observability",
     "contract_revision": "IMP-007-SPEC-R1",
     "contract_comment_sha256": "dffcb90ef7b5ce472d5c96adea194e5e4f3775143718c98d87318d3ea4c22774",
@@ -176,8 +176,8 @@
     "branch": "feat/imp-007-operations-observability",
     "mode": "IMPLEMENTATION",
     "risk": "STANDARD High",
-    "readiness": "STATIC_TYPECHECK_FAILURE",
-    "next_action": "Review the preserved test-only patch and authorize the bounded TypeScript fixes before continuing local checks and validation.",
+    "readiness": "BLOCKED_RUNTIME_SETUP",
+    "next_action": "Tech Lead and owner review the exact local candidate and Docker loopback setup failure. Remaining validation allowance exhausted.",
     "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
     "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -187,14 +187,14 @@
     "authorization_text_sha256": "3384d9bed3b3805fd09d81f1ec75acfe8df4bdd6e7ccaab8840915473fca93f1",
     "stop_condition": "Bounded execution ended. Preserve evidence and current candidate; no feature push, PR or further execution.",
     "integration_status": "NOT_AUTHORIZED",
-    "preflight_status": "NOT_RUN",
+    "preflight_status": "PASS",
     "recommended_model": "gpt-6.2-sol",
     "reasoning_effort": "high",
-    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277259396",
-    "executor_evidence_sha256": "a95c002241b8e23f908292bd5c57444ec250440633f428cc07208d167505699b",
+    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277781391",
+    "executor_evidence_sha256": "295ce7c79a33d564729e5d415a8bd3b5ceea269c9eecfdd7542e85b5206b8203",
     "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493",
     "review_comment_sha256": "a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a",
-    "head": "169cd2f485b56d3174073e75edc1e3b7f04408bc",
+    "head": "0e0e0dde737ee71a4a125d449e781ed3a37f8c48",
     "observed_runtime": "Executor reports Codex CLI 0.172.0, gpt-6.2-sol High, danger-full-access/never; not independently observed.",
     "environment_recovery": {
       "id": "IMP-007-ENV-FIX-R1",
@@ -1188,7 +1188,166 @@
       "evidence_sha256": "55a4b71e2e541c4f414ef1edd3e2e852ddec98b9ee220fe4883be9ee7082cd07",
       "next": "Review the preserved test-only patch and authorize the bounded TypeScript fixes before continuing local checks and validation.",
       "new_execution_authority": false
-    }
+    },
+    "a02_phase_oracle_static_recovery": {
+      "mission": "IMP-007-A02-PHASE-ORACLE-FIX-R1",
+      "continuation": "STATIC_RECOVERY",
+      "parent": "169cd2f485b56d3174073e75edc1e3b7f04408bc",
+      "head": "0e0e0dde737ee71a4a125d449e781ed3a37f8c48",
+      "tree": "fc99d650deaec6ebf32150c04ab04a6595f8d9be",
+      "src_tree": "a84d4c5db9d32be3678adc669775d79a461d5005",
+      "worktree": "CLEAN",
+      "preserved_patch_sha256": "c3dffa626d48119da043c4c5682129c4a326463b1df309377b22a81ed387f79c",
+      "typecheck_status": "PASS",
+      "targeted_status": "PASS",
+      "targeted_tests": 7,
+      "targeted_assertions": 27,
+      "preflight_status": "PASS",
+      "preflight_budget_used": 1,
+      "preflight_samples": 84,
+      "preflight_elapsed_seconds": 165.000175,
+      "validation_status": "FAIL",
+      "validation_budget_used": 1,
+      "validation_phases": [
+        {
+          "phase": "frozen-install",
+          "command": [
+            "bun",
+            "install",
+            "--frozen-lockfile",
+            "--offline"
+          ],
+          "exit": 0,
+          "expected_evidence": true
+        },
+        {
+          "phase": "typecheck",
+          "command": [
+            "bun",
+            "run",
+            "typecheck"
+          ],
+          "exit": 0,
+          "expected_evidence": true
+        },
+        {
+          "phase": "unit-original",
+          "command": [
+            "bun",
+            "test",
+            "tests/unit/bootstrap.test.ts",
+            "tests/unit/money.test.ts",
+            "tests/unit/reference-policy.test.ts",
+            "tests/unit/reversal-policy.test.ts",
+            "tests/unit/wager-transaction.test.ts",
+            "tests/unit/wallet-ledger.test.ts"
+          ],
+          "exit": 0,
+          "expected_evidence": true
+        },
+        {
+          "phase": "unit-integrated",
+          "command": [
+            "bun",
+            "test",
+            "tests/unit/bootstrap.test.ts",
+            "tests/unit/http-projections.test.ts",
+            "tests/unit/inbox-recovery-r2.test.ts",
+            "tests/unit/integration-event-hierarchy.test.ts",
+            "tests/unit/integration-events.test.ts",
+            "tests/unit/messaging-runtime.test.ts",
+            "tests/unit/money.test.ts",
+            "tests/unit/operation-recovery.test.ts",
+            "tests/unit/operation-uncertainty.test.ts",
+            "tests/unit/postgres-values.test.ts",
+            "tests/unit/reference-policy.test.ts",
+            "tests/unit/reference-scheduler.test.ts",
+            "tests/unit/reference-timing.test.ts",
+            "tests/unit/reversal-policy.test.ts",
+            "tests/unit/sqs-causation-r2.test.ts",
+            "tests/unit/sqs-envelope.test.ts",
+            "tests/unit/strict-json.test.ts",
+            "tests/unit/wager-command.test.ts",
+            "tests/unit/wager-transaction.test.ts",
+            "tests/unit/wallet-ledger.test.ts"
+          ],
+          "exit": 0,
+          "expected_evidence": true
+        },
+        {
+          "phase": "unit-runtime",
+          "command": [
+            "bun",
+            "test",
+            "tests/unit/runtime-operations.test.ts"
+          ],
+          "exit": 0,
+          "expected_evidence": true
+        },
+        {
+          "phase": "unit-targeted",
+          "command": [
+            "bun",
+            "test",
+            "tests/unit/runtime-phase-observations.test.ts",
+            "tests/unit/runtime-lock-retry-snapshot.test.ts"
+          ],
+          "exit": 0,
+          "expected_evidence": true
+        },
+        {
+          "phase": "postgres",
+          "command": [
+            "bash",
+            "tests/integration/run-postgres.sh"
+          ],
+          "exit": 0,
+          "expected_evidence": true
+        },
+        {
+          "phase": "messaging",
+          "command": [
+            "bash",
+            "tests/integration/messaging/run-aggregate.sh"
+          ],
+          "exit": 0,
+          "expected_evidence": true
+        },
+        {
+          "phase": "runtime",
+          "command": [
+            "bun",
+            "run",
+            "test:runtime"
+          ],
+          "exit": 1,
+          "expected_evidence": false
+        }
+      ],
+      "runtime_status": "FAIL_SETUP_DOCKER_LOOPBACK_FORWARD",
+      "runtime_exit": 1,
+      "runtime_failure": "Docker Desktop /forwards/expose returned HTTP 500 for 127.0.0.1:50145 before actor launch",
+      "phase_assertions": "NOT_RUN",
+      "phase_evidence_records": 0,
+      "monitor_samples": 386,
+      "monitor_stop_triggers": 0,
+      "cleanup_status": "PASS",
+      "technical_d01_natural_fifo_redelivery_ms": 82146,
+      "historical_root_cause": "UNKNOWN",
+      "historical_raw_wsl_evidence": "PARTIAL",
+      "actual_five_minute_dedup": "NOT_RUN",
+      "VAL-001": "NOT_RUN",
+      "full_acceptance": "PARTIAL",
+      "readiness": "BLOCKED_RUNTIME_SETUP",
+      "stop_condition": "OWNER_RESERVED_GATE",
+      "next_action": "Tech Lead and owner review the exact local candidate and Docker loopback setup failure. Remaining validation allowance exhausted.",
+      "limitations": "Docker refused the owned loopback port during runtime setup. Runtime A01–A07 and A02 phase assertions were not reached in this cycle. A08 regression suites passed through messaging; full acceptance remains PARTIAL. Root cause of the binding failure and prior timeout remains UNKNOWN.",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277781391",
+      "evidence_sha256": "f982cdd867d07030c4eae94a9e5bd70a688e778a794c1e80d7c8480252b24771",
+      "next": "Tech Lead and owner review the exact local candidate and Docker loopback setup failure. Remaining validation allowance exhausted.",
+      "new_execution_authority": false
+    },
+    "tree": "fc99d650deaec6ebf32150c04ab04a6595f8d9be"
   },
   "parallel_workstreams": [
     {
