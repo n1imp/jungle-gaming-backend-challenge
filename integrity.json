@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "revision": "pcm-000138",
+  "revision": "pcm-000139",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -149,7 +149,8 @@
     "Final prep review and correction authorization readback https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285339150, SHA-256 183b46153b3a6e5eef5bfef7b37f7e75b9237624e1a4a7ff6f6134de48d71784; main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac, prior PCM 953b6b199dd57976c3c85259c837c902f61e0922; nine prior projection/checkpoint/event hashes independently verified; historical unchanged inventory reused. No runtime tests.",
     "Static review APPROVED and functional proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285804886, SHA-256 c629ffa74108427c349ac7445f5ebf0a3c41aee15da1caa915fe73289c4c9716; main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac, prior PCM 87549054f77c4d6f43eb16588c2e1f2623898309; nine prior projection/checkpoint/event hashes independently verified; historical unchanged inventory reused. Both patch hashes reconfirmed. No runtime tests.",
     "Owner authorization https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285887809 SHA-256 2668ab7d5fd007c2faa7879d2dec97318242164c45c4742d1c30c6e8bd9ebbf7 binds https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285804886 SHA-256 c629ffa74108427c349ac7445f5ebf0a3c41aee15da1caa915fe73289c4c9716; main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac, prior PCM 2389df8192fab34aa87305e91a072ced55d3abbc; nine prior projection/checkpoint/event hashes independently verified. Historical unchanged inventory reused. Runtime NOT_RUN.",
-    "Blockage and external adaptation authorization https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7286416264 SHA-256 b0658dd2daccb07714f7e36dd11fe40676970982fe3abf1e34ac9a89ec450bdc; evidence archive and original tools ZIP hashes independently matched, original validate.py and approved wrapper inspected, nine previous projection/checkpoint/event checksums verified; historical unchanged inventory reused."
+    "Blockage and external adaptation authorization https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7286416264 SHA-256 b0658dd2daccb07714f7e36dd11fe40676970982fe3abf1e34ac9a89ec450bdc; evidence archive and original tools ZIP hashes independently matched, original validate.py and approved wrapper inspected, nine previous projection/checkpoint/event checksums verified; historical unchanged inventory reused.",
+    "Prior independent adapter review and owner resume approval https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7286878395 SHA-256 2308befca418c3a4b6633a3f93f7a2a2c361515ab28453d1f0004c7f21698138; main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac, prior PCM 3699e772c9925035e40b7621be20c917039048b7; nine prior projection/checkpoint/event checksums independently verified. Historical unchanged inventory reused. Adapter 4fda578543fca9bb59ef9adc6aeab1d48af2b912d813515d02ee10d8d472be74."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -254,7 +255,8 @@
     "Final prep local commit identity/cleanliness and typecheck executor-reported; nine modified postimage blobs not fully independently hashed. Correction local evidence pending; functional NOT_RUN.",
     "Final exact local Git object/cleanliness/typecheck executor-reported; nine existing postimage blobs not fully independently rehashed. Actual signals, broker, cleanup, VAL-001 functional/TECH-D01/real >300s NOT_RUN. Environment eligibility unverified.",
     "Actual local runtime readiness, exact candidate Git objects, offline cache/images, original sampler/monitor and cleanup not verified in coordinator session.",
-    "420/420 prior executor checksum PASS and 426s session duration executor-reported; local actual adapter, signals, cleanup, functional environment not verified; no runtime tests."
+    "420/420 prior executor checksum PASS and 426s session duration executor-reported; local actual adapter, signals, cleanup, functional environment not verified; no runtime tests.",
+    "Synthetic tests 10/10 executor-reported, not independently rerun; 990s prior active elapsed executor-reported and conservatively rounded, owner accepted; actual environment, adapter bytes at local launch, functional and cleanup NOT_RUN. Archived review not freshly re-inspected."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -293,7 +295,8 @@
     "Owner manually launches Codex on existing final prep worktree for VAL-001-FINAL-PREP-FIX-R1. Verify exact candidate head/tree/base and contract/authorization digest, cleanliness, effective controls and existing compiler. Correct F01-F03 only, static checks and local commit; return exact correction and cumulative diffs for independent review. Final functional VAL-001, final TECH-D01 and real >300s dedup NOT_RUN; separate owner gate.",
     "Owner approval required for exact proposed VAL-001-FINAL-EXEC-R1 contract and 150-minute total budget; functional NOT_AUTHORIZED. After approval, mandatory local TL-P15/P17 environment, exact candidate, original monitor, pinned offline artifacts, daemon/ports and resource gates; one full cycle, zero retries. Do not launch or mutate until authorized.",
     "Owner manually launches Codex for VAL-001-FINAL-EXEC-R1. Before any workload, verify exact candidate/contract/authorization, latest main and full PCM integrity, local TL-P15/P17 controls, original sampler/monitor, offline pinned environment, owned local daemon/ports and joint time budget. One preflight and one conditional wrapper invocation, no retries. Return private sanitized evidence; no tracked edits, push, PR, merge or closure.",
-    "Owner manually launches Codex for MONITOR-R1 external adapter only, max 600s active within original remaining 8574s; verify exact candidate, original tools and contract/authorization, full PCM integrity. Static and isolated synthetic checks only; return adapter/diff/harness/digests, timing and evidence for independent review. Functional execution remains blocked pending reviewed adapter and separate owner gate."
+    "Owner manually launches Codex for MONITOR-R1 external adapter only, max 600s active within original remaining 8574s; verify exact candidate, original tools and contract/authorization, full PCM integrity. Static and isolated synthetic checks only; return adapter/diff/harness/digests, timing and evidence for independent review. Functional execution remains blocked pending reviewed adapter and separate owner gate.",
+    "Owner manually resumes existing VAL-001-FINAL-EXEC-R1. Verify exact candidate and original contract/authorization plus resumption digest, latest full PCM integrity, existing reviewed adapter SHA-256 and original tools, local TL-P15/P17, offline environment, daemon/socket and ports. Enforce 8010s remaining active ceiling jointly with all original stage/cleanup bounds. One original preflight and one conditional wrapper invocation, zero retries. Return private indexed evidence; stop at failed gate or independent review."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
