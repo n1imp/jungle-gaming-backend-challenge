@@ -4,7 +4,7 @@
   "baseline_status": "INCOMPLETE",
   "weights": null,
   "progress_percentage": null,
-  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. PR31 and IMP-001–005 integrated verified; Issues32/34/36/38/40 closed completed. IMP-006-SPEC-R2 authorized Issue42 conditional on mandatory local preflight; TECH-D01 mandatory. Unit and PostgreSQL integration evidence reported; full product integration pending. IMP-006 integrated and verified at 6479549814c2149bd49454fb8e5f03ddfff8ff3e; VAL-R5 verified logs, no matrix promotion; IMP-007-SPEC-R1 proposed only, owner gate. IMP-007-SPEC-R1 authorized in Issue44; owner launch/local readiness required. IMP-007 TL-P15 blocked; owner recovery approval pending. IMP-007-ENV-FIX-R1 authorized; owner execution pending. IMP-007 second preflight failed at IO PSI 15.84%; phased readiness amendment proposed. IMP-007-SPEC-R1-A1 approved; Stage A local gates, then full passive VAL-R5 before Stage B.",
+  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. PR31 and IMP-001–005 integrated verified; Issues32/34/36/38/40 closed completed. IMP-006-SPEC-R2 authorized Issue42 conditional on mandatory local preflight; TECH-D01 mandatory. Unit and PostgreSQL integration evidence reported; full product integration pending. IMP-006 integrated and verified at 6479549814c2149bd49454fb8e5f03ddfff8ff3e; VAL-R5 verified logs, no matrix promotion; IMP-007-SPEC-R1 proposed only, owner gate. IMP-007-SPEC-R1 authorized in Issue44; owner launch/local readiness required. IMP-007 TL-P15 blocked; owner recovery approval pending. IMP-007-ENV-FIX-R1 authorized; owner execution pending. IMP-007 second preflight failed at IO PSI 15.84%; phased readiness amendment proposed. IMP-007-SPEC-R1-A1 approved; Stage A local gates, then full passive VAL-R5 before Stage B. IMP-007 corrected local implementation reported; A1 budget consumed; final validation owner gate.",
   "tasks": [
     {
       "task_id": "GOV-001",
@@ -1594,9 +1594,9 @@
     {
       "task_id": "IMP-007",
       "phase": "IMP",
-      "status": "AUTHORIZED",
+      "status": "BLOCKED",
       "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
-      "acceptance_status": "NOT_IMPLEMENTED",
+      "acceptance_status": "PARTIAL",
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264076096",
       "dependencies": [
         "IMP-005",
@@ -1604,10 +1604,11 @@
       ],
       "priority": null,
       "blockers": [
-        "Stage A remaining local readiness and owner resume pending.",
-        "Stage B full passive VAL-R5 gate pending; previous failed preflight evidence retained."
+        "A1 preflight allowance consumed; corrected HEAD requires new explicit owner authorization for runtime validation.",
+        "Corrected HEAD local only; remote branch/commit unavailable in prior verification; no PR or independent source review.",
+        "Prior runtime suite failed at wallet fixture; corrected fixture and two production changes not runtime validated."
       ],
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "IMPLEMENTED_LOCALLY_REPORTED_NOT_PUBLISHED",
       "objective": "Operations and observability",
       "contract_revision": "IMP-007-SPEC-R1",
       "contract_comment_sha256": "dffcb90ef7b5ce472d5c96adea194e5e4f3775143718c98d87318d3ea4c22774",
@@ -1615,8 +1616,8 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "CANONICAL_GATES_PASS_STAGE_A_LOCAL_PREFLIGHT_PENDING",
-      "next_action": "Owner resumes exact existing IMP-007 Codex session and worktree; verify original Issue44 contract/authorization, amendment 7264029399 and authorization 7264076096 SHA256 c3dc33be8ac1a4f61aca46df2a12b574aad45b9eaa7ca577509bda4c36185fe9, exact base, remaining Stage A gates; implement approved scope and static/non-temporal tests. After Stage A one full passive VAL-R5 with unchanged limits and no concurrent probes; Stage B runtime validation only on PASS; on FAIL preserve work and report. No extra retries, environment changes, merge or closure.",
+      "readiness": "BLOCKED_OWNER_DECISION_ADDITIONAL_VALIDATION",
+      "next_action": "Owner decision required per https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493 SHA256 a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a: one additional complete passive VAL-R5 (max180s unchanged limits), one final validation pass on reported local HEAD 5928db5f9e7421852f48a7ef355939407b31fd8e, no changes/retries; publish branch/PR only on complete PASS; otherwise preserve evidence and stop.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -1626,14 +1627,14 @@
       "authorization_text_sha256": "3384d9bed3b3805fd09d81f1ec75acfe8df4bdd6e7ccaab8840915473fca93f1",
       "stop_condition": "Publish scoped PR and criterion-linked evidence, or stop on unresolved gate; no merge/closure",
       "integration_status": "NOT_AUTHORIZED",
-      "preflight_status": "FAIL_55_SAMPLES_108_038S_IO_PSI_15_84",
+      "preflight_status": "PASS_REPORTED_PRIOR_CANDIDATE_ONLY",
       "recommended_model": "gpt-6.2-sol",
       "reasoning_effort": "high",
-      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264004666",
-      "executor_evidence_sha256": "64069e36959f11a9c0ff169ca0e628aa1042af8b74b509e77e0e580f880095be",
-      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264029399",
-      "review_comment_sha256": "c5378bff6dd5a0db9bcbeb83652b638346c75a4cf12e7a0814951212233c87dc",
-      "head": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
+      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264578371",
+      "executor_evidence_sha256": "927aaca9af2ca898fbf129a4b23520dd1683dabdc7088b1d0ea18374b33e38c2",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493",
+      "review_comment_sha256": "a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a",
+      "head": "5928db5f9e7421852f48a7ef355939407b31fd8e",
       "observed_runtime": "Executor reports Codex CLI 0.172.0, gpt-6.2-sol High, danger-full-access/never; not independently observed.",
       "environment_recovery": {
         "id": "IMP-007-ENV-FIX-R1",
@@ -1672,10 +1673,55 @@
         "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264076096",
         "authorization_comment_sha256": "c3dc33be8ac1a4f61aca46df2a12b574aad45b9eaa7ca577509bda4c36185fe9",
         "owner_text_sha256": "eaca22a28ab498388e63481736b80c5d1d23629e66d9a465b45f9450cb6e78d8",
-        "stage_a": "AUTHORIZED_CONDITIONAL_LOCAL_GATES_PENDING",
-        "stage_b": "AUTHORIZED_CONDITIONAL_STAGE_A_AND_FULL_PREFLIGHT_PASS",
+        "stage_a": "IMPLEMENTED_LOCALLY_REPORTED",
+        "stage_b": "PRIOR_CANDIDATE_RUNTIME_FAILED_CORRECTED_HEAD_PENDING",
         "new_preflight_budget": 1,
-        "new_preflight_budget_consumed": 0
+        "new_preflight_budget_consumed": 1
+      },
+      "candidate_head": "ff8597cc88d63277dc11c3228b466e7de67f8e8b",
+      "corrected_head_remote_available": false,
+      "pr": "NOT_CREATED",
+      "criteria_review": {
+        "IMP7-A01": "PARTIAL",
+        "IMP7-A02": "PARTIAL",
+        "IMP7-A03": "NOT_RUN_ON_CORRECTED_HEAD",
+        "IMP7-A04": "NOT_RUN_ON_CORRECTED_HEAD",
+        "IMP7-A05": "NOT_RUN_ON_CORRECTED_HEAD",
+        "IMP7-A06": "NOT_RUN_ON_CORRECTED_HEAD",
+        "IMP7-A07": "NOT_RUN_ON_CORRECTED_HEAD",
+        "IMP7-A08": "PARTIAL"
+      },
+      "pending_owner_decision": {
+        "id": "IMP-007-VAL-R5-FINAL-CYCLE",
+        "status": "PROPOSED_NOT_AUTHORIZED",
+        "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493",
+        "sha256": "a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a",
+        "preflight_windows": 1,
+        "validation_passes": 1
+      },
+      "reported_validation": {
+        "candidate": "ff8597cc88d63277dc11c3228b466e7de67f8e8b",
+        "head": "5928db5f9e7421852f48a7ef355939407b31fd8e",
+        "preflight": {
+          "samples": 84,
+          "elapsed_seconds": 165.000172,
+          "exit": 0
+        },
+        "prior_candidate": {
+          "original_unit": 84,
+          "integrated_unit": 177,
+          "postgres": 116,
+          "messaging_phases": 13,
+          "tech_d01": "PASS_REPORTED",
+          "runtime_exit": 1,
+          "owned_projects_cleaned": 15
+        },
+        "corrected_head": {
+          "typecheck": "PASS_REPORTED",
+          "non_temporal_tests": 91,
+          "assertions": 230,
+          "runtime": "NOT_RUN"
+        }
       }
     },
     {

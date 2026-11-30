@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000085`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000086`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-a1-authorized.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-corrected-head-runtime-blocked.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -326,3 +326,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-007-SPEC-R1-A1 authorized
 
 [Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264076096). Stage A implementation/static/non-temporal unit checks conditionally authorized; Stage B one full unchanged passive VAL-R5 after implementation, no concurrent probes, runtime validation only on PASS. Prior failure evidence retained; owner resume pending. [Handoff](handoffs/imp007-a1-authorized.json).
+
+## IMP-007 corrected HEAD blocked before PR
+
+[Executor report](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264578371); [Tech Lead gate](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493). Local HEAD `5928db5f9e7421852f48a7ef355939407b31fd8e`, prior candidate preflight PASS and runtime fixture FAIL; corrected runtime NOT_RUN. Owner decision required for one additional bounded validation cycle. No merge, closure or matrix promotion. [Handoff](handoffs/imp007-corrected-head-runtime-blocked.json).
