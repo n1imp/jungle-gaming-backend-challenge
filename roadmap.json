@@ -1619,8 +1619,8 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "BLOCKED_DOCKER_NOT_FEASIBLE_HOSTED_OWNER_GATE",
-      "next_action": "Owner confirms Actions availability, included compute/storage or explicit bounded budget and decision on hosted validation proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268365504 SHA256 5b554d63869a8bdc7b08395fd1faf7dd776115123af5d8fbbfed90f7aec15d46. No transfer/workflow execution before separate pinned contract and approval. No more local Docker investigation under current plan.",
+      "readiness": "BLOCKED_HOSTED_PREPARATION_OWNER_GATE",
+      "next_action": "Owner approves local-only hosted workflow/harness preparation under https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268442200 SHA256 68ff4b04afaafaf8cc76097cfa9855072276dab2d8a9f57e580a1d864130203b; distinct worktree/branch, no push, trigger, downloads, tests or samples. Review exact diff and separate owner execution gate; recheck included quota before trigger.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -1808,15 +1808,29 @@
       },
       "proposed_hosted_validation": {
         "id": "IMP-007-HOSTED-VALIDATION-R1",
-        "status": "PROPOSED_NOT_AUTHORIZED",
+        "status": "PREPARATION_PROPOSED_NOT_AUTHORIZED",
         "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268365504",
         "sha256": "5b554d63869a8bdc7b08395fd1faf7dd776115123af5d8fbbfed90f7aec15d46",
         "runner": "ubuntu-24.04 x64 private hosted VM",
         "job_limit": 1,
         "timeout_minutes": 45,
-        "availability": "UNVERIFIED",
-        "budget": "OWNER_CONFIRMATION_REQUIRED",
-        "head": "5928db5f9e7421852f48a7ef355939407b31fd8e"
+        "availability": "OWNER_SCREENSHOTS_ACTIONS_ENABLED",
+        "budget": "OWNER_SCREENSHOTS_INCLUDED_QUOTA_SUFFICIENT_AT_CAPTURE_RECHECK_BEFORE_TRIGGER",
+        "head": "5928db5f9e7421852f48a7ef355939407b31fd8e",
+        "readiness_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268442200",
+        "preparation_contract_sha256": "68ff4b04afaafaf8cc76097cfa9855072276dab2d8a9f57e580a1d864130203b",
+        "preparation": "OWNER_APPROVAL_PENDING_LOCAL_ONLY",
+        "execution": "SEPARATE_OWNER_APPROVAL_REQUIRED",
+        "billing_snapshot": {
+          "plan": "GitHub Free",
+          "compute_included_usd": 12,
+          "compute_used_usd": 0.56,
+          "compute_remaining_usd": 11.44,
+          "storage_included_gb": 0.5,
+          "storage_used_display_gb": 0,
+          "billable_usd": 0,
+          "source": "owner screenshot; not live API; no overage authority"
+        }
       }
     },
     {

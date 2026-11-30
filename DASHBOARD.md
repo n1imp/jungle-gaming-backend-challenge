@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000094`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000095`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-docker-not-feasible-hosted-proposed.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-hosted-quota-confirmed-preparation-proposed.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -362,3 +362,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-007 Docker not feasible; hosted validation proposed
 
 [Report](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268335498); [review and hosted proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268365504). Stage A consumed NOT_FEASIBLE within controls; Stage B NOT_RUN. Private hosted VM proposal requires owner quota/settings and separate authorization; no transfer/workflow or runtime authority. [Handoff](handoffs/imp007-docker-not-feasible-hosted-proposed.json).
+
+## IMP-007 hosted readiness evidence
+
+[Owner screenshot evidence and preparation proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268442200). Actions enabled, included quota sufficient at capture, recheck before trigger; local preparation approval pending. No paid overage, transfer or execution authority. [Handoff](handoffs/imp007-hosted-quota-confirmed-preparation-proposed.json).
