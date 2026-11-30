@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000092`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000093`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-docker-validation-proposed.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-docker-stage-a-authorized.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -354,3 +354,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-007 Docker validation proposed
 
 [Contract](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268237246). Owner preparation only; Stage A read-only feasibility max15min approval pending; Stage B separate. Runtime remains BLOCKED; no execution, installations or environment changes. [Handoff](handoffs/imp007-docker-validation-proposed.json).
+
+## IMP-007 Docker Stage A authorized
+
+[Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268270426). Single read-only feasibility pass max15min; no resource creation, downloads, tests, sampling or Stage B. IMP-007 runtime remains BLOCKED; local controls pending. [Handoff](handoffs/imp007-docker-stage-a-authorized.json).
