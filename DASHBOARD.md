@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000105`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000106`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -406,3 +406,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-007 R2 local preparation reported; exact-byte review pending
 
 [Executor report](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270130047). Local preparation pass consumed; R2 commit inaccessible remotely, zero jobs and no new execution authority. Owner ZIP required. [Handoff](handoffs/imp007-hosted-r2-prep-reported-review-pending.json).
+
+## IMP-007 R2 exact-byte static review accepted; hosted execution proposed
+
+[Technical review and proposed execution gate](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270270715). ZIP and both trees verified; 10 offline fixtures independently passed. No runtime acceptance or new execution authorization. [Handoff](handoffs/imp007-hosted-r2-static-accepted-execution-proposed.json).
