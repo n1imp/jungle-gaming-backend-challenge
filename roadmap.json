@@ -3317,7 +3317,7 @@
       "task_id": "VAL-001",
       "phase": "VAL",
       "status": "PROPOSED",
-      "authorization": "DOCUMENTARY_CONTRACT_PUBLICATION_ONLY; FUNCTIONAL_EXECUTION_NOT_AUTHORIZED",
+      "authorization": "OWNER_AUTHORIZED_SINGLE_FUNCTIONAL_CYCLE_CONDITIONAL_LOCAL_READINESS",
       "acceptance_status": "UNKNOWN",
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272409927",
       "dependencies": [
@@ -3325,14 +3325,15 @@
       ],
       "priority": null,
       "blockers": [
-        "Separate owner execution authorization; local environment, exact Git objects, sampler/active monitor, pinned offline cache/images, socket and ports not independently verified."
+        "Owner manual launch; exact local Git objects, environment, original sampler and monitor, offline cache/images, daemon/socket and ports require verification."
       ],
       "implementation_status": "DOCUMENTARY_PROPOSAL_PUBLISHED_RUNTIME_NOT_RUN",
       "objective": "Integral acceptance and delivery",
       "contract_revision": "VAL-001-SPEC-R1",
       "contract_comment_sha256": "22447d1f528f891f3177c9c0edf17bfbf6bcf61462ca7828efa0eace2ede0004",
-      "readiness": "NOT_READY_OWNER_GATE_AND_LOCAL_PREFLIGHT",
-      "next_action": "Owner approval required for exact proposed VAL-001-FINAL-EXEC-R1 contract and 150-minute total budget; functional NOT_AUTHORIZED. After approval, mandatory local TL-P15/P17 environment, exact candidate, original monitor, pinned offline artifacts, daemon/ports and resource gates; one full cycle, zero retries. Do not launch or mutate until authorized."
+      "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
+      "next_action": "Owner manually launches Codex for VAL-001-FINAL-EXEC-R1. Before any workload, verify exact candidate/contract/authorization, latest main and full PCM integrity, local TL-P15/P17 controls, original sampler/monitor, offline pinned environment, owned local daemon/ports and joint time budget. One preflight and one conditional wrapper invocation, no retries. Return private sanitized evidence; no tracked edits, push, PR, merge or closure.",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285887809"
     },
     {
       "task_id": "VAL-001-PREP-R2",
@@ -3511,8 +3512,8 @@
     {
       "task_id": "VAL-001-FINAL-EXEC-R1",
       "phase": "VAL",
-      "status": "PROPOSED",
-      "authorization": "DOCUMENTARY_CONTRACT_PUBLICATION_ONLY; FUNCTIONAL_EXECUTION_NOT_AUTHORIZED",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_AUTHORIZED_SINGLE_FUNCTIONAL_CYCLE_CONDITIONAL_LOCAL_READINESS",
       "acceptance_status": "UNKNOWN",
       "implementation_status": "STATIC_CANDIDATE_APPROVED_RUNTIME_NOT_RUN",
       "dependencies": [
@@ -3522,7 +3523,7 @@
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285804886",
       "priority": null,
       "blockers": [
-        "Separate owner execution authorization; local environment, exact Git objects, sampler/active monitor, pinned offline cache/images, socket and ports not independently verified."
+        "Owner manual launch; exact local Git objects, environment, original sampler and monitor, offline cache/images, daemon/socket and ports require verification."
       ],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
       "head": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
@@ -3535,12 +3536,33 @@
       "risk": "R3",
       "mode": "IMPLEMENTATION",
       "objective": "One full final functional acceptance cycle; zero tracked-file edits",
-      "readiness": "NOT_READY_OWNER_GATE_AND_LOCAL_PREFLIGHT",
+      "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
       "allowlist": [],
-      "next_action": "Owner approval required for exact proposed VAL-001-FINAL-EXEC-R1 contract and 150-minute total budget; functional NOT_AUTHORIZED. After approval, mandatory local TL-P15/P17 environment, exact candidate, original monitor, pinned offline artifacts, daemon/ports and resource gates; one full cycle, zero retries. Do not launch or mutate until authorized.",
+      "next_action": "Owner manually launches Codex for VAL-001-FINAL-EXEC-R1. Before any workload, verify exact candidate/contract/authorization, latest main and full PCM integrity, local TL-P15/P17 controls, original sampler/monitor, offline pinned environment, owned local daemon/ports and joint time budget. One preflight and one conditional wrapper invocation, no retries. Return private sanitized evidence; no tracked edits, push, PR, merge or closure.",
       "validation_status": "NOT_RUN_FUNCTIONAL",
       "integration_authorized": false,
       "proposed_budget": {
+        "overall_minutes": 150,
+        "wrapper_max_minutes": 120,
+        "phase_seconds": [
+          600,
+          3600,
+          600,
+          900,
+          1200
+        ],
+        "term_grace_seconds": 45,
+        "cleanup_reserve_seconds": 180,
+        "preflight_max_age_seconds": 120,
+        "preflight_attempts": 1,
+        "wrapper_attempts": 1,
+        "retries": 0,
+        "network_acquisition": false,
+        "paid_usage": false
+      },
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285887809",
+      "authorization_comment_sha256": "2668ab7d5fd007c2faa7879d2dec97318242164c45c4742d1c30c6e8bd9ebbf7",
+      "authorized_budget": {
         "overall_minutes": 150,
         "wrapper_max_minutes": 120,
         "phase_seconds": [
