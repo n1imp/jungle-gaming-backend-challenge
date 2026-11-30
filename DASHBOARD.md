@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000125`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000126`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -486,3 +486,9 @@ Typecheck falhou (exit 2). Rascunho local preservado, VAL-R5 e ciclo integral pe
 ## IMP-007-A02-PHASE-ORACLE-FIX-R1
 
 Typecheck e testes direcionados PASS. Ciclo original FAIL. [Evidência na Issue #44](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277781391) · [checkpoint](checkpoints/imp007-a02-phase-oracle-static-recovery-result.json).
+
+## IMP-007-RUNTIME-COMPLETION-R1
+
+Bloqueio de encaminhamento no host Windows antes do VAL-R5. VAL-R5 e runtime 0/1. Evidência de regressão reaproveitada no mesmo commit. Aceite PARTIAL.
+
+[Evidência na Issue #44](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7278079874) · [checkpoint](checkpoints/imp007-runtime-completion-r1-blocked.json).

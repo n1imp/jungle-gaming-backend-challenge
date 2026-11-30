@@ -1597,14 +1597,14 @@
       "status": "BLOCKED",
       "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
       "acceptance_status": "PARTIAL",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277781391",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7278079874",
       "dependencies": [
         "IMP-005",
         "IMP-006"
       ],
       "priority": null,
       "blockers": [
-        "Tech Lead and owner review the exact local candidate and Docker loopback setup failure. Remaining validation allowance exhausted."
+        "Docker Desktop host rejected the bind for 127.0.0.1:50145. The Windows exclusion 50085–50184 remains active and overlaps the unchanged runner’s WSL ephemeral source range 32768–60999."
       ],
       "implementation_status": "LOCAL_TEST_ONLY_PHASE_ORACLE_COMMITTED_NO_PR",
       "objective": "Operations and observability",
@@ -1614,8 +1614,8 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "BLOCKED_RUNTIME_SETUP",
-      "next_action": "Tech Lead and owner review the exact local candidate and Docker loopback setup failure. Remaining validation allowance exhausted.",
+      "readiness": "BLOCKED_PERSISTENT_DOCKER_FORWARDING_CONFLICT",
+      "next_action": "Tech Lead and owner decide separately how to ensure loopback ports are eligible on both WSL and Windows, then reassess TL-P15 before validation. Independent review of the exact local diff and evidence remains pending.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -1625,11 +1625,11 @@
       "authorization_text_sha256": "3384d9bed3b3805fd09d81f1ec75acfe8df4bdd6e7ccaab8840915473fca93f1",
       "stop_condition": "Bounded execution ended. Preserve evidence and current candidate; no feature push, PR or further execution.",
       "integration_status": "NOT_AUTHORIZED",
-      "preflight_status": "PASS",
+      "preflight_status": "NOT_RUN",
       "recommended_model": "gpt-6.2-sol",
       "reasoning_effort": "high",
-      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277781391",
-      "executor_evidence_sha256": "295ce7c79a33d564729e5d415a8bd3b5ceea269c9eecfdd7542e85b5206b8203",
+      "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7278079874",
+      "executor_evidence_sha256": "5a768ef52af9cc8c82d098b557c717faea499747e1382058cd0eec25a131847c",
       "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493",
       "review_comment_sha256": "a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a",
       "head": "0e0e0dde737ee71a4a125d449e781ed3a37f8c48",
@@ -2785,7 +2785,73 @@
         "next": "Tech Lead and owner review the exact local candidate and Docker loopback setup failure. Remaining validation allowance exhausted.",
         "new_execution_authority": false
       },
-      "tree": "fc99d650deaec6ebf32150c04ab04a6595f8d9be"
+      "tree": "fc99d650deaec6ebf32150c04ab04a6595f8d9be",
+      "runtime_completion_r1": {
+        "mission": "IMP-007-RUNTIME-COMPLETION-R1",
+        "base": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
+        "head": "0e0e0dde737ee71a4a125d449e781ed3a37f8c48",
+        "tree": "fc99d650deaec6ebf32150c04ab04a6595f8d9be",
+        "src_tree": "a84d4c5db9d32be3678adc669775d79a461d5005",
+        "status": "BLOCKED",
+        "readiness": "BLOCKED_PERSISTENT_DOCKER_FORWARDING_CONFLICT",
+        "acceptance_status": "PARTIAL",
+        "regression_guard": "PARTIAL",
+        "preflight_status": "NOT_RUN",
+        "preflight_budget_used": 0,
+        "runtime_status": "NOT_RUN",
+        "runtime_budget_used": 0,
+        "forwarding_diagnosis": "Docker Desktop host rejected the bind for 127.0.0.1:50145. The Windows exclusion 50085–50184 remains active and overlaps the unchanged runner’s WSL ephemeral source range 32768–60999.",
+        "historical_application_timeout_root_cause": "UNKNOWN",
+        "windows_exclusion_origin": "UNKNOWN",
+        "reused_regression": {
+          "exact_head": "0e0e0dde737ee71a4a125d449e781ed3a37f8c48",
+          "archive_files_verified": 43,
+          "frozen_install": "PASS",
+          "typecheck": "PASS",
+          "unit_tests_and_assertions": [
+            [
+              84,
+              435
+            ],
+            [
+              177,
+              692
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              7,
+              27
+            ]
+          ],
+          "postgres_tests": 116,
+          "postgres_assertions": 1390,
+          "migrations": [
+            7,
+            0,
+            7
+          ],
+          "messaging_phases_passed": 13,
+          "tech_d01_natural_fifo_redelivery_ms": 82146
+        },
+        "previous_full_cycle": "FAIL_RUNTIME_SETUP",
+        "previous_evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277781391",
+        "previous_evidence_index_sha256": "f982cdd867d07030c4eae94a9e5bd70a688e778a794c1e80d7c8480252b24771",
+        "review_pending": true,
+        "review_artifacts": "PRIVATE_OWNER_MEDIATED",
+        "review_diff_sha256": "61a926507f5b14e3f9b3122a21bee213f0dc39fc48065291ae7af29dc9898343",
+        "sanitized_evidence_manifest_sha256": "0d71c7ee80febd3425aa59d2df6814845fdfd2e25cd1899d009ec9917bd94295",
+        "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7278079874",
+        "evidence_comment_sha256": "5a768ef52af9cc8c82d098b557c717faea499747e1382058cd0eec25a131847c",
+        "VAL-001": "NOT_RUN",
+        "actual_five_minute_dedup": "NOT_RUN",
+        "stop_condition": "OWNER_RESERVED_GATE",
+        "next_action": "Tech Lead and owner decide separately how to ensure loopback ports are eligible on both WSL and Windows, then reassess TL-P15 before validation. Independent review of the exact local diff and evidence remains pending.",
+        "new_execution_authority": false
+      },
+      "regression_guard": "PARTIAL"
     },
     {
       "task_id": "VAL-001",

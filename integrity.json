@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "revision": "pcm-000125",
+  "revision": "pcm-000126",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -135,7 +135,8 @@
     "pcm-000122: parent 22761a079ce1d7a1f4178d8b602427e56187cc42; bounded runtime binding correction recorded at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7276681588, SHA-256 e7c4d95129f7830d0806f4f21af23c033f8e438b9890694480f558ddbb3f79d3.",
     "pcm-000123: parent f930ef13e802737d4445ba08752916662aa7d32e; bounded A02 diagnosis recorded at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277047334, SHA-256 f701d2f39edbd851d3960726408f55aa38353c1a3e2adaa0ce90c4959227d36e.",
     "pcm-000124: parent 08b0389f1d343e1ce11dc652d7c86011b9f95e3b; bounded A02 test correction stopped at static typecheck, recorded at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277259396, SHA-256 a95c002241b8e23f908292bd5c57444ec250440633f428cc07208d167505699b.",
-    "pcm-000125: parent c5c382495579579e374f0238e29fe770647a2b8c; bounded A02 static recovery and original-cycle outcome recorded at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277781391, SHA-256 295ce7c79a33d564729e5d415a8bd3b5ceea269c9eecfdd7542e85b5206b8203."
+    "pcm-000125: parent c5c382495579579e374f0238e29fe770647a2b8c; bounded A02 static recovery and original-cycle outcome recorded at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277781391, SHA-256 295ce7c79a33d564729e5d415a8bd3b5ceea269c9eecfdd7542e85b5206b8203.",
+    "pcm-000126: reconciled parent 955af6e2e3c5e5f6478826087297385ffe7c6b07; canonical Docker forwarding blocker and verified regression evidence https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7278079874, SHA-256 5a768ef52af9cc8c82d098b557c717faea499747e1382058cd0eec25a131847c."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -231,7 +232,8 @@
     "IMP-007-A02 historical cause remains UNKNOWN; independent technical review pending.",
     "IMP-007-A02 historical cause remains UNKNOWN; independent technical review pending.",
     "IMP-007-A02 historical cause remains UNKNOWN; independent technical review pending.",
-    "IMP-007-A02 historical cause remains UNKNOWN; independent technical review pending."
+    "IMP-007-A02 historical cause remains UNKNOWN; independent technical review pending.",
+    "IMP-007 exact-head functional runtime, independent acceptance review, origin of Windows port exclusions and historical application timeout cause remain pending or unknown."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
