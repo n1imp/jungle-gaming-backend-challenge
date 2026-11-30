@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "revision": "pcm-000086",
+  "revision": "pcm-000087",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -96,7 +96,8 @@
     "pcm-000083: prior pcm-000082 selected 8/8 hashes and six checkpoint projections matched; authorization 7263825647 SHA256 8d6068ca481b8b1f4aa28c197f4da8ccd9039dda836ee83280c463c2c824253f; no recovery execution observed, AI_ENV preserved.",
     "pcm-000084: prior pcm-000083 selected 8/8 hashes and six checkpoint projections matched; executor report 7264004666 and decision 7264029399 read. Native Docker recovery and IO peak reported, raw logs not independently inspected. AI_ENV preserved.",
     "pcm-000085: prior pcm-000084 selected 8/8 hashes and six checkpoint projections matched; amendment authorization 7264076096 SHA256 c3dc33be8ac1a4f61aca46df2a12b574aad45b9eaa7ca577509bda4c36185fe9 verified; original issue and amendment digests independently matched, base rechecked; owner resume and local Stage A gates pending. AI_ENV preserved.",
-    "pcm-000086: prior pcm-000085 selected 8/8 hashes and six checkpoint projections matched; Issue44 original digest, main and review comment 7267584493 SHA256 a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a verified. Executor report 7264578371 read; no independent runtime or corrected source inspection. AI_ENV preserved."
+    "pcm-000086: prior pcm-000085 selected 8/8 hashes and six checkpoint projections matched; Issue44 original digest, main and review comment 7267584493 SHA256 a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a verified. Executor report 7264578371 read; no independent runtime or corrected source inspection. AI_ENV preserved.",
+    "pcm-000087: previous immutable head 9bc0949038e0ff01df230aa1cb33dffe48e3591f, eight selected artifact hashes match inventory; main unchanged; gate digest and owner authorization comment https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267732417 SHA256 08469f6718d210a77e45be3f644276f3e452526cc77eb1c619148aa9f950c4b4 read back; no local execution. AI_ENV unchanged."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -204,7 +205,7 @@
     "TECH-D01 natural source FIFO expiry/redelivery accepted for IMP-006 on exact head; mandatory VAL-001 revalidation retained. Actual five-minute broker dedup NOT_RUN; historical intermittent PG failure root cause UNKNOWN; full release verification pending.",
     "Owner launches planned B01-A-R2 only, GPT-6.2 Sol medium, same frozen B01 prompt and safe independent context, after per-run controls, fixture/governance identity, tool equivalence and financial gates. Return full response and observed telemetry; stop for review before B02.",
     "Owner approves IMP-003-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7251148639, exact UTF-8 body SHA256 9b5a7020190d33250fc106922e2b40965b918e6efdcea0d589adc6bf3062eda3, base 0c58b7aea1c9316003174db227246832669eb096, IMP3-A01–A08, canonical issue creation, bounded financial engine/recovery implementation, locked dependency/image acquisition, exclusive disposable PostgreSQL resources/migrations/negative tests/fault injection and owned cleanup, branch PR and PCM. Then revalidate readiness and owner launch. No implementation, merge, closure, subagents, global or schema changes authorized now.",
-    "Owner decision required per https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493 SHA256 a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a: one additional complete passive VAL-R5 (max180s unchanged limits), one final validation pass on reported local HEAD 5928db5f9e7421852f48a7ef355939407b31fd8e, no changes/retries; publish branch/PR only on complete PASS; otherwise preserve evidence and stop.",
+    "Owner resumes existing Codex session after local TL-P15/P17 checks; https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267732417 SHA256 08469f6718d210a77e45be3f644276f3e452526cc77eb1c619148aa9f950c4b4. One additional passive VAL-R5 max180s, then one full exact-head validation pass only on PASS; publish branch/PR only on complete PASS, otherwise stop and preserve evidence.",
     "Owner returns observed or safely recoverable B01-A-R2 metadata (actual runtime, preflight, prompt/fixture/tool equivalence, financial controls, elapsed and quota). No rerun. Consolidate B01 and verify frozen B02 prompt/fixtures and readiness before any B02-B-R1 dispatch."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
