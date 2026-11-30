@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000126",
+  "state_revision": "pcm-000127",
   "status": "PARTIAL",
   "phase": "IMP-007 runtime completion blocked at local readiness",
-  "focus": "IMP-007-RUNTIME-COMPLETION-R1 blocked before VAL-R5 by persistent Docker Desktop host port allocation conflict.",
+  "focus": "IMP-007-REVIEW-FIX-R1 blocked before edits by a production histogram boundary conflict.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -152,23 +152,23 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "VAL-001-PREP-R2 static review APPROVED; F03 resolved by operator-reported strict typecheck PASS on exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be; preserve worktree and patches, no further prep dispatch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, rerun typecheck on integrated head and obtain owner runtime authorization. No push, PR, merge, closure, installation or functional execution. IMP-007-A02-BINDING-FIX-R1 validation FAIL; Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision. IMP-007-A02-SQS-ORACLE-R1 diagnostic runtime DIAGNOSTIC_PASS_ONLY; Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision. IMP-007-A02-PHASE-ORACLE-FIX-R1 stopped at static typecheck, exit 2; Review the preserved test-only patch and authorize the bounded TypeScript fixes before continuing local checks and validation. IMP-007-RUNTIME-COMPLETION-R1 blocked before VAL-R5 by persistent Docker Desktop host port allocation conflict. Tech Lead and owner decide separately how to ensure loopback ports are eligible on both WSL and Windows, then reassess TL-P15 before validation. Independent review of the exact local diff and evidence remains pending.",
+  "next_eligible_action": "VAL-001-PREP-R2 static review APPROVED; F03 resolved by operator-reported strict typecheck PASS on exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be; preserve worktree and patches, no further prep dispatch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, rerun typecheck on integrated head and obtain owner runtime authorization. No push, PR, merge, closure, installation or functional execution. IMP-007-A02-BINDING-FIX-R1 validation FAIL; Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision. IMP-007-A02-SQS-ORACLE-R1 diagnostic runtime DIAGNOSTIC_PASS_ONLY; Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision. IMP-007-A02-PHASE-ORACLE-FIX-R1 stopped at static typecheck, exit 2; Review the preserved test-only patch and authorize the bounded TypeScript fixes before continuing local checks and validation. IMP-007-RUNTIME-COMPLETION-R1 blocked before VAL-R5 by persistent Docker Desktop host port allocation conflict. Tech Lead and owner decide separately how to ensure loopback ports are eligible on both WSL and Windows, then reassess TL-P15 before validation. Independent review of the exact local diff and evidence remains pending. IMP-007-REVIEW-FIX-R1 blocked before edits by a production histogram boundary conflict. Tech Lead reviews the production histogram boundary and the owner authorizes any production correction before execution resumes.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
     "status": "BLOCKED",
     "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
     "acceptance_status": "PARTIAL",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7278079874",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7280343139",
     "dependencies": [
       "IMP-005",
       "IMP-006"
     ],
     "priority": null,
     "blockers": [
-      "Docker Desktop host rejected the bind for 127.0.0.1:50145. The Windows exclusion 50085–50184 remains active and overlaps the unchanged runner’s WSL ephemeral source range 32768–60999."
+      "The outbox unknown mark-COMMIT duration includes publicationStatus and possible re-mark recovery, after the required classification boundary."
     ],
-    "implementation_status": "LOCAL_TEST_ONLY_PHASE_ORACLE_COMMITTED_NO_PR",
+    "implementation_status": "LOCAL_CANDIDATE_PRESERVED_NO_R1_EDITS_OR_PR",
     "objective": "Operations and observability",
     "contract_revision": "IMP-007-SPEC-R1",
     "contract_comment_sha256": "dffcb90ef7b5ce472d5c96adea194e5e4f3775143718c98d87318d3ea4c22774",
@@ -176,8 +176,8 @@
     "branch": "feat/imp-007-operations-observability",
     "mode": "IMPLEMENTATION",
     "risk": "STANDARD High",
-    "readiness": "BLOCKED_PERSISTENT_DOCKER_FORWARDING_CONFLICT",
-    "next_action": "Tech Lead and owner decide separately how to ensure loopback ports are eligible on both WSL and Windows, then reassess TL-P15 before validation. Independent review of the exact local diff and evidence remains pending.",
+    "readiness": "BLOCKED_PRODUCTION_HISTOGRAM_CONTRACT_CONFLICT",
+    "next_action": "Tech Lead reviews the production histogram boundary and the owner authorizes any production correction before execution resumes.",
     "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
     "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -185,16 +185,16 @@
     "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
     "issue_body_sha256": "1689ce0ec7eb3c44c8289d32ac7526a05f788b22dc8344e74a2ce36f27b6a281",
     "authorization_text_sha256": "3384d9bed3b3805fd09d81f1ec75acfe8df4bdd6e7ccaab8840915473fca93f1",
-    "stop_condition": "Bounded execution ended. Preserve evidence and current candidate; no feature push, PR or further execution.",
+    "stop_condition": "OWNER_RESERVED_GATE",
     "integration_status": "NOT_AUTHORIZED",
     "preflight_status": "NOT_RUN",
     "recommended_model": "gpt-6.2-sol",
     "reasoning_effort": "high",
-    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7278079874",
-    "executor_evidence_sha256": "5a768ef52af9cc8c82d098b557c717faea499747e1382058cd0eec25a131847c",
+    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7280343139",
+    "executor_evidence_sha256": "24018e4cce72fa0e915bed04c44b32d2c3df2a6d34eaf3538c465ac7d02c45c3",
     "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493",
     "review_comment_sha256": "a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a",
-    "head": "0e0e0dde737ee71a4a125d449e781ed3a37f8c48",
+    "head": "1cafdaa22e70b995e5c83059b39224bfede95fbb",
     "observed_runtime": "Executor reports Codex CLI 0.172.0, gpt-6.2-sol High, danger-full-access/never; not independently observed.",
     "environment_recovery": {
       "id": "IMP-007-ENV-FIX-R1",
@@ -1347,7 +1347,7 @@
       "next": "Tech Lead and owner review the exact local candidate and Docker loopback setup failure. Remaining validation allowance exhausted.",
       "new_execution_authority": false
     },
-    "tree": "fc99d650deaec6ebf32150c04ab04a6595f8d9be",
+    "tree": "dc0a91653d013dc831b33cfa08beefec10908ea4",
     "runtime_completion_r1": {
       "mission": "IMP-007-RUNTIME-COMPLETION-R1",
       "base": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
@@ -1413,7 +1413,48 @@
       "next_action": "Tech Lead and owner decide separately how to ensure loopback ports are eligible on both WSL and Windows, then reassess TL-P15 before validation. Independent review of the exact local diff and evidence remains pending.",
       "new_execution_authority": false
     },
-    "regression_guard": "PARTIAL"
+    "regression_guard": "PARTIAL",
+    "review_fix_r1": {
+      "mission": "IMP-007-REVIEW-FIX-R1",
+      "status": "BLOCKED",
+      "readiness": "BLOCKED_PRODUCTION_HISTOGRAM_CONTRACT_CONFLICT",
+      "base": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
+      "parent": "0e0e0dde737ee71a4a125d449e781ed3a37f8c48",
+      "head": "1cafdaa22e70b995e5c83059b39224bfede95fbb",
+      "tree": "dc0a91653d013dc831b33cfa08beefec10908ea4",
+      "src_tree": "a84d4c5db9d32be3678adc669775d79a461d5005",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7280343139",
+      "evidence_comment_sha256": "24018e4cce72fa0e915bed04c44b32d2c3df2a6d34eaf3538c465ac7d02c45c3",
+      "contract_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7280149996",
+      "contract_sha256": "85aae7b352953fe7ed9db2c4cb185b4afdb4f8249ae004b098f2dc0445c0a1fa",
+      "authorization_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7280192249",
+      "authorization_sha256": "619ff8f83661ebcee8820affe92740252b50a97ecacae079cb09832aebb6c8e3",
+      "criterion": "IMP7-A05 / R1-A03",
+      "finding": "The outbox unknown mark-COMMIT duration includes publicationStatus and possible re-mark recovery, after the required classification boundary.",
+      "finding_evidence": "Static control flow at outbox-publisher.ts:58–67,117–127 on the reported exact local head. No new runtime measurement.",
+      "documentary_recovery": {
+        "R1-A01": "VERIFIED_81_INDEXED_FILES",
+        "runtime_index_sha256": "e74598270fe8f0c74db264732c4e7b097c3bcb4c45a591ddb41da3422f4b7c81",
+        "regression_index_sha256": "f982cdd867d07030c4eae94a9e5bd70a688e778a794c1e80d7c8480252b24771",
+        "private_archive_sha256": "3dcd2ec2c32540f21bac66f1f65caf3bd25391076a1c2b2d8d43558bf17c44ad"
+      },
+      "prior_runtime": "PASS_HISTORICAL_ONLY",
+      "prior_review": "CHANGES_REQUESTED_OWNER_SUPPLIED",
+      "acceptance_status": "PARTIAL",
+      "regression_guard": "PARTIAL",
+      "preflight_status": "NOT_RUN",
+      "preflight_budget_used": 0,
+      "runtime_status": "NOT_RUN",
+      "runtime_budget_used": 0,
+      "retries": 0,
+      "new_execution_authority": false,
+      "VAL-001": "NOT_RUN",
+      "TECH-D01_final_revalidation": "NOT_RUN",
+      "actual_five_minute_dedup": "NOT_RUN",
+      "historical_application_timeout_root_cause": "UNKNOWN",
+      "stop_condition": "OWNER_RESERVED_GATE",
+      "next_action": "Tech Lead reviews the production histogram boundary and the owner authorizes any production correction before execution resumes."
+    }
   },
   "parallel_workstreams": [
     {

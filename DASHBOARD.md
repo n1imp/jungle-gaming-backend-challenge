@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000126`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000127`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -492,3 +492,7 @@ Typecheck e testes direcionados PASS. Ciclo original FAIL. [Evidência na Issue 
 Bloqueio de encaminhamento no host Windows antes do VAL-R5. VAL-R5 e runtime 0/1. Evidência de regressão reaproveitada no mesmo commit. Aceite PARTIAL.
 
 [Evidência na Issue #44](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7278079874) · [checkpoint](checkpoints/imp007-runtime-completion-r1-blocked.json).
+
+## IMP-007-REVIEW-FIX-R1
+
+IMP-007-REVIEW-FIX-R1 blocked before edits by a production histogram boundary conflict. [Issue 44 evidence](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7280343139). 81 indexed files recovered. New VAL-R5 and runtime NOT_RUN. [Handoff](handoffs/imp007-review-fix-r1-blocked.json).
