@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000129`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000130`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -504,3 +504,7 @@ IMP-007-REVIEW-FIX-R1-A1 parou no typecheck; patch preservado sem commit. VAL-R5
 ## IMP-007-REVIEW-FIX-R1-A1-TC1
 
 TC1 validado no candidato local e pronto para revisão independente. [Evidência na Issue #44](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7281637710) · [Handoff](handoffs/imp007-review-fix-r1-a1-tc1.json).
+
+## IMP-007-REVIEW-FIX-R2
+
+R2 interrompida no typecheck com patch de testes preservado e F03 em aberto. [Evidência na Issue #44](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7282749038) · [Handoff](handoffs/imp007-review-fix-r2.json).
