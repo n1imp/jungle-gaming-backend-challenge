@@ -1,8 +1,8 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000132`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000133`
 
-**12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
+**12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 not executed; global completion unknown.**
 
 | Task | Documentary status | Evidence |
 |---|---|---|
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/val001-prep-r2-authorized.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-integrated-val001-pending.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -516,3 +516,7 @@ R2-TC1 passou no gate estático e nos testes direcionados. VAL-R5 falhou na 15ª
 ## IMP-007-R2-TC1-ENV-R1
 
 Runtime e oráculo F03 ao vivo passaram no candidato exato. [Evidência na Issue #44](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283632324) · [Handoff](handoffs/imp007-r2-tc1-env-r1.json).
+
+## Latest canonical reconciliation — IMP-007 integrated
+
+PR #45 squash merged at `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` with exact approved tree and src; Issue #44 closed completed. [Integration evidence](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284192802) · [closure](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284250060) · [review transcript](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283918520). F03 resolved, F02 preserved, no CI PASS claim and no new tests. Publication delta reconciled; final VAL-001 / TECH-D01 final / real five-minute dedup NOT_RUN. [Handoff](handoffs/imp007-integrated-val001-pending.json). Historical sections above are checkpoint history, not current authorization.

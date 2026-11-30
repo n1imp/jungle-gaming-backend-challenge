@@ -1,10 +1,10 @@
 {
   "schema": "pcm.roadmap.v1",
-  "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
+  "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
   "baseline_status": "INCOMPLETE",
   "weights": null,
   "progress_percentage": null,
-  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. PR31 and IMP-001–005 integrated verified; Issues32/34/36/38/40 closed completed. IMP-006-SPEC-R2 authorized Issue42 conditional on mandatory local preflight; TECH-D01 mandatory. Unit and PostgreSQL integration evidence reported; full product integration pending. IMP-006 integrated and verified at 6479549814c2149bd49454fb8e5f03ddfff8ff3e; VAL-R5 verified logs, no matrix promotion; IMP-007-SPEC-R1 proposed only, owner gate. IMP-007-SPEC-R1 authorized in Issue44; owner launch/local readiness required. IMP-007 TL-P15 blocked; owner recovery approval pending. IMP-007-ENV-FIX-R1 authorized; owner execution pending. IMP-007 second preflight failed at IO PSI 15.84%; phased readiness amendment proposed. IMP-007-SPEC-R1-A1 approved; Stage A local gates, then full passive VAL-R5 before Stage B. IMP-007 corrected local implementation reported; A1 budget consumed; final validation owner gate. VAL-001-PREP documentary proposal published on Issue29; no matrix promotion or runtime authorization. VAL-001-PREP-R2 local static-only preparation approved separately; no promotion of product acceptance or progress. VAL-001-PREP-R2 FIX-R1 static/documentary review approved; no product acceptance or progress promotion.",
+  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. PR31 and IMP-001–005 integrated verified; Issues32/34/36/38/40 closed completed. IMP-006-SPEC-R2 authorized Issue42 conditional on mandatory local preflight; TECH-D01 mandatory. Unit and PostgreSQL integration evidence reported; full product integration pending. IMP-006 integrated and verified at 6479549814c2149bd49454fb8e5f03ddfff8ff3e; VAL-R5 verified logs, no matrix promotion; IMP-007-SPEC-R1 proposed only, owner gate. IMP-007-SPEC-R1 authorized in Issue44; owner launch/local readiness required. IMP-007 TL-P15 blocked; owner recovery approval pending. IMP-007-ENV-FIX-R1 authorized; owner execution pending. IMP-007 second preflight failed at IO PSI 15.84%; phased readiness amendment proposed. IMP-007-SPEC-R1-A1 approved; Stage A local gates, then full passive VAL-R5 before Stage B. IMP-007 corrected local implementation reported; A1 budget consumed; final validation owner gate. VAL-001-PREP documentary proposal published on Issue29; no matrix promotion or runtime authorization. VAL-001-PREP-R2 local static-only preparation approved separately; no promotion of product acceptance or progress. VAL-001-PREP-R2 FIX-R1 static/documentary review approved; no product acceptance or progress promotion. IMP-007 integrated verified at 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac after independent approval and authorized squash; Issue44 closed completed. Final VAL-001 NOT_READY pending revalidation/authorization; no matrix promotion.",
   "tasks": [
     {
       "task_id": "GOV-001",
@@ -1594,17 +1594,17 @@
     {
       "task_id": "IMP-007",
       "phase": "IMP",
-      "status": "IMPLEMENTED",
+      "status": "VERIFIED",
       "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
-      "acceptance_status": "PARTIAL",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283632324",
+      "acceptance_status": "VERIFIED",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284192802",
       "dependencies": [
         "IMP-005",
         "IMP-006"
       ],
       "priority": null,
       "blockers": [],
-      "implementation_status": "LOCAL_R2_TC1_CANDIDATE_COMMITTED",
+      "implementation_status": "IMPLEMENTED",
       "objective": "Operations and observability",
       "contract_revision": "IMP-007-SPEC-R1",
       "contract_comment_sha256": "dffcb90ef7b5ce472d5c96adea194e5e4f3775143718c98d87318d3ea4c22774",
@@ -1612,24 +1612,24 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "AWAITING_INDEPENDENT_REVIEW",
-      "next_action": "Revisar independentemente o HEAD local 6c81d9fc60333f513a649af07b18f1bc5f3deb2f e o pacote privado. Qualquer nova execução ou publicação depende de decisão explícita do proprietário.",
+      "readiness": "COMPLETED",
+      "next_action": "Integrated and verified; retain F02 and historical failures; final VAL-001 remains separate.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
-      "issue_status": "OPEN",
+      "issue_status": "CLOSED_COMPLETED",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
       "issue_body_sha256": "1689ce0ec7eb3c44c8289d32ac7526a05f788b22dc8344e74a2ce36f27b6a281",
       "authorization_text_sha256": "3384d9bed3b3805fd09d81f1ec75acfe8df4bdd6e7ccaab8840915473fca93f1",
-      "stop_condition": "OWNER_RESERVED_GATE",
-      "integration_status": "NOT_AUTHORIZED",
+      "stop_condition": "Completed under owner integration/closure authorization; no further execution authority.",
+      "integration_status": "INTEGRATED_VERIFIED",
       "preflight_status": "PASS",
       "recommended_model": "gpt-6.2-sol",
       "reasoning_effort": "high",
       "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283632324",
       "executor_evidence_sha256": "73d930fc9fe0a52a81f08cbc349a5093da45a9c8ea4b35f62209049b91097b3c",
-      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493",
-      "review_comment_sha256": "a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283918520",
+      "review_comment_sha256": "cd6c75e3bd376f16eb1c3ca8018fdef8111c548bc3855aa9e1c73d142e3f357a",
       "head": "6c81d9fc60333f513a649af07b18f1bc5f3deb2f",
       "observed_runtime": "Executor reports Codex CLI 0.172.0, gpt-6.2-sol High, danger-full-access/never; not independently observed.",
       "environment_recovery": {
@@ -1674,18 +1674,18 @@
         "new_preflight_budget": 1,
         "new_preflight_budget_consumed": 1
       },
-      "candidate_head": "ff8597cc88d63277dc11c3228b466e7de67f8e8b",
-      "corrected_head_remote_available": false,
-      "pr": "NOT_CREATED",
+      "candidate_head": "6c81d9fc60333f513a649af07b18f1bc5f3deb2f",
+      "corrected_head_remote_available": true,
+      "pr": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45",
       "criteria_review": {
-        "IMP7-A01": "PARTIAL",
-        "IMP7-A02": "PARTIAL",
-        "IMP7-A03": "NOT_RUN_ON_CORRECTED_HEAD",
-        "IMP7-A04": "NOT_RUN_ON_CORRECTED_HEAD",
-        "IMP7-A05": "NOT_RUN_ON_CORRECTED_HEAD",
-        "IMP7-A06": "NOT_RUN_ON_CORRECTED_HEAD",
-        "IMP7-A07": "NOT_RUN_ON_CORRECTED_HEAD",
-        "IMP7-A08": "PARTIAL"
+        "IMP7-A01": "APPROVED",
+        "IMP7-A02": "APPROVED",
+        "IMP7-A03": "APPROVED",
+        "IMP7-A04": "APPROVED",
+        "IMP7-A05": "APPROVED",
+        "IMP7-A06": "APPROVED",
+        "IMP7-A07": "APPROVED",
+        "IMP7-A08": "APPROVED"
       },
       "pending_owner_decision": {
         "id": "IMP-007-VAL-R5-FINAL-CYCLE",
@@ -2125,7 +2125,7 @@
           "peak_psi_some_avg10_pct": {
             "cpu": 0.87,
             "io": 1.16,
-            "memory": 0.0
+            "memory": 0
           },
           "environment_stop_count": 0,
           "logged_limit_issues": []
@@ -2180,7 +2180,7 @@
           "peak_psi_some_avg10_pct": {
             "cpu": 19.56,
             "io": 16.36,
-            "memory": 0.0
+            "memory": 0
           },
           "environment_stop_count": 0,
           "logged_limit_issues": [
@@ -2256,7 +2256,7 @@
           "peak_psi_some_avg10": {
             "cpu": 11.32,
             "io": 8.67,
-            "memory": 0.0
+            "memory": 0
           }
         },
         "cleanup": "VERIFIED",
@@ -2849,7 +2849,7 @@
         "next_action": "Tech Lead and owner decide separately how to ensure loopback ports are eligible on both WSL and Windows, then reassess TL-P15 before validation. Independent review of the exact local diff and evidence remains pending.",
         "new_execution_authority": false
       },
-      "regression_guard": "PARTIAL",
+      "regression_guard": "PASS",
       "review_fix_r1": {
         "mission": "IMP-007-REVIEW-FIX-R1",
         "status": "BLOCKED",
@@ -3293,7 +3293,25 @@
         "authorization_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283354893",
         "authorization_sha256": "340645780753b73b63518983a9aa3d0e889c195dcec88fda760a1c838f97aa03",
         "new_execution_authority": false
-      }
+      },
+      "review_status": "APPROVED",
+      "reviewed_base": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
+      "review_findings": [],
+      "merge_commit": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
+      "integration_authorization": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284176875",
+      "integration_authorization_sha256": "4370c30fd071b23762b53a2ed40f71bc1a05e411fc6d82a8956b8434eec96ce6",
+      "postmerge_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284192802",
+      "postmerge_evidence_sha256": "3de0997bdddfef1490636dd3169045c72da6c9116622ed2ce2858f4c53239a6f",
+      "last_verified_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
+      "independent_verification": "Owner-supplied independent review transcribed in Issue44 comment 7283918520, not a separately authenticated GitHub review; exact remote head/tree/src and squash parent/main verified by coordinator. F03 resolved; no new tests. Zero CI contexts/checks, combined pending pre-merge, not CI PASS.",
+      "resolved_findings": [
+        "F01 RESOLVED",
+        "F02 NONBLOCKING_PRESERVED",
+        "F03 RESOLVED",
+        "F04 RESOLVED",
+        "F05 RESOLVED",
+        "F06 RESOLVED"
+      ]
     },
     {
       "task_id": "VAL-001",
@@ -3307,14 +3325,14 @@
       ],
       "priority": null,
       "blockers": [
-        "IMP-007 integration and verification required; exact final base and execution contract revalidation; owner execution authorization and viable validation environment required"
+        "Exact integrated final base and execution contract revalidation, viable validation environment and separate owner execution authorization required."
       ],
       "implementation_status": "DOCUMENTARY_PROPOSAL_PUBLISHED_RUNTIME_NOT_RUN",
       "objective": "Integral acceptance and delivery",
       "contract_revision": "VAL-001-SPEC-R1",
       "contract_comment_sha256": "22447d1f528f891f3177c9c0edf17bfbf6bcf61462ca7828efa0eace2ede0004",
       "readiness": "NOT_READY",
-      "next_action": "Revalidate after IMP-007 integration; request owner execution authorization for final immutable contract; no dispatch."
+      "next_action": "IMP-007 integrated and Issue #44 closed completed. Reconcile VAL-001-PREP-R2 exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be against integrated main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac; review final base, scope, contract and readiness, preserve prep worktree; separate owner authorization before integrated-head typecheck or functional execution. VAL-001, final TECH-D01 and real five-minute dedup NOT_RUN. No matrix promotion."
     },
     {
       "task_id": "VAL-001-PREP-R2",
@@ -3329,7 +3347,7 @@
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7273583524",
       "priority": null,
       "blockers": [
-        "Final VAL-001 dependency and owner execution gates remain; integrated-head typecheck required"
+        "Final base/contract/readiness and owner execution gates remain; integrated-head typecheck required"
       ],
       "baseline": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
       "contract_revision": "VAL-001-PREP-R2-SPEC-R1",
@@ -3354,7 +3372,7 @@
         "docs/VAL-001-EVIDENCE.md",
         "docs/VAL-001-DELIVERY.md"
       ],
-      "next_action": "Preserve local exact commit and worktree. No further prep dispatch; final base/contract/typecheck/runtime and owner authorization after IMP-007 integration.",
+      "next_action": "Preserve exact local commit and worktree. IMP-007 integrated; reconcile with final main before requesting separate authorized execution. No further prep dispatch.",
       "head": "2c8692f8ce380c4177f3dab49414b6f9ce3267be",
       "tree": "a4bce49de7a12c66538f806745f9ff1548fbe05e",
       "review_status": "APPROVED",
