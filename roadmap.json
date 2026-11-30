@@ -3317,7 +3317,7 @@
       "task_id": "VAL-001",
       "phase": "VAL",
       "status": "PROPOSED",
-      "authorization": "FINAL_PREPARATION_CORRECTION_ONLY_AUTHORIZED; FUNCTIONAL_EXECUTION_NOT_AUTHORIZED",
+      "authorization": "DOCUMENTARY_CONTRACT_PUBLICATION_ONLY; FUNCTIONAL_EXECUTION_NOT_AUTHORIZED",
       "acceptance_status": "UNKNOWN",
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272409927",
       "dependencies": [
@@ -3325,14 +3325,14 @@
       ],
       "priority": null,
       "blockers": [
-        "Correct F01-F03 and obtain independent review; viable validation environment and separate owner execution authorization required."
+        "Separate owner execution authorization; local environment, exact Git objects, sampler/active monitor, pinned offline cache/images, socket and ports not independently verified."
       ],
       "implementation_status": "DOCUMENTARY_PROPOSAL_PUBLISHED_RUNTIME_NOT_RUN",
       "objective": "Integral acceptance and delivery",
       "contract_revision": "VAL-001-SPEC-R1",
       "contract_comment_sha256": "22447d1f528f891f3177c9c0edf17bfbf6bcf61462ca7828efa0eace2ede0004",
-      "readiness": "NOT_READY",
-      "next_action": "Owner manually launches Codex on existing final prep worktree for VAL-001-FINAL-PREP-FIX-R1. Verify exact candidate head/tree/base and contract/authorization digest, cleanliness, effective controls and existing compiler. Correct F01-F03 only, static checks and local commit; return exact correction and cumulative diffs for independent review. Final functional VAL-001, final TECH-D01 and real >300s dedup NOT_RUN; separate owner gate."
+      "readiness": "NOT_READY_OWNER_GATE_AND_LOCAL_PREFLIGHT",
+      "next_action": "Owner approval required for exact proposed VAL-001-FINAL-EXEC-R1 contract and 150-minute total budget; functional NOT_AUTHORIZED. After approval, mandatory local TL-P15/P17 environment, exact candidate, original monitor, pinned offline artifacts, daemon/ports and resource gates; one full cycle, zero retries. Do not launch or mutate until authorized."
     },
     {
       "task_id": "VAL-001-PREP-R2",
@@ -3405,9 +3405,7 @@
       ],
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7284558042",
       "priority": null,
-      "blockers": [
-        "F01-F03 require correction and exact-head independent review"
-      ],
+      "blockers": [],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
       "contract_revision": "VAL-001-FINAL-PREP-R1",
       "contract_comment_sha256": "788587ced2d108a0ac42661180bb8827d3e7c1a5505a3fb3fdd58c0ffb1e038a",
@@ -3417,7 +3415,7 @@
       "risk": "R1",
       "mode": "LOCAL_IMPLEMENTATION_ONLY",
       "objective": "Reuse reviewed preparation on integrated base; additive E3/E6, runner and delivery docs; no functional acceptance",
-      "readiness": "CORRECTION_AUTHORIZED",
+      "readiness": "STATIC_COMPLETE_VIA_FIX_R1",
       "allowlist": [
         "tests/integration/val001-financial.test.ts",
         "tests/integration/val001-oracle.ts",
@@ -3435,7 +3433,7 @@
         "tests/integration/runtime/support.ts",
         "README.md"
       ],
-      "next_action": "Owner manually launches Codex on existing final prep worktree for VAL-001-FINAL-PREP-FIX-R1. Verify exact candidate head/tree/base and contract/authorization digest, cleanliness, effective controls and existing compiler. Correct F01-F03 only, static checks and local commit; return exact correction and cumulative diffs for independent review. Final functional VAL-001, final TECH-D01 and real >300s dedup NOT_RUN; separate owner gate.",
+      "next_action": "Owner approval required for exact proposed VAL-001-FINAL-EXEC-R1 contract and 150-minute total budget; functional NOT_AUTHORIZED. After approval, mandatory local TL-P15/P17 environment, exact candidate, original monitor, pinned offline artifacts, daemon/ports and resource gates; one full cycle, zero retries. Do not launch or mutate until authorized.",
       "validation_status": "NOT_RUN_FUNCTIONAL",
       "integration_authorized": false,
       "source_prep_head": "2c8692f8ce380c4177f3dab49414b6f9ce3267be",
@@ -3444,14 +3442,14 @@
       "head": "31087e6828edb3f0ad13f9ba4aea8e65fb26ac82",
       "tree": "efe85fbd30f4680a5cfb974ce22279db616bda21",
       "patch_sha256": "2bae07cf3f574fcb2c2f360426bee223b0c251d7b3aa5a30fbdacec461ff8f72",
-      "review_status": "CHANGES_REQUESTED",
+      "review_status": "SUPERSEDED_BY_APPROVED_STATIC_CORRECTION",
       "review_scope": "DOCUMENTARY_STATIC_ONLY",
       "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285339150",
       "review_comment_sha256": "183b46153b3a6e5eef5bfef7b37f7e75b9237624e1a4a7ff6f6134de48d71784",
       "review_findings": [
-        "F01 final broker observation after shutdown missing",
-        "F02 pre-ACK barrier can expire before kill",
-        "F03 timeout lacks bounded escalation/cleanup"
+        "F01 RESOLVED_DOCUMENTARY at d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
+        "F02 RESOLVED_DOCUMENTARY at d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
+        "F03 RESOLVED_DOCUMENTARY at d6c28815f28f9a5f6678ccfba7237e36fb1a4de9"
       ],
       "regression_guard": "PARTIAL",
       "typecheck_status": "PASS_EXECUTOR_REPORTED"
@@ -3459,18 +3457,16 @@
     {
       "task_id": "VAL-001-FINAL-PREP-FIX-R1",
       "phase": "VAL",
-      "status": "AUTHORIZED",
+      "status": "VERIFIED",
       "authorization": "OWNER_LOCAL_STATIC_CORRECTION_LOCAL_COMMIT_ONLY",
-      "acceptance_status": "UNKNOWN",
-      "implementation_status": "NOT_STARTED_LOCAL_STATIC_CORRECTION",
+      "acceptance_status": "PARTIAL",
+      "implementation_status": "LOCAL_CORRECTION_STATIC_APPROVED",
       "dependencies": [
         "VAL-001-FINAL-PREP-R1"
       ],
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285339150",
       "priority": null,
-      "blockers": [
-        "Local TL-P15/P17 preflight and existing compiler unverified; owner launch."
-      ],
+      "blockers": [],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
       "expected_parent": "31087e6828edb3f0ad13f9ba4aea8e65fb26ac82",
       "expected_parent_tree": "efe85fbd30f4680a5cfb974ce22279db616bda21",
@@ -3483,7 +3479,7 @@
       "risk": "R1",
       "mode": "LOCAL_IMPLEMENTATION_ONLY",
       "objective": "Correct only F01-F03 without production edits or functional execution",
-      "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
+      "readiness": "STATIC_COMPLETE_FUNCTIONAL_OWNER_GATE",
       "allowlist": [
         "tests/integration/runtime/acceptance.ts",
         "tests/integration/runtime/actor.ts",
@@ -3493,9 +3489,76 @@
         "docs/VAL-001-DELIVERY.md",
         "README.md"
       ],
-      "next_action": "Owner manually launches Codex on existing final prep worktree for VAL-001-FINAL-PREP-FIX-R1. Verify exact candidate head/tree/base and contract/authorization digest, cleanliness, effective controls and existing compiler. Correct F01-F03 only, static checks and local commit; return exact correction and cumulative diffs for independent review. Final functional VAL-001, final TECH-D01 and real >300s dedup NOT_RUN; separate owner gate.",
+      "next_action": "Owner approval required for exact proposed VAL-001-FINAL-EXEC-R1 contract and 150-minute total budget; functional NOT_AUTHORIZED. After approval, mandatory local TL-P15/P17 environment, exact candidate, original monitor, pinned offline artifacts, daemon/ports and resource gates; one full cycle, zero retries. Do not launch or mutate until authorized.",
       "validation_status": "NOT_RUN_FUNCTIONAL",
-      "integration_authorized": false
+      "integration_authorized": false,
+      "head": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
+      "tree": "950decb99ad49d477c27b6b08bc64b07a72ca30c",
+      "patch_sha256": "8277c0b9d07e2f24995cd5826d1c30051451176c60bbb59b395a518f09c652c3",
+      "correction_patch_sha256": "31250186416ac091944f599bdd2d1c036d8e07b1b04b648cf660eafa4c41ac49",
+      "review_status": "APPROVED",
+      "review_scope": "DOCUMENTARY_STATIC_ONLY",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285804886",
+      "review_comment_sha256": "c629ffa74108427c349ac7445f5ebf0a3c41aee15da1caa915fe73289c4c9716",
+      "review_findings": [
+        "F01 RESOLVED_DOCUMENTARY",
+        "F02 RESOLVED_DOCUMENTARY",
+        "F03 RESOLVED_DOCUMENTARY"
+      ],
+      "regression_guard": "PARTIAL",
+      "typecheck_status": "PASS_EXECUTOR_REPORTED"
+    },
+    {
+      "task_id": "VAL-001-FINAL-EXEC-R1",
+      "phase": "VAL",
+      "status": "PROPOSED",
+      "authorization": "DOCUMENTARY_CONTRACT_PUBLICATION_ONLY; FUNCTIONAL_EXECUTION_NOT_AUTHORIZED",
+      "acceptance_status": "UNKNOWN",
+      "implementation_status": "STATIC_CANDIDATE_APPROVED_RUNTIME_NOT_RUN",
+      "dependencies": [
+        "IMP-007",
+        "VAL-001-FINAL-PREP-FIX-R1"
+      ],
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285804886",
+      "priority": null,
+      "blockers": [
+        "Separate owner execution authorization; local environment, exact Git objects, sampler/active monitor, pinned offline cache/images, socket and ports not independently verified."
+      ],
+      "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
+      "head": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
+      "tree": "950decb99ad49d477c27b6b08bc64b07a72ca30c",
+      "patch_sha256": "8277c0b9d07e2f24995cd5826d1c30051451176c60bbb59b395a518f09c652c3",
+      "contract_revision": "VAL-001-FINAL-EXEC-R1",
+      "contract_comment_sha256": "c629ffa74108427c349ac7445f5ebf0a3c41aee15da1caa915fe73289c4c9716",
+      "branch": "test/val-001-final-prep-r1",
+      "worktree": "../jungle-gaming-val-001-final-prep-r1",
+      "risk": "R3",
+      "mode": "IMPLEMENTATION",
+      "objective": "One full final functional acceptance cycle; zero tracked-file edits",
+      "readiness": "NOT_READY_OWNER_GATE_AND_LOCAL_PREFLIGHT",
+      "allowlist": [],
+      "next_action": "Owner approval required for exact proposed VAL-001-FINAL-EXEC-R1 contract and 150-minute total budget; functional NOT_AUTHORIZED. After approval, mandatory local TL-P15/P17 environment, exact candidate, original monitor, pinned offline artifacts, daemon/ports and resource gates; one full cycle, zero retries. Do not launch or mutate until authorized.",
+      "validation_status": "NOT_RUN_FUNCTIONAL",
+      "integration_authorized": false,
+      "proposed_budget": {
+        "overall_minutes": 150,
+        "wrapper_max_minutes": 120,
+        "phase_seconds": [
+          600,
+          3600,
+          600,
+          900,
+          1200
+        ],
+        "term_grace_seconds": 45,
+        "cleanup_reserve_seconds": 180,
+        "preflight_max_age_seconds": 120,
+        "preflight_attempts": 1,
+        "wrapper_attempts": 1,
+        "retries": 0,
+        "network_acquisition": false,
+        "paid_usage": false
+      }
     }
   ],
   "acceptance_matrix": {

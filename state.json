@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000135",
+  "state_revision": "pcm-000136",
   "status": "PARTIAL",
-  "phase": "IMP-007 integrated verified; VAL-001 final preparation correction authorized",
-  "focus": "Final prep candidate reviewed CHANGES_REQUESTED; F01-F03 static correction authorized; final functional VAL-001 NOT_RUN.",
+  "phase": "IMP-007 integrated verified; VAL-001 final functional owner gate",
+  "focus": "Final preparation static review APPROVED; F01-F03 documentary resolved; functional contract proposed, NOT_AUTHORIZED.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -130,7 +130,7 @@
       "ARC-006",
       "ARC-007"
     ],
-    "active": "VAL-001-FINAL-PREP-FIX-R1"
+    "active": "VAL-001-FINAL-EXEC-R1"
   },
   "debts": [
     "Q-11 selected owner-approved stack; final product adapters/migrations and runtime integration still unverified",
@@ -144,7 +144,8 @@
     "Efficiency/model measurements pending; CodeGraph/Serena deferred",
     "TECH-D01 natural source FIFO expiry/redelivery accepted for IMP-006 on exact head; mandatory VAL-001 revalidation retained. Actual five-minute broker dedup NOT_RUN; historical intermittent PG failure root cause UNKNOWN; full release verification pending.",
     "VAL-001-PREP-R2 F03 resolved on exact local head by operator-reported typecheck PASS (Bun 1.4.5, TypeScript 5.9.3; https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7274646790); final integrated-head typecheck and functional acceptance including real >300s broker dedup, E3/final E6 restart/quiescence and TECH-D01 revalidation remain mandatory. Preserve local worktree; no remote integration authorized.",
-    "VAL-001-FINAL-PREP-R1 review CHANGES_REQUESTED (F01-F03); correction authorized https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285339150. No functional acceptance."
+    "VAL-001-FINAL-PREP-R1 review CHANGES_REQUESTED (F01-F03); correction authorized https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285339150. No functional acceptance. [SUPERSEDED: F01-F03 resolved documentary; https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285804886]",
+    "VAL-001 final functional, TECH-D01 final, actual >300s dedup and live cleanup NOT_RUN; exact local typecheck executor-reported. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285804886"
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
@@ -153,47 +154,58 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner manually launches Codex on existing final prep worktree for VAL-001-FINAL-PREP-FIX-R1. Verify exact candidate head/tree/base and contract/authorization digest, cleanliness, effective controls and existing compiler. Correct F01-F03 only, static checks and local commit; return exact correction and cumulative diffs for independent review. Final functional VAL-001, final TECH-D01 and real >300s dedup NOT_RUN; separate owner gate.",
+  "next_eligible_action": "Owner approval required for exact proposed VAL-001-FINAL-EXEC-R1 contract and 150-minute total budget; functional NOT_AUTHORIZED. After approval, mandatory local TL-P15/P17 environment, exact candidate, original monitor, pinned offline artifacts, daemon/ports and resource gates; one full cycle, zero retries. Do not launch or mutate until authorized.",
   "active_delivery": {
-    "task_id": "VAL-001-FINAL-PREP-FIX-R1",
+    "task_id": "VAL-001-FINAL-EXEC-R1",
     "phase": "VAL",
-    "status": "AUTHORIZED",
-    "authorization": "OWNER_LOCAL_STATIC_CORRECTION_LOCAL_COMMIT_ONLY",
+    "status": "PROPOSED",
+    "authorization": "DOCUMENTARY_CONTRACT_PUBLICATION_ONLY; FUNCTIONAL_EXECUTION_NOT_AUTHORIZED",
     "acceptance_status": "UNKNOWN",
-    "implementation_status": "NOT_STARTED_LOCAL_STATIC_CORRECTION",
+    "implementation_status": "STATIC_CANDIDATE_APPROVED_RUNTIME_NOT_RUN",
     "dependencies": [
-      "VAL-001-FINAL-PREP-R1"
+      "IMP-007",
+      "VAL-001-FINAL-PREP-FIX-R1"
     ],
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285339150",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285804886",
     "priority": null,
     "blockers": [
-      "Local TL-P15/P17 preflight and existing compiler unverified; owner launch."
+      "Separate owner execution authorization; local environment, exact Git objects, sampler/active monitor, pinned offline cache/images, socket and ports not independently verified."
     ],
     "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-    "expected_parent": "31087e6828edb3f0ad13f9ba4aea8e65fb26ac82",
-    "expected_parent_tree": "efe85fbd30f4680a5cfb974ce22279db616bda21",
-    "expected_parent_patch_sha256": "2bae07cf3f574fcb2c2f360426bee223b0c251d7b3aa5a30fbdacec461ff8f72",
-    "contract_revision": "VAL-001-FINAL-PREP-FIX-R1",
-    "contract_comment_sha256": "183b46153b3a6e5eef5bfef7b37f7e75b9237624e1a4a7ff6f6134de48d71784",
-    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285339150",
+    "head": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
+    "tree": "950decb99ad49d477c27b6b08bc64b07a72ca30c",
+    "patch_sha256": "8277c0b9d07e2f24995cd5826d1c30051451176c60bbb59b395a518f09c652c3",
+    "contract_revision": "VAL-001-FINAL-EXEC-R1",
+    "contract_comment_sha256": "c629ffa74108427c349ac7445f5ebf0a3c41aee15da1caa915fe73289c4c9716",
     "branch": "test/val-001-final-prep-r1",
     "worktree": "../jungle-gaming-val-001-final-prep-r1",
-    "risk": "R1",
-    "mode": "LOCAL_IMPLEMENTATION_ONLY",
-    "objective": "Correct only F01-F03 without production edits or functional execution",
-    "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
-    "allowlist": [
-      "tests/integration/runtime/acceptance.ts",
-      "tests/integration/runtime/actor.ts",
-      "tests/integration/runtime/support.ts",
-      "tests/integration/val001-run.sh",
-      "docs/VAL-001-EVIDENCE.md",
-      "docs/VAL-001-DELIVERY.md",
-      "README.md"
-    ],
-    "next_action": "Owner manually launches Codex on existing final prep worktree for VAL-001-FINAL-PREP-FIX-R1. Verify exact candidate head/tree/base and contract/authorization digest, cleanliness, effective controls and existing compiler. Correct F01-F03 only, static checks and local commit; return exact correction and cumulative diffs for independent review. Final functional VAL-001, final TECH-D01 and real >300s dedup NOT_RUN; separate owner gate.",
+    "risk": "R3",
+    "mode": "IMPLEMENTATION",
+    "objective": "One full final functional acceptance cycle; zero tracked-file edits",
+    "readiness": "NOT_READY_OWNER_GATE_AND_LOCAL_PREFLIGHT",
+    "allowlist": [],
+    "next_action": "Owner approval required for exact proposed VAL-001-FINAL-EXEC-R1 contract and 150-minute total budget; functional NOT_AUTHORIZED. After approval, mandatory local TL-P15/P17 environment, exact candidate, original monitor, pinned offline artifacts, daemon/ports and resource gates; one full cycle, zero retries. Do not launch or mutate until authorized.",
     "validation_status": "NOT_RUN_FUNCTIONAL",
-    "integration_authorized": false
+    "integration_authorized": false,
+    "proposed_budget": {
+      "overall_minutes": 150,
+      "wrapper_max_minutes": 120,
+      "phase_seconds": [
+        600,
+        3600,
+        600,
+        900,
+        1200
+      ],
+      "term_grace_seconds": 45,
+      "cleanup_reserve_seconds": 180,
+      "preflight_max_age_seconds": 120,
+      "preflight_attempts": 1,
+      "wrapper_attempts": 1,
+      "retries": 0,
+      "network_acquisition": false,
+      "paid_usage": false
+    }
   },
   "parallel_workstreams": [
     {

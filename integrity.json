@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "revision": "pcm-000135",
+  "revision": "pcm-000136",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -146,7 +146,8 @@
     "IMP-007: candidate 6c81d9fc60333f513a649af07b18f1bc5f3deb2f published PR45, review supplied by owner in https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283918520, F03 resolved and Regression Guard PASS. Authorized squash 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac, parent 6479549814c2149bd49454fb8e5f03ddfff8ff3e, full tree 3579cb79b330c18953afabb01e2b7f21cbb40707 and src dfd0fc2a041be8d2fdbe7ce492f833bfe4714a76 verified; PR45 merged and Issue44 closed completed, https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284192802 / https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284250060. No new tests or matrix promotion.",
     "Prior exact PCM 72a9476a8477884623e92399c446afcfa721161f 405/405 checksum verification recorded by executor in https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284071331. Reconciliation checks prior snapshot/inputs and preserves historical artifacts by unchanged Git blob identity; full new projection and checksum readback required.",
     "Final prep contract readback https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7284558042, SHA-256 788587ced2d108a0ac42661180bb8827d3e7c1a5505a3fb3fdd58c0ffb1e038a; main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac, prior PCM 40e5d11477ff21afbd5a1d4d3f195688d01066f9; nine prior projection/checkpoint/event hashes independently verified; unchanged historical inventory reused. No runtime tests.",
-    "Final prep review and correction authorization readback https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285339150, SHA-256 183b46153b3a6e5eef5bfef7b37f7e75b9237624e1a4a7ff6f6134de48d71784; main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac, prior PCM 953b6b199dd57976c3c85259c837c902f61e0922; nine prior projection/checkpoint/event hashes independently verified; historical unchanged inventory reused. No runtime tests."
+    "Final prep review and correction authorization readback https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285339150, SHA-256 183b46153b3a6e5eef5bfef7b37f7e75b9237624e1a4a7ff6f6134de48d71784; main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac, prior PCM 953b6b199dd57976c3c85259c837c902f61e0922; nine prior projection/checkpoint/event hashes independently verified; historical unchanged inventory reused. No runtime tests.",
+    "Static review APPROVED and functional proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285804886, SHA-256 c629ffa74108427c349ac7445f5ebf0a3c41aee15da1caa915fe73289c4c9716; main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac, prior PCM 87549054f77c4d6f43eb16588c2e1f2623898309; nine prior projection/checkpoint/event hashes independently verified; historical unchanged inventory reused. Both patch hashes reconfirmed. No runtime tests."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -248,7 +249,8 @@
     "Historical checkpoint record (current IMP-007 acceptance superseded by https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284192802; historical UNKNOWN/limitations retained): F03: oráculo ao vivo passou, com verificação independente do HEAD e da evidência pendente.",
     "Final VAL-001, TECH-D01 final and actual five-minute dedup NOT_RUN; independent review not separately authenticated by GitHub, no CI PASS. Historical root causes UNKNOWN.",
     "VAL-001-FINAL-PREP-R1 exact local worktree/permissions and static candidate not observed. Functional acceptance NOT_RUN.",
-    "Final prep local commit identity/cleanliness and typecheck executor-reported; nine modified postimage blobs not fully independently hashed. Correction local evidence pending; functional NOT_RUN."
+    "Final prep local commit identity/cleanliness and typecheck executor-reported; nine modified postimage blobs not fully independently hashed. Correction local evidence pending; functional NOT_RUN.",
+    "Final exact local Git object/cleanliness/typecheck executor-reported; nine existing postimage blobs not fully independently rehashed. Actual signals, broker, cleanup, VAL-001 functional/TECH-D01/real >300s NOT_RUN. Environment eligibility unverified."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -284,7 +286,8 @@
     "Historical recovery record, superseded by verified IMP-007 integration: Revisar independentemente o HEAD local 6c81d9fc60333f513a649af07b18f1bc5f3deb2f e o pacote privado. Qualquer nova execução ou publicação depende de decisão explícita do proprietário.",
     "IMP-007 integrated and Issue #44 closed completed. Reconcile VAL-001-PREP-R2 exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be against integrated main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac; review final base, scope, contract and readiness, preserve prep worktree; separate owner authorization before integrated-head typecheck or functional execution. VAL-001, final TECH-D01 and real five-minute dedup NOT_RUN. No matrix promotion.",
     "Owner manually launches Codex for VAL-001-FINAL-PREP-R1; local TL-P15/P17 checks required before mutation. Verify exact base and reviewed source local head/tree/patch, clean dedicated worktrees, existing compiler and effective controls. Static preparation only, return exact local candidate and diff for review. VAL-001 functional, final TECH-D01 and actual >300s dedup NOT_RUN; separate owner gate.",
-    "Owner manually launches Codex on existing final prep worktree for VAL-001-FINAL-PREP-FIX-R1. Verify exact candidate head/tree/base and contract/authorization digest, cleanliness, effective controls and existing compiler. Correct F01-F03 only, static checks and local commit; return exact correction and cumulative diffs for independent review. Final functional VAL-001, final TECH-D01 and real >300s dedup NOT_RUN; separate owner gate."
+    "Owner manually launches Codex on existing final prep worktree for VAL-001-FINAL-PREP-FIX-R1. Verify exact candidate head/tree/base and contract/authorization digest, cleanliness, effective controls and existing compiler. Correct F01-F03 only, static checks and local commit; return exact correction and cumulative diffs for independent review. Final functional VAL-001, final TECH-D01 and real >300s dedup NOT_RUN; separate owner gate.",
+    "Owner approval required for exact proposed VAL-001-FINAL-EXEC-R1 contract and 150-minute total budget; functional NOT_AUTHORIZED. After approval, mandatory local TL-P15/P17 environment, exact candidate, original monitor, pinned offline artifacts, daemon/ports and resource gates; one full cycle, zero retries. Do not launch or mutate until authorized."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
