@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000109`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000110`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -422,3 +422,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-007 R2 remaining owner controls confirmed
 
 [Confirmation](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270628118). Documentary gates resolved conditionally; owner resume and final mutable gates pending. Existing R2 authorization unconsumed, zero R2 pushes/jobs. [Handoff](handoffs/imp007-hosted-r2-owner-controls-confirmed.json).
+
+## IMP-007 R2 VAL-R5 FAIL; R3 local preparation proposed
+
+[Review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270789252). R2 budget exhausted; backend NOT_RUN. Fixed settling proposal pending owner approval. [Handoff](handoffs/imp007-hosted-r2-fail-r3-proposed.json).

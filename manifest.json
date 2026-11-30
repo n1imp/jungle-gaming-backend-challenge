@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "committed_revision": "pcm-000109",
+  "committed_revision": "pcm-000110",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000108",
-  "checkpoint_pointer": "checkpoints/imp007-hosted-r2-owner-controls-confirmed.json",
+  "parent_revision": "pcm-000109",
+  "checkpoint_pointer": "checkpoints/imp007-hosted-r2-fail-r3-proposed.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/imp007-hosted-r2-owner-controls-confirmed.json",
+  "handoff_pointer": "handoffs/imp007-hosted-r2-fail-r3-proposed.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -544,7 +544,10 @@
     "handoffs/imp007-hosted-r2-prepush-partial-quota.json",
     "events/imp007-hosted-r2-owner-controls-confirmed.jsonl",
     "checkpoints/imp007-hosted-r2-owner-controls-confirmed.json",
-    "handoffs/imp007-hosted-r2-owner-controls-confirmed.json"
+    "handoffs/imp007-hosted-r2-owner-controls-confirmed.json",
+    "events/imp007-hosted-r2-fail-r3-proposed.jsonl",
+    "checkpoints/imp007-hosted-r2-fail-r3-proposed.json",
+    "handoffs/imp007-hosted-r2-fail-r3-proposed.json"
   ],
   "parallel_workstreams": [
     {
