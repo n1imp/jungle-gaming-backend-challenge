@@ -1616,8 +1616,8 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "BLOCKED_CLOCK_PREFLIGHT_FAILED_BUDGET_EXHAUSTED",
-      "next_action": "Owner decision on IMP-007-CLOCK-DIAG-R1 proposed at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267861738 SHA256 f2b6f26017915f615010afe69a3e0c0d73527ae07f4111aa79d5624a06a42e00: one bounded read-only diagnostic pass max10min on retained sampler/logs and existing clock/WSL/Windows status/logs, no fresh sampling, runtime, remediation, retries or PR. Stop at report.",
+      "readiness": "BLOCKED_RUNTIME_DIAGNOSTIC_AUTHORIZED_LOCAL_GATE_PENDING",
+      "next_action": "Owner resumes existing Codex session for IMP-007-CLOCK-DIAG-R1, https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267896406 SHA256 08044199fd958f0f64dec20a8664f1150da423b2ab717c5e5863a71286723850; verify local TL-P15/P17 and effective read-only controls. Single diagnostic pass max10min local commands, retained logs only; no new sampling, tests, retries, remediation or PR. Stop at report.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -1749,11 +1749,15 @@
       },
       "proposed_clock_diagnostic": {
         "id": "IMP-007-CLOCK-DIAG-R1",
-        "status": "PROPOSED_NOT_AUTHORIZED",
+        "status": "AUTHORIZED",
         "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267861738",
         "sha256": "f2b6f26017915f615010afe69a3e0c0d73527ae07f4111aa79d5624a06a42e00",
         "mode": "READ_ONLY",
-        "max_minutes": 10
+        "max_minutes": 10,
+        "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267896406",
+        "authorization_comment_sha256": "08044199fd958f0f64dec20a8664f1150da423b2ab717c5e5863a71286723850",
+        "passes_consumed": 0,
+        "readiness": "OWNER_RESUME_LOCAL_READ_ONLY_GATE_PENDING"
       }
     },
     {

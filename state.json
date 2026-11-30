@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000088",
+  "state_revision": "pcm-000089",
   "status": "PARTIAL",
-  "phase": "IMP-007 final VAL-R5 failed; diagnostic proposed",
-  "focus": "IMP-007 corrected local HEAD preserved; final preflight failed on clock offset and all suites NOT_RUN. No retry or publication authority; bounded read-only diagnostic proposed. AI_ENV preserved.",
+  "phase": "IMP-007 runtime blocked; clock diagnostic authorized",
+  "focus": "IMP-007 final preflight FAIL retained; owner authorized single read-only clock diagnostic, max10min, no fresh sampling or runtime authority. AI_ENV preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -104,7 +104,7 @@
   "preserved_locks": [
     "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
     "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
-    "PLN-001 approved; TECH-001 accepted; IMP-001–006 integrated verified; IMP-007 final validation authorization consumed by preflight FAIL; no further execution authorized; TECH-D01/VAL-001 mandatory; integration requires separate authorization",
+    "PLN-001 approved; TECH-001 accepted; IMP-001–006 integrated verified; IMP-007 runtime authorization exhausted; only CLOCK-DIAG-R1 read-only diagnostic authorized in Issue44 comment 7267896406; TECH-D01/VAL-001 mandatory; no further runtime or integration authority",
     "Q-11 selected stack per Issue30 owner decision; preserve TECH-D01 mandatory IMP-006/VAL-001, Q-13 owner-confirmed; no functional PASS",
     "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
     "PCM never modifies development branches/issues/PRs or grants authorization",
@@ -151,7 +151,7 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner decision on IMP-007-CLOCK-DIAG-R1 proposed at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267861738 SHA256 f2b6f26017915f615010afe69a3e0c0d73527ae07f4111aa79d5624a06a42e00: one bounded read-only diagnostic pass max10min on retained sampler/logs and existing clock/WSL/Windows status/logs, no fresh sampling, runtime, remediation, retries or PR. Stop at report.",
+  "next_eligible_action": "Owner resumes existing Codex session for IMP-007-CLOCK-DIAG-R1, https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267896406 SHA256 08044199fd958f0f64dec20a8664f1150da423b2ab717c5e5863a71286723850; verify local TL-P15/P17 and effective read-only controls. Single diagnostic pass max10min local commands, retained logs only; no new sampling, tests, retries, remediation or PR. Stop at report.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
@@ -177,8 +177,8 @@
     "branch": "feat/imp-007-operations-observability",
     "mode": "IMPLEMENTATION",
     "risk": "STANDARD High",
-    "readiness": "BLOCKED_CLOCK_PREFLIGHT_FAILED_BUDGET_EXHAUSTED",
-    "next_action": "Owner decision on IMP-007-CLOCK-DIAG-R1 proposed at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267861738 SHA256 f2b6f26017915f615010afe69a3e0c0d73527ae07f4111aa79d5624a06a42e00: one bounded read-only diagnostic pass max10min on retained sampler/logs and existing clock/WSL/Windows status/logs, no fresh sampling, runtime, remediation, retries or PR. Stop at report.",
+    "readiness": "BLOCKED_RUNTIME_DIAGNOSTIC_AUTHORIZED_LOCAL_GATE_PENDING",
+    "next_action": "Owner resumes existing Codex session for IMP-007-CLOCK-DIAG-R1, https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267896406 SHA256 08044199fd958f0f64dec20a8664f1150da423b2ab717c5e5863a71286723850; verify local TL-P15/P17 and effective read-only controls. Single diagnostic pass max10min local commands, retained logs only; no new sampling, tests, retries, remediation or PR. Stop at report.",
     "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
     "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -310,11 +310,15 @@
     },
     "proposed_clock_diagnostic": {
       "id": "IMP-007-CLOCK-DIAG-R1",
-      "status": "PROPOSED_NOT_AUTHORIZED",
+      "status": "AUTHORIZED",
       "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267861738",
       "sha256": "f2b6f26017915f615010afe69a3e0c0d73527ae07f4111aa79d5624a06a42e00",
       "mode": "READ_ONLY",
-      "max_minutes": 10
+      "max_minutes": 10,
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267896406",
+      "authorization_comment_sha256": "08044199fd958f0f64dec20a8664f1150da423b2ab717c5e5863a71286723850",
+      "passes_consumed": 0,
+      "readiness": "OWNER_RESUME_LOCAL_READ_ONLY_GATE_PENDING"
     }
   },
   "parallel_workstreams": [
