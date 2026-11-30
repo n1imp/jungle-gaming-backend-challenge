@@ -4,7 +4,12 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { createPostgresPersistence } from "../../../src/bootstrap/postgres";
 import { digest } from "../messaging/broker";
-import { actors, allActors, Actor, brokerOracle, client, command, counter, eventually, latestMetrics, query, setDependency } from "./support";
+import {
+  actors, allActors, Actor, assertRuntimeEnvironment, brokerOracle, client, command, counter, eventually,
+  findLockRetrySnapshot, latestMetrics, query, setDependency,
+} from "./support";
+
+assertRuntimeEnvironment();
 
 const correlationId = "imp7-correlation";
 const playerId = "imp7-player";
@@ -36,10 +41,11 @@ function request(path: string, init: RequestInit = {}) {
     headers: { "x-correlation-id": correlationId, ...init.headers } });
 }
 
-function submit(input: ReturnType<typeof wager>) {
+function submit(input: ReturnType<typeof wager>, requestCorrelationId = correlationId) {
   const { idempotencyKey, ...command } = input;
   return request("/wagering/transactions", { method: "POST",
-    headers: { "content-type": "application/json", "idempotency-key": idempotencyKey }, body: JSON.stringify(command) });
+    headers: { "content-type": "application/json", "idempotency-key": idempotencyKey, "x-correlation-id": requestCorrelationId },
+    body: JSON.stringify(command) });
 }
 
 async function health(path: string, expected: 200 | 503) {
@@ -178,18 +184,25 @@ try {
   }
 
   const lock = client();
+  const lockRetryCorrelationId = "imp7-lock-retry";
+  let observedResponseAt: number;
   await lock.connect();
   try {
     await lock.query("BEGIN");
     await lock.query("SELECT id FROM jungle.wallets WHERE id = $1 FOR NO KEY UPDATE", [walletId]);
-    const operation = submit(wager("lock-retry"));
+    const operation = submit(wager("lock-retry"), lockRetryCorrelationId);
     await api.wait("classified lock timeout", line => line.event === "lock_conflict" && line.sqlstate_class === "55P03");
     await lock.query("COMMIT");
-    assert.equal((await operation).status, 200);
+    const response = await operation;
+    assert.equal(response.status, 200);
+    await response.arrayBuffer();
+    observedResponseAt = api.logs.length;
   } finally {
     await lock.end();
   }
-  const repaired = await metrics(api, snapshot => counter(snapshot, "lock_conflicts_total") === 1n);
+  const repaired = await eventually("api lock retry metrics snapshot",
+    () => findLockRetrySnapshot(api.logs, observedResponseAt, lockRetryCorrelationId), 30_000);
+  assert.equal(counter(repaired, "lock_conflicts_total"), 1n);
   assert.equal(counter(repaired, "retries_total", { component: "sql", reason: "55P03" }), 1n);
 
   const poison = '{"body":"raw-poison-privacy-fixture"}';

@@ -7,11 +7,14 @@ import {
 import { createHash } from "node:crypto";
 
 const project = process.env.JUNGLE_RUNTIME_PROJECT ?? "";
-assert.match(project, /^jungle-imp-007-[a-f0-9]{16}$/);
 const connectionString = process.env.JUNGLE_DB_RUNTIME_URL;
-assert.equal(new URL(connectionString ?? "").hostname, "127.0.0.1");
-assert.equal(new URL(connectionString ?? "").pathname, "/jungle_imp_002");
-assert.match(process.env.JUNGLE_SQS_ENDPOINT ?? "", /^http:\/\/127\.0\.0\.1:[0-9]+$/);
+
+export function assertRuntimeEnvironment(): void {
+  assert.match(project, /^jungle-imp-007-[a-f0-9]{16}$/);
+  assert.equal(new URL(connectionString ?? "").hostname, "127.0.0.1");
+  assert.equal(new URL(connectionString ?? "").pathname, "/jungle_imp_002");
+  assert.match(process.env.JUNGLE_SQS_ENDPOINT ?? "", /^http:\/\/127\.0\.0\.1:[0-9]+$/);
+}
 
 type RecordLine = Record<string, any>;
 export const actors = new Set<Actor>();
@@ -180,3 +183,13 @@ export function counter(snapshot: RecordLine, name: string, labels: Record<strin
 }
 
 export const latestMetrics = (actor: Actor) => actor.logs.filter(line => line.event === "metrics_snapshot").at(-1)!;
+
+export function findLockRetrySnapshot(logs: readonly RecordLine[], observedResponseAt: number, correlationId: string) {
+  // The actor's stdout can still contain pre-response snapshots when the client receives HTTP 200.
+  const completion = logs.findIndex(line =>
+    line.event === "http_request" && line.outcome === "success" && line.correlationId === correlationId);
+  if (completion < 0) return undefined;
+  return logs.slice(Math.max(observedResponseAt, completion + 1)).find(line =>
+    line.event === "metrics_snapshot" && counter(line, "lock_conflicts_total") === 1n &&
+    counter(line, "retries_total", { component: "sql", reason: "55P03" }) === 1n);
+}
