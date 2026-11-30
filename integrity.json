@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "revision": "pcm-000107",
+  "revision": "pcm-000108",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -117,7 +117,8 @@
     "pcm-000104: seven affected prior PCM artifact hashes checked; exact R2 proposal digest verified; explicit owner local-only authorization published and read back 7269900922, SHA256 854ae69fedc99b21fed75ea7f505aece716ae6d7655427c255c00e5a35f58339; main unchanged. No new hosted authority, local execution not observed.",
     "pcm-000105: seven prior PCM artifact hashes checked; canonical executor report 7270130047 read, SHA256 f2a2ded67e2973508e2e307fc6ec39cde4424185847a30fd64be7379d2ab8489; main unchanged, remote R2 absent, zero R2 jobs independently observed. Local commit/file requests 404; no exact diff or ZIP accessed, fixture/identity claims executor-reported. No runtime acceptance.",
     "pcm-000106: seven prior PCM artifact hashes checked; R2 ZIP and five internal SHA256 checks, all three blob SHA1/SHA256, both Git tree reconstructions, Python/YAML parse and 10 offline fixtures independently passed. Exact pinned parser/exit source corroborated. R2 local commit unavailable remotely; main unchanged, R2 branch absent, zero R2 runs. Review 7270270715 SHA256 c03aa7ef6a265c30fafb2703855dda150bb87abeed3eacb36db7cc66cda771e2; broader gate audit not exhaustively repeated; no runtime acceptance.",
-    "pcm-000107: seven prior PCM artifact SHA256 checks passed; canonical R2 review digest verified, owner authorization 7270322235 read back SHA256 59e5765bbd19a6ccbbac1567fbb3e3869bbb52f70863a2cf099826c039c13361; main unchanged, R2 branch absent, zero R2 runs observed before authorization. Financial/local gates not yet confirmed, runtime NOT_RUN."
+    "pcm-000107: seven prior PCM artifact SHA256 checks passed; canonical R2 review digest verified, owner authorization 7270322235 read back SHA256 59e5765bbd19a6ccbbac1567fbb3e3869bbb52f70863a2cf099826c039c13361; main unchanged, R2 branch absent, zero R2 runs observed before authorization. Financial/local gates not yet confirmed, runtime NOT_RUN.",
+    "pcm-000108: seven prior PCM artifact SHA256 checks passed; report 7270447292 and partial owner quota evidence review 7270483987 read; main unchanged, R2 branch absent and zero R2 runs independently observed. Current preventive cap and branch policy not established; local checks executor-reported. No runtime acceptance."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -232,7 +233,7 @@
     "TECH-D01 natural source FIFO expiry/redelivery accepted for IMP-006 on exact head; mandatory VAL-001 revalidation retained. Actual five-minute broker dedup NOT_RUN; historical intermittent PG failure root cause UNKNOWN; full release verification pending.",
     "Owner launches planned B01-A-R2 only, GPT-6.2 Sol medium, same frozen B01 prompt and safe independent context, after per-run controls, fixture/governance identity, tool equivalence and financial gates. Return full response and observed telemetry; stop for review before B02.",
     "Owner approves IMP-003-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7251148639, exact UTF-8 body SHA256 9b5a7020190d33250fc106922e2b40965b918e6efdcea0d589adc6bf3062eda3, base 0c58b7aea1c9316003174db227246832669eb096, IMP3-A01–A08, canonical issue creation, bounded financial engine/recovery implementation, locked dependency/image acquisition, exclusive disposable PostgreSQL resources/migrations/negative tests/fault injection and owned cleanup, branch PR and PCM. Then revalidate readiness and owner launch. No implementation, merge, closure, subagents, global or schema changes authorized now.",
-    "Owner confirms current included quota and existing no-overage controls and launches Codex in existing R2 worktree under https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270322235 SHA256 59e5765bbd19a6ccbbac1567fbb3e3869bbb52f70863a2cf099826c039c13361; verify all gates, one exact private R2 creation push and one max45min job only; stop at result or NOT_READY. No retry, paid overage, configuration changes, PR, merge, closure or VAL-001.",
+    "Owner confirms unchanged Actions USD0 Usage blocked preventive control and applicable branch policy from historical evidence 7269620753 (or supplies current UI evidence). Partial quota review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270483987 SHA256 96e5e5ecd770c5fd978c04e7e8a4128a260804d0b3943310232fda29c348a61f. Then reconcile and resume existing R2 authorization with final mutable gate revalidation; no new execution budget, retry, settings changes, PR, merge or closure.",
     "Owner returns observed or safely recoverable B01-A-R2 metadata (actual runtime, preflight, prompt/fixture/tool equivalence, financial controls, elapsed and quota). No rerun. Consolidate B01 and verify frozen B02 prompt/fixtures and readiness before any B02-B-R1 dispatch."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."

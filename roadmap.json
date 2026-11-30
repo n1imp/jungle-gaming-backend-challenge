@@ -1611,7 +1611,7 @@
         "Existing Docker WSL2 container path feasibility unknown: unchanged runners require Compose, loopback endpoints, bind mounts and process signals; safe bounded control route not established. Hyper-V unavailable per operator feature query; native Linux unavailable.",
         "Docker Stage A consumed NOT_FEASIBLE within approved controls: daemon API denied, no isolated route established; DV-A02 not feasible, A03/A04 incomplete, A05/A06 NOT_RUN. Hosted Actions settings/quota and runner equivalence unknown.",
         "Hosted preparation reported completed, version guard mismatch (native tuple 28.0.4/28.0.4/2.38.2 vs required 29.6.1/29.6.1/5.3.0), exact local diff inaccessible; conditional alternate tuple and bounded revision proposed, no trigger authority.",
-        "Hosted R1 exhausted; R2 one execution conditionally authorized. Current quota/control and local identity/policy gates pending; runtime NOT_RUN."
+        "Hosted R1 exhausted; R2 pre-push NOT_READY. Current quota sufficient at capture; current no-overage and branch policy confirmations pending. R2 0 pushes/jobs; runtime NOT_RUN."
       ],
       "implementation_status": "IMPLEMENTED_LOCALLY_REPORTED_NOT_PUBLISHED",
       "objective": "Operations and observability",
@@ -1621,8 +1621,8 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "R2_EXECUTION_AUTHORIZED_OWNER_LAUNCH_MUTABLE_GATES_PENDING",
-      "next_action": "Owner confirms current included quota and existing no-overage controls and launches Codex in existing R2 worktree under https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270322235 SHA256 59e5765bbd19a6ccbbac1567fbb3e3869bbb52f70863a2cf099826c039c13361; verify all gates, one exact private R2 creation push and one max45min job only; stop at result or NOT_READY. No retry, paid overage, configuration changes, PR, merge, closure or VAL-001.",
+      "readiness": "R2_NOT_READY_OWNER_COST_CONTROL_AND_POLICY_CONFIRMATION",
+      "next_action": "Owner confirms unchanged Actions USD0 Usage blocked preventive control and applicable branch policy from historical evidence 7269620753 (or supplies current UI evidence). Partial quota review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270483987 SHA256 96e5e5ecd770c5fd978c04e7e8a4128a260804d0b3943310232fda29c348a61f. Then reconcile and resume existing R2 authorization with final mutable gate revalidation; no new execution budget, retry, settings changes, PR, merge or closure.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -1936,7 +1936,7 @@
           "remaining_gate_audit": "EXECUTOR_REPORTED_NOT_EXHAUSTIVELY_REPEATED",
           "local_commit_identity": "PRE_PUSH_REVERIFY_REQUIRED",
           "proposed_execution": {
-            "status": "CONDITIONALLY_AUTHORIZED_OWNER_LAUNCH_PENDING",
+            "status": "NOT_READY_OWNER_CONTROL_CONFIRMATION_PENDING",
             "head": "ea4c44d19126e4ae3992dee9639dc15c81c74389",
             "branch": "validation/imp-007-hosted-r2",
             "push_budget": 1,
@@ -1947,7 +1947,24 @@
             "consumed_jobs": 0,
             "authorization": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270322235",
             "authorization_sha256": "59e5765bbd19a6ccbbac1567fbb3e3869bbb52f70863a2cf099826c039c13361",
-            "retries_authorized": 0
+            "retries_authorized": 0,
+            "prepush_report": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270447292",
+            "prepush_report_sha256": "1a5e15f4ab55d0b5a99021fe0e70dfe785fd846914905972a5ec135e394574d0",
+            "partial_gate_review": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270483987",
+            "partial_gate_review_sha256": "96e5e5ecd770c5fd978c04e7e8a4128a260804d0b3943310232fda29c348a61f",
+            "quota_evidence": {
+              "compute_used_usd": 0.56,
+              "compute_included_usd": 12,
+              "compute_remaining_usd": 11.44,
+              "storage_used_display_gb": 0,
+              "storage_included_gb": 0.5,
+              "billable_usd": 0,
+              "period": "2026-11-01/30",
+              "status": "SUFFICIENT_AT_OWNER_SCREENSHOT_CAPTURE_RECHECK_REQUIRED"
+            },
+            "cost_control": "CURRENT_OWNER_CONFIRMATION_PENDING",
+            "branch_policy": "CURRENT_OWNER_CONFIRMATION_PENDING_API403_RETAINED",
+            "runtime": "NOT_RUN"
           }
         }
       }
