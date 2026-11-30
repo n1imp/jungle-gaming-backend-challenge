@@ -1611,7 +1611,7 @@
         "Existing Docker WSL2 container path feasibility unknown: unchanged runners require Compose, loopback endpoints, bind mounts and process signals; safe bounded control route not established. Hyper-V unavailable per operator feature query; native Linux unavailable.",
         "Docker Stage A consumed NOT_FEASIBLE within approved controls: daemon API denied, no isolated route established; DV-A02 not feasible, A03/A04 incomplete, A05/A06 NOT_RUN. Hosted Actions settings/quota and runner equivalence unknown.",
         "Hosted preparation reported completed, version guard mismatch (native tuple 28.0.4/28.0.4/2.38.2 vs required 29.6.1/29.6.1/5.3.0), exact local diff inaccessible; conditional alternate tuple and bounded revision proposed, no trigger authority.",
-        "Hosted run conditionally authorized; executor stopped pre-push on missing current quota/cost control confirmation and branch policy HTTP 403. 0 pushes/jobs reported; runtime NOT_RUN."
+        "Financial and applicable branch-policy evidence supplied by owner, accepted conditionally; final mutable gates and owner resume pending. No push/job consumed; runtime NOT_RUN."
       ],
       "implementation_status": "IMPLEMENTED_LOCALLY_REPORTED_NOT_PUBLISHED",
       "objective": "Operations and observability",
@@ -1621,8 +1621,8 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "NOT_READY_OWNER_QUOTA_AND_BRANCH_POLICY_EVIDENCE",
-      "next_action": "Owner supplies current included compute/storage quota and existing no-paid-overage control evidence, plus read-only applicable branch protection/ruleset evidence for validation/imp-007-hosted-r1 (403 API not a policy PASS). Reconcile gates and resume existing authorized mission only; recheck exact commit, quota, policy and remote state immediately before sole push. No new execution budget, retry, settings changes or VAL-001.",
+      "readiness": "CONDITIONAL_OWNER_RESUME_FINAL_MUTABLE_GATES_PENDING",
+      "next_action": "Owner resumes existing Codex validation session/worktree under unchanged 7269389109 and 7269249516, with current screenshot-derived gate evidence https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7269620753 SHA256 aae8b253c51e369c9f6f70960a17e34760a02f883f761af1408784de80d3ad2d. Recheck mutable quota, budget/cost, exact local/remote identity, permissions, policy and no competing runs immediately before sole push. If any gate uncertain stop NOT_READY. One exact non-force push/job max45min, return evidence; no new authorization, retry, paid overage, configuration changes or VAL-001.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -1810,7 +1810,7 @@
       },
       "proposed_hosted_validation": {
         "id": "IMP-007-HOSTED-VALIDATION-R1",
-        "status": "ONE_HOSTED_RUN_AUTHORIZED_PREPUSH_NOT_READY",
+        "status": "ONE_HOSTED_RUN_AUTHORIZED_GATE_EVIDENCE_ACCEPTED_CONDITIONALLY",
         "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268365504",
         "sha256": "5b554d63869a8bdc7b08395fd1faf7dd776115123af5d8fbbfed90f7aec15d46",
         "runner": "ubuntu-24.04 x64 private hosted VM",
@@ -1822,7 +1822,7 @@
         "readiness_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268442200",
         "preparation_contract_sha256": "68ff4b04afaafaf8cc76097cfa9855072276dab2d8a9f57e580a1d864130203b",
         "preparation": "COMPLETED_REPORTED_NOT_READY",
-        "execution": "NOT_READY_QUOTA_AND_BRANCH_POLICY",
+        "execution": "OWNER_RESUME_PENDING_FINAL_MUTABLE_GATES",
         "billing_snapshot": {
           "plan": "GitHub Free",
           "compute_included_usd": 12,
@@ -1865,10 +1865,26 @@
         "execution_retries_authorized": 0,
         "prepush_report": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7269493733",
         "prepush_report_sha256": "be14b7ac4ab2fa743d849f6e22021707bd9cc4a1e58bb98cb141459fd63a5e74",
-        "prepush_gate_result": "NOT_READY",
+        "prepush_gate_result": "PRIOR_NOT_READY_EVIDENCE_NOW_ACCEPTED_CONDITIONALLY",
         "local_identity": "PASS_EXECUTOR_REPORTED",
-        "branch_policy": "UNKNOWN_API_HTTP_403_EXECUTOR_REPORTED",
-        "current_quota_and_cost_controls": "PENDING_OWNER_EVIDENCE"
+        "branch_policy": "OWNER_UI_NO_RULESETS_FREE_PRIVATE_PLAN_LIMITATION_ACCEPTED_CONDITIONALLY_API403_RETAINED",
+        "current_quota_and_cost_controls": "OWNER_UI_ACCEPTED_CONDITIONALLY_RECHECK_BEFORE_PUSH",
+        "gate_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7269620753",
+        "gate_evidence_sha256": "aae8b253c51e369c9f6f70960a17e34760a02f883f761af1408784de80d3ad2d",
+        "current_billing_snapshot": {
+          "period": "2026-11-01/30",
+          "plan": "GitHub Free",
+          "compute_included_usd": 12,
+          "compute_used_usd": 0.56,
+          "compute_remaining_usd": 11.44,
+          "storage_included_gb": 0.5,
+          "storage_used_display_gb": 0,
+          "billable_usd": 0,
+          "actions_budget_usd": 0,
+          "actions_usage_blocked": true,
+          "included_usage_alerts": true,
+          "source": "owner-provided UI screenshots, not live API; reset in one day; recheck mandatory"
+        }
       }
     },
     {

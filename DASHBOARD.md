@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000101`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000102`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -390,3 +390,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-007 hosted pre-push NOT_READY
 
 [Executor evidence](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7269493733). Current quota/cost control and branch policy pending (API403); zero pushes/jobs reported, branch-filtered runs zero independently observed; authorization unconsumed. Runtime NOT_RUN. [Handoff](handoffs/imp007-hosted-prepush-not-ready.json).
+
+## IMP-007 hosted financial and branch evidence accepted conditionally
+
+[Gate evidence](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7269620753). Owner UI quota and budget, no rulesets and Free private plan limitation; final mutable gates and owner resume pending. Zero pushes/jobs consumed, runtime NOT_RUN. [Handoff](handoffs/imp007-hosted-quota-policy-accepted.json).
