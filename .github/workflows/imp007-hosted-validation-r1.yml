@@ -1,0 +1,60 @@
+name: IMP-007 hosted validation R1
+
+on:
+  push:
+    branches:
+      - validation/imp-007-hosted-r1
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: >-
+      github.repository == 'n1imp/jungle-gaming-backend-challenge' &&
+      github.event.repository.private &&
+      github.event.created && !github.event.deleted && !github.event.forced &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency:
+      group: imp-007-hosted-validation-r1
+      cancel-in-progress: false
+    steps:
+      - name: Check out the reviewed validation revision
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: ${{ github.sha }}
+          path: validation
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+
+      - name: Check out the exact product candidate
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: 5928db5f9e7421852f48a7ef355939407b31fd8e
+          path: candidate
+          fetch-depth: 8
+          persist-credentials: false
+          submodules: false
+
+      - name: Gate and validate the candidate once
+        id: validation
+        shell: bash
+        run: >-
+          python3 -B "$GITHUB_WORKSPACE/validation/.github/validation/imp007-hosted-r1/run.py"
+          "$GITHUB_WORKSPACE/validation" "$GITHUB_WORKSPACE/candidate"
+          "$RUNNER_TEMP/imp007-hosted-r1-evidence"
+
+      - name: Archive bounded sanitized evidence
+        if: ${{ always() && steps.validation.outcome != 'skipped' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: imp007-hosted-r1-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/imp007-hosted-r1-evidence/result.json
+            ${{ runner.temp }}/imp007-hosted-r1-evidence/preflight.jsonl
+            ${{ runner.temp }}/imp007-hosted-r1-evidence/during.jsonl
+          retention-days: 1
+          if-no-files-found: error
