@@ -18,6 +18,8 @@ CANDIDATE = "5928db5f9e7421852f48a7ef355939407b31fd8e"
 CANDIDATE_TREE = "2bba1a7ffcf3eb679de353658873cdfc81324cb6"
 PREPARATION = "07339fb72e6316c1a98bcf0533c05415915c443e"
 PREPARATION_TREE = "4bbf767208dc6cb7cc28c6a23f67acb373b43926"
+PREVIOUS_VALIDATION = "a9d8c4e19e6b5de773718aff4b2d43a53e5d6f89"
+PREVIOUS_VALIDATION_TREE = "32b3d9783b13f6d2fbb5a93bccc489f56b237ed7"
 ORIGINAL = "99352b18d925a380277cf20512be9556fc1c2e84"
 SAMPLER = "aa7443c896fb72da00d293dba3bdb26a7d530b99368f9e4389562c083ae4c25a"
 LOCK = "b447a2201157c1512320a43cfe954a9fc0f1cb1d32678eae5038f20f54f8607b"
@@ -56,7 +58,7 @@ DOCKER_CAPABILITIES = (
     ("pause", ""),
     ("unpause", ""),
     ("start", ""),
-    ("stop", "--time"),
+    ("stop", "--timeout"),
     ("pull", "--platform"),
     ("image inspect", "--format"),
 )
@@ -134,7 +136,7 @@ class Validation:
             recorded.append(arg)
         return recorded
 
-    def command(self, label, args, timeout=15):
+    def command(self, label, args, timeout=15, *, expected_exit=0):
         entry = {"label": label, "argv": self.recorded_args(args), "exit": None}
         self.report["commands"].append(entry)
         try:
@@ -147,7 +149,7 @@ class Validation:
             entry["bytes"] = len(raw)
             raise GateError(label + "-timeout") from None
         entry.update(exit=result.returncode, sha256=hashlib.sha256(result.stdout).hexdigest(), bytes=len(result.stdout))
-        require(result.returncode == 0, label)
+        require(result.returncode == expected_exit, label)
         return result.stdout.decode("utf-8", "replace").strip()
 
     def verify_identity(self):
@@ -158,14 +160,22 @@ class Validation:
         require(sha == self.env["GITHUB_SHA"], "unexpected-validation-head")
         self.report["validation_head"] = sha
         self.report["validation_tree"] = self.command("validation-tree", git + ["rev-parse", "HEAD^{tree}"])
-        require(self.command("validation-parent", git + ["rev-parse", "HEAD^"]) == PREPARATION
-                and self.command("preparation-tree", git + ["rev-parse", "HEAD^^{tree}"]) == PREPARATION_TREE
-                and self.command("preparation-parent", git + ["rev-parse", "HEAD^^"]) == CANDIDATE,
+        require(self.command("validation-parent", git + ["rev-list", "--parents", "-n", "1", "HEAD"]).split()
+                == [sha, PREVIOUS_VALIDATION]
+                and self.command("previous-validation-tree", git + ["rev-parse", "HEAD^^{tree}"])
+                == PREVIOUS_VALIDATION_TREE
+                and self.command("previous-validation-parent", git + ["rev-parse", "HEAD^^"]) == PREPARATION
+                and self.command("preparation-tree", git + ["rev-parse", "HEAD^^^{tree}"]) == PREPARATION_TREE
+                and self.command("preparation-parent", git + ["rev-parse", "HEAD^^^"]) == CANDIDATE,
                 "validation-parent")
-        delta = self.command("revision-diff", git + ["diff", "--name-status", "HEAD^", "HEAD"])
-        require(set(delta.splitlines()) <= {"M\t" + path for path in REVISION_PATHS}, "revision-paths")
-        paths = self.command("validation-diff", git + ["diff", "--name-status", "HEAD^^", "HEAD"])
-        require(set(paths.splitlines()) == {"A\t" + path for path in VALIDATION_PATHS}, "validation-paths")
+        for label, before, after, expected in (
+            ("preparation-paths", "HEAD^^^", "HEAD^^", {"A\t" + path for path in VALIDATION_PATHS}),
+            ("previous-revision-paths", "HEAD^^", "HEAD^", {"M\t" + path for path in REVISION_PATHS}),
+            ("revision-paths", "HEAD^", "HEAD", {"M\t" + path for path in REVISION_PATHS}),
+            ("validation-paths", "HEAD^^^", "HEAD", {"A\t" + path for path in VALIDATION_PATHS}),
+        ):
+            paths = self.command(label + "-diff", git + ["diff", "--name-status", before, after])
+            require(set(paths.splitlines()) == expected, label)
         require(not self.command("validation-clean", git + ["status", "--porcelain", "--untracked-files=all"]),
                 "validation-clean")
         for ref in (ORIGINAL, BASE):
@@ -202,6 +212,8 @@ class Validation:
                 require(re.search(r"(?m)^\s+[^\n]*?(?<!\S)" + re.escape(flag) + r"(?=[\s,])", help_text),
                         "docker-capability-" + operation.replace(" ", "-") + "-" + flag.lstrip("-"))
             capabilities.append({"operation": operation, "flags": flags.split()})
+            if operation == "stop":
+                self.docker_stop_alias()
 
         # These commands exercise filtering and output formats without creating a project.
         label = "label=com.docker.compose.project=imp007-hosted-capability"
@@ -245,6 +257,20 @@ class Validation:
                 })
         finally:
             self.env = saved
+
+    def docker_stop_alias(self):
+        evidence = self.report["docker_stop_alias"] = {"documented_option": "--timeout"}
+        # Cobra parses flags before handling help or validating container arguments.
+        alias = self.command("docker-stop-alias-help", ["docker", "stop", "--time", "1", "--help"])
+        evidence["deprecation_warning"] = "Flag --time has been deprecated, use --timeout instead" in alias.splitlines()
+        evidence["stop_help"] = bool(re.search(r"(?m)^Usage:[ \t]+docker (?:container )?stop[ \t]+", alias))
+        require(evidence["deprecation_warning"] and evidence["stop_help"], "docker-stop-alias-output")
+
+        unknown = "--imp007-unknown-stop-option"
+        control = self.command("docker-stop-unknown-option", ["docker", "stop", unknown, "1", "--help"],
+                               expected_exit=125)
+        evidence["unknown_option_rejected"] = f"unknown flag: {unknown}" in control.splitlines()
+        require(evidence["unknown_option_rejected"], "docker-stop-unknown-option-output")
 
     def inventory(self, label):
         return {
@@ -554,7 +580,7 @@ def main():
     require(os.environ.get("GITHUB_ACTIONS") == "true"
             and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
             and os.environ.get("GITHUB_REPOSITORY") == "n1imp/jungle-gaming-backend-challenge"
-            and os.environ.get("GITHUB_REF") == "refs/heads/validation/imp-007-hosted-r1"
+            and os.environ.get("GITHUB_REF") == "refs/heads/validation/imp-007-hosted-r2"
             and os.environ.get("GITHUB_RUN_ATTEMPT") == "1", "hosted-workflow-only")
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     require(os.environ.get("GITHUB_EVENT_NAME") == "push" and event.get("created") is True

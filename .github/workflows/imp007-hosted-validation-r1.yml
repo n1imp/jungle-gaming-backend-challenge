@@ -1,9 +1,9 @@
-name: IMP-007 hosted validation R1
+name: IMP-007 hosted validation R2
 
 on:
   push:
     branches:
-      - validation/imp-007-hosted-r1
+      - validation/imp-007-hosted-r2
 
 permissions:
   contents: read
@@ -26,7 +26,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: validation
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
           submodules: false
 
