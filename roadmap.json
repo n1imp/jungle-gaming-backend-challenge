@@ -1611,7 +1611,7 @@
         "Existing Docker WSL2 container path feasibility unknown: unchanged runners require Compose, loopback endpoints, bind mounts and process signals; safe bounded control route not established. Hyper-V unavailable per operator feature query; native Linux unavailable.",
         "Docker Stage A consumed NOT_FEASIBLE within approved controls: daemon API denied, no isolated route established; DV-A02 not feasible, A03/A04 incomplete, A05/A06 NOT_RUN. Hosted Actions settings/quota and runner equivalence unknown.",
         "Hosted preparation reported completed, version guard mismatch (native tuple 28.0.4/28.0.4/2.38.2 vs required 29.6.1/29.6.1/5.3.0), exact local diff inaccessible; conditional alternate tuple and bounded revision proposed, no trigger authority.",
-        "Hosted R1 exhausted: 1 push/1 job; gate FAIL before VAL-R5; actual product runtime NOT_RUN. R2 preparation proposal pending owner approval."
+        "Hosted R1 exhausted: 1 push/1 job; gate FAIL before VAL-R5; actual product runtime NOT_RUN. R2 local preparation authorized, owner launch/local gates pending; no new hosted run authorized."
       ],
       "implementation_status": "IMPLEMENTED_LOCALLY_REPORTED_NOT_PUBLISHED",
       "objective": "Operations and observability",
@@ -1621,8 +1621,8 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "BLOCKED_HOSTED_R1_BUDGET_EXHAUSTED_R2_PREP_OWNER_GATE",
-      "next_action": "Owner decides on local-only IMP-007-HOSTED-VALIDATION-R2-PREP proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7269858215 SHA256 f4ab7131cc8a56cb8ecdf7fa4eceedbb774f2fa21d7c9f0911fb973a49837ae7. No further push/job authorized. Preserve previous branch/evidence; correct gate and identity/trigger only; stop for independent review.",
+      "readiness": "R2_PREP_AUTHORIZED_OWNER_LAUNCH_LOCAL_GATES_PENDING",
+      "next_action": "Owner launches Codex for IMP-007-HOSTED-VALIDATION-R2-PREP only, authorization https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7269900922 SHA256 854ae69fedc99b21fed75ea7f505aece716ae6d7655427c255c00e5a35f58339; verify exact previous validation head, base/candidate and local gates; one local preparation in dedicated sibling jungle-gaming-imp-007-hosted-r2 / validation/imp-007-hosted-r2, run.py/workflow only; produce reviewable exact diffs and hashes. Stop at review or NOT_READY. No push, job, retry, cost, backend change, PR, merge, closure or VAL-001.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -1902,10 +1902,17 @@
         "validation_branch_remote_present": true,
         "diagnosis": "Help-only regex misses deprecated alias --time; exact Docker CLI 28.0.4 and 29.6.1 source registers alias; actual stop operation NOT_RUN",
         "r2_preparation": {
-          "status": "PROPOSED_OWNER_APPROVAL_PENDING",
+          "status": "AUTHORIZED_LOCAL_PREPARATION_OWNER_LAUNCH_PENDING",
           "contract": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7269858215",
           "contract_sha256": "f4ab7131cc8a56cb8ecdf7fa4eceedbb774f2fa21d7c9f0911fb973a49837ae7",
-          "scope": "local preparation only, no new runtime or push authority"
+          "scope": "local preparation only, no new runtime or push authority",
+          "authorization": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7269900922",
+          "authorization_sha256": "854ae69fedc99b21fed75ea7f505aece716ae6d7655427c255c00e5a35f58339",
+          "local_preparation_budget": 1,
+          "local_preparations_consumed": 0,
+          "remote_execution_authorized": false,
+          "branch": "validation/imp-007-hosted-r2",
+          "worktree": "jungle-gaming-imp-007-hosted-r2"
         }
       }
     },
