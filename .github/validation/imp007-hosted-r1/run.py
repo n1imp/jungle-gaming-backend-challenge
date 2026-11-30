@@ -10,6 +10,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 
@@ -18,8 +19,10 @@ CANDIDATE = "5928db5f9e7421852f48a7ef355939407b31fd8e"
 CANDIDATE_TREE = "2bba1a7ffcf3eb679de353658873cdfc81324cb6"
 PREPARATION = "07339fb72e6316c1a98bcf0533c05415915c443e"
 PREPARATION_TREE = "4bbf767208dc6cb7cc28c6a23f67acb373b43926"
-PREVIOUS_VALIDATION = "a9d8c4e19e6b5de773718aff4b2d43a53e5d6f89"
-PREVIOUS_VALIDATION_TREE = "32b3d9783b13f6d2fbb5a93bccc489f56b237ed7"
+R1_VALIDATION = "a9d8c4e19e6b5de773718aff4b2d43a53e5d6f89"
+R1_VALIDATION_TREE = "32b3d9783b13f6d2fbb5a93bccc489f56b237ed7"
+R2_VALIDATION = "ea4c44d19126e4ae3992dee9639dc15c81c74389"
+R2_VALIDATION_TREE = "481ed8cc25c25cd2a92687e10606d3c8e4d0473c"
 ORIGINAL = "99352b18d925a380277cf20512be9556fc1c2e84"
 SAMPLER = "aa7443c896fb72da00d293dba3bdb26a7d530b99368f9e4389562c083ae4c25a"
 LOCK = "b447a2201157c1512320a43cfe954a9fc0f1cb1d32678eae5038f20f54f8607b"
@@ -34,6 +37,7 @@ DOCKER_TUPLES = {("28.0.4", "28.0.4", "2.38.2"), ("29.6.1", "29.6.1", "5.3.0")}
 SOCKET = Path("/var/run/docker.sock")
 REPORT_LIMIT = 1024 * 1024
 LOG_LIMIT = 4 * 1024 * 1024
+SETTLING_SECONDS = 180
 VALIDATION_PATHS = {
     ".github/workflows/imp007-hosted-validation-r1.yml",
     ".github/validation/imp007-hosted-r1/run.py",
@@ -161,18 +165,22 @@ class Validation:
         self.report["validation_head"] = sha
         self.report["validation_tree"] = self.command("validation-tree", git + ["rev-parse", "HEAD^{tree}"])
         require(self.command("validation-parent", git + ["rev-list", "--parents", "-n", "1", "HEAD"]).split()
-                == [sha, PREVIOUS_VALIDATION]
-                and self.command("previous-validation-tree", git + ["rev-parse", "HEAD^^{tree}"])
-                == PREVIOUS_VALIDATION_TREE
-                and self.command("previous-validation-parent", git + ["rev-parse", "HEAD^^"]) == PREPARATION
-                and self.command("preparation-tree", git + ["rev-parse", "HEAD^^^{tree}"]) == PREPARATION_TREE
-                and self.command("preparation-parent", git + ["rev-parse", "HEAD^^^"]) == CANDIDATE,
-                "validation-parent")
+                == [sha, R2_VALIDATION], "validation-parent")
+        for label, revision, tree, parent in (
+            ("r2-validation", R2_VALIDATION, R2_VALIDATION_TREE, R1_VALIDATION),
+            ("r1-validation", R1_VALIDATION, R1_VALIDATION_TREE, PREPARATION),
+            ("preparation", PREPARATION, PREPARATION_TREE, CANDIDATE),
+        ):
+            require(self.command(label + "-tree", git + ["rev-parse", revision + "^{tree}"]) == tree,
+                    label + "-tree")
+            require(self.command(label + "-parent", git + ["rev-list", "--parents", "-n", "1", revision]).split()
+                    == [revision, parent], label + "-parent")
         for label, before, after, expected in (
-            ("preparation-paths", "HEAD^^^", "HEAD^^", {"A\t" + path for path in VALIDATION_PATHS}),
-            ("previous-revision-paths", "HEAD^^", "HEAD^", {"M\t" + path for path in REVISION_PATHS}),
-            ("revision-paths", "HEAD^", "HEAD", {"M\t" + path for path in REVISION_PATHS}),
-            ("validation-paths", "HEAD^^^", "HEAD", {"A\t" + path for path in VALIDATION_PATHS}),
+            ("preparation-paths", CANDIDATE, PREPARATION, {"A\t" + path for path in VALIDATION_PATHS}),
+            ("r1-revision-paths", PREPARATION, R1_VALIDATION, {"M\t" + path for path in REVISION_PATHS}),
+            ("r2-revision-paths", R1_VALIDATION, R2_VALIDATION, {"M\t" + path for path in REVISION_PATHS}),
+            ("revision-paths", R2_VALIDATION, "HEAD", {"M\t" + path for path in REVISION_PATHS}),
+            ("validation-paths", CANDIDATE, "HEAD", {"A\t" + path for path in VALIDATION_PATHS}),
         ):
             paths = self.command(label + "-diff", git + ["diff", "--name-status", before, after])
             require(set(paths.splitlines()) == expected, label)
@@ -335,12 +343,25 @@ class Validation:
                     and matched_refs, "image-provenance")
             images.append({"requested": image, "repo_digests": matched_refs, "id": image_id, "platform": "linux/amd64"})
 
+    def settle(self):
+        record = self.report["settling"] = {"duration_seconds": SETTLING_SECONDS, "complete": False}
+        start = time.monotonic_ns()
+        record["start_monotonic_ns"] = start
+        try:
+            time.sleep(SETTLING_SECONDS)
+        finally:
+            end = time.monotonic_ns()
+            record.update(end_monotonic_ns=end, elapsed_ns=end - start)
+        require(record["elapsed_ns"] >= SETTLING_SECONDS * 1_000_000_000, "settling-incomplete")
+        record["complete"] = True
+
     def preflight(self):
         sampler = Path(__file__).with_name("clock.py")
         require(digest(sampler) == SAMPLER, "sampler-sha256")
         self.report["sampler_sha256"] = SAMPLER
         require(self.inventory("preflight") == self.baseline, "preflight-inventory")
         self.native_docker("before-preflight")
+        self.settle()
         self.command("val-r5", ["python3", "-B", str(sampler), str(self.scratch / "preflight.jsonl")], timeout=180)
         self.native_docker("after-preflight")
         require(self.inventory("post-preflight") == self.baseline, "post-preflight-inventory")
@@ -580,7 +601,7 @@ def main():
     require(os.environ.get("GITHUB_ACTIONS") == "true"
             and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
             and os.environ.get("GITHUB_REPOSITORY") == "n1imp/jungle-gaming-backend-challenge"
-            and os.environ.get("GITHUB_REF") == "refs/heads/validation/imp-007-hosted-r2"
+            and os.environ.get("GITHUB_REF") == "refs/heads/validation/imp-007-hosted-r3"
             and os.environ.get("GITHUB_RUN_ATTEMPT") == "1", "hosted-workflow-only")
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     require(os.environ.get("GITHUB_EVENT_NAME") == "push" and event.get("created") is True
