@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000131",
+  "state_revision": "pcm-000132",
   "status": "PARTIAL",
-  "phase": "IMP-007 R2-TC1 VAL-R5 blocked",
-  "focus": "R2-TC1 passou no gate estático e nos testes direcionados. VAL-R5 falhou na 15ª amostra.",
+  "phase": "IMP-007 R2-TC1-ENV-R1 independent review pending",
+  "focus": "Runtime e oráculo F03 ao vivo passaram no candidato exato.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -152,22 +152,20 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "VAL-001-PREP-R2 static review APPROVED; F03 resolved by operator-reported strict typecheck PASS on exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be; preserve worktree and patches, no further prep dispatch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, rerun typecheck on integrated head and obtain owner runtime authorization. No push, PR, merge, closure, installation or functional execution. IMP-007-A02-BINDING-FIX-R1 validation FAIL; Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision. IMP-007-A02-SQS-ORACLE-R1 diagnostic runtime DIAGNOSTIC_PASS_ONLY; Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision. IMP-007-A02-PHASE-ORACLE-FIX-R1 stopped at static typecheck, exit 2; Review the preserved test-only patch and authorize the bounded TypeScript fixes before continuing local checks and validation. IMP-007-RUNTIME-COMPLETION-R1 blocked before VAL-R5 by persistent Docker Desktop host port allocation conflict. Tech Lead and owner decide separately how to ensure loopback ports are eligible on both WSL and Windows, then reassess TL-P15 before validation. Independent review of the exact local diff and evidence remains pending. R2-TC1 passou no gate estático e nos testes direcionados. VAL-R5 falhou na 15ª amostra. Revisar independentemente o HEAD local 6c81d9fc60333f513a649af07b18f1bc5f3deb2f e o pacote privado. Qualquer novo ciclo temporal depende de decisão explícita do proprietário.",
+  "next_eligible_action": "VAL-001-PREP-R2 static review APPROVED; F03 resolved by operator-reported strict typecheck PASS on exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be; preserve worktree and patches, no further prep dispatch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, rerun typecheck on integrated head and obtain owner runtime authorization. No push, PR, merge, closure, installation or functional execution. IMP-007-A02-BINDING-FIX-R1 validation FAIL; Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision. IMP-007-A02-SQS-ORACLE-R1 diagnostic runtime DIAGNOSTIC_PASS_ONLY; Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision. IMP-007-A02-PHASE-ORACLE-FIX-R1 stopped at static typecheck, exit 2; Review the preserved test-only patch and authorize the bounded TypeScript fixes before continuing local checks and validation. IMP-007-RUNTIME-COMPLETION-R1 blocked before VAL-R5 by persistent Docker Desktop host port allocation conflict. Tech Lead and owner decide separately how to ensure loopback ports are eligible on both WSL and Windows, then reassess TL-P15 before validation. Independent review of the exact local diff and evidence remains pending. Runtime e oráculo F03 ao vivo passaram no candidato exato. Revisar independentemente o HEAD local 6c81d9fc60333f513a649af07b18f1bc5f3deb2f e o pacote privado. Qualquer nova execução ou publicação depende de decisão explícita do proprietário.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
-    "status": "BLOCKED",
+    "status": "IMPLEMENTED",
     "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
     "acceptance_status": "PARTIAL",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283084078",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283632324",
     "dependencies": [
       "IMP-005",
       "IMP-006"
     ],
     "priority": null,
-    "blockers": [
-      "VAL-R5 exit 1 aos 28,011895 s. Limites do delta de offset de 114.407.595 a 114.413.092 ns, fora de ±100 ms."
-    ],
+    "blockers": [],
     "implementation_status": "LOCAL_R2_TC1_CANDIDATE_COMMITTED",
     "objective": "Operations and observability",
     "contract_revision": "IMP-007-SPEC-R1",
@@ -176,8 +174,8 @@
     "branch": "feat/imp-007-operations-observability",
     "mode": "IMPLEMENTATION",
     "risk": "STANDARD High",
-    "readiness": "BLOCKED_VAL_R5_CLOCK_OFFSET",
-    "next_action": "Revisar independentemente o HEAD local 6c81d9fc60333f513a649af07b18f1bc5f3deb2f e o pacote privado. Qualquer novo ciclo temporal depende de decisão explícita do proprietário.",
+    "readiness": "AWAITING_INDEPENDENT_REVIEW",
+    "next_action": "Revisar independentemente o HEAD local 6c81d9fc60333f513a649af07b18f1bc5f3deb2f e o pacote privado. Qualquer nova execução ou publicação depende de decisão explícita do proprietário.",
     "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
     "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -187,11 +185,11 @@
     "authorization_text_sha256": "3384d9bed3b3805fd09d81f1ec75acfe8df4bdd6e7ccaab8840915473fca93f1",
     "stop_condition": "OWNER_RESERVED_GATE",
     "integration_status": "NOT_AUTHORIZED",
-    "preflight_status": "FAIL",
+    "preflight_status": "PASS",
     "recommended_model": "gpt-6.2-sol",
     "reasoning_effort": "high",
-    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283084078",
-    "executor_evidence_sha256": "971beb0cee5245f54ac391912c7470fb61f9a8e0c039ecf4a1d1c7b9476daaeb",
+    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283632324",
+    "executor_evidence_sha256": "73d930fc9fe0a52a81f08cbc349a5093da45a9c8ea4b35f62209049b91097b3c",
     "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493",
     "review_comment_sha256": "a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a",
     "head": "6c81d9fc60333f513a649af07b18f1bc5f3deb2f",
@@ -1762,6 +1760,100 @@
       "contract_sha256": "43b6f0d5e8e4288544ea56d670c7ed6325451283bb2a493f5d1ff3f7db4bdb5a",
       "authorization_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7282873927",
       "authorization_sha256": "33daca7f7b5b97a3e1b1a2ece4b7a0c61a6df311b8b900c90b7a7b723f8fdef8",
+      "new_execution_authority": false
+    },
+    "review_fix_r2_tc1_env_r1": {
+      "status": "EVIDENCE_READY_FOR_REVIEW",
+      "task_status": "IMPLEMENTED",
+      "readiness": "AWAITING_INDEPENDENT_REVIEW",
+      "phase": "IMP-007 R2-TC1-ENV-R1 independent review pending",
+      "focus": "Runtime e oráculo F03 ao vivo passaram no candidato exato.",
+      "next_action": "Revisar independentemente o HEAD local 6c81d9fc60333f513a649af07b18f1bc5f3deb2f e o pacote privado. Qualquer nova execução ou publicação depende de decisão explícita do proprietário.",
+      "review_pending": "F03: oráculo ao vivo passou, com verificação independente do HEAD e da evidência pendente.",
+      "blockers": [],
+      "base": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
+      "head": "6c81d9fc60333f513a649af07b18f1bc5f3deb2f",
+      "parent": "2f354024a59a64ea908cfa01e85c6d69b5e7e967",
+      "tree": "3579cb79b330c18953afabb01e2b7f21cbb40707",
+      "committed_src_tree": "dfd0fc2a041be8d2fdbe7ce492f833bfe4714a76",
+      "preflight_status": "PASS",
+      "preflight_windows": [
+        {
+          "attempt": "original",
+          "status": "PASS",
+          "exit": 0,
+          "samples": 84,
+          "elapsed_seconds": 165.000285618,
+          "failures": [],
+          "offset_delta_bounds_ns": [
+            -2299,
+            2098
+          ],
+          "final_inventory_exit": null
+        }
+      ],
+      "preflight_budget_used": 1,
+      "idle_recovery_budget_used": 0,
+      "runtime_status": "PASS",
+      "runtime_budget_used": 1,
+      "runtime": {
+        "status": "PASS",
+        "budget_used": 1,
+        "retries": 0,
+        "exit": 0,
+        "phases": [
+          {
+            "phase": "runtime-port-eligibility",
+            "command": [
+              "python3",
+              "-B",
+              "/home/n1iag/.local/state/jungle-gaming/imp007-r2-tc1-env-r1.ZGcJbC1f/evidence/window-original/ports.py",
+              "--probe"
+            ],
+            "exit": 0,
+            "expected_evidence": true
+          },
+          {
+            "phase": "runtime",
+            "command": [
+              "env",
+              "JUNGLE_RUNTIME_TEST_POSTGRES_PORT=24071",
+              "JUNGLE_RUNTIME_TEST_LOCALSTACK_PORT=24072",
+              "bun",
+              "run",
+              "test:runtime"
+            ],
+            "exit": 0,
+            "expected_evidence": true
+          }
+        ],
+        "port_eligibility": "PASS",
+        "cleanup_exit": 0,
+        "validation_exit": 0,
+        "monitor_samples": 70,
+        "monitor_stops": [],
+        "journal_present": true,
+        "oracle_present": true
+      },
+      "retries": 0,
+      "finding_status": "LIVE_EVIDENCE_READY_FOR_INDEPENDENT_REVIEW",
+      "evidence_reuse": "VALID_HISTORICAL_ATTRIBUTION_PRESERVED",
+      "historical_application_timeout_root_cause": "UNKNOWN",
+      "preflight_offset_root_cause": "UNKNOWN",
+      "stop_condition": "OWNER_RESERVED_GATE",
+      "VAL_001": "NOT_RUN",
+      "TECH_D01_final_revalidation": "NOT_RUN",
+      "actual_five_minute_dedup": "NOT_RUN",
+      "private_archive_sha256": "3746c77bfe99e1458f571b897829da503b490822a8a408ed9a3c3cc236fa1e9f",
+      "archive_entries_verified": 293,
+      "mission": "IMP-007-REVIEW-FIX-R2",
+      "amendment": "TC1-ENV-R1",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283632324",
+      "evidence_comment_sha256": "73d930fc9fe0a52a81f08cbc349a5093da45a9c8ea4b35f62209049b91097b3c",
+      "contract_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283316945",
+      "contract_sha256": "d4a76a5c39373a945e0aea987484d8704514057614b3f9f45f726204c2a91c04",
+      "authorization_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283354893",
+      "authorization_sha256": "340645780753b73b63518983a9aa3d0e889c195dcec88fda760a1c838f97aa03",
       "new_execution_authority": false
     }
   },
