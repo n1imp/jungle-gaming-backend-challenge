@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "revision": "pcm-000120",
+  "revision": "pcm-000121",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -130,7 +130,8 @@
     "pcm-000117: latest immutable pcm-000116 checkpoint, dashboard and decisions checksums matched; main/candidate/R3 complete recursive trees compared, all 11 allowlist paths non-overlapping, Issue29 approval comment 7272749617 exact body SHA256 2850852ddaa290ffaa594ad9aca35806e6c0b860fbd3c2904812dce5cdd17502; prior VAL proposal remains distinct.",
     "pcm-000118: prior pcm-000117 selected nine checksums and checkpoint coherence verified; both uploaded patch SHA256 hashes independently verified, 11 paths, nine unchanged patch sections, six new Git blob IDs, 90 predicate cases, bash syntax, 74 IDs/40 primary; reconstructed tree matches reported a4bce49de7a12c66538f806745f9ff1548fbe05e. Review comment 7273583524 exact digest a67bf3daef11fba7e627def41897e4e8d3efd0a4bdcbeb87c6c34c5048e40680.",
     "pcm-000119: prior pcm-000118 nine artifact checksums and checkpoint coherence verified; canonical contract and review bodies reverified; operator-reported semantic typecheck PASS recorded in https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7274646790 (SHA256 c4664c8539e0f767e70a969881995bc2b799f48cc47a416b6c98302495e04a39). F03 resolved for exact reported local head only; no independent execution.",
-    "pcm-000120: previous checkpoint verified at 4e064430b128477d14623f02dbbc34117ab36b2b; authorized bounded local A05 correction and FAIL validation result linked to https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275149519, SHA-256 5e3743ca92f1bcbc5e781e3b80623f2ddd66b831ea6118cd2e59bd4ef62f9754; production tree and unrelated records preserved."
+    "pcm-000120: previous checkpoint verified at 4e064430b128477d14623f02dbbc34117ab36b2b; authorized bounded local A05 correction and FAIL validation result linked to https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275149519, SHA-256 5e3743ca92f1bcbc5e781e3b80623f2ddd66b831ea6118cd2e59bd4ef62f9754; production tree and unrelated records preserved.",
+    "pcm-000121: parent 624cb4fdcdc7f15924abb54bee2eab9d07d55cd7; bounded A02 diagnosis recorded at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275896127, SHA-256 7de6b7779633b9591189b2d40bc13750d8c9f18b762a53d277a2db042f6b4b9f."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",

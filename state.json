@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000120",
+  "state_revision": "pcm-000121",
   "status": "PARTIAL",
-  "phase": "IMP-007 exact local result awaiting technical review",
-  "focus": "IMP-007-A05-ORACLE-FIX-R1 local validation FAIL; Tech Lead reviews the failed gate on the exact local head. Any further validation or correction requires a new decision.",
+  "phase": "IMP-007 exact local A02 diagnosis awaiting technical review",
+  "focus": "IMP-007-A02-DIAG-R1 diagnostic runtime FAIL; Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -152,21 +152,21 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "VAL-001-PREP-R2 static review APPROVED; F03 resolved by operator-reported strict typecheck PASS on exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be; preserve worktree and patches, no further prep dispatch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, rerun typecheck on integrated head and obtain owner runtime authorization. No push, PR, merge, closure, installation or functional execution. IMP-007-A05-ORACLE-FIX-R1 local validation FAIL; Tech Lead reviews the failed gate on the exact local head. Any further validation or correction requires a new decision. Preserve unrelated workstreams.",
+  "next_eligible_action": "VAL-001-PREP-R2 static review APPROVED; F03 resolved by operator-reported strict typecheck PASS on exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be; preserve worktree and patches, no further prep dispatch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, rerun typecheck on integrated head and obtain owner runtime authorization. No push, PR, merge, closure, installation or functional execution. IMP-007-A02-DIAG-R1 diagnostic runtime FAIL; Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
     "status": "BLOCKED",
     "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
     "acceptance_status": "PARTIAL",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275149519",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275896127",
     "dependencies": [
       "IMP-005",
       "IMP-006"
     ],
     "priority": null,
     "blockers": [
-      "Tech Lead reviews the failed gate on the exact local head. Any further validation or correction requires a new decision."
+      "Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision."
     ],
     "implementation_status": "LOCAL_TEST_ONLY_CORRECTION_COMMITTED_NO_PR",
     "objective": "Operations and observability",
@@ -176,8 +176,8 @@
     "branch": "feat/imp-007-operations-observability",
     "mode": "IMPLEMENTATION",
     "risk": "STANDARD High",
-    "readiness": "FAILED_GATE_REVIEW_PENDING",
-    "next_action": "Tech Lead reviews the failed gate on the exact local head. Any further validation or correction requires a new decision.",
+    "readiness": "DIAGNOSTIC_REVIEW_PENDING",
+    "next_action": "Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision.",
     "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
     "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -190,8 +190,8 @@
     "preflight_status": "PASS",
     "recommended_model": "gpt-6.2-sol",
     "reasoning_effort": "high",
-    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275149519",
-    "executor_evidence_sha256": "5e3743ca92f1bcbc5e781e3b80623f2ddd66b831ea6118cd2e59bd4ef62f9754",
+    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275896127",
+    "executor_evidence_sha256": "7de6b7779633b9591189b2d40bc13750d8c9f18b762a53d277a2db042f6b4b9f",
     "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493",
     "review_comment_sha256": "a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a",
     "head": "47e661164e016817fc1ac3a58e2dacbd07d692c5",
@@ -778,6 +778,64 @@
       },
       "new_execution_authority": false,
       "next": "Tech Lead reviews the failed gate on the exact local head. Any further validation or correction requires a new decision."
+    },
+    "a02_diag_r1": {
+      "mission": "IMP-007-A02-DIAG-R1",
+      "head": "47e661164e016817fc1ac3a58e2dacbd07d692c5",
+      "tree": "7c3ecc62d6c62b47965ab29f0a79f372a9f55044",
+      "src_tree": "a84d4c5db9d32be3678adc669775d79a461d5005",
+      "stage_a": {
+        "checksums": 49,
+        "prior_evidence": "INSUFFICIENT",
+        "historical_cause": "UNKNOWN"
+      },
+      "val_r5": {
+        "status": "PASS",
+        "exit": 0,
+        "samples": 84,
+        "elapsed_seconds": 165.000119979,
+        "consumed": "1/1"
+      },
+      "runtime_status": "FAIL",
+      "runtime_exit": 1,
+      "runtime_consumed": "1/1",
+      "original_deadline_ms": 20000,
+      "root_cause": "DYNAMIC_POSTGRES_HOST_PORT_CHANGED_AFTER_RESTART_IN_DIAGNOSTIC_RUN",
+      "classified_evidence": {
+        "configured_loopback_port": 59457,
+        "restarted_loopback_port": 59523,
+        "postgres_healthy": true,
+        "postgres_ready_log_after_recovery_start_ms": 113.298,
+        "authenticated_select_1_old_port": "ECONNREFUSED",
+        "sqs_fifo_attributes_available": 3,
+        "api_same_pid": 19753,
+        "api_liveness": 200,
+        "readiness_503_after_start": 423,
+        "last_503_after_start_ms": 19993.577975,
+        "publisher_unavailable_database_snapshots": 12
+      },
+      "monitor": {
+        "samples": 58,
+        "environment_stops": 0,
+        "peak_psi_some_avg10": {
+          "cpu": 11.32,
+          "io": 8.67,
+          "memory": 0.0
+        }
+      },
+      "cleanup": "VERIFIED",
+      "clean_exact_head": true,
+      "suite_checks_after_a02_failure": "NOT_RUN",
+      "prior_regression_repetition": "NOT_RUN",
+      "full_acceptance": "PARTIAL",
+      "val_001": "NOT_RUN",
+      "actual_five_minute_dedup": "NOT_RUN",
+      "feature_publication": "NOT_PERFORMED",
+      "stop": "OWNER_RESERVED_GATE",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275896127",
+      "evidence_sha256": "f080b9d766181ebc7dc45e55fcdc076484f6f50ba119e37a79d7a88914b564b6",
+      "next": "Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision.",
+      "new_execution_authority": false
     }
   },
   "parallel_workstreams": [
