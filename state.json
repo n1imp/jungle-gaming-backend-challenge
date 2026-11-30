@@ -2,7 +2,7 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000117",
+  "state_revision": "pcm-000118",
   "status": "PARTIAL",
   "phase": "IMP-007 validation recovery; OCI capacity blocked",
   "focus": "IMP-007 blocked: hosted R3 VAL-R5 FAIL and route closed; OCI AD-1 out of capacity, ARM64 artifact metadata accepted, native runtime NOT_RUN. No new execution authority.",
@@ -142,7 +142,8 @@
     "Duplicate skill/agent selection and precedence UNKNOWN",
     "MCP/plugin isolation and agent controls UNKNOWN; no delegation until confirmed",
     "Efficiency/model measurements pending; CodeGraph/Serena deferred",
-    "TECH-D01 natural source FIFO expiry/redelivery accepted for IMP-006 on exact head; mandatory VAL-001 revalidation retained. Actual five-minute broker dedup NOT_RUN; historical intermittent PG failure root cause UNKNOWN; full release verification pending."
+    "TECH-D01 natural source FIFO expiry/redelivery accepted for IMP-006 on exact head; mandatory VAL-001 revalidation retained. Actual five-minute broker dedup NOT_RUN; historical intermittent PG failure root cause UNKNOWN; full release verification pending.",
+    "VAL-001-PREP-R2 F03 semantic typecheck NOT_RUN (TS2688, Bun types absent); full semantic validation and functional acceptance including real >300s broker dedup, E3/final E6 restart/quiescence and TECH-D01 revalidation remain mandatory. Exact local commit/worktree preserve; no remote integration authorized."
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
@@ -151,7 +152,7 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Await OCI capacity or separately authorized alternative host. Independent documentary VAL-001 planning may proceed under approved macro plan; no runtime execution until IMP-007 integration and owner authorization. No OCI retry/provision/transfer/install/test authority. Preserve exact candidate, unchanged VAL-R5 and TECH-D01. VAL-001-PREP documentary proposal published in https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272409927; 74-ID map, provisional README and six proposed test extensions recorded; runtime NOT_AUTHORIZED. Revalidate integrated IMP-007 base, exact allowlist and viable environment, then obtain owner execution authorization. No VAL dispatch. VAL-001-PREP-R2 owner-approved local implementation/static-only; owner manual Codex launch after TL-P15/P17 local preflight. Exact base 6479549814c2149bd49454fb8e5f03ddfff8ff3e, contract https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272749617 SHA256 2850852ddaa290ffaa594ad9aca35806e6c0b860fbd3c2904812dce5cdd17502. No functional tests, push, PR, merge, installations, Docker/cloud or backend changes. Review exact local commit before further authority.",
+  "next_eligible_action": "VAL-001-PREP-R2 static/documentary review APPROVED for local reported head 2c8692f8ce380c4177f3dab49414b6f9ce3267be and reconstructed tree a4bce49de7a12c66538f806745f9ff1548fbe05e; preserve exact worktree and patches, no further Codex launch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, semantic typecheck and owner runtime authorization; no push, PR, merge, closure, installations or functional execution. IMP-007 canonical update https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7273540870 aborts OCI route; alternative evaluation only, coordinate in assigned session; stale OCI wait language is not actionable. Preserve candidate and all unrelated mission records.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
