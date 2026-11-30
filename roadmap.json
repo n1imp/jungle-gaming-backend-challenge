@@ -1611,7 +1611,7 @@
         "Existing Docker WSL2 container path feasibility unknown: unchanged runners require Compose, loopback endpoints, bind mounts and process signals; safe bounded control route not established. Hyper-V unavailable per operator feature query; native Linux unavailable.",
         "Docker Stage A consumed NOT_FEASIBLE within approved controls: daemon API denied, no isolated route established; DV-A02 not feasible, A03/A04 incomplete, A05/A06 NOT_RUN. Hosted Actions settings/quota and runner equivalence unknown.",
         "Hosted preparation reported completed, version guard mismatch (native tuple 28.0.4/28.0.4/2.38.2 vs required 29.6.1/29.6.1/5.3.0), exact local diff inaccessible; conditional alternate tuple and bounded revision proposed, no trigger authority.",
-        "Hosted R1/R2 exhausted; R3 exact-byte static review accepted; owner execution/risk gate and mutable gates pending. Runtime NOT_RUN."
+        "Hosted R1/R2 exhausted; R3 single attempt conditionally authorized with explicit residual risk acceptance; current quota/control and local gates pending. Runtime NOT_RUN."
       ],
       "implementation_status": "IMPLEMENTED_LOCALLY_REPORTED_NOT_PUBLISHED",
       "objective": "Operations and observability",
@@ -1621,8 +1621,8 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "R3_STATIC_ACCEPTED_OWNER_EXECUTION_GATE_PENDING",
-      "next_action": "Owner decides R3 single hosted execution proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7271095139 SHA256 e84036ea576772d2be5c74665d455fb64b39809901d6873f685973457a15caca; exact commit e025dac90efa77a259e20312cff7dcbc875b4d36/tree 519cf5c12228d396e0a9950e53eedefb04be07a5; one private non-force branch creation push and one max45min Ubuntu24.04 job, included quota, all gates, express acceptance of residual timeout/incomplete cleanup/evidence risk. No retries or timeout extension. Stop standard-host route if VAL-R5 fails; timeout/incomplete evidence stop for alternative review.",
+      "readiness": "R3_EXECUTION_AUTHORIZED_OWNER_LAUNCH_MUTABLE_GATES_PENDING",
+      "next_action": "Owner confirms current included quota and preventive controls/branch policy, launches Codex in existing R3 worktree under https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7271152646 SHA256 7c8fa5f08cadc17eaa1531c7a16bf6456b429a4e7ec07b152b1485c8ae975a5d; revalidate TL-P15/P17 and exact reviewed identity; one private non-force creation push and one max45min job. Stop on gate failure, VAL-R5 FAIL, timeout/incomplete evidence or completed result for review. No retry, extension, paid overage, settings changes, PR, merge, closure or VAL-001.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -1993,11 +1993,11 @@
           }
         },
         "r3_preparation": {
-          "status": "STATIC_ACCEPTED_EXACT_TREE_EXECUTION_PROPOSED",
+          "status": "STATIC_ACCEPTED_EXECUTION_CONDITIONALLY_AUTHORIZED",
           "contract": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270789252",
           "contract_sha256": "45e796fc9d8f2eacc4afb269e24d4c0ac27f99605f145caa8cec5c17334af5fb",
           "local_only": true,
-          "remote_execution_authorized": false,
+          "remote_execution_authorized": true,
           "settling_seconds": 180,
           "authorization": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270836916",
           "authorization_sha256": "a87a271ab74817c26d3135e4e31df3afaf22d19d0f11fd6d90218968ad0c99f4",
@@ -2038,16 +2038,21 @@
           "timing_order": "PASS_STATIC_AND_MOCKED",
           "local_commit_identity": "PRE_PUSH_REVERIFY_REQUIRED",
           "proposed_execution": {
-            "status": "PENDING_OWNER_AUTHORIZATION_AND_TIMEOUT_RISK_ACCEPTANCE",
+            "status": "CONDITIONALLY_AUTHORIZED_OWNER_LAUNCH_PENDING",
             "head": "e025dac90efa77a259e20312cff7dcbc875b4d36",
             "branch": "validation/imp-007-hosted-r3",
             "push_budget": 1,
             "job_budget": 1,
             "timeout_minutes": 45,
-            "quota": "included only; current confirmation mandatory",
+            "quota": "current owner-confirmed included compute/storage and existing preventive no-overage controls required",
             "consumed_pushes": 0,
             "consumed_jobs": 0,
-            "timeout_risk": "completion, cleanup, upload unproven; no extension/retry"
+            "timeout_risk": "completion, cleanup, upload unproven; no extension/retry",
+            "authorization": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7271152646",
+            "authorization_sha256": "7c8fa5f08cadc17eaa1531c7a16bf6456b429a4e7ec07b152b1485c8ae975a5d",
+            "timeout_risk_owner_accepted": true,
+            "acceptance_waiver": false,
+            "retries_authorized": 0
           }
         }
       }
