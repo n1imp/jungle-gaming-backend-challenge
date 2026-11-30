@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "revision": "pcm-000093",
+  "revision": "pcm-000094",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -103,7 +103,8 @@
     "pcm-000090: prior immutable head 43b184a8f27cb5bc6ccc4b68f43e3571f1b000a6, eight selected artifact hashes matched inventory; main unchanged; contract/authorization digests reverified; report https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267965899 SHA256 5fc8a4464d8480df288d3888e54901fbf0c239351feedc75bc11cf041bc88ca2 and review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268061344 SHA256 2cd20e4d747e8a18d5c404a4dffbe5e66fafd0a13aded93eea021302c199cac9 read back. Arithmetic corroborated from reported values, raw logs not independently inspected. AI_ENV unchanged.",
     "pcm-000091: prior immutable head fde28c4c77a3385e85ffa3fa0b24939719bd1677, eight selected artifact hashes matched inventory; main unchanged; owner host availability attestation and operator evidence path https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268119129 SHA256 e5defc1f24a4b8674d2a312ac1c3f2099e6802645f2623d43592fbaeaa00619d read back. No independent host inventory, local logs or runtime. AI_ENV unchanged.",
     "pcm-000092: prior immutable head 6560f731663409ef06baef7f26aff4ba91f7dca8, eight selected artifact hashes matched inventory; main unchanged; owner preparation and proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268237246 SHA256 a4584067cb77478f02eb47acbea8515a0a22d9bdab371ffc926b74fd00105898 read back; canonical base runners and compose inspected. Candidate local runtime runner and feasibility unverified. AI_ENV unchanged.",
-    "pcm-000093: prior immutable head 78df8be6623d7e32387de9ef56d798aa0041935f, eight selected artifact hashes matched inventory; main unchanged; proposal digest reverified; Stage A authorization https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268270426 SHA256 eecf405a1cfca8f135bb2e621fa9135cf2802eaa0a68eb245863c35295a92cfd read back. No local execution; AI_ENV unchanged."
+    "pcm-000093: prior immutable head 78df8be6623d7e32387de9ef56d798aa0041935f, eight selected artifact hashes matched inventory; main unchanged; proposal digest reverified; Stage A authorization https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268270426 SHA256 eecf405a1cfca8f135bb2e621fa9135cf2802eaa0a68eb245863c35295a92cfd read back. No local execution; AI_ENV unchanged.",
+    "pcm-000094: prior immutable head 2640229228946108308fd72ef6e5f5a2fd7fd126, eight selected artifact hashes matched inventory; main unchanged; proposal and Stage A authorization digests reverified; report https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268335498 SHA256 1ce1ec64894c00b3e9e0cd73be152abf72d407df99926a670385978fde34620c and review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268365504 SHA256 5b554d63869a8bdc7b08395fd1faf7dd776115123af5d8fbbfed90f7aec15d46 read back. Private repo and no open PR confirmed; local files not independently inspected. AI_ENV unchanged."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -184,7 +185,8 @@
     "IMP-007 corrected local HEAD, clean worktree, runtime and raw logs executor-reported only; earlier candidate preflight/regression evidence not transferred. Historical full inventory not rehashed.",
     "Final-cycle clock divergence root cause UNKNOWN; raw sampler and JSONL not independently inspected; corrected-head runtime NOT_RUN.",
     "Native Linux host availability, clock stability, equivalence and transfer authorization UNKNOWN; historical clock root cause UNKNOWN.",
-    "Docker WSL2 isolated equivalent executor topology, restricted control route, actual host networking setting and runtime toolchain unknown; owner inventory only, no local checks."
+    "Docker WSL2 isolated equivalent executor topology, restricted control route, actual host networking setting and runtime toolchain unknown; owner inventory only, no local checks.",
+    "Hosted Actions availability, quota/budget, allowed policy, actual runner/toolchain equivalence and clock stability UNKNOWN; Actions settings/list endpoint unavailable via connector."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -214,7 +216,7 @@
     "TECH-D01 natural source FIFO expiry/redelivery accepted for IMP-006 on exact head; mandatory VAL-001 revalidation retained. Actual five-minute broker dedup NOT_RUN; historical intermittent PG failure root cause UNKNOWN; full release verification pending.",
     "Owner launches planned B01-A-R2 only, GPT-6.2 Sol medium, same frozen B01 prompt and safe independent context, after per-run controls, fixture/governance identity, tool equivalence and financial gates. Return full response and observed telemetry; stop for review before B02.",
     "Owner approves IMP-003-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7251148639, exact UTF-8 body SHA256 9b5a7020190d33250fc106922e2b40965b918e6efdcea0d589adc6bf3062eda3, base 0c58b7aea1c9316003174db227246832669eb096, IMP3-A01–A08, canonical issue creation, bounded financial engine/recovery implementation, locked dependency/image acquisition, exclusive disposable PostgreSQL resources/migrations/negative tests/fault injection and owned cleanup, branch PR and PCM. Then revalidate readiness and owner launch. No implementation, merge, closure, subagents, global or schema changes authorized now.",
-    "Owner resumes existing Codex session for IMP-007-DOCKER-VALIDATION-R1 Stage A, https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268270426 SHA256 eecf405a1cfca8f135bb2e621fa9135cf2802eaa0a68eb245863c35295a92cfd; verify local TL-P15/P17 and effective read-only controls. Single feasibility pass max15min local commands; no downloads, installs, creation, sampling, tests, changes or Stage B. Stop at report.",
+    "Owner confirms Actions availability, included compute/storage or explicit bounded budget and decision on hosted validation proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268365504 SHA256 5b554d63869a8bdc7b08395fd1faf7dd776115123af5d8fbbfed90f7aec15d46. No transfer/workflow execution before separate pinned contract and approval. No more local Docker investigation under current plan.",
     "Owner returns observed or safely recoverable B01-A-R2 metadata (actual runtime, preflight, prompt/fixture/tool equivalence, financial controls, elapsed and quota). No rerun. Consolidate B01 and verify frozen B02 prompt/fixtures and readiness before any B02-B-R1 dispatch."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
