@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000133",
+  "state_revision": "pcm-000134",
   "status": "PARTIAL",
-  "phase": "IMP-007 integrated verified; VAL-001 final readiness pending",
-  "focus": "IMP-001–007 integrated; final VAL-001 not authorized or executed.",
+  "phase": "IMP-007 integrated verified; VAL-001 final preparation authorized",
+  "focus": "VAL-001-FINAL-PREP-R1 authorized; local static preparation pending; final VAL-001 functional NOT_RUN.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -130,7 +130,7 @@
       "ARC-006",
       "ARC-007"
     ],
-    "active": "VAL-001"
+    "active": "VAL-001-FINAL-PREP-R1"
   },
   "debts": [
     "Q-11 selected owner-approved stack; final product adapters/migrations and runtime integration still unverified",
@@ -152,27 +152,56 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "IMP-007 integrated and Issue #44 closed completed. Reconcile VAL-001-PREP-R2 exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be against integrated main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac; review final base, scope, contract and readiness, preserve prep worktree; separate owner authorization before integrated-head typecheck or functional execution. VAL-001, final TECH-D01 and real five-minute dedup NOT_RUN. No matrix promotion.",
+  "next_eligible_action": "Owner manually launches Codex for VAL-001-FINAL-PREP-R1; local TL-P15/P17 checks required before mutation. Verify exact base and reviewed source local head/tree/patch, clean dedicated worktrees, existing compiler and effective controls. Static preparation only, return exact local candidate and diff for review. VAL-001 functional, final TECH-D01 and actual >300s dedup NOT_RUN; separate owner gate.",
   "active_delivery": {
-    "task_id": "VAL-001",
+    "task_id": "VAL-001-FINAL-PREP-R1",
     "phase": "VAL",
-    "status": "PROPOSED",
-    "authorization": "DOCUMENTARY_PREPARATION_AND_ISSUE29_PUBLICATION_PCM_SYNC_ONLY; FUNCTIONAL_EXECUTION_NOT_AUTHORIZED",
+    "status": "AUTHORIZED",
+    "authorization": "OWNER_LOCAL_STATIC_PREPARATION_LOCAL_COMMIT_ONLY",
     "acceptance_status": "UNKNOWN",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272409927",
+    "implementation_status": "NOT_STARTED_LOCAL_STATIC_PREPARATION",
     "dependencies": [
-      "IMP-007"
+      "IMP-007",
+      "VAL-001-PREP-R2"
     ],
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7284558042",
     "priority": null,
     "blockers": [
-      "Exact integrated final base and execution contract revalidation, viable validation environment and separate owner execution authorization required."
+      "Local TL-P15/P17 preflight, exact source identity and existing compatible compiler unverified; owner launch."
     ],
-    "implementation_status": "DOCUMENTARY_PROPOSAL_PUBLISHED_RUNTIME_NOT_RUN",
-    "objective": "Integral acceptance and delivery",
-    "contract_revision": "VAL-001-SPEC-R1",
-    "contract_comment_sha256": "22447d1f528f891f3177c9c0edf17bfbf6bcf61462ca7828efa0eace2ede0004",
-    "readiness": "NOT_READY",
-    "next_action": "IMP-007 integrated and Issue #44 closed completed. Reconcile VAL-001-PREP-R2 exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be against integrated main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac; review final base, scope, contract and readiness, preserve prep worktree; separate owner authorization before integrated-head typecheck or functional execution. VAL-001, final TECH-D01 and real five-minute dedup NOT_RUN. No matrix promotion."
+    "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
+    "contract_revision": "VAL-001-FINAL-PREP-R1",
+    "contract_comment_sha256": "788587ced2d108a0ac42661180bb8827d3e7c1a5505a3fb3fdd58c0ffb1e038a",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7284558042",
+    "branch": "test/val-001-final-prep-r1",
+    "worktree": "../jungle-gaming-val-001-final-prep-r1",
+    "risk": "R1",
+    "mode": "LOCAL_IMPLEMENTATION_ONLY",
+    "objective": "Reuse reviewed preparation on integrated base; additive E3/E6, runner and delivery docs; no functional acceptance",
+    "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
+    "allowlist": [
+      "tests/integration/val001-financial.test.ts",
+      "tests/integration/val001-oracle.ts",
+      "tests/integration/reference-worker.test.ts",
+      "tests/integration/messaging/val001-checks.ts",
+      "tests/integration/messaging/worker.ts",
+      "tests/integration/messaging/support.ts",
+      "tests/integration/messaging/broker.ts",
+      "tests/integration/messaging/acceptance.ts",
+      "tests/integration/val001-run.sh",
+      "docs/VAL-001-EVIDENCE.md",
+      "docs/VAL-001-DELIVERY.md",
+      "tests/integration/runtime/acceptance.ts",
+      "tests/integration/runtime/actor.ts",
+      "tests/integration/runtime/support.ts",
+      "README.md"
+    ],
+    "next_action": "Owner manually launches Codex for VAL-001-FINAL-PREP-R1; local TL-P15/P17 checks required before mutation. Verify exact base and reviewed source local head/tree/patch, clean dedicated worktrees, existing compiler and effective controls. Static preparation only, return exact local candidate and diff for review. VAL-001 functional, final TECH-D01 and actual >300s dedup NOT_RUN; separate owner gate.",
+    "validation_status": "NOT_RUN_FUNCTIONAL",
+    "integration_authorized": false,
+    "source_prep_head": "2c8692f8ce380c4177f3dab49414b6f9ce3267be",
+    "source_prep_tree": "a4bce49de7a12c66538f806745f9ff1548fbe05e",
+    "source_prep_patch_sha256": "e51a4578ae634524d211c2c5965688e3bf3cac16e0d070c006fe733f44eb292f"
   },
   "parallel_workstreams": [
     {

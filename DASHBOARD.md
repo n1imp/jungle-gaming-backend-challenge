@@ -520,3 +520,7 @@ Runtime e oráculo F03 ao vivo passaram no candidato exato. [Evidência na Issue
 ## Latest canonical reconciliation — IMP-007 integrated
 
 PR #45 squash merged at `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` with exact approved tree and src; Issue #44 closed completed. [Integration evidence](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284192802) · [closure](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284250060) · [review transcript](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283918520). F03 resolved, F02 preserved, no CI PASS claim and no new tests. Publication delta reconciled; final VAL-001 / TECH-D01 final / real five-minute dedup NOT_RUN. [Handoff](handoffs/imp007-integrated-val001-pending.json). Historical sections above are checkpoint history, not current authorization.
+
+## Latest canonical reconciliation — VAL-001-FINAL-PREP-R1
+
+Authorized local static preparation on integrated main `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac`. [Contract and owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7284558042). Source prep preserved; local preflight and owner manual launch pending. No functional tests, backend changes, push, PR, merge or closure. Final VAL-001 / TECH-D01 final / real five-minute dedup NOT_RUN. [Handoff](handoffs/val001-final-prep-r1-authorized.json).
