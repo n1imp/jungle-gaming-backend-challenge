@@ -3317,7 +3317,7 @@
       "task_id": "VAL-001",
       "phase": "VAL",
       "status": "PROPOSED",
-      "authorization": "OWNER_AUTHORIZED_SINGLE_FUNCTIONAL_CYCLE_CONDITIONAL_LOCAL_READINESS",
+      "authorization": "EXTERNAL_MONITOR_RECOVERY_ONLY; FUNCTIONAL_EXECUTION_BLOCKED_PENDING_REVIEW",
       "acceptance_status": "UNKNOWN",
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272409927",
       "dependencies": [
@@ -3325,14 +3325,14 @@
       ],
       "priority": null,
       "blockers": [
-        "Owner manual launch; exact local Git objects, environment, original sampler and monitor, offline cache/images, daemon/socket and ports require verification."
+        "Original validate.py fixes historical IMP-007 head and runner; historical 60s kill incompatible with VAL-001 cleanup reserve. Approved external adaptation and independent review required."
       ],
       "implementation_status": "DOCUMENTARY_PROPOSAL_PUBLISHED_RUNTIME_NOT_RUN",
       "objective": "Integral acceptance and delivery",
       "contract_revision": "VAL-001-SPEC-R1",
       "contract_comment_sha256": "22447d1f528f891f3177c9c0edf17bfbf6bcf61462ca7828efa0eace2ede0004",
-      "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
-      "next_action": "Owner manually launches Codex for VAL-001-FINAL-EXEC-R1. Before any workload, verify exact candidate/contract/authorization, latest main and full PCM integrity, local TL-P15/P17 controls, original sampler/monitor, offline pinned environment, owned local daemon/ports and joint time budget. One preflight and one conditional wrapper invocation, no retries. Return private sanitized evidence; no tracked edits, push, PR, merge or closure.",
+      "readiness": "BLOCKED_VAL1_A01_MONITOR_INTEGRATION",
+      "next_action": "Owner manually launches Codex for MONITOR-R1 external adapter only, max 600s active within original remaining 8574s; verify exact candidate, original tools and contract/authorization, full PCM integrity. Static and isolated synthetic checks only; return adapter/diff/harness/digests, timing and evidence for independent review. Functional execution remains blocked pending reviewed adapter and separate owner gate.",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285887809"
     },
     {
@@ -3512,7 +3512,7 @@
     {
       "task_id": "VAL-001-FINAL-EXEC-R1",
       "phase": "VAL",
-      "status": "AUTHORIZED",
+      "status": "BLOCKED",
       "authorization": "OWNER_AUTHORIZED_SINGLE_FUNCTIONAL_CYCLE_CONDITIONAL_LOCAL_READINESS",
       "acceptance_status": "UNKNOWN",
       "implementation_status": "STATIC_CANDIDATE_APPROVED_RUNTIME_NOT_RUN",
@@ -3523,7 +3523,7 @@
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285804886",
       "priority": null,
       "blockers": [
-        "Owner manual launch; exact local Git objects, environment, original sampler and monitor, offline cache/images, daemon/socket and ports require verification."
+        "Original validate.py fixes historical IMP-007 head and runner; historical 60s kill incompatible with VAL-001 cleanup reserve. Approved external adaptation and independent review required."
       ],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
       "head": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
@@ -3536,9 +3536,9 @@
       "risk": "R3",
       "mode": "IMPLEMENTATION",
       "objective": "One full final functional acceptance cycle; zero tracked-file edits",
-      "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
+      "readiness": "BLOCKED_VAL1_A01_MONITOR_INTEGRATION",
       "allowlist": [],
-      "next_action": "Owner manually launches Codex for VAL-001-FINAL-EXEC-R1. Before any workload, verify exact candidate/contract/authorization, latest main and full PCM integrity, local TL-P15/P17 controls, original sampler/monitor, offline pinned environment, owned local daemon/ports and joint time budget. One preflight and one conditional wrapper invocation, no retries. Return private sanitized evidence; no tracked edits, push, PR, merge or closure.",
+      "next_action": "Owner manually launches Codex for MONITOR-R1 external adapter only, max 600s active within original remaining 8574s; verify exact candidate, original tools and contract/authorization, full PCM integrity. Static and isolated synthetic checks only; return adapter/diff/harness/digests, timing and evidence for independent review. Functional execution remains blocked pending reviewed adapter and separate owner gate.",
       "validation_status": "NOT_RUN_FUNCTIONAL",
       "integration_authorized": false,
       "proposed_budget": {
@@ -3580,6 +3580,63 @@
         "retries": 0,
         "network_acquisition": false,
         "paid_usage": false
+      },
+      "blocked_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7286416264",
+      "blocked_evidence_archive_sha256": "6bcbfc0e1e9778ea3426c23fd88195fd996176b3adcc6d5ae4fdda6a59fa3a93",
+      "budget_ledger": {
+        "original_seconds": 9000,
+        "prior_active_consumed_seconds": 426,
+        "prior_elapsed_attribution": "EXECUTOR_REPORTED_SESSION_LOG_NOT_INDEPENDENTLY_INSPECTED",
+        "remaining_before_recovery_seconds": 8574,
+        "recovery_max_active_seconds": 600,
+        "owner_wait_intervals_excluded": true,
+        "preflight_attempts_remaining": 1,
+        "wrapper_attempts_remaining": 1,
+        "retries_consumed": 0
+      }
+    },
+    {
+      "task_id": "VAL-001-FINAL-EXEC-MONITOR-R1",
+      "phase": "VAL",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_AUTHORIZED_EXTERNAL_ADAPTER_STATIC_SYNTHETIC_ONLY",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7286416264",
+      "contract_comment_sha256": "b0658dd2daccb07714f7e36dd11fe40676970982fe3abf1e34ac9a89ec450bdc",
+      "authorization_comment_sha256": "b0658dd2daccb07714f7e36dd11fe40676970982fe3abf1e34ac9a89ec450bdc",
+      "acceptance_status": "UNKNOWN",
+      "implementation_status": "NOT_STARTED_LOCAL_EXTERNAL_ADAPTATION",
+      "dependencies": [
+        "VAL-001-FINAL-EXEC-R1"
+      ],
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7286416264",
+      "priority": null,
+      "blockers": [
+        "Owner manual launch; local candidate, original tools, effective controls and timing gate."
+      ],
+      "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
+      "head": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
+      "tree": "950decb99ad49d477c27b6b08bc64b07a72ca30c",
+      "branch": "test/val-001-final-prep-r1",
+      "worktree": "../jungle-gaming-val-001-final-prep-r1",
+      "risk": "R1",
+      "mode": "LOCAL_EXTERNAL_ADAPTATION_ONLY",
+      "objective": "Adapt a dedicated external validate.py copy to exact approved VAL-001 wrapper and prove signal/cleanup semantics with isolated synthetic processes",
+      "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
+      "allowlist": [],
+      "external_scope": "Dedicated private /tmp directory only; copied immutable original tools, dedicated validate.py, synthetic harness and evidence",
+      "next_action": "Owner manually launches Codex for MONITOR-R1 external adapter only, max 600s active within original remaining 8574s; verify exact candidate, original tools and contract/authorization, full PCM integrity. Static and isolated synthetic checks only; return adapter/diff/harness/digests, timing and evidence for independent review. Functional execution remains blocked pending reviewed adapter and separate owner gate.",
+      "validation_status": "NOT_RUN_FUNCTIONAL",
+      "integration_authorized": false,
+      "authorized_budget": {
+        "original_seconds": 9000,
+        "prior_active_consumed_seconds": 426,
+        "prior_elapsed_attribution": "EXECUTOR_REPORTED_SESSION_LOG_NOT_INDEPENDENTLY_INSPECTED",
+        "remaining_before_recovery_seconds": 8574,
+        "recovery_max_active_seconds": 600,
+        "owner_wait_intervals_excluded": true,
+        "preflight_attempts_remaining": 1,
+        "wrapper_attempts_remaining": 1,
+        "retries_consumed": 0
       }
     }
   ],
