@@ -6,8 +6,9 @@ import { createPostgresPersistence } from "../../../src/bootstrap/postgres";
 import { validateWagerCommand } from "../../../src/financial/application/wager-command";
 import { digest } from "../messaging/broker";
 import {
-  actors, allActors, Actor, assertRuntimeEnvironment, assertStableBrokerDepth, brokerOracle, client, command, counter,
-  counterDelta, durationDelta, eventually, findLockRetrySnapshot, latestMetrics, query, setDependency,
+  actors, allActors, Actor, assertOutboxDurations, assertRuntimeEnvironment, assertStableBrokerDepth, brokerOracle, client,
+  command, counter, counterDelta, durationDelta, eventually, findLockRetrySnapshot, latestMetrics, outboxTimings,
+  query, setDependency, type OutboxTraceEntry,
 } from "./support";
 
 assertRuntimeEnvironment();
@@ -17,6 +18,9 @@ const playerId = "imp7-player";
 const providerId = "imp7-provider";
 const endpoint = process.env.JUNGLE_SQS_ENDPOINT!;
 const root = await mkdtemp("/tmp/jungle-imp007-actors-");
+const outboxTraceDir = join(root, "outbox-timing");
+const outboxTraceFile = Bun.file(join(outboxTraceDir, "outbox-trace.json"));
+let outboxTraceReported = false;
 const broker = await brokerOracle(endpoint);
 let origin: string;
 let walletId: string;
@@ -144,7 +148,10 @@ try {
   api = new Actor("api");
   consumer = new Actor("sqs-consumer");
   reference = new Actor("reference-worker");
-  publisher = new Actor("outbox-publisher");
+  await mkdir(outboxTraceDir);
+  publisher = new Actor("outbox-publisher", {
+    JUNGLE_RUNTIME_FIXTURE_BARRIER: outboxTraceDir, JUNGLE_RUNTIME_FIXTURE_MODE: "outbox-timing",
+  }, true);
   const [apiReady, initialConsumerReady, , publisherReady] = await Promise.all([
     api.state("ready"), consumer.state("ready"), reference.state("ready"), publisher.state("ready"),
   ]);
@@ -450,6 +457,7 @@ try {
   const confirmedOutbox = durationDelta(beforeOutagePublisher, afterOutagePublisher, "outbox", "confirmed");
   assert.equal(unknownOutbox.count, outboxAdditionalClaims);
   assert.equal(confirmedOutbox.count, BigInt(durableOutage.length));
+  assert.ok(outboxAdditionalClaims >= 2n, "the outage must exercise multiple unknown durations");
   console.log("A05 outbox outage and recovery", JSON.stringify({ attempts: durableOutage.map(row => row.attempts),
     unknown: { count: String(unknownOutbox.count), sum: unknownOutbox.sum, buckets: unknownOutbox.buckets.map(String) },
     confirmed: { count: String(confirmedOutbox.count), sum: confirmedOutbox.sum, buckets: confirmedOutbox.buckets.map(String) } }));
@@ -507,6 +515,32 @@ try {
   await eventually("drained prior outbox after broker recovery", async () =>
     (await query("SELECT count(*) AS n FROM jungle.outbox_messages WHERE published_at IS NULL"))[0].n === "0");
   await publisher.close();
+  const journal: { pid: number; failed: boolean; snapshots: number[]; trace: OutboxTraceEntry[] } = await outboxTraceFile.json();
+  console.log("A05 outbox source journal", JSON.stringify(journal));
+  outboxTraceReported = true;
+  assert.equal(journal.pid, publisher.pid);
+  assert.equal(journal.failed, false);
+  const publisherSnapshots = publisher.logs.filter(line => line.event === "metrics_snapshot");
+  assert.equal(journal.snapshots.length, publisherSnapshots.length, "trace and stdout snapshot order");
+  assert.ok(publisherSnapshots.every(line => line.processSeries === publisherReady.processSeries));
+  const from = publisherSnapshots.indexOf(beforeOutagePublisher);
+  const to = publisherSnapshots.indexOf(afterOutagePublisher);
+  assert.ok(from >= 0 && to > from);
+  const expectedAttempts = durableOutage.flatMap(row => {
+    const attempts = Number(row.total_claims);
+    assert.ok(Number.isSafeInteger(attempts) && attempts >= 1 && attempts <= 8);
+    return Array.from({ length: attempts }, (_, index) => ({ id: row.id as string, attempt: index + 1,
+      outcome: index + 1 === attempts ? "confirmed" as const : "unknown" as const }));
+  });
+  const sourceRange = [journal.snapshots[from], journal.snapshots[to]] as const;
+  const outboxSeries = (snapshot: ReturnType<typeof latestMetrics>) =>
+    snapshot.histograms.filter((row: { labels: { component: string } }) => row.labels.component === "outbox");
+  console.log("A05 outbox source phase", JSON.stringify({ processSeries: publisherReady.processSeries, from, to,
+    sourceRange, expectedAttempts, before: outboxSeries(beforeOutagePublisher), after: outboxSeries(afterOutagePublisher) }));
+  const source = outboxTimings(journal.trace, { role: publisher.role, processSeries: publisherReady.processSeries }, ...sourceRange);
+  const verified = assertOutboxDurations(beforeOutagePublisher, afterOutagePublisher, expectedAttempts, source);
+  console.log("A05 independent outbox duration oracle", JSON.stringify(verified,
+    (_, value: unknown) => typeof value === "bigint" ? value.toString() : value));
   const fixture = await createPostgresPersistence(process.env.JUNGLE_DB_RUNTIME_URL, undefined, { pendingReferenceTtlMs: 50 });
   let distinctJobId: string;
   try {
@@ -613,6 +647,7 @@ try {
   const remaining = [...actors];
   remaining.forEach(actor => actor.signal());
   const cleanup = await Promise.allSettled(remaining.map(actor => actor.close()));
+  if (!outboxTraceReported && await outboxTraceFile.exists()) console.log("A05 outbox source journal", await outboxTraceFile.text());
   await rm(root, { recursive: true, force: true });
   assert.ok(cleanup.every(result => result.status === "fulfilled"), "owned actor cleanup");
 }

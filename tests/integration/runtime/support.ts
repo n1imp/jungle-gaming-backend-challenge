@@ -300,6 +300,126 @@ export function durationDelta(before: RecordLine, after: RecordLine, component: 
   return { count, sum, buckets };
 }
 
+type OutboxOutcome = "confirmed" | "unknown";
+type ClaimIdentity = { id: string; attempt: number };
+type OutboxAttempt = ClaimIdentity & { outcome: OutboxOutcome };
+export type OutboxTiming = OutboxAttempt & {
+  role: string; processSeries: string; component: string; seconds: number;
+  start: readonly [number, number]; end: readonly [number, number];
+};
+
+const attemptKey = ({ id, attempt }: ClaimIdentity) => JSON.stringify([id, attempt]);
+
+export function assertOutboxDurations(before: RecordLine, after: RecordLine, expected: readonly OutboxAttempt[],
+  observations: readonly OutboxTiming[]) {
+  assertSameSeries(before, after);
+  assert.equal(before.role, "outbox-publisher");
+  const remaining = new Map(expected.map(attempt => [attemptKey(attempt), attempt.outcome]));
+  assert.equal(remaining.size, expected.length, "duplicate source claim");
+  const samples = observations.map(sample => {
+    assert.equal(sample.component, "outbox", "wrong duration component");
+    assertSameSeries(before, sample);
+    const key = attemptKey(sample);
+    assert.ok(remaining.has(key), "extra or duplicate duration sample");
+    assert.equal(sample.outcome, remaining.get(key), "wrong duration outcome");
+    remaining.delete(key);
+    const [startLower, startUpper] = sample.start;
+    const [endLower, endUpper] = sample.end;
+    assert.ok([startLower, startUpper, endLower, endUpper].every(Number.isFinite) &&
+      0 <= startLower && startLower <= startUpper && startUpper <= endLower && endLower <= endUpper,
+    "invalid source boundaries");
+    const lower = (endLower - startUpper) / 1_000;
+    const upper = (endUpper - startLower) / 1_000;
+    assert.ok(sample.seconds >= lower && sample.seconds <= upper, "duration outside source boundaries");
+    const buckets = durationLimits.map(limit => {
+      assert.equal(lower <= limit, upper <= limit, `source interval straddles ${limit}s`);
+      return upper <= limit ? 1n : 0n;
+    });
+    return { ...sample, lower, upper, buckets };
+  });
+  assert.equal(remaining.size, 0, "missing duration sample");
+  return (["unknown", "confirmed"] as const).map(outcome => {
+    const series = samples.filter(sample => sample.outcome === outcome);
+    const actual = durationDelta(before, after, "outbox", outcome);
+    const count = BigInt(series.length);
+    const buckets = durationLimits.map((_, index) => series.reduce((total, sample) => total + sample.buckets[index], 0n));
+    assert.equal(actual.count, count, "duration count differs from source claims");
+    const sumAt = (snapshot: RecordLine) => Number(snapshot.histograms.find((row: RecordLine) =>
+      row.labels.component === "outbox" && row.labels.outcome === outcome)?.sum ?? 0);
+    const baseline = sumAt(before);
+    // Use the same evaluation order as the cumulative series. Subtract the
+    // baseline once so a large pre-phase sum cannot introduce a false mismatch.
+    const fold = (value: "seconds" | "lower" | "upper") => series.reduce((total, sample) => total + sample[value], baseline);
+    const recomposed = fold("seconds");
+    const sum = recomposed - baseline;
+    const lower = fold("lower") - baseline;
+    const upper = fold("upper") - baseline;
+    assert.ok(actual.sum >= lower && actual.sum <= upper, "aggregate sum outside source bounds");
+    assert.equal(sumAt(after), recomposed, "aggregate sum differs from source-validated samples");
+    assert.deepEqual(actual.buckets, buckets, "duration buckets differ from source intervals");
+    return { outcome, expected: { count, sum, lower, upper, buckets }, actual, samples: series };
+  });
+}
+
+type WriteResult = { kind: "sweep" | "marked" | "other" } |
+  { kind: "claim"; claims: ClaimIdentity[] };
+export type OutboxTraceEntry = { at: number } & (
+  { kind: "write_start" } |
+  { kind: "write_end"; started: number; result: WriteResult } |
+  { kind: "send"; dedupId: string; acknowledged: boolean } |
+  { kind: "disposition"; id: string; attempt: number; outcome: "published" | "send-unknown" } |
+  { kind: "duration"; component: string; outcome: string; seconds: number }
+);
+
+export function outboxTimings(trace: readonly OutboxTraceEntry[], series: { role: string; processSeries: string },
+  from: number, to: number) {
+  assert.ok(Number.isSafeInteger(from) && Number.isSafeInteger(to) && 0 <= from && from <= to && to <= trace.length);
+  const phase = trace.slice(from, to);
+  const claims = phase.flatMap((entry, offset) => entry.kind === "write_end" && entry.result.kind === "claim" &&
+    entry.result.claims.length ? [{ ...entry, index: from + offset, claims: entry.result.claims }] : []);
+  const observations = claims.map(({ index, started, claims: claimedEvents }, claimIndex): OutboxTiming => {
+    assert.equal(claimedEvents.length, 1, "one publisher slot must claim one event at a time");
+    const [claim] = claimedEvents;
+    const start = trace[started];
+    const sweep = trace[started - 1];
+    assert.ok(started > from && start?.kind === "write_start" && sweep?.kind === "write_end" && sweep.result.kind === "sweep",
+      "claim must follow its completed sweep in this phase");
+    assert.ok(started < index);
+    const path = trace.slice(index + 1, claims[claimIndex + 1]?.started ?? to);
+    const sends = path.filter(entry => entry.kind === "send");
+    const dispositions = path.filter(entry => entry.kind === "disposition");
+    const durations = path.filter(entry => entry.kind === "duration");
+    assert.equal(sends.length, 1, "exactly one broker result per claim");
+    assert.equal(dispositions.length, 1, "exactly one publisher disposition per claim");
+    assert.equal(durations.length, 1, "exactly one raw duration per claim");
+    const [send] = sends;
+    const [disposition] = dispositions;
+    const [duration] = durations;
+    assert.equal(send.dedupId, createHash("sha256").update(claim.id).digest("hex"), "broker deduplication identity");
+    assert.equal(disposition.id, claim.id);
+    assert.equal(disposition.attempt, claim.attempt);
+    const outcome = send.acknowledged ? "confirmed" : "unknown";
+    assert.equal(disposition.outcome, send.acknowledged ? "published" : "send-unknown");
+    assert.equal(duration.outcome, outcome);
+    assert.ok(send.at <= disposition.at && disposition.at <= duration.at, "invalid disposition order");
+    let end: OutboxTiming["end"] = [send.at, disposition.at];
+    if (outcome === "confirmed") {
+      const writes = path.filter(entry => entry.kind === "write_end")
+        .filter(entry => entry.at >= send.at && entry.at <= disposition.at);
+      assert.equal(writes.length, 1, "expected one durable mark after acknowledged send");
+      const [mark] = writes;
+      assert.equal(mark.result.kind, "marked");
+      end = [mark.at, duration.at];
+    }
+    return { ...series, ...claim, outcome, component: duration.component, seconds: duration.seconds,
+      start: [sweep.at, start.at], end };
+  });
+  for (const kind of ["send", "disposition", "duration"]) {
+    assert.equal(phase.filter(entry => entry.kind === kind).length, claims.length, `unpaired ${kind} evidence`);
+  }
+  return observations;
+}
+
 export function assertStableBrokerDepth(snapshot: RecordLine, before: number, after: number): void {
   assert.ok(Number.isSafeInteger(before) && before >= 0);
   assert.equal(after, before, "broker depth changed across the gauge snapshot");
