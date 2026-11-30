@@ -1,8 +1,8 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000140`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000141`
 
-**12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 interrupted at VAL1-A04; static recovery authorized; global completion unknown.**
+**12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 interrupted at VAL1-A04; static recovery accepted, monitor preparation authorized; global completion unknown.**
 
 | Task | Documentary status | Evidence |
 |---|---|---|
@@ -548,3 +548,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Latest canonical reconciliation — VAL-001-FINAL-RECOVERY-R1
 
 [Review and owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7287870961). VAL1-A04 FAIL; 53 PASS / 18 PARTIAL / 3 NOT_RUN executor-attributed, no matrix promotion. Original preflight and wrapper attempts exhausted. Static-only recovery authorized; functional NOT_AUTHORIZED. [Handoff](handoffs/val001-final-recovery-r1-authorized.json).
+
+## Latest canonical reconciliation — VAL-001-FINAL-RECOVERY-MONITOR-R1
+
+[Static review and owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7288557875). REC-A01–A06 accepted statically at 0988867b3afa4acfed407ef3be6343dbba8abd11. Historical evidence reuse conditional; new head functional NOT_RUN. Private external monitor adaptation and isolated synthetic tests only; new functional slots and budget NOT_AUTHORIZED. [Handoff](handoffs/val001-final-recovery-monitor-r1-authorized.json).
