@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000121`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000122`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -470,3 +470,7 @@ Validação local FAIL no commit `47e661164e016817fc1ac3a58e2dacbd07d692c5`. Cor
 ## IMP-007-A02-DIAG-R1
 
 Runtime diagnóstico FAIL, revisão técnica pendente. [Evidência na Issue #44](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275896127) · [checkpoint](checkpoints/imp007-a02-diag-r1-result.json).
+
+## IMP-007-A02-BINDING-FIX-R1
+
+Validação FAIL, revisão técnica pendente. [Evidência na Issue #44](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7276681588) · [checkpoint](checkpoints/imp007-a02-binding-fix-r1-result.json).

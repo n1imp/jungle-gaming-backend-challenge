@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000121",
+  "state_revision": "pcm-000122",
   "status": "PARTIAL",
-  "phase": "IMP-007 exact local A02 diagnosis awaiting technical review",
-  "focus": "IMP-007-A02-DIAG-R1 diagnostic runtime FAIL; Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision.",
+  "phase": "IMP-007 exact local A02 binding correction awaiting technical review",
+  "focus": "IMP-007-A02-BINDING-FIX-R1 validation FAIL; Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -152,23 +152,23 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "VAL-001-PREP-R2 static review APPROVED; F03 resolved by operator-reported strict typecheck PASS on exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be; preserve worktree and patches, no further prep dispatch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, rerun typecheck on integrated head and obtain owner runtime authorization. No push, PR, merge, closure, installation or functional execution. IMP-007-A02-DIAG-R1 diagnostic runtime FAIL; Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision.",
+  "next_eligible_action": "VAL-001-PREP-R2 static review APPROVED; F03 resolved by operator-reported strict typecheck PASS on exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be; preserve worktree and patches, no further prep dispatch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, rerun typecheck on integrated head and obtain owner runtime authorization. No push, PR, merge, closure, installation or functional execution. IMP-007-A02-BINDING-FIX-R1 validation FAIL; Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
     "status": "BLOCKED",
     "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
     "acceptance_status": "PARTIAL",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275896127",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7276681588",
     "dependencies": [
       "IMP-005",
       "IMP-006"
     ],
     "priority": null,
     "blockers": [
-      "Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision."
+      "Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision."
     ],
-    "implementation_status": "LOCAL_TEST_ONLY_CORRECTION_COMMITTED_NO_PR",
+    "implementation_status": "LOCAL_TEST_ONLY_BINDING_CORRECTION_COMMITTED_NO_PR",
     "objective": "Operations and observability",
     "contract_revision": "IMP-007-SPEC-R1",
     "contract_comment_sha256": "dffcb90ef7b5ce472d5c96adea194e5e4f3775143718c98d87318d3ea4c22774",
@@ -176,8 +176,8 @@
     "branch": "feat/imp-007-operations-observability",
     "mode": "IMPLEMENTATION",
     "risk": "STANDARD High",
-    "readiness": "DIAGNOSTIC_REVIEW_PENDING",
-    "next_action": "Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision.",
+    "readiness": "TECHNICAL_REVIEW_PENDING",
+    "next_action": "Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision.",
     "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
     "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -190,11 +190,11 @@
     "preflight_status": "PASS",
     "recommended_model": "gpt-6.2-sol",
     "reasoning_effort": "high",
-    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275896127",
-    "executor_evidence_sha256": "7de6b7779633b9591189b2d40bc13750d8c9f18b762a53d277a2db042f6b4b9f",
+    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7276681588",
+    "executor_evidence_sha256": "e7c4d95129f7830d0806f4f21af23c033f8e438b9890694480f558ddbb3f79d3",
     "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493",
     "review_comment_sha256": "a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a",
-    "head": "47e661164e016817fc1ac3a58e2dacbd07d692c5",
+    "head": "169cd2f485b56d3174073e75edc1e3b7f04408bc",
     "observed_runtime": "Executor reports Codex CLI 0.172.0, gpt-6.2-sol High, danger-full-access/never; not independently observed.",
     "environment_recovery": {
       "id": "IMP-007-ENV-FIX-R1",
@@ -835,6 +835,64 @@
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275896127",
       "evidence_sha256": "f080b9d766181ebc7dc45e55fcdc076484f6f50ba119e37a79d7a88914b564b6",
       "next": "Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision.",
+      "new_execution_authority": false
+    },
+    "a02_binding_fix_r1": {
+      "head": "169cd2f485b56d3174073e75edc1e3b7f04408bc",
+      "parent": "47e661164e016817fc1ac3a58e2dacbd07d692c5",
+      "tree": "b9e4ff0837d28e9ff6662b0bf534a71c7fa312b7",
+      "src_tree": "a84d4c5db9d32be3678adc669775d79a461d5005",
+      "paths": [
+        "compose.yaml",
+        "tests/integration/messaging/compose.yaml",
+        "tests/integration/runtime/run.sh",
+        "tests/integration/runtime/support.ts"
+      ],
+      "preflight_status": "PASS",
+      "preflight_exit": 0,
+      "preflight_samples": 84,
+      "preflight_elapsed_seconds": 165.000125454,
+      "preflight_budget_used": 1,
+      "cycle_budget_used": 1,
+      "cycle_exit": 1,
+      "phase_status": {
+        "frozen-install": "PASS",
+        "typecheck": "PASS",
+        "unit-original": "PASS",
+        "unit-integrated": "PASS",
+        "unit-runtime": "PASS",
+        "postgres": "PASS",
+        "messaging": "PASS",
+        "runtime": "FAIL"
+      },
+      "runtime_status": "FAIL",
+      "validation_status": "FAIL",
+      "bindings_verified": {
+        "postgres": {
+          "container_prefix": "f66d275222b6",
+          "binding": "5432/tcp -> 127.0.0.1:37947"
+        }
+      },
+      "a02_outage_return": "FAIL",
+      "during_samples": 574,
+      "during_environment_stops": 0,
+      "cleanup_exit": 0,
+      "historical_root_cause": "UNKNOWN",
+      "historical_raw_wsl_evidence": "PARTIAL",
+      "actual_five_minute_dedup": "NOT_RUN",
+      "VAL-001": "NOT_RUN",
+      "publication": "LOCAL_COMMIT_ONLY",
+      "independent_review": "PENDING",
+      "retries": 0,
+      "postgres_recovery_and_binding": "PASS",
+      "localstack_initial_binding": "PASS",
+      "localstack_restart_and_binding": "NOT_RUN",
+      "sqs_outage_consumer_unavailable": "FAIL",
+      "runtime_failure": "Timed out waiting for sqs-consumer state unavailable after stopping LocalStack",
+      "current_runtime_failure_cause": "UNKNOWN",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7276681588",
+      "evidence_sha256": "737a0f9ffe03684bca0e92d3a3072644cdf255a116e07a38b4f248921026ea53",
+      "next": "Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision.",
       "new_execution_authority": false
     }
   },

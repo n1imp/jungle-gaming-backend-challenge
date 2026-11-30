@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "committed_revision": "pcm-000121",
+  "committed_revision": "pcm-000122",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000120",
-  "checkpoint_pointer": "checkpoints/imp007-a02-diag-r1-result.json",
+  "parent_revision": "pcm-000121",
+  "checkpoint_pointer": "checkpoints/imp007-a02-binding-fix-r1-result.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/imp007-a02-diag-r1-result.json",
+  "handoff_pointer": "handoffs/imp007-a02-binding-fix-r1-result.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -580,7 +580,10 @@
     "handoffs/imp007-a05-oracle-fix-r1-result.json",
     "events/imp007-a02-diag-r1-result.jsonl",
     "checkpoints/imp007-a02-diag-r1-result.json",
-    "handoffs/imp007-a02-diag-r1-result.json"
+    "handoffs/imp007-a02-diag-r1-result.json",
+    "events/imp007-a02-binding-fix-r1-result.jsonl",
+    "checkpoints/imp007-a02-binding-fix-r1-result.json",
+    "handoffs/imp007-a02-binding-fix-r1-result.json"
   ],
   "parallel_workstreams": [
     {

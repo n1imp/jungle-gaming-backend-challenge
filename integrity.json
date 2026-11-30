@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "revision": "pcm-000121",
+  "revision": "pcm-000122",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -131,7 +131,8 @@
     "pcm-000118: prior pcm-000117 selected nine checksums and checkpoint coherence verified; both uploaded patch SHA256 hashes independently verified, 11 paths, nine unchanged patch sections, six new Git blob IDs, 90 predicate cases, bash syntax, 74 IDs/40 primary; reconstructed tree matches reported a4bce49de7a12c66538f806745f9ff1548fbe05e. Review comment 7273583524 exact digest a67bf3daef11fba7e627def41897e4e8d3efd0a4bdcbeb87c6c34c5048e40680.",
     "pcm-000119: prior pcm-000118 nine artifact checksums and checkpoint coherence verified; canonical contract and review bodies reverified; operator-reported semantic typecheck PASS recorded in https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7274646790 (SHA256 c4664c8539e0f767e70a969881995bc2b799f48cc47a416b6c98302495e04a39). F03 resolved for exact reported local head only; no independent execution.",
     "pcm-000120: previous checkpoint verified at 4e064430b128477d14623f02dbbc34117ab36b2b; authorized bounded local A05 correction and FAIL validation result linked to https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275149519, SHA-256 5e3743ca92f1bcbc5e781e3b80623f2ddd66b831ea6118cd2e59bd4ef62f9754; production tree and unrelated records preserved.",
-    "pcm-000121: parent 624cb4fdcdc7f15924abb54bee2eab9d07d55cd7; bounded A02 diagnosis recorded at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275896127, SHA-256 7de6b7779633b9591189b2d40bc13750d8c9f18b762a53d277a2db042f6b4b9f."
+    "pcm-000121: parent 624cb4fdcdc7f15924abb54bee2eab9d07d55cd7; bounded A02 diagnosis recorded at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7275896127, SHA-256 7de6b7779633b9591189b2d40bc13750d8c9f18b762a53d277a2db042f6b4b9f.",
+    "pcm-000122: parent 22761a079ce1d7a1f4178d8b602427e56187cc42; bounded runtime binding correction recorded at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7276681588, SHA-256 e7c4d95129f7830d0806f4f21af23c033f8e438b9890694480f558ddbb3f79d3."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -223,7 +224,8 @@
     "VAL-001 static mapping does not establish exhaustive assertions or functional coverage; README candidate-only commands and standalone SQS send smoke remain unverified; final head/allowlist/environment/owner runtime authorization pending. AI_ENV #22/#25 closed not_planned canonically; stale historical PCM operational records retained, no reactivation.",
     "Historical VAL-001-PREP-R2 preflight gaps superseded by review 7273583524 and operator typecheck PASS https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7274646790; local environment not independently inspected; runtime NOT_RUN.",
     "VAL-001-PREP-R2 typecheck PASS operator-reported; local execution, dependency inventory, five existing-file full postimage hashes and local commit object/cleanliness/locks not independently verified. Final integrated-head typecheck and runtime NOT_RUN. No full historical rehash.",
-    "Historical A05 failure actor stream was not retained and root cause remains UNKNOWN; current exact-head independent technical review pending."
+    "Historical A05 failure actor stream was not retained and root cause remains UNKNOWN; current exact-head independent technical review pending.",
+    "IMP-007-A02 historical cause remains UNKNOWN; independent technical review pending."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
