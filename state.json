@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000114",
+  "state_revision": "pcm-000115",
   "status": "PARTIAL",
-  "phase": "IMP-007 hosted static review accepted; execution owner gate",
-  "focus": "IMP-007 R3 one hosted attempt conditionally authorized; owner accepts residual timeout/cleanup/evidence risk, not acceptance waiver. Current quota/control/branch and local gates pending. R1/R2 exhausted, R3 0 pushes/jobs, runtime NOT_RUN. AI_ENV preserved.",
+  "phase": "IMP-007 validation recovery; OCI capacity blocked",
+  "focus": "IMP-007 blocked: hosted R3 VAL-R5 FAIL and route closed; OCI AD-1 out of capacity, ARM64 artifact metadata accepted, native runtime NOT_RUN. No new execution authority.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -104,7 +104,7 @@
   "preserved_locks": [
     "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
     "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
-    "PLN-001 approved; TECH-001 accepted; IMP-001–006 integrated verified; IMP-007 static review accepted; one exact private validation push/job conditionally authorized, no paid usage, retry, feature/main push, PR or integration; TECH-D01/VAL-001 mandatory; AI_ENV preserved",
+    "PLN-001 approved; TECH-001 accepted; IMP-001–006 integrated verified; IMP-007 hosted R1/R2/R3 budgets exhausted, no further hosted run; OCI readiness pending, no new execution authority; no paid usage, retry, feature/main push, PR or integration; TECH-D01/VAL-001 mandatory; AI_ENV preserved",
     "Q-11 selected stack per Issue30 owner decision; preserve TECH-D01 mandatory IMP-006/VAL-001, Q-13 owner-confirmed; no functional PASS",
     "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
     "PCM never modifies development branches/issues/PRs or grants authorization",
@@ -151,30 +151,31 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner confirms current included quota and preventive controls/branch policy, launches Codex in existing R3 worktree under https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7271152646 SHA256 7c8fa5f08cadc17eaa1531c7a16bf6456b429a4e7ec07b152b1485c8ae975a5d; revalidate TL-P15/P17 and exact reviewed identity; one private non-force creation push and one max45min job. Stop on gate failure, VAL-R5 FAIL, timeout/incomplete evidence or completed result for review. No retry, extension, paid overage, settings changes, PR, merge, closure or VAL-001.",
+  "next_eligible_action": "Await OCI capacity or separately authorized alternative host. Independent documentary VAL-001 planning may proceed under approved macro plan; no runtime execution until IMP-007 integration and owner authorization. No OCI retry/provision/transfer/install/test authority. Preserve exact candidate, unchanged VAL-R5 and TECH-D01.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
     "status": "BLOCKED",
     "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
     "acceptance_status": "PARTIAL",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267843215",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7272217373",
     "dependencies": [
       "IMP-005",
       "IMP-006"
     ],
     "priority": null,
     "blockers": [
-      "Corrected HEAD local only; remote branch/commit unavailable in prior verification; no PR or independent source review.",
+      "Candidate commit readable remotely through validation history; no PR or complete independent product source review.",
       "Prior runtime suite failed at wallet fixture; corrected fixture and two production changes not runtime validated.",
       "Final VAL-R5 preflight failed at sample6/10.003105541s: consecutive offset bounds +108.190640..+108.196059ms outside +/-100ms; sole final preflight consumed, all suites NOT_RUN; root cause UNKNOWN.",
       "CLOCK-DIAG-R1 consumed, relative clock divergence arithmetic corroborated; host clock attribution unavailable due to incomplete journals and denied Windows/D-Bus access; alternative native Linux host availability/equivalence UNKNOWN.",
       "Existing Docker WSL2 container path feasibility unknown: unchanged runners require Compose, loopback endpoints, bind mounts and process signals; safe bounded control route not established. Hyper-V unavailable per operator feature query; native Linux unavailable.",
       "Docker Stage A consumed NOT_FEASIBLE within approved controls: daemon API denied, no isolated route established; DV-A02 not feasible, A03/A04 incomplete, A05/A06 NOT_RUN. Hosted Actions settings/quota and runner equivalence unknown.",
       "Hosted preparation reported completed, version guard mismatch (native tuple 28.0.4/28.0.4/2.38.2 vs required 29.6.1/29.6.1/5.3.0), exact local diff inaccessible; conditional alternate tuple and bounded revision proposed, no trigger authority.",
-      "Hosted R1/R2 exhausted; R3 single attempt conditionally authorized with explicit residual risk acceptance; current quota/control and local gates pending. Runtime NOT_RUN."
+      "R1/R2/R3 standard hosted route exhausted; R3 VAL-R5 FAIL 27.95% CPU PSI; no suites run.",
+      "OCI A1.Flex AD-1 capacity unavailable (owner report); ARM64 artifact metadata accepted, native runtime and architecture-specific acquisition readiness unverified."
     ],
-    "implementation_status": "IMPLEMENTED_LOCALLY_REPORTED_NOT_PUBLISHED",
+    "implementation_status": "IMPLEMENTED_CANDIDATE_REMOTE_READABLE_NO_PR",
     "objective": "Operations and observability",
     "contract_revision": "IMP-007-SPEC-R1",
     "contract_comment_sha256": "dffcb90ef7b5ce472d5c96adea194e5e4f3775143718c98d87318d3ea4c22774",
@@ -182,8 +183,8 @@
     "branch": "feat/imp-007-operations-observability",
     "mode": "IMPLEMENTATION",
     "risk": "STANDARD High",
-    "readiness": "R3_EXECUTION_AUTHORIZED_OWNER_LAUNCH_MUTABLE_GATES_PENDING",
-    "next_action": "Owner confirms current included quota and preventive controls/branch policy, launches Codex in existing R3 worktree under https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7271152646 SHA256 7c8fa5f08cadc17eaa1531c7a16bf6456b429a4e7ec07b152b1485c8ae975a5d; revalidate TL-P15/P17 and exact reviewed identity; one private non-force creation push and one max45min job. Stop on gate failure, VAL-R5 FAIL, timeout/incomplete evidence or completed result for review. No retry, extension, paid overage, settings changes, PR, merge, closure or VAL-001.",
+    "readiness": "BLOCKED_OCI_CAPACITY",
+    "next_action": "Await OCI capacity or separately authorized alternative host. Independent documentary VAL-001 planning may proceed under approved macro plan; no runtime execution until IMP-007 integration and owner authorization. No OCI retry/provision/transfer/install/test authority. Preserve exact candidate, unchanged VAL-R5 and TECH-D01.",
     "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
     "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -193,7 +194,7 @@
     "authorization_text_sha256": "3384d9bed3b3805fd09d81f1ec75acfe8df4bdd6e7ccaab8840915473fca93f1",
     "stop_condition": "Publish scoped PR and criterion-linked evidence, or stop on unresolved gate; no merge/closure",
     "integration_status": "NOT_AUTHORIZED",
-    "preflight_status": "PASS_REPORTED_PRIOR_CANDIDATE_ONLY",
+    "preflight_status": "FAIL_VAL_R5_R3",
     "recommended_model": "gpt-6.2-sol",
     "reasoning_effort": "high",
     "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7264578371",
@@ -245,7 +246,7 @@
       "new_preflight_budget_consumed": 1
     },
     "candidate_head": "ff8597cc88d63277dc11c3228b466e7de67f8e8b",
-    "corrected_head_remote_available": false,
+    "corrected_head_remote_available": true,
     "pr": "NOT_CREATED",
     "criteria_review": {
       "IMP7-A01": "PARTIAL",
@@ -339,11 +340,41 @@
       "dbus": "ACCESS_DENIED"
     },
     "alternative_validation_host": {
-      "status": "UNAVAILABLE_OWNER_ATTESTED",
+      "status": "OCI_CAPACITY_BLOCKED",
       "proposal": "Existing private native Linux host, pinned stack and equivalent unchanged gates; separate contract required",
       "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268061344",
       "availability_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268119129",
-      "availability_comment_sha256": "e5defc1f24a4b8674d2a312ac1c3f2099e6802645f2623d43592fbaeaa00619d"
+      "availability_comment_sha256": "e5defc1f24a4b8674d2a312ac1c3f2099e6802645f2623d43592fbaeaa00619d",
+      "oci_validation": {
+        "status": "CAPACITY_BLOCKED_ARTIFACT_METADATA_ACCEPTED",
+        "provider": "OCI",
+        "shape": "VM.Standard.A1.Flex",
+        "region": "SA-SAOPAULO-1",
+        "availability_domain": "AD-1",
+        "ocpus": 2,
+        "memory_gb": 12,
+        "boot_volume_gb": 100,
+        "os": "Ubuntu 24.04 ARM64",
+        "public_ipv4": false,
+        "owner_reports_free_tier_home_region_no_other_resources": true,
+        "instance_created": false,
+        "capacity_error": "OUT_OF_CAPACITY",
+        "metadata_evidence": {
+          "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7272217373",
+          "comment_sha256": "d9932cac03aa5a279fd6c91956f83329d0002c3046619a7827264681dd9a5a68",
+          "base": "6479549814c2149bd49454fb8e5f03ddfff8ff3e"
+        },
+        "capacity_evidence": {
+          "url": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7272131667",
+          "comment_sha256": "75bdd09bd2fa88860fe530002e8587d6a19dba50ba30e15e925ab97e9ca0858d",
+          "base": "6479549814c2149bd49454fb8e5f03ddfff8ff3e"
+        },
+        "postgres_arm64": "sha256:7ae1143a9f249af815f056751a122a86d7e44ddce0926f2b227e3d5c434444f4",
+        "localstack_arm64": "sha256:762e0d593d30f5fd8a1bb8af4c20a9cdd8d5ad0e472af7d4754118154086c616",
+        "bun_arm64": "sha256:18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84",
+        "runtime": "NOT_RUN",
+        "execution_authorized": false
+      }
     },
     "operator_evidence_path": {
       "status": "PENDING_OWNER_READ_ONLY_QUERY",
@@ -371,7 +402,7 @@
     },
     "proposed_hosted_validation": {
       "id": "IMP-007-HOSTED-VALIDATION-R1",
-      "status": "ONE_HOSTED_RUN_EXHAUSTED_FAIL",
+      "status": "STANDARD_HOSTED_ROUTE_CLOSED",
       "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268365504",
       "sha256": "5b554d63869a8bdc7b08395fd1faf7dd776115123af5d8fbbfed90f7aec15d46",
       "runner": "ubuntu-24.04 x64 private hosted VM",
@@ -554,11 +585,11 @@
         }
       },
       "r3_preparation": {
-        "status": "STATIC_ACCEPTED_EXECUTION_CONDITIONALLY_AUTHORIZED",
+        "status": "EXECUTED_FAIL_VAL_R5",
         "contract": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270789252",
         "contract_sha256": "45e796fc9d8f2eacc4afb269e24d4c0ac27f99605f145caa8cec5c17334af5fb",
         "local_only": true,
-        "remote_execution_authorized": true,
+        "remote_execution_authorized": false,
         "settling_seconds": 180,
         "authorization": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270836916",
         "authorization_sha256": "a87a271ab74817c26d3135e4e31df3afaf22d19d0f11fd6d90218968ad0c99f4",
@@ -578,8 +609,8 @@
         "review_zip_bytes": 25822,
         "offline_fixtures": "9/9 PASS_INDEPENDENT",
         "review": "ACCEPTED_STATIC_ONLY",
-        "remote_branch": "ABSENT_OBSERVED",
-        "remote_jobs": 0,
+        "remote_branch": "PRESENT_EXACT_HEAD",
+        "remote_jobs": 1,
         "runtime": "NOT_RUN",
         "job_budget": {
           "timeout_seconds": 2700,
@@ -597,23 +628,42 @@
         "blob_hashes": "3/3 PASS",
         "tree_reconstruction": "PASS_BOTH_DIFFS",
         "timing_order": "PASS_STATIC_AND_MOCKED",
-        "local_commit_identity": "PRE_PUSH_REVERIFY_REQUIRED",
+        "local_commit_identity": "EXECUTOR_REPORTED_REVALIDATED_REMOTE_HEAD_OBSERVED",
         "proposed_execution": {
-          "status": "CONDITIONALLY_AUTHORIZED_OWNER_LAUNCH_PENDING",
+          "status": "FAIL_VAL_R5_BUDGET_EXHAUSTED",
           "head": "e025dac90efa77a259e20312cff7dcbc875b4d36",
           "branch": "validation/imp-007-hosted-r3",
           "push_budget": 1,
           "job_budget": 1,
           "timeout_minutes": 45,
           "quota": "current owner-confirmed included compute/storage and existing preventive no-overage controls required",
-          "consumed_pushes": 0,
-          "consumed_jobs": 0,
+          "consumed_pushes": 1,
+          "consumed_jobs": 1,
           "timeout_risk": "completion, cleanup, upload unproven; no extension/retry",
           "authorization": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7271152646",
           "authorization_sha256": "7c8fa5f08cadc17eaa1531c7a16bf6456b429a4e7ec07b152b1485c8ae975a5d",
           "timeout_risk_owner_accepted": true,
           "acceptance_waiver": false,
-          "retries_authorized": 0
+          "retries_authorized": 0,
+          "run_id": 46370838660,
+          "job_id": 141687030853,
+          "artifact_id": 15354596974,
+          "job_seconds": 300,
+          "report": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7271430358",
+          "report_sha256": "7e36f7b45012d0302b8d78d0d09970d315e18cb53ddcdbe722d08cf8a93567ab",
+          "review": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7271522324",
+          "review_sha256": "05f00b631c783e7c42b7f4437db2434ad7cb8a036e4fa5e0270d80433d44e7c3",
+          "val_r5": {
+            "status": "FAIL",
+            "samples": 30,
+            "cpu_psi": 27.95,
+            "limit": 20,
+            "elapsed_seconds": 58.014105306,
+            "root_cause": "UNKNOWN"
+          },
+          "runtime": "NOT_RUN",
+          "artifact_zip_sha256": "ce21e465ffdc99523809602c2894928257fcc6f43d431d9c0371b7238ff89fee",
+          "artifact_contents": "INDEPENDENT_REVIEW_RECORDED_7271522324"
         }
       }
     }

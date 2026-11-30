@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "revision": "pcm-000114",
+  "revision": "pcm-000115",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -124,7 +124,8 @@
     "pcm-000111: eight prior PCM artifact SHA256 checks passed; R3 proposal digest verified; owner local-only authorization 7270836916 read back SHA256 a87a271ab74817c26d3135e4e31df3afaf22d19d0f11fd6d90218968ad0c99f4; main unchanged, R3 remote branch absent and zero R3 runs observed. Local readiness not established; no remote execution authority.",
     "pcm-000112: eight prior PCM artifact SHA256 checks passed; report 7270983478 read, SHA256 e6ee99ed776a29925a44ec2ff42ce6a39cb881f92417ceef6e448162fdc0a644; main unchanged, remote R3 absent and zero R3 runs independently observed. Local commit, ZIP, fixtures, budget audit and tree reconstruction executor-reported, not independently verified. No runtime acceptance.",
     "pcm-000113: eight prior PCM artifact SHA256 checks passed; owner R3 ZIP and eight internal hashes, three blob SHA1/SHA256, candidate and R2 diff reconstruction, canonical tree entries, AST/YAML and 9 mocked fixtures independently verified. Review 7271095139 SHA256 e84036ea576772d2be5c74665d455fb64b39809901d6873f685973457a15caca. Actual local commit identity remains pending; job duration/cleanup/upload unproven. No runtime acceptance.",
-    "pcm-000114: eight prior PCM artifact SHA256 checks passed; exact R3 review digest verified; owner authorization and risk acceptance 7271152646 read back SHA256 7c8fa5f08cadc17eaa1531c7a16bf6456b429a4e7ec07b152b1485c8ae975a5d; main unchanged, R3 ref absent and zero runs observed before authorization. Current financial/branch and local gates pending; no runtime acceptance."
+    "pcm-000114: eight prior PCM artifact SHA256 checks passed; exact R3 review digest verified; owner authorization and risk acceptance 7271152646 read back SHA256 7c8fa5f08cadc17eaa1531c7a16bf6456b429a4e7ec07b152b1485c8ae975a5d; main unchanged, R3 ref absent and zero runs observed before authorization. Current financial/branch and local gates pending; no runtime acceptance.",
+    "pcm-000115: ten previous PCM file hashes verified; canonical main and PCM expected head read; R3 report/review and OCI capacity/ARM64 metadata comments read back. Bun digest independently verified via release API; registry metadata owner-reported. R3 failed VAL-R5, no new functional acceptance."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -209,7 +210,8 @@
     "Hosted Actions availability, quota/budget, allowed policy, actual runner/toolchain equivalence and clock stability UNKNOWN; Actions settings/list endpoint unavailable via connector.",
     "Hosted quota recheck, preventive billing control, actual remote runner/toolchain equivalence and stability remain unknown; no execution authorized.",
     "Hosted validation commit/diff, candidate runtime runner and actual remote versions/capability/stability remain unverified. No runtime or transfer authorized.",
-    "Revised validation commit/tree and product candidate tree reported only; pre-push exact identity and no additional matching workflows must be checked; live quota/control, actual remote versions, gates, suites and evidence pending."
+    "Revised validation commit/tree and product candidate tree reported only; pre-push exact identity and no additional matching workflows must be checked; live quota/control, actual remote versions, gates, suites and evidence pending.",
+    "OCI capacity, actual quota/residual resource inventory, native ARM64 execution and acquisition integrity unverified. No new execution authorized."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -239,7 +241,7 @@
     "TECH-D01 natural source FIFO expiry/redelivery accepted for IMP-006 on exact head; mandatory VAL-001 revalidation retained. Actual five-minute broker dedup NOT_RUN; historical intermittent PG failure root cause UNKNOWN; full release verification pending.",
     "Owner launches planned B01-A-R2 only, GPT-6.2 Sol medium, same frozen B01 prompt and safe independent context, after per-run controls, fixture/governance identity, tool equivalence and financial gates. Return full response and observed telemetry; stop for review before B02.",
     "Owner approves IMP-003-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7251148639, exact UTF-8 body SHA256 9b5a7020190d33250fc106922e2b40965b918e6efdcea0d589adc6bf3062eda3, base 0c58b7aea1c9316003174db227246832669eb096, IMP3-A01–A08, canonical issue creation, bounded financial engine/recovery implementation, locked dependency/image acquisition, exclusive disposable PostgreSQL resources/migrations/negative tests/fault injection and owned cleanup, branch PR and PCM. Then revalidate readiness and owner launch. No implementation, merge, closure, subagents, global or schema changes authorized now.",
-    "Owner confirms current included quota and preventive controls/branch policy, launches Codex in existing R3 worktree under https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7271152646 SHA256 7c8fa5f08cadc17eaa1531c7a16bf6456b429a4e7ec07b152b1485c8ae975a5d; revalidate TL-P15/P17 and exact reviewed identity; one private non-force creation push and one max45min job. Stop on gate failure, VAL-R5 FAIL, timeout/incomplete evidence or completed result for review. No retry, extension, paid overage, settings changes, PR, merge, closure or VAL-001.",
+    "Await OCI capacity or separately authorized alternative host. Independent documentary VAL-001 planning may proceed under approved macro plan; no runtime execution until IMP-007 integration and owner authorization. No OCI retry/provision/transfer/install/test authority. Preserve exact candidate, unchanged VAL-R5 and TECH-D01.",
     "Owner returns observed or safely recoverable B01-A-R2 metadata (actual runtime, preflight, prompt/fixture/tool equivalence, financial controls, elapsed and quota). No rerun. Consolidate B01 and verify frozen B02 prompt/fixtures and readiness before any B02-B-R1 dispatch."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."

@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000114`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000115`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -442,3 +442,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-007 R3 hosted execution conditionally authorized
 
 [Owner authorization and risk acceptance](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7271152646). One private creation push/job max45min; all gates remain binding. No retry or extension; runtime NOT_RUN. [Handoff](handoffs/imp007-hosted-r3-execution-authorized.json).
+
+## IMP-007 R3 route closed; OCI ARM64 metadata accepted
+
+[R3 failure and review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7271522324): VAL-R5 FAIL 27.95% CPU PSI, 1 push/job consumed, standard hosted route closed. [OCI capacity](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7272131667) BLOCKED AD-1; [ARM64 metadata](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7272217373) accepted, runtime NOT_RUN; no new execution authorization. [Handoff](handoffs/imp007-oci-arm64-metadata-accepted.json).
