@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "committed_revision": "pcm-000098",
+  "committed_revision": "pcm-000099",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000097",
-  "checkpoint_pointer": "checkpoints/imp007-hosted-revision-authorized.json",
+  "parent_revision": "pcm-000098",
+  "checkpoint_pointer": "checkpoints/imp007-hosted-static-review-accepted.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/imp007-hosted-revision-authorized.json",
+  "handoff_pointer": "handoffs/imp007-hosted-static-review-accepted.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -511,7 +511,10 @@
     "handoffs/imp007-hosted-preparation-reviewed-revision-proposed.json",
     "events/imp007-hosted-revision-authorized.jsonl",
     "checkpoints/imp007-hosted-revision-authorized.json",
-    "handoffs/imp007-hosted-revision-authorized.json"
+    "handoffs/imp007-hosted-revision-authorized.json",
+    "events/imp007-hosted-static-review-accepted.jsonl",
+    "checkpoints/imp007-hosted-static-review-accepted.json",
+    "handoffs/imp007-hosted-static-review-accepted.json"
   ],
   "parallel_workstreams": [
     {
