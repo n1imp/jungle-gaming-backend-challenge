@@ -1607,7 +1607,8 @@
         "Corrected HEAD local only; remote branch/commit unavailable in prior verification; no PR or independent source review.",
         "Prior runtime suite failed at wallet fixture; corrected fixture and two production changes not runtime validated.",
         "Final VAL-R5 preflight failed at sample6/10.003105541s: consecutive offset bounds +108.190640..+108.196059ms outside +/-100ms; sole final preflight consumed, all suites NOT_RUN; root cause UNKNOWN.",
-        "CLOCK-DIAG-R1 consumed, relative clock divergence arithmetic corroborated; host clock attribution unavailable due to incomplete journals and denied Windows/D-Bus access; alternative native Linux host availability/equivalence UNKNOWN."
+        "CLOCK-DIAG-R1 consumed, relative clock divergence arithmetic corroborated; host clock attribution unavailable due to incomplete journals and denied Windows/D-Bus access; alternative native Linux host availability/equivalence UNKNOWN.",
+        "Existing Docker WSL2 container path feasibility unknown: unchanged runners require Compose, loopback endpoints, bind mounts and process signals; safe bounded control route not established. Hyper-V unavailable per operator feature query; native Linux unavailable."
       ],
       "implementation_status": "IMPLEMENTED_LOCALLY_REPORTED_NOT_PUBLISHED",
       "objective": "Operations and observability",
@@ -1617,8 +1618,8 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "BLOCKED_WINDOWS_OPERATOR_EVIDENCE_PENDING",
-      "next_action": "Owner retrieves existing Windows System log around 2026-11-30 03:22:13 UTC using existing permissions, no elevation/bypass, returns sanitized event details or no matches/access denied; https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268119129 SHA256 e5defc1f24a4b8674d2a312ac1c3f2099e6802645f2623d43592fbaeaa00619d. No new Codex diagnostic, sampling, tests, remediation or retries authorized.",
+      "readiness": "BLOCKED_DOCKER_FEASIBILITY_PROPOSED_OWNER_GATE",
+      "next_action": "Owner decision on IMP-007-DOCKER-VALIDATION-R1 Stage A read-only feasibility max15min, https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268237246 SHA256 a4584067cb77478f02eb47acbea8515a0a22d9bdab371ffc926b74fd00105898; no creation, downloads, installs, sampling, tests or changes; Stage B separate approval.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -1785,6 +1786,17 @@
         "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268119129",
         "sha256": "e5defc1f24a4b8674d2a312ac1c3f2099e6802645f2623d43592fbaeaa00619d",
         "scope": "Existing Windows System time-service/time-change/hypervisor events around final failure; no elevation or changes."
+      },
+      "proposed_docker_validation": {
+        "id": "IMP-007-DOCKER-VALIDATION-R1",
+        "status": "PROPOSED_NOT_AUTHORIZED_FOR_EXECUTION",
+        "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268237246",
+        "sha256": "a4584067cb77478f02eb47acbea8515a0a22d9bdab371ffc926b74fd00105898",
+        "preparation_authorized": true,
+        "stage_a": "OWNER_APPROVAL_PENDING_READ_ONLY_MAX15MIN",
+        "stage_b": "SEPARATE_OWNER_APPROVAL_REQUIRED",
+        "head": "5928db5f9e7421852f48a7ef355939407b31fd8e",
+        "criteria": "DV-A01–A06; IMP7-A01–A08 unchanged"
       }
     },
     {
