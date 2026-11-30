@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000116`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000117`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/val001-prep-published.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/val001-prep-r2-authorized.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -450,3 +450,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## VAL-001 documentary preparation
 
 [VAL-001-SPEC-R1 proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272409927): 74 IDs mapped, 40 primary, provisional README and six minimal test extensions. No execution authorized; no matrix promotion. IMP-007 remains active/blocked. AI_ENV Issues #22/#25 closed not_planned canonically; historical records retained, no reactivation.
+
+## VAL-001-PREP-R2
+
+[Owner-approved contract](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272749617): 11 exact paths, independent local implementation and static validation only; manual owner launch pending. Functional NOT_RUN; IMP-007 and final VAL-001 gates unchanged.

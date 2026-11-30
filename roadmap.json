@@ -4,7 +4,7 @@
   "baseline_status": "INCOMPLETE",
   "weights": null,
   "progress_percentage": null,
-  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. PR31 and IMP-001–005 integrated verified; Issues32/34/36/38/40 closed completed. IMP-006-SPEC-R2 authorized Issue42 conditional on mandatory local preflight; TECH-D01 mandatory. Unit and PostgreSQL integration evidence reported; full product integration pending. IMP-006 integrated and verified at 6479549814c2149bd49454fb8e5f03ddfff8ff3e; VAL-R5 verified logs, no matrix promotion; IMP-007-SPEC-R1 proposed only, owner gate. IMP-007-SPEC-R1 authorized in Issue44; owner launch/local readiness required. IMP-007 TL-P15 blocked; owner recovery approval pending. IMP-007-ENV-FIX-R1 authorized; owner execution pending. IMP-007 second preflight failed at IO PSI 15.84%; phased readiness amendment proposed. IMP-007-SPEC-R1-A1 approved; Stage A local gates, then full passive VAL-R5 before Stage B. IMP-007 corrected local implementation reported; A1 budget consumed; final validation owner gate. VAL-001-PREP documentary proposal published on Issue29; no matrix promotion or runtime authorization.",
+  "reason": "PLN-001 v1.0 macro plan approved and published; nine future missions proposed for separate authorization. No approved duration/weights or independent SDD recovered; global percentage unknown. Official rubric points are not progress weights. Owner confirms 48h remaining, owner-approved planning allocation only (2h TECH, 18h IMP-001–004, 12h IMP-005–007, 10h VAL, 6h reserve); no duration forecast or approved progress weights. Q-11 selected, TECH-001 compatibility accepted, Q-13 confirmed. PR31 and IMP-001–005 integrated verified; Issues32/34/36/38/40 closed completed. IMP-006-SPEC-R2 authorized Issue42 conditional on mandatory local preflight; TECH-D01 mandatory. Unit and PostgreSQL integration evidence reported; full product integration pending. IMP-006 integrated and verified at 6479549814c2149bd49454fb8e5f03ddfff8ff3e; VAL-R5 verified logs, no matrix promotion; IMP-007-SPEC-R1 proposed only, owner gate. IMP-007-SPEC-R1 authorized in Issue44; owner launch/local readiness required. IMP-007 TL-P15 blocked; owner recovery approval pending. IMP-007-ENV-FIX-R1 authorized; owner execution pending. IMP-007 second preflight failed at IO PSI 15.84%; phased readiness amendment proposed. IMP-007-SPEC-R1-A1 approved; Stage A local gates, then full passive VAL-R5 before Stage B. IMP-007 corrected local implementation reported; A1 budget consumed; final validation owner gate. VAL-001-PREP documentary proposal published on Issue29; no matrix promotion or runtime authorization. VAL-001-PREP-R2 local static-only preparation approved separately; no promotion of product acceptance or progress.",
   "tasks": [
     {
       "task_id": "GOV-001",
@@ -2127,6 +2127,46 @@
       "contract_comment_sha256": "22447d1f528f891f3177c9c0edf17bfbf6bcf61462ca7828efa0eace2ede0004",
       "readiness": "NOT_READY",
       "next_action": "Revalidate after IMP-007 integration; request owner execution authorization for final immutable contract; no dispatch."
+    },
+    {
+      "task_id": "VAL-001-PREP-R2",
+      "phase": "VAL",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_LOCAL_IMPLEMENTATION_STATIC_VALIDATION_LOCAL_COMMIT_ONLY",
+      "acceptance_status": "UNKNOWN",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "dependencies": [
+        "IMP-006"
+      ],
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272749617",
+      "priority": null,
+      "blockers": [
+        "Owner manual launch; local worktree identity/conflicts/tool permissions and static-tool availability require preflight"
+      ],
+      "baseline": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
+      "contract_revision": "VAL-001-PREP-R2-SPEC-R1",
+      "contract_comment_sha256": "2850852ddaa290ffaa594ad9aca35806e6c0b860fbd3c2904812dce5cdd17502",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272749617",
+      "branch": "test/val-001-prep-r2",
+      "worktree": "../jungle-gaming-val-001-prep-r2",
+      "risk": "R1",
+      "mode": "LOCAL_IMPLEMENTATION_ONLY",
+      "objective": "Prepare independent acceptance tests, SQL oracle, runner and delivery supplement; no product acceptance",
+      "readiness": "READY_FOR_OWNER_DISPATCH_LOCAL_PRECONDITIONS_REQUIRED",
+      "allowlist": [
+        "tests/integration/val001-financial.test.ts",
+        "tests/integration/val001-oracle.ts",
+        "tests/integration/reference-worker.test.ts",
+        "tests/integration/messaging/val001-checks.ts",
+        "tests/integration/messaging/worker.ts",
+        "tests/integration/messaging/support.ts",
+        "tests/integration/messaging/broker.ts",
+        "tests/integration/messaging/acceptance.ts",
+        "tests/integration/val001-run.sh",
+        "docs/VAL-001-EVIDENCE.md",
+        "docs/VAL-001-DELIVERY.md"
+      ],
+      "next_action": "Owner launches Codex after local TL-P15/P17 preflight; return exact local commit/diff and static evidence for review; functional NOT_RUN."
     }
   ],
   "acceptance_matrix": {

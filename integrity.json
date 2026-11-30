@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "revision": "pcm-000116",
+  "revision": "pcm-000117",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -126,7 +126,8 @@
     "pcm-000113: eight prior PCM artifact SHA256 checks passed; owner R3 ZIP and eight internal hashes, three blob SHA1/SHA256, candidate and R2 diff reconstruction, canonical tree entries, AST/YAML and 9 mocked fixtures independently verified. Review 7271095139 SHA256 e84036ea576772d2be5c74665d455fb64b39809901d6873f685973457a15caca. Actual local commit identity remains pending; job duration/cleanup/upload unproven. No runtime acceptance.",
     "pcm-000114: eight prior PCM artifact SHA256 checks passed; exact R3 review digest verified; owner authorization and risk acceptance 7271152646 read back SHA256 7c8fa5f08cadc17eaa1531c7a16bf6456b429a4e7ec07b152b1485c8ae975a5d; main unchanged, R3 ref absent and zero runs observed before authorization. Current financial/branch and local gates pending; no runtime acceptance.",
     "pcm-000115: ten previous PCM file hashes verified; canonical main and PCM expected head read; R3 report/review and OCI capacity/ARM64 metadata comments read back. Bun digest independently verified via release API; registry metadata owner-reported. R3 failed VAL-R5, no new functional acceptance.",
-    "pcm-000116: 11 selected pcm-000115 SHA256 checks and checkpoint/core/decisions coherence verified; canonical main unchanged; private repo, push permission and no workflows in main/PCM trees observed; Issue29 comment 7272409927 read back, exact UTF-8 body SHA256 22447d1f528f891f3177c9c0edf17bfbf6bcf61462ca7828efa0eace2ede0004; 74 unique mapped IDs, 40 primary VAL, no runtime or matrix promotion. Historical full inventory not rehashed."
+    "pcm-000116: 11 selected pcm-000115 SHA256 checks and checkpoint/core/decisions coherence verified; canonical main unchanged; private repo, push permission and no workflows in main/PCM trees observed; Issue29 comment 7272409927 read back, exact UTF-8 body SHA256 22447d1f528f891f3177c9c0edf17bfbf6bcf61462ca7828efa0eace2ede0004; 74 unique mapped IDs, 40 primary VAL, no runtime or matrix promotion. Historical full inventory not rehashed.",
+    "pcm-000117: latest immutable pcm-000116 checkpoint, dashboard and decisions checksums matched; main/candidate/R3 complete recursive trees compared, all 11 allowlist paths non-overlapping, Issue29 approval comment 7272749617 exact body SHA256 2850852ddaa290ffaa594ad9aca35806e6c0b860fbd3c2904812dce5cdd17502; prior VAL proposal remains distinct."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -213,7 +214,8 @@
     "Hosted validation commit/diff, candidate runtime runner and actual remote versions/capability/stability remain unverified. No runtime or transfer authorized.",
     "Revised validation commit/tree and product candidate tree reported only; pre-push exact identity and no additional matching workflows must be checked; live quota/control, actual remote versions, gates, suites and evidence pending.",
     "OCI capacity, actual quota/residual resource inventory, native ARM64 execution and acquisition integrity unverified. No new execution authorized.",
-    "VAL-001 static mapping does not establish exhaustive assertions or functional coverage; README candidate-only commands and standalone SQS send smoke remain unverified; final head/allowlist/environment/owner runtime authorization pending. AI_ENV #22/#25 closed not_planned canonically; stale historical PCM operational records retained, no reactivation."
+    "VAL-001 static mapping does not establish exhaustive assertions or functional coverage; README candidate-only commands and standalone SQS send smoke remain unverified; final head/allowlist/environment/owner runtime authorization pending. AI_ENV #22/#25 closed not_planned canonically; stale historical PCM operational records retained, no reactivation.",
+    "VAL-001-PREP-R2 local worktrees, permissions, compiler availability, implementation and static checks not observed; owner launch pending; runtime NOT_RUN. No full historical inventory rehash."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
