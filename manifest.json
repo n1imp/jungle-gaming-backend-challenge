@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "committed_revision": "pcm-000089",
+  "committed_revision": "pcm-000090",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000088",
-  "checkpoint_pointer": "checkpoints/imp007-clock-diag-authorized.json",
+  "parent_revision": "pcm-000089",
+  "checkpoint_pointer": "checkpoints/imp007-clock-diag-inconclusive.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/imp007-clock-diag-authorized.json",
+  "handoff_pointer": "handoffs/imp007-clock-diag-inconclusive.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -484,7 +484,10 @@
     "handoffs/imp007-final-clock-failure.json",
     "events/imp007-clock-diag-authorized.jsonl",
     "checkpoints/imp007-clock-diag-authorized.json",
-    "handoffs/imp007-clock-diag-authorized.json"
+    "handoffs/imp007-clock-diag-authorized.json",
+    "events/imp007-clock-diag-inconclusive.jsonl",
+    "checkpoints/imp007-clock-diag-inconclusive.json",
+    "handoffs/imp007-clock-diag-inconclusive.json"
   ],
   "parallel_workstreams": [
     {

@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000089`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000090`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -26,7 +26,7 @@ Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff
 
 ## Integrity and recent activity
 
-Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-clock-diag-authorized.json).
+Owner authorized PCM-only isolated branch; no external automation configured per owner; no workflows/check runs observed. Direct app settings not inspectable. Macro plan approved; independent SDD and progress weights not recovered. GitHub Projects and unattended sync not configured. See [integrity](integrity.json), [decisions](decisions.jsonl), [roadmap](roadmap.json), [events](events/bootstrap.jsonl), [latest handoff](handoffs/imp007-clock-diag-inconclusive.json).
  
 Latest ARC event: [ARC-007 integration](events/arc-007-integrated-0cf9ca8f1b00.jsonl).
 
@@ -342,3 +342,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## IMP-007 clock diagnostic authorized
 
 [Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267896406). Single read-only diagnostic max10min; no fresh sampling, runtime or remediation. IMP-007 remains BLOCKED for runtime; owner resume/local controls pending. [Handoff](handoffs/imp007-clock-diag-authorized.json).
+
+## IMP-007 clock diagnostic completed inconclusive
+
+[Executor report](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267965899); [Tech Lead review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268061344). 599 intervals recalculated by executor; final arithmetic independently corroborated, raw logs not independently inspected. Root cause UNKNOWN; all runtime authority exhausted. Alternate native Linux host availability/equivalence pending; no transfer or runtime authority. [Handoff](handoffs/imp007-clock-diag-inconclusive.json).

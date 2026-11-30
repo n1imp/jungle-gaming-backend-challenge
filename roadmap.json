@@ -1606,7 +1606,8 @@
       "blockers": [
         "Corrected HEAD local only; remote branch/commit unavailable in prior verification; no PR or independent source review.",
         "Prior runtime suite failed at wallet fixture; corrected fixture and two production changes not runtime validated.",
-        "Final VAL-R5 preflight failed at sample6/10.003105541s: consecutive offset bounds +108.190640..+108.196059ms outside +/-100ms; sole final preflight consumed, all suites NOT_RUN; root cause UNKNOWN."
+        "Final VAL-R5 preflight failed at sample6/10.003105541s: consecutive offset bounds +108.190640..+108.196059ms outside +/-100ms; sole final preflight consumed, all suites NOT_RUN; root cause UNKNOWN.",
+        "CLOCK-DIAG-R1 consumed, relative clock divergence arithmetic corroborated; host clock attribution unavailable due to incomplete journals and denied Windows/D-Bus access; alternative native Linux host availability/equivalence UNKNOWN."
       ],
       "implementation_status": "IMPLEMENTED_LOCALLY_REPORTED_NOT_PUBLISHED",
       "objective": "Operations and observability",
@@ -1616,8 +1617,8 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "BLOCKED_RUNTIME_DIAGNOSTIC_AUTHORIZED_LOCAL_GATE_PENDING",
-      "next_action": "Owner resumes existing Codex session for IMP-007-CLOCK-DIAG-R1, https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267896406 SHA256 08044199fd958f0f64dec20a8664f1150da423b2ab717c5e5863a71286723850; verify local TL-P15/P17 and effective read-only controls. Single diagnostic pass max10min local commands, retained logs only; no new sampling, tests, retries, remediation or PR. Stop at report.",
+      "readiness": "BLOCKED_DIAGNOSTIC_INCONCLUSIVE_HOST_AVAILABILITY_PENDING",
+      "next_action": "Owner confirms whether a private native Linux host already exists and is available without unapproved cost, or selects feasible alternative; review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268061344 SHA256 2cd20e4d747e8a18d5c404a4dffbe5e66fafd0a13aded93eea021302c199cac9. No transfer, provisioning, remediation, sampling or runtime until separate authorized contract.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -1749,15 +1750,33 @@
       },
       "proposed_clock_diagnostic": {
         "id": "IMP-007-CLOCK-DIAG-R1",
-        "status": "AUTHORIZED",
+        "status": "COMPLETED_INCONCLUSIVE_ACCEPTED",
         "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267861738",
         "sha256": "f2b6f26017915f615010afe69a3e0c0d73527ae07f4111aa79d5624a06a42e00",
         "mode": "READ_ONLY",
         "max_minutes": 10,
         "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267896406",
         "authorization_comment_sha256": "08044199fd958f0f64dec20a8664f1150da423b2ab717c5e5863a71286723850",
-        "passes_consumed": 0,
-        "readiness": "OWNER_RESUME_LOCAL_READ_ONLY_GATE_PENDING"
+        "passes_consumed": 1,
+        "readiness": "COMPLETED_NO_FURTHER_AUTHORITY",
+        "report": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267965899",
+        "report_sha256": "5fc8a4464d8480df288d3888e54901fbf0c239351feedc75bc11cf041bc88ca2",
+        "review": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268061344",
+        "review_sha256": "2cd20e4d747e8a18d5c404a4dffbe5e66fafd0a13aded93eea021302c199cac9",
+        "root_cause": "UNKNOWN",
+        "reported_intervals": 599,
+        "reported_jsonl_hashes": 5,
+        "reported_sampler_copies": 4,
+        "reported_command_seconds": 1.56,
+        "independent_arithmetic": "PASS_REPORTED_INPUTS_ONLY",
+        "raw_logs": "NOT_INDEPENDENTLY_INSPECTED",
+        "windows_logs": "ACCESS_DENIED",
+        "dbus": "ACCESS_DENIED"
+      },
+      "alternative_validation_host": {
+        "status": "AVAILABILITY_UNKNOWN_NOT_AUTHORIZED",
+        "proposal": "Existing private native Linux host, pinned stack and equivalent unchanged gates; separate contract required",
+        "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268061344"
       }
     },
     {
