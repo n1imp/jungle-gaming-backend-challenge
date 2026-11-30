@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000090",
+  "state_revision": "pcm-000091",
   "status": "PARTIAL",
-  "phase": "IMP-007 clock diagnostic accepted inconclusive; alternate host availability pending",
-  "focus": "IMP-007 remains runtime BLOCKED; diagnostic consumed and arithmetic corroborated, root cause UNKNOWN. Await owner confirmation of alternate private Linux host or alternative path. AI_ENV preserved.",
+  "phase": "IMP-007 runtime blocked; native Linux unavailable; operator Windows evidence pending",
+  "focus": "Owner reports no native Linux environment. Continue current Windows/WSL path via bounded operator read-only evidence retrieval; no new runtime authority. AI_ENV preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -151,7 +151,7 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner confirms whether a private native Linux host already exists and is available without unapproved cost, or selects feasible alternative; review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268061344 SHA256 2cd20e4d747e8a18d5c404a4dffbe5e66fafd0a13aded93eea021302c199cac9. No transfer, provisioning, remediation, sampling or runtime until separate authorized contract.",
+  "next_eligible_action": "Owner retrieves existing Windows System log around 2026-11-30 03:22:13 UTC using existing permissions, no elevation/bypass, returns sanitized event details or no matches/access denied; https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268119129 SHA256 e5defc1f24a4b8674d2a312ac1c3f2099e6802645f2623d43592fbaeaa00619d. No new Codex diagnostic, sampling, tests, remediation or retries authorized.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
@@ -178,8 +178,8 @@
     "branch": "feat/imp-007-operations-observability",
     "mode": "IMPLEMENTATION",
     "risk": "STANDARD High",
-    "readiness": "BLOCKED_DIAGNOSTIC_INCONCLUSIVE_HOST_AVAILABILITY_PENDING",
-    "next_action": "Owner confirms whether a private native Linux host already exists and is available without unapproved cost, or selects feasible alternative; review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268061344 SHA256 2cd20e4d747e8a18d5c404a4dffbe5e66fafd0a13aded93eea021302c199cac9. No transfer, provisioning, remediation, sampling or runtime until separate authorized contract.",
+    "readiness": "BLOCKED_WINDOWS_OPERATOR_EVIDENCE_PENDING",
+    "next_action": "Owner retrieves existing Windows System log around 2026-11-30 03:22:13 UTC using existing permissions, no elevation/bypass, returns sanitized event details or no matches/access denied; https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268119129 SHA256 e5defc1f24a4b8674d2a312ac1c3f2099e6802645f2623d43592fbaeaa00619d. No new Codex diagnostic, sampling, tests, remediation or retries authorized.",
     "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
     "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -335,9 +335,17 @@
       "dbus": "ACCESS_DENIED"
     },
     "alternative_validation_host": {
-      "status": "AVAILABILITY_UNKNOWN_NOT_AUTHORIZED",
+      "status": "UNAVAILABLE_OWNER_ATTESTED",
       "proposal": "Existing private native Linux host, pinned stack and equivalent unchanged gates; separate contract required",
-      "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268061344"
+      "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268061344",
+      "availability_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268119129",
+      "availability_comment_sha256": "e5defc1f24a4b8674d2a312ac1c3f2099e6802645f2623d43592fbaeaa00619d"
+    },
+    "operator_evidence_path": {
+      "status": "PENDING_OWNER_READ_ONLY_QUERY",
+      "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268119129",
+      "sha256": "e5defc1f24a4b8674d2a312ac1c3f2099e6802645f2623d43592fbaeaa00619d",
+      "scope": "Existing Windows System time-service/time-change/hypervisor events around final failure; no elevation or changes."
     }
   },
   "parallel_workstreams": [
