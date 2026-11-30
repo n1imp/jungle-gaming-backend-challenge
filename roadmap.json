@@ -3316,24 +3316,26 @@
     {
       "task_id": "VAL-001",
       "phase": "VAL",
-      "status": "PROPOSED",
+      "status": "BLOCKED",
       "authorization": "OWNER_AUTHORIZED_CONDITIONAL_RESUME_EXISTING_FUNCTIONAL_CYCLE",
-      "acceptance_status": "UNKNOWN",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272409927",
+      "acceptance_status": "PARTIAL",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7287870961",
       "dependencies": [
         "IMP-007"
       ],
       "priority": null,
       "blockers": [
-        "Local exact candidate and reviewed adapter verification, original monitor/tool provenance, offline environment, daemon/socket, port eligibility and remaining time gate pending."
+        "F01 incorrect event selection oracle; actual corrected fixture row unverified",
+        "F02 invalid-provider SQS coverage gap",
+        "F03 documented HTTP/SQS examples and final lifecycle gap"
       ],
-      "implementation_status": "DOCUMENTARY_PROPOSAL_PUBLISHED_RUNTIME_NOT_RUN",
+      "implementation_status": "RECOVERY_STATIC_AUTHORIZED",
       "objective": "Integral acceptance and delivery",
-      "contract_revision": "VAL-001-SPEC-R1",
-      "contract_comment_sha256": "22447d1f528f891f3177c9c0edf17bfbf6bcf61462ca7828efa0eace2ede0004",
+      "contract_revision": "VAL-001-FINAL-RECOVERY-R1",
+      "contract_comment_sha256": "210f78a6c5c7e387a117f03c17f9e2080d0f023f3e750180f2038af39119d50c",
       "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
-      "next_action": "Owner manually resumes existing VAL-001-FINAL-EXEC-R1. Verify exact candidate and original contract/authorization plus resumption digest, latest full PCM integrity, existing reviewed adapter SHA-256 and original tools, local TL-P15/P17, offline environment, daemon/socket and ports. Enforce 8010s remaining active ceiling jointly with all original stage/cleanup bounds. One original preflight and one conditional wrapper invocation, zero retries. Return private indexed evidence; stop at failed gate or independent review.",
-      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285887809",
+      "next_action": "Owner launches VAL-001-FINAL-RECOVERY-R1 in existing clean candidate worktree. Verify exact contract, full PCM and local parent/src/patch; correct oracle and residual coverage, prepare selective plan, static checks and local commit; stop at independent review. No workload or new attempts.",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7287870961",
       "resume_authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7286878395"
     },
     {
@@ -3513,10 +3515,10 @@
     {
       "task_id": "VAL-001-FINAL-EXEC-R1",
       "phase": "VAL",
-      "status": "AUTHORIZED",
+      "status": "BLOCKED",
       "authorization": "OWNER_AUTHORIZED_CONDITIONAL_RESUME_EXISTING_FUNCTIONAL_CYCLE",
-      "acceptance_status": "UNKNOWN",
-      "implementation_status": "STATIC_CANDIDATE_APPROVED_RUNTIME_NOT_RUN",
+      "acceptance_status": "PARTIAL",
+      "implementation_status": "FUNCTIONAL_CYCLE_INTERRUPTED",
       "dependencies": [
         "IMP-007",
         "VAL-001-FINAL-PREP-FIX-R1"
@@ -3524,7 +3526,9 @@
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7285804886",
       "priority": null,
       "blockers": [
-        "Local exact candidate and reviewed adapter verification, original monitor/tool provenance, offline environment, daemon/socket, port eligibility and remaining time gate pending."
+        "F01 incorrect event selection oracle; actual corrected fixture row unverified",
+        "F02 invalid-provider SQS coverage gap",
+        "F03 documented HTTP/SQS examples and final lifecycle gap"
       ],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
       "head": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
@@ -3539,8 +3543,8 @@
       "objective": "One full final functional acceptance cycle; zero tracked-file edits",
       "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
       "allowlist": [],
-      "next_action": "Owner manually resumes existing VAL-001-FINAL-EXEC-R1. Verify exact candidate and original contract/authorization plus resumption digest, latest full PCM integrity, existing reviewed adapter SHA-256 and original tools, local TL-P15/P17, offline environment, daemon/socket and ports. Enforce 8010s remaining active ceiling jointly with all original stage/cleanup bounds. One original preflight and one conditional wrapper invocation, zero retries. Return private indexed evidence; stop at failed gate or independent review.",
-      "validation_status": "NOT_RUN_FUNCTIONAL",
+      "next_action": "Static recovery only; no functional attempts remain.",
+      "validation_status": "VAL1_A04_FAIL_FINAL_RUNTIME_NOT_RUN",
       "integration_authorized": false,
       "proposed_budget": {
         "overall_minutes": 150,
@@ -3591,17 +3595,30 @@
         "remaining_before_recovery_seconds": 8574,
         "recovery_max_active_seconds": 600,
         "owner_wait_intervals_excluded": true,
-        "preflight_attempts_remaining": 1,
-        "wrapper_attempts_remaining": 1,
+        "preflight_attempts_remaining": 0,
+        "wrapper_attempts_remaining": 0,
         "retries_consumed": 0,
         "recovery_active_consumed_seconds": 564,
-        "total_active_consumed_seconds": 990,
-        "remaining_active_seconds": 8010,
-        "elapsed_attribution": "EXECUTOR_REPORTED_TIMING_OWNER_ACCEPTED_CONSERVATIVELY_ROUNDED"
+        "total_active_consumed_seconds": 2905,
+        "remaining_active_seconds": 6095,
+        "elapsed_attribution": "EXECUTOR_CONSERVATIVE_UPPER_BOUND; NO NEW AUTHORITY",
+        "execution_active_upper_bound_seconds": 1915,
+        "total_active_consumed_upper_bound_seconds": 2905,
+        "remaining_active_lower_bound_at_seal_seconds": 6095
       },
       "resume_authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7286878395",
       "resume_authorization_comment_sha256": "2308befca418c3a4b6633a3f93f7a2a2c361515ab28453d1f0004c7f21698138",
-      "adapter_sha256": "4fda578543fca9bb59ef9adc6aeab1d48af2b912d813515d02ee10d8d472be74"
+      "adapter_sha256": "4fda578543fca9bb59ef9adc6aeab1d48af2b912d813515d02ee10d8d472be74",
+      "review_status": "CHANGES_REQUESTED",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7287870961",
+      "review_comment_sha256": "210f78a6c5c7e387a117f03c17f9e2080d0f023f3e750180f2038af39119d50c",
+      "execution_evidence_archive_sha256": "d751599a8960b33b19552ef7ad03e3aeb27e23390ad58a03fd2eefda36701a89",
+      "regression_guard": "PARTIAL",
+      "criteria_executor_reported": {
+        "PASS": 53,
+        "PARTIAL": 18,
+        "NOT_RUN": 3
+      }
     },
     {
       "task_id": "VAL-001-FINAL-EXEC-MONITOR-R1",
@@ -3665,6 +3682,78 @@
         "remaining_active_seconds": 8010,
         "elapsed_attribution": "EXECUTOR_REPORTED_TIMING_OWNER_ACCEPTED_CONSERVATIVELY_ROUNDED"
       }
+    },
+    {
+      "task_id": "VAL-001-FINAL-RECOVERY-R1",
+      "phase": "VAL",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_AUTHORIZED_STATIC_PREPARATION_ONLY",
+      "acceptance_status": "UNKNOWN",
+      "implementation_status": "NOT_STARTED",
+      "dependencies": [
+        "VAL-001-FINAL-EXEC-R1",
+        "IMP-007"
+      ],
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7287870961",
+      "priority": null,
+      "blockers": [
+        "Local exact head and TL-P15/P17 checks required"
+      ],
+      "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
+      "expected_parent": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
+      "expected_parent_tree": "950decb99ad49d477c27b6b08bc64b07a72ca30c",
+      "expected_parent_patch_sha256": "8277c0b9d07e2f24995cd5826d1c30051451176c60bbb59b395a518f09c652c3",
+      "contract_revision": "VAL-001-FINAL-RECOVERY-R1",
+      "contract_comment_sha256": "210f78a6c5c7e387a117f03c17f9e2080d0f023f3e750180f2038af39119d50c",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7287870961",
+      "authorization_comment_sha256": "210f78a6c5c7e387a117f03c17f9e2080d0f023f3e750180f2038af39119d50c",
+      "branch": "test/val-001-final-prep-r1",
+      "worktree": "../jungle-gaming-val-001-final-prep-r1",
+      "risk": "R1",
+      "mode": "IMPLEMENTATION_STATIC_ONLY",
+      "objective": "Correct test oracle and residual coverage, prepare selective execution and impact mapping; no runtime",
+      "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
+      "allowlist": [
+        "tests/integration/messaging/val001-checks.ts",
+        "tests/integration/val001-run.sh",
+        "docs/VAL-001-EVIDENCE.md",
+        "docs/VAL-001-DELIVERY.md",
+        "tests/integration/runtime/acceptance.ts",
+        "tests/integration/runtime/actor.ts",
+        "tests/integration/runtime/support.ts",
+        "tests/integration/messaging/support.ts",
+        "tests/integration/messaging/broker.ts",
+        "README.md"
+      ],
+      "next_action": "Owner launches VAL-001-FINAL-RECOVERY-R1 in existing clean candidate worktree. Verify exact contract, full PCM and local parent/src/patch; correct oracle and residual coverage, prepare selective plan, static checks and local commit; stop at independent review. No workload or new attempts.",
+      "validation_status": "NOT_RUN_NEW_CANDIDATE",
+      "integration_authorized": false,
+      "functional_execution_authorized": false,
+      "regression_guard": "PARTIAL",
+      "prior_evidence_archive_sha256": "d751599a8960b33b19552ef7ad03e3aeb27e23390ad58a03fd2eefda36701a89",
+      "prior_budget_ledger": {
+        "original_seconds": 9000,
+        "prior_active_consumed_seconds": 426,
+        "prior_elapsed_attribution": "EXECUTOR_REPORTED_SESSION_LOG_NOT_INDEPENDENTLY_INSPECTED",
+        "remaining_before_recovery_seconds": 8574,
+        "recovery_max_active_seconds": 600,
+        "owner_wait_intervals_excluded": true,
+        "preflight_attempts_remaining": 0,
+        "wrapper_attempts_remaining": 0,
+        "retries_consumed": 0,
+        "recovery_active_consumed_seconds": 564,
+        "total_active_consumed_seconds": 2905,
+        "remaining_active_seconds": 6095,
+        "elapsed_attribution": "EXECUTOR_CONSERVATIVE_UPPER_BOUND; NO NEW AUTHORITY",
+        "execution_active_upper_bound_seconds": 1915,
+        "total_active_consumed_upper_bound_seconds": 2905,
+        "remaining_active_lower_bound_at_seal_seconds": 6095
+      },
+      "review_findings": [
+        "F01 incorrect event selection oracle; actual corrected fixture row unverified",
+        "F02 invalid-provider SQS coverage gap",
+        "F03 documented HTTP/SQS examples and final lifecycle gap"
+      ]
     }
   ],
   "acceptance_matrix": {

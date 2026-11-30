@@ -1,8 +1,8 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000133`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000140`
 
-**12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 not executed; global completion unknown.**
+**12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 interrupted at VAL1-A04; static recovery authorized; global completion unknown.**
 
 | Task | Documentary status | Evidence |
 |---|---|---|
@@ -544,3 +544,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Latest canonical reconciliation — VAL-001-FINAL-EXEC-R1 conditional resume
 
 [Monitor review and owner resume authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7286878395); adapter `4fda578543fca9bb59ef9adc6aeab1d48af2b912d813515d02ee10d8d472be74`, static/synthetic scope only. Prior blocker resolved documentary. 990s active consumed; 8010s remaining; one preflight and one wrapper available, zero retries. Local readiness and actual functional evidence pending. [Handoff](handoffs/val001-final-exec-r1-resume-authorized.json).
+
+## Latest canonical reconciliation — VAL-001-FINAL-RECOVERY-R1
+
+[Review and owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7287870961). VAL1-A04 FAIL; 53 PASS / 18 PARTIAL / 3 NOT_RUN executor-attributed, no matrix promotion. Original preflight and wrapper attempts exhausted. Static-only recovery authorized; functional NOT_AUTHORIZED. [Handoff](handoffs/val001-final-recovery-r1-authorized.json).
