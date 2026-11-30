@@ -11,12 +11,15 @@ if (!dir || !/^\/tmp\/jungle-imp007-actors-[^/]+\//.test(dir) ||
     (mode !== "consumer" && mode !== "publisher")) throw new Error("Expected a disposable runtime fixture");
 
 let commits = 0;
+let arrivedAt: number | undefined;
+let failedAt: number | undefined;
 await runRuntime(readRuntimeConfig(process.argv.slice(2), process.env), async (verb, finish) => {
   if (verb !== "COMMIT" || ++commits !== (mode === "consumer" ? 1 : 2)) {
     await finish();
     return;
   }
   if (mode === "publisher") await finish();
+  arrivedAt = performance.now();
   await Bun.write(resolve(dir, "arrived"), "arrived");
   const deadline = performance.now() + 5_000;
   while (!existsSync(resolve(dir, "release"))) {
@@ -25,6 +28,10 @@ await runRuntime(readRuntimeConfig(process.argv.slice(2), process.env), async (v
   }
   if (mode === "consumer") {
     await finish();
+    failedAt = performance.now();
     throw new Error("Controlled consumer commit acknowledgment loss");
   }
 });
+if (arrivedAt !== undefined && failedAt !== undefined) {
+  await Bun.write(resolve(dir, "timings.json"), JSON.stringify({ lowerMs: failedAt - arrivedAt, upperMs: performance.now() }));
+}

@@ -255,6 +255,57 @@ export function counter(snapshot: RecordLine, name: string, labels: Record<strin
     .reduce((sum: bigint, row: RecordLine) => sum + BigInt(row.value), 0n);
 }
 
+export function counterDelta(before: RecordLine, after: RecordLine, name: string, labels: Record<string, string> = {}): bigint {
+  assertSameSeries(before, after);
+  const delta = counter(after, name, labels) - counter(before, name, labels);
+  assert.ok(delta >= 0n, `${name} decreased in one process series`);
+  return delta;
+}
+
+export function assertSameSeries(before: RecordLine, after: RecordLine): void {
+  assert.equal(after.role, before.role);
+  assert.match(before.processSeries, /^[0-9a-f-]{36}$/);
+  assert.equal(after.processSeries, before.processSeries, "snapshots must belong to one process series");
+}
+
+const durationLimits = [0.005, 0.025, 0.1, 0.25, 1, 2.5, 5, 10, 30, 45];
+
+export function durationDelta(before: RecordLine, after: RecordLine, component: string, outcome: string) {
+  assertSameSeries(before, after);
+  const read = (snapshot: RecordLine) => {
+    const matches = snapshot.histograms.filter((row: RecordLine) =>
+      row.labels.component === component && row.labels.outcome === outcome);
+    assert.ok(matches.length <= 1, "duplicate histogram series");
+    const [row] = matches;
+    if (!row) return { count: 0n, sum: 0, buckets: durationLimits.map(() => 0n) };
+    assert.equal(row.name, "processing_duration_seconds");
+    assert.deepEqual(row.labels, { component, outcome });
+    assert.deepEqual(row.buckets.map((bucket: RecordLine) => bucket.le), durationLimits);
+    assert.ok(Number.isFinite(row.sum) && row.sum >= 0);
+    return { count: BigInt(row.count), sum: Number(row.sum), buckets: row.buckets.map((bucket: RecordLine) => BigInt(bucket.count)) };
+  };
+  const start = read(before);
+  const end = read(after);
+  const count = end.count - start.count;
+  const sum = end.sum - start.sum;
+  assert.ok(count >= 0n && sum >= 0);
+  let previous = 0n;
+  const buckets = end.buckets.map((value: bigint, index: number) => {
+    const delta = value - start.buckets[index];
+    assert.ok(delta >= previous && delta <= count);
+    previous = delta;
+    return delta;
+  });
+  if (count === 1n) assert.deepEqual(buckets, durationLimits.map(limit => sum <= limit ? 1n : 0n));
+  return { count, sum, buckets };
+}
+
+export function assertStableBrokerDepth(snapshot: RecordLine, before: number, after: number): void {
+  assert.ok(Number.isSafeInteger(before) && before >= 0);
+  assert.equal(after, before, "broker depth changed across the gauge snapshot");
+  assert.equal(snapshot.gauges.broker?.dlq_messages_visible, before, "broker gauge differs from independent observations");
+}
+
 export const latestMetrics = (actor: Actor) => actor.logs.filter(line => line.event === "metrics_snapshot").at(-1)!;
 
 export function findLockRetrySnapshot(logs: readonly RecordLine[], observedResponseAt: number, correlationId: string) {

@@ -59,11 +59,14 @@ export class OutboxPublisher {
             const claims = await this.claim(free);
             for (const claim of claims) {
               if (signal.aborted) break;
-              const task = this.publish(claim).catch(() => {
+              let unknownAt: number | undefined;
+              const markUnknown = () => { unknownAt ??= performance.now(); };
+              const task = this.publish(claim, markUnknown).catch(() => {
+                markUnknown();
                 this.report("poll-failed");
                 return "unknown" as const;
               }).then(outcome => observe(this.options.observer, {
-                event: "duration", component: "outbox", outcome, seconds: (performance.now() - started) / 1000,
+                event: "duration", component: "outbox", outcome, seconds: ((unknownAt ?? performance.now()) - started) / 1000,
               })).finally(() => this.tasks.delete(task));
               this.tasks.add(task);
             }
@@ -91,7 +94,7 @@ export class OutboxPublisher {
     }
   }
 
-  private async publish(claim: OutboxClaim): Promise<ProcessingOutcome> {
+  private async publish(claim: OutboxClaim, markUnknown: () => void): Promise<ProcessingOutcome> {
     const event = await this.transaction(repo => repo.verify(claim));
     const ids = { eventId: claim.id, correlationId: event?.correlationId };
     const report = (outcome: Parameters<OutboxPublisher["report"]>[0]) => this.report(outcome, ids, claim.attempts);
@@ -105,6 +108,7 @@ export class OutboxPublisher {
     try {
       await this.queue.send(event);
     } catch {
+      markUnknown();
       report("send-unknown");
       if (!this.stopping.signal.aborted) await this.reschedule(claim, report);
       return "unknown";
@@ -115,6 +119,7 @@ export class OutboxPublisher {
       report(marked ? "published" : "stale");
       return marked ? "confirmed" : "permanent";
     } catch {
+      markUnknown();
       report("mark-unknown");
       try {
         const status = await this.transaction(repo => repo.publicationStatus(claim));

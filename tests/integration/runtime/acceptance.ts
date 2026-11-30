@@ -3,10 +3,11 @@ import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { createPostgresPersistence } from "../../../src/bootstrap/postgres";
+import { validateWagerCommand } from "../../../src/financial/application/wager-command";
 import { digest } from "../messaging/broker";
 import {
-  actors, allActors, Actor, assertRuntimeEnvironment, brokerOracle, client, command, counter, eventually,
-  findLockRetrySnapshot, latestMetrics, query, setDependency,
+  actors, allActors, Actor, assertRuntimeEnvironment, assertStableBrokerDepth, brokerOracle, client, command, counter,
+  counterDelta, durationDelta, eventually, findLockRetrySnapshot, latestMetrics, query, setDependency,
 } from "./support";
 
 assertRuntimeEnvironment();
@@ -88,11 +89,30 @@ async function barrier(role: "sqs-consumer" | "outbox-publisher", mode: "consume
     roleProcess,
     arrived: () => eventually(mode + " controlled commit barrier", () => existsSync(join(directory, "arrived"))),
     release: () => Bun.write(join(directory, "release"), "release"),
+    timings: () => Bun.file(join(directory, "timings.json")).json() as Promise<{ lowerMs: number; upperMs: number }>,
   };
 }
 
-async function metrics(actor: Actor, check: (snapshot: ReturnType<typeof latestMetrics>) => boolean) {
-  return actor.wait("metrics snapshot", line => line.event === "metrics_snapshot" && check(line), 0, 30_000);
+async function metrics(actor: Actor, check: (snapshot: ReturnType<typeof latestMetrics>) => boolean, since = 0) {
+  return actor.wait("metrics snapshot", line => line.event === "metrics_snapshot" && check(line), since, 30_000);
+}
+
+async function brokerDepth() {
+  const { ApproximateNumberOfMessages: depth } = await broker.attrs(broker.dlq);
+  assert.match(depth ?? "", /^\d+$/);
+  return Number(depth);
+}
+
+async function stableBrokerGauge(phase: string, actor: Actor, ready: ReturnType<typeof latestMetrics>, since = 0) {
+  const before = await brokerDepth();
+  const start = Math.max(since, actor.logs.length);
+  const observations = actor.phaseObservations(ready);
+  const snapshot = await eventually(phase + " fresh broker gauge", () => observations.snapshot(start, () => true), 30_000);
+  const after = await brokerDepth();
+  assertStableBrokerDepth(snapshot.line, before, after);
+  phaseEvidence(phase, actor, start, snapshot, "broker");
+  console.log("A06 independent DLQ depth", JSON.stringify({ phase, before, after, snapshotIndex: snapshot.index }));
+  return snapshot.line;
 }
 
 function phaseEvidence(phase: string, actor: Actor, since: number, { index, line }: {
@@ -125,7 +145,7 @@ try {
   consumer = new Actor("sqs-consumer");
   reference = new Actor("reference-worker");
   publisher = new Actor("outbox-publisher");
-  const [apiReady, , , publisherReady] = await Promise.all([
+  const [apiReady, initialConsumerReady, , publisherReady] = await Promise.all([
     api.state("ready"), consumer.state("ready"), reference.state("ready"), publisher.state("ready"),
   ]);
   origin = "http://127.0.0.1:" + apiReady.port;
@@ -139,6 +159,19 @@ try {
   const replicaSample = await metrics(replica, () => true);
   assert.deepEqual(replicaSample.gauges, {});
   await replica.close();
+  const [initialApi, initialConsumer, initialReference, initialPublisher] = await Promise.all([
+    metrics(api, () => true),
+    stableBrokerGauge("dlq-empty", consumer, initialConsumerReady),
+    metrics(reference, () => true),
+    metrics(publisher, () => true),
+  ]);
+  assert.equal(initialConsumer.gauges.broker.dlq_messages_visible, 0);
+  assert.deepEqual(initialPublisher.gauges.database, {
+    outbox_oldest_unpublished_age_seconds: 0, outbox_exhausted_messages: "0", outboxDue: "0",
+    reference_jobs_overdue: "0", reference_jobs_oldest_pending_age_seconds: 0, referenceBlocked: "0",
+  });
+  assert.equal(initialConsumer.gauges.database, undefined);
+  assert.equal(initialPublisher.gauges.broker, undefined);
   console.log("A01 ready roles, independent sessions", [...actors].map(actor => [actor.role, actor.pid]), connections);
   assert.ok(await health("live", 200));
   assert.ok(await health("ready", 200));
@@ -183,7 +216,7 @@ try {
   await consumer.wait("SQS replay", line => line.event === "replay" && line.transactionId === betId);
   await eventually("refund terminalized", () => persisted("late-refund", "PROCESSED"));
   assert.equal((await query("SELECT count(*) AS n FROM jungle.inbox_messages WHERE message_id = 'refund-delivery'"))[0].n, "1");
-  const [job] = await query("SELECT completed_at, blocked_at FROM jungle.pending_reference_jobs WHERE transaction_id = $1", [pendingId]);
+  const [job] = await query("SELECT completed_at, blocked_at, attempts FROM jungle.pending_reference_jobs WHERE transaction_id = $1", [pendingId]);
   assert.ok(job.completed_at);
   assert.equal(job.blocked_at, null);
   await oracleLedger(10_000n, 3);
@@ -191,10 +224,16 @@ try {
   assert.equal((await submit({ ...bet, idempotencyKey: "occupied-with-different-key" })).status, 409);
   assert.equal((await submit({ ...refund, idempotencyKey: bet.idempotencyKey })).status, 409);
   assert.equal((await submit({ ...bet, idempotencyKey: "" })).status, 400);
-  const apiCounters = await metrics(api, snapshot => counter(snapshot, "idempotency_conflicts_total") === 3n);
-  assert.equal(counter(apiCounters, "idempotent_replays_total", { transport: "HTTP" }), 1n);
+  const apiCounters = await metrics(api, () => true, api.logs.length);
+  assert.equal(counterDelta(initialApi, apiCounters, "idempotency_conflicts_total"), 3n);
+  assert.equal(counterDelta(initialApi, apiCounters, "idempotent_replays_total"), 1n);
+  assert.equal(counterDelta(initialApi, apiCounters, "idempotent_replays_total", { transport: "HTTP" }), 1n);
+  assert.equal(counterDelta(initialApi, apiCounters, "wager_transitions_total"), 2n);
+  for (const origin of ["INTERNAL_OPENING", "EXTERNAL"]) {
+    assert.equal(counterDelta(initialApi, apiCounters, "wager_transitions_total", { status: "PROCESSED", origin }), 1n);
+  }
   for (const conflict of ["key_hash_mismatch", "external_identity_occupied", "crossed_key_identity"]) {
-    assert.equal(counter(apiCounters, "idempotency_conflicts_total", { conflict }), 1n);
+    assert.equal(counterDelta(initialApi, apiCounters, "idempotency_conflicts_total", { conflict, transport: "HTTP" }), 1n);
   }
 
   const lock = client();
@@ -218,18 +257,51 @@ try {
     () => findLockRetrySnapshot(api.logs, observedResponseAt, lockRetryCorrelationId), 30_000);
   assert.equal(counter(repaired, "lock_conflicts_total"), 1n);
   assert.equal(counter(repaired, "retries_total", { component: "sql", reason: "55P03" }), 1n);
+  assert.equal(counterDelta(apiCounters, repaired, "lock_conflicts_total", { sqlstate_class: "55P03" }), 1n);
+  assert.equal(counterDelta(apiCounters, repaired, "retries_total"), 1n);
 
   const poison = '{"body":"raw-poison-privacy-fixture"}';
   await broker.send(poison, walletId, undefined, digest("malformed fixture"));
   await consumer.wait("invalid envelope", line => line.event === "poison" && line.classification === "invalid_envelope");
-  await eventually("actual native DLQ", async () => Number((await broker.attrs(broker.dlq)).ApproximateNumberOfMessages) > 0, 35_000);
-  const brokerSnapshot = await metrics(consumer, snapshot => Number(snapshot.gauges.broker?.dlq_messages_visible) > 0);
-  assert.ok(counter(brokerSnapshot, "poison_messages_total") >= 2n);
-  assert.ok(counter(brokerSnapshot, "retries_total", { component: "delivery", reason: "redelivery" }) > 0n);
-  assert.equal(counter(brokerSnapshot, "duplicate_messages_total"), 1n);
-  assert.equal(counter(brokerSnapshot, "wager_transitions_total", { status: "PENDING_REFERENCE" }), 1n);
+  const sourceAttributes = await broker.attrs(broker.source);
+  const maxReceives = JSON.parse(sourceAttributes.RedrivePolicy!).maxReceiveCount;
+  assert.equal(maxReceives, 5);
+  await eventually("both poison fixtures reached native DLQ", async () => await brokerDepth() === 2, 35_000);
+  const sourceAfterPoison = await broker.attrs(broker.source);
+  assert.equal(sourceAfterPoison.ApproximateNumberOfMessages, "0");
+  assert.equal(sourceAfterPoison.ApproximateNumberOfMessagesNotVisible, "0");
+  const brokerSnapshot = await stableBrokerGauge("dlq-positive", consumer, initialConsumerReady);
+  assert.equal(brokerSnapshot.gauges.broker.dlq_messages_visible, 2);
+  assert.equal(counterDelta(initialConsumer, brokerSnapshot, "poison_messages_total"), BigInt(2 * maxReceives));
+  for (const classification of ["invalid_envelope", "inbox_hash_mismatch"]) {
+    assert.equal(counterDelta(initialConsumer, brokerSnapshot, "poison_messages_total", { classification }), BigInt(maxReceives));
+  }
+  assert.equal(counterDelta(initialConsumer, brokerSnapshot, "retries_total", { component: "delivery", reason: "redelivery" }),
+    BigInt(2 * (maxReceives - 1)));
+  assert.equal(counterDelta(initialConsumer, brokerSnapshot, "duplicate_messages_total", { classification: "duplicate" }), 1n);
+  assert.equal(counterDelta(initialConsumer, brokerSnapshot, "idempotent_replays_total", { transport: "SQS" }), 1n);
+  assert.equal(counterDelta(initialConsumer, brokerSnapshot, "wager_transitions_total"), 1n);
+  assert.equal(counterDelta(initialConsumer, brokerSnapshot, "wager_transitions_total", { status: "PENDING_REFERENCE", origin: "EXTERNAL" }), 1n);
+  const inboxRows = await query("SELECT message_id, payload_hash, disposition FROM jungle.inbox_messages ORDER BY message_id");
+  assert.deepEqual(inboxRows.map(row => row.message_id), ["cross-transport", "refund-delivery"]);
+  assert.equal(inboxRows[1].payload_hash, digest(refundMessage));
+  assert.notEqual(inboxRows[1].payload_hash, digest(differingBytes));
+  assert.equal(inboxRows[1].disposition, "ACK");
+  for (const outcome of ["invalid", "dlq-eligible"]) {
+    const receipts = consumer.logs.filter(row => row.event === "consumer" && row.outcome === outcome);
+    assert.deepEqual(receipts.map(row => row.attempt), [1, 2, 3, 4, 5]);
+    for (const receipt of receipts) {
+      assert.equal(receipt.messageId, outcome === "invalid" ? undefined : "refund-delivery");
+      assert.equal(receipt.walletId, outcome === "invalid" ? undefined : walletId);
+    }
+  }
   const referenceMetrics = await metrics(reference, snapshot => counter(snapshot, "wager_transitions_total", { status: "PROCESSED" }) === 1n);
   assert.equal(counter(referenceMetrics, "wager_transitions_total"), 1n);
+  assert.equal(counterDelta(initialReference, referenceMetrics, "wager_transitions_total", { status: "PROCESSED", origin: "EXTERNAL" }), 1n);
+  assert.equal(counterDelta(initialReference, referenceMetrics, "retries_total", { component: "reference", reason: "reference_recheck" }),
+    BigInt(job.attempts) - 1n);
+  console.log("A05 exact classified delivery counters", JSON.stringify({ poisonEach: maxReceives,
+    deliveryRetries: 2 * (maxReceives - 1), duplicates: 1, sqsReplays: 1, referenceClaims: job.attempts }));
 
   await eventually("outbox marked", async () => (await query("SELECT count(*) AS n FROM jungle.outbox_messages WHERE published_at IS NULL"))[0].n === "0");
   const outgoing = new Set<string>();
@@ -237,6 +309,7 @@ try {
     const message = await broker.read(broker.events);
     if (!message) break;
     const event = JSON.parse(message.Body!);
+    assert.ok(!outgoing.has(event.eventId), "event published twice in the fixture");
     outgoing.add(event.eventId);
     await broker.remove(broker.events, message);
   }
@@ -248,6 +321,7 @@ try {
   const gated = await barrier("sqs-consumer", "consumer");
   consumer = gated.roleProcess;
   await consumer.state("ready");
+  const gatedBefore = await metrics(consumer, () => true);
   await broker.send(body("shutdown-delivery", wager("shutdown-bet")), walletId);
   await gated.arrived();
   assert.equal((await query("SELECT id FROM jungle.wager_transactions WHERE external_transaction_id = 'shutdown-bet'")).length, 0);
@@ -264,8 +338,17 @@ try {
   assert.equal(counter(latestMetrics(consumer), "commit_outcomes_unknown_total", { component: "sql" }), 1n);
   assert.equal(counter(latestMetrics(consumer), "wager_transitions_total"), 0n);
   assert.notEqual(latestMetrics(consumer).processSeries, initialConsumerSeries);
-  assert.ok(latestMetrics(consumer).histograms.some((row: Record<string, any>) =>
-    row.labels.component === "sql" && row.labels.outcome === "unknown" && row.count === "1"));
+  const gatedAfter = latestMetrics(consumer);
+  assert.equal(counterDelta(gatedBefore, gatedAfter, "commit_outcomes_unknown_total", { component: "sql" }), 1n);
+  const unknown = durationDelta(gatedBefore, gatedAfter, "sql", "unknown");
+  const timing = await gated.timings();
+  assert.equal(unknown.count, 1n);
+  assert.ok(unknown.sum * 1000 >= timing.lowerMs && unknown.sum * 1000 <= timing.upperMs);
+  assert.equal(durationDelta(gatedBefore, gatedAfter, "delivery", "confirmed").count, 1n);
+  assert.equal((await broker.attrs(broker.source)).ApproximateNumberOfMessagesNotVisible, "0");
+  assert.equal(await brokerDepth(), 2);
+  console.log("A05 SQL uncertainty duration", JSON.stringify({ count: String(unknown.count), sum: unknown.sum,
+    buckets: unknown.buckets.map(String), ...timing }));
   const replacement = new Actor("sqs-consumer");
   consumer = replacement;
   const replacementReady = await replacement.state("ready");
@@ -301,11 +384,15 @@ try {
   phaseEvidence("consumer-ready-before-sqs-stop", consumer, beforePgStop, consumerReady.ready);
   phaseEvidence("consumer-sampled-after-postgres-recovery", consumer, consumerPgRecovery, consumerReady.snapshot, "broker");
 
+  await eventually("published backlog clear before sole SQS outage stimulus", async () =>
+    (await query("SELECT count(*) AS n FROM jungle.outbox_messages WHERE published_at IS NULL"))[0].n === "0");
+  const beforeOutagePublisher = await metrics(publisher, () => true, publisher.logs.length);
   const beforeSqs = consumer.logs.length;
   await setDependency("localstack", "stop");
   const sqsOutage = consumer.logs.length;
   assert.ok(await eventually("readiness while only SQS is down", () => health("ready", 503)));
   assert.ok(await health("live", 200));
+  await assert.rejects(broker.attrs(broker.dlq));
   const sqsUnavailable = await eventually("consumer state unavailable after SQS stop",
     () => sqs.transition(beforeSqs, "ready", "unavailable"));
   phaseEvidence("sqs-unavailable", consumer, beforeSqs, sqsUnavailable);
@@ -313,9 +400,15 @@ try {
   const sqsNull = await eventually("SQS outage gauge",
     () => sqs.snapshot(sqsOutageGauge, snapshot => snapshot.gauges.broker === null), 30_000);
   phaseEvidence("sqs-outage", consumer, sqsOutageGauge, sqsNull, "broker");
+  const publisherOutage = publisher.logs.length;
   const outageWager = await submit(wager("sqs-outage"));
   assert.equal(outageWager.status, 200);
-  const publisherOutage = publisher.logs.length;
+  const outageId = (await outageWager.json()).transactionId;
+  const affectedOutbox = () => query(`SELECT id, attempts, total_claims, retry_generation, published_at FROM jungle.outbox_messages
+    WHERE aggregate_id = $1 OR payload #>> '{data,transactionId}' = $1 ORDER BY id`, [outageId]);
+  const pendingOutageEvents = await affectedOutbox();
+  assert.equal(pendingOutageEvents.length, 2);
+  assert.ok(pendingOutageEvents.every(row => row.published_at === null));
   await publisher.wait("send outcome during broker outage", line => line.event === "publisher" && line.outcome === "send-unknown",
     publisherOutage);
   const starting = new Actor("api");
@@ -339,9 +432,30 @@ try {
     () => sqs.snapshot(sqsRecovery, snapshot => snapshot.gauges.broker?.dlq_messages_visible === 0 ||
       snapshot.gauges.broker?.dlq_messages_visible > 0), 30_000);
   phaseEvidence("sqs-recovered", consumer, sqsRecovery, sqsAvailable, "broker");
-  await metrics(publisher, snapshot => counter(snapshot, "retries_total", { component: "outbox", reason: "send_unconfirmed" }) >= 1n);
+  await stableBrokerGauge("dlq-recovered", consumer, replacementReady, sqsRecovery);
+  const durableOutage = await eventually("each outage outbox event marked", async () => {
+    const rows = await affectedOutbox();
+    return rows.every(row => row.published_at) && rows;
+  }, 30_000);
+  assert.ok(durableOutage);
+  assert.deepEqual(durableOutage.map(row => row.id), pendingOutageEvents.map(row => row.id));
+  assert.ok(durableOutage.every(row => row.attempts === row.total_claims && row.retry_generation === "0"));
+  const outboxAdditionalClaims = durableOutage.reduce((sum, row) => sum + BigInt(row.total_claims) - 1n, 0n);
+  assert.ok(outboxAdditionalClaims > 0n);
+  const afterOutagePublisher = await metrics(publisher, () => true, publisher.logs.length);
+  assert.equal(counterDelta(beforeOutagePublisher, afterOutagePublisher, "retries_total", { component: "outbox" }), outboxAdditionalClaims);
+  assert.equal(counterDelta(beforeOutagePublisher, afterOutagePublisher, "retries_total",
+    { component: "outbox", reason: "send_unconfirmed" }), outboxAdditionalClaims);
+  const unknownOutbox = durationDelta(beforeOutagePublisher, afterOutagePublisher, "outbox", "unknown");
+  const confirmedOutbox = durationDelta(beforeOutagePublisher, afterOutagePublisher, "outbox", "confirmed");
+  assert.equal(unknownOutbox.count, outboxAdditionalClaims);
+  assert.equal(confirmedOutbox.count, BigInt(durableOutage.length));
+  console.log("A05 outbox outage and recovery", JSON.stringify({ attempts: durableOutage.map(row => row.attempts),
+    unknown: { count: String(unknownOutbox.count), sum: unknownOutbox.sum, buckets: unknownOutbox.buckets.map(String) },
+    confirmed: { count: String(confirmedOutbox.count), sum: confirmedOutbox.sum, buckets: confirmedOutbox.buckets.map(String) } }));
   console.log("A02 independent PostgreSQL and SQS loss/return and startup liveness/readiness verified");
 
+  const drainBefore = await metrics(api, () => true, api.logs.length);
   const drainLock = client();
   await drainLock.connect();
   try {
@@ -358,6 +472,9 @@ try {
     await drainLock.query("COMMIT");
     assert.equal((await active).status, 200);
     await api.close();
+    assert.equal(counterDelta(drainBefore, latestMetrics(api), "lock_conflicts_total"), 0n);
+    assert.equal(counterDelta(drainBefore, latestMetrics(api), "retries_total", { component: "sql" }), 0n);
+    assert.equal(counterDelta(drainBefore, latestMetrics(api), "wager_transitions_total", { status: "PROCESSED" }), 1n);
   } finally {
     await drainLock.end();
   }
@@ -368,22 +485,49 @@ try {
 
   const normalReconciliation = await request("/wallets/" + walletId + "/reconciliation", { method: "POST" });
   assert.equal((await normalReconciliation.json()).consistent, true);
+  const reconciliationBefore = await metrics(api, () => true, api.logs.length);
+  assert.equal(counter(reconciliationBefore, "reconciliation_mismatches_total"), 0n);
+  const rejected = await submit({ ...wager("counter-rejected"), playerId: "imp7-different-player" });
+  assert.equal(rejected.status, 422);
+  const rejectedId = (await rejected.json()).transaction.transactionId;
+  assert.equal(await persisted("counter-rejected", "REJECTED"), rejectedId);
+  await oracleLedger(6_000n, 7);
+  const rejectionMetrics = await metrics(api, () => true, api.logs.length);
+  assert.equal(counterDelta(reconciliationBefore, rejectionMetrics, "wager_transitions_total"), 1n);
+  assert.equal(counterDelta(reconciliationBefore, rejectionMetrics, "wager_transitions_total", { status: "REJECTED", origin: "EXTERNAL" }), 1n);
   await query("UPDATE jungle.wallets SET balance_minor = balance_minor + 1 WHERE id = $1", [walletId]);
   const mismatch = await request("/wallets/" + walletId + "/reconciliation", { method: "POST" });
   assert.equal((await mismatch.json()).consistent, false);
   const [unchangedMismatch] = await query("SELECT balance_minor FROM jungle.wallets WHERE id = $1", [walletId]);
   assert.equal(unchangedMismatch.balance_minor, "6001");
-  const mismatchMetrics = await metrics(api, snapshot => counter(snapshot, "reconciliation_mismatches_total") === 1n);
-  assert.equal(counter(mismatchMetrics, "reconciliation_mismatches_total"), 1n);
+  const mismatchMetrics = await metrics(api, () => true, api.logs.length);
+  assert.equal(counterDelta(reconciliationBefore, mismatchMetrics, "reconciliation_mismatches_total", { outcome: "mismatch" }), 1n);
 
   await reference.close();
   await eventually("drained prior outbox after broker recovery", async () =>
     (await query("SELECT count(*) AS n FROM jungle.outbox_messages WHERE published_at IS NULL"))[0].n === "0");
   await publisher.close();
   const fixture = await createPostgresPersistence(process.env.JUNGLE_DB_RUNTIME_URL, undefined, { pendingReferenceTtlMs: 50 });
+  let distinctJobId: string;
   try {
     await fixture.financialEngine.execute(wager("gauge-expired", "REFUND", "missing-gauge-1"));
     await fixture.financialEngine.execute(wager("gauge-blocked", "REFUND", "missing-gauge-2"));
+    // The other jobs use normal creation. Construct one independent disposable job with a distinct creation time.
+    const input = validateWagerCommand(wager("gauge-due-not-overdue", "REFUND", "missing-gauge-3"), { correlationId });
+    const fixtureJob = await fixture.unitOfWork.run(async repositories => {
+      const pendingSince = await repositories.databaseNow() - 60_000;
+      const outcome = await fixture.financialEngine.runInUnitOfWork(input, {
+        ...repositories, pendingReferences: { ...repositories.pendingReferences, create: async () => pendingSince },
+      });
+      assert.ok(outcome.outcome !== "conflict" && outcome.snapshot.status === "PENDING_REFERENCE");
+      return { id: outcome.snapshot.transactionId, pendingSince };
+    });
+    distinctJobId = fixtureJob.id;
+    await query(`INSERT INTO jungle.pending_reference_jobs (transaction_id, pending_since, expires_at, created_at, next_attempt_at)
+      SELECT $1, to_timestamp($2::double precision / 1000), stamp + interval '2 minutes', stamp, stamp
+      FROM (SELECT date_trunc('milliseconds', clock_timestamp()) AS stamp) AS origin`, [distinctJobId, fixtureJob.pendingSince]);
+    await query(`UPDATE jungle.outbox_messages SET next_attempt_at = date_trunc('milliseconds', clock_timestamp()) + interval '2 minutes'
+      WHERE aggregate_id = $1`, [distinctJobId]);
   } finally {
     await fixture.close();
   }
@@ -408,21 +552,38 @@ try {
   await publisher.wait("stale fenced publisher", line => line.event === "lease_rejected" && line.eventId === changed.id);
   const staleMetrics = await metrics(publisher, snapshot => counter(snapshot, "stale_lease_rejections_total", { component: "outbox" }) === 1n &&
     snapshot.gauges.database?.reference_jobs_overdue === "1" && snapshot.gauges.database?.outbox_exhausted_messages === "1");
+  assert.equal(counter(staleMetrics, "stale_lease_rejections_total"), 1n);
+  assert.notEqual(staleMetrics.processSeries, afterOutagePublisher.processSeries);
   assert.ok(staleMetrics.signals.includes("reference_blocked"));
   const [independent] = await query(`SELECT
     (SELECT count(*) FROM jungle.pending_reference_jobs WHERE completed_at IS NULL AND blocked_at IS NULL
       AND expires_at <= clock_timestamp() AND next_attempt_at > clock_timestamp()) AS overdue_future,
     (SELECT count(*) FROM jungle.outbox_messages WHERE published_at IS NULL AND exhausted_at IS NOT NULL) AS exhausted,
+    (SELECT count(*) FROM jungle.pending_reference_jobs WHERE completed_at IS NULL AND blocked_at IS NOT NULL) AS blocked,
+    (SELECT count(*) FROM jungle.pending_reference_jobs WHERE transaction_id = $1 AND completed_at IS NULL AND blocked_at IS NULL
+      AND next_attempt_at <= clock_timestamp() AND expires_at > clock_timestamp() AND pending_since < created_at) AS due_not_overdue,
     (SELECT EXTRACT(EPOCH FROM clock_timestamp() - min(pending_since))::float8 FROM jungle.pending_reference_jobs
       WHERE completed_at IS NULL AND blocked_at IS NULL) AS reference_age,
+    (SELECT EXTRACT(EPOCH FROM clock_timestamp() - min(created_at))::float8 FROM jungle.pending_reference_jobs
+      WHERE completed_at IS NULL AND blocked_at IS NULL) AS reference_creation_age,
     (SELECT EXTRACT(EPOCH FROM clock_timestamp() - min(enqueued_at))::float8 FROM jungle.outbox_messages
-      WHERE published_at IS NULL) AS outbox_age`);
+      WHERE published_at IS NULL) AS outbox_age`, [distinctJobId]);
   assert.equal(independent.overdue_future, staleMetrics.gauges.database.reference_jobs_overdue);
   assert.equal(independent.exhausted, staleMetrics.gauges.database.outbox_exhausted_messages);
+  assert.equal(independent.blocked, staleMetrics.gauges.database.referenceBlocked);
+  assert.equal(independent.due_not_overdue, "1");
   assert.ok(Math.abs(independent.reference_age - staleMetrics.gauges.database.reference_jobs_oldest_pending_age_seconds) < 5);
+  assert.ok(staleMetrics.gauges.database.reference_jobs_oldest_pending_age_seconds > independent.reference_creation_age + 30);
   assert.ok(Math.abs(independent.outbox_age - staleMetrics.gauges.database.outbox_oldest_unpublished_age_seconds) < 5);
   const [durableFence] = await query("SELECT lease_token, published_at FROM jungle.outbox_messages WHERE id = $1", [changed.id]);
   assert.deepEqual(durableFence, { lease_token: changed.lease_token, published_at: null });
+  for (;;) {
+    const message = await broker.read(broker.events);
+    if (!message) break;
+    const { eventId } = JSON.parse(message.Body!);
+    assert.notEqual(eventId, changed.id, "stale publisher leaked its event to the broker");
+    await broker.remove(broker.events, message);
+  }
   console.log("A05/A06 exact C2, SQL retries, mismatch, poison, uncertainty, fenced update and independent shared-gauge oracles verified");
 
   for (const actor of [...actors]) actor.signal();
