@@ -16,6 +16,8 @@ from pathlib import Path
 BASE = "6479549814c2149bd49454fb8e5f03ddfff8ff3e"
 CANDIDATE = "5928db5f9e7421852f48a7ef355939407b31fd8e"
 CANDIDATE_TREE = "2bba1a7ffcf3eb679de353658873cdfc81324cb6"
+PREPARATION = "07339fb72e6316c1a98bcf0533c05415915c443e"
+PREPARATION_TREE = "4bbf767208dc6cb7cc28c6a23f67acb373b43926"
 ORIGINAL = "99352b18d925a380277cf20512be9556fc1c2e84"
 SAMPLER = "aa7443c896fb72da00d293dba3bdb26a7d530b99368f9e4389562c083ae4c25a"
 LOCK = "b447a2201157c1512320a43cfe954a9fc0f1cb1d32678eae5038f20f54f8607b"
@@ -26,6 +28,7 @@ IMAGES = (
     "localstack/localstack@sha256:8c9756bddc44625cd6e890f5e4bcc29b045eebe108b268482b848f4f832ec153",
 )
 DOCKER = ["docker", "--context", "default"]
+DOCKER_TUPLES = {("28.0.4", "28.0.4", "2.38.2"), ("29.6.1", "29.6.1", "5.3.0")}
 SOCKET = Path("/var/run/docker.sock")
 REPORT_LIMIT = 1024 * 1024
 LOG_LIMIT = 4 * 1024 * 1024
@@ -34,6 +37,29 @@ VALIDATION_PATHS = {
     ".github/validation/imp007-hosted-r1/run.py",
     ".github/validation/imp007-hosted-r1/clock.py",
 }
+REVISION_PATHS = VALIDATION_PATHS - {".github/validation/imp007-hosted-r1/clock.py"}
+# Inventory from run-postgres.sh, messaging/run.sh, runtime/run.sh, local-runtime.sh,
+# messaging/recovery-checks.ts and runtime/support.ts at CANDIDATE.
+DOCKER_CAPABILITIES = (
+    ("compose", "--project-name --file -f"),
+    ("compose config", "--quiet --format"),
+    ("compose up", "-d --wait --wait-timeout --pull"),
+    ("compose ps", "-q"),
+    ("compose port", ""),
+    ("compose exec", "-T"),
+    ("compose down", "--volumes"),
+    ("ps", "-a -q --filter"),
+    ("container ls", "-a -q --filter --format"),
+    ("network ls", "-q --filter --format"),
+    ("volume ls", "-q --filter --format"),
+    ("inspect", "--format"),
+    ("pause", ""),
+    ("unpause", ""),
+    ("start", ""),
+    ("stop", "--time"),
+    ("pull", "--platform"),
+    ("image inspect", "--format"),
+)
 MESSAGING = (
     "R2-RECOVERY R2-HEARTBEAT TECH-D01 INBOX CONSUMERS C8 ACK-FAILURE "
     "OUTAGE CROSS PUBLISHERS REARM CLAIM SEND-MARK"
@@ -45,6 +71,14 @@ RUNTIME_MARKERS = (
     "A05/A06 exact C2, SQL retries, mismatch, poison, uncertainty, fenced update and independent shared-gauge oracles verified",
     "A01–A07 local runtime acceptance completed",
 )
+RUNTIME_CRITERIA = (
+    ("IMP7-A01",),
+    ("IMP7-A03", "IMP7-A04", "IMP7-A05", "IMP7-A07"),
+    ("IMP7-A02",),
+    ("IMP7-A05", "IMP7-A06"),
+    tuple(f"IMP7-A{i:02}" for i in range(1, 8)),
+)
+ROLES = ("api", "sqs-consumer", "reference-worker", "outbox-publisher")
 
 
 class GateError(Exception):
@@ -84,11 +118,24 @@ class Validation:
         self.report = {"candidate": CANDIDATE, "candidate_tree": CANDIDATE_TREE,
                        "base": BASE, "result": "FAIL", "commands": [], "phases": []}
         self.baseline = None
+        self.docker_tuple = None
         self.candidate_verified = False
+        self.source_paths = set()
         self.previous_sample = None
 
+    def recorded_args(self, args):
+        roots = ((self.scratch, "$SCRATCH"), (self.candidate, "$CANDIDATE"), (self.validation, "$VALIDATION"))
+        recorded = []
+        for arg in args:
+            for root, label in roots:
+                if arg == str(root) or arg.startswith(str(root) + "/"):
+                    arg = label + arg[len(str(root)):]
+                    break
+            recorded.append(arg)
+        return recorded
+
     def command(self, label, args, timeout=15):
-        entry = {"label": label, "argv": args, "exit": None}
+        entry = {"label": label, "argv": self.recorded_args(args), "exit": None}
         self.report["commands"].append(entry)
         try:
             result = subprocess.run(args, cwd=self.candidate, env=self.env, stdout=subprocess.PIPE,
@@ -111,15 +158,24 @@ class Validation:
         require(sha == self.env["GITHUB_SHA"], "unexpected-validation-head")
         self.report["validation_head"] = sha
         self.report["validation_tree"] = self.command("validation-tree", git + ["rev-parse", "HEAD^{tree}"])
-        require(self.command("validation-parent", git + ["rev-parse", "HEAD^"]) == CANDIDATE, "validation-parent")
-        paths = self.command("validation-diff", git + ["diff", "--name-status", "HEAD^", "HEAD"])
+        require(self.command("validation-parent", git + ["rev-parse", "HEAD^"]) == PREPARATION
+                and self.command("preparation-tree", git + ["rev-parse", "HEAD^^{tree}"]) == PREPARATION_TREE
+                and self.command("preparation-parent", git + ["rev-parse", "HEAD^^"]) == CANDIDATE,
+                "validation-parent")
+        delta = self.command("revision-diff", git + ["diff", "--name-status", "HEAD^", "HEAD"])
+        require(set(delta.splitlines()) <= {"M\t" + path for path in REVISION_PATHS}, "revision-paths")
+        paths = self.command("validation-diff", git + ["diff", "--name-status", "HEAD^^", "HEAD"])
         require(set(paths.splitlines()) == {"A\t" + path for path in VALIDATION_PATHS}, "validation-paths")
         require(not self.command("validation-clean", git + ["status", "--porcelain", "--untracked-files=all"]),
                 "validation-clean")
         for ref in (ORIGINAL, BASE):
             self.command("candidate-ancestor", ["git", "merge-base", "--is-ancestor", ref, CANDIDATE])
+        self.source_paths = set(self.command("candidate-source-paths", [
+            "git", "ls-files", "--", "tests", "src",
+        ]).splitlines())
 
     def native_docker(self, label):
+        require(self.command(label + "-context", ["docker", "context", "show"]) == "default", "native-context")
         endpoint = self.command(label + "-socket", DOCKER + [
             "context", "inspect", "default", "--format", "{{.Endpoints.docker.Host}}"
         ])
@@ -127,10 +183,68 @@ class Validation:
         version = self.command(label + "-version", DOCKER + [
             "version", "--format", "{{.Client.Os}} {{.Client.Version}} {{.Server.Os}} {{.Server.Version}}"
         ])
-        compose = self.command(label + "-compose", DOCKER + ["compose", "version", "--short"])
+        compose = self.command(label + "-compose", DOCKER + ["compose", "version", "--short"]).removeprefix("v")
         safe = lambda value: value if re.fullmatch(r"[a-zA-Z0-9. +_-]{1,100}", value) else "unrecognized"
         self.report.setdefault("docker", {})[label] = {"version": safe(version), "compose": safe(compose)}
-        require(version == "linux 29.6.1 linux 29.6.1" and compose == "5.3.0", "docker-equivalence")
+        parts = version.split()
+        require(len(parts) == 4 and parts[0] == parts[2] == "linux", "docker-equivalence")
+        observed = (parts[1], parts[3], compose)
+        require(observed in DOCKER_TUPLES and self.docker_tuple in (None, observed), "docker-equivalence")
+        self.docker_tuple = observed
+
+    def docker_capabilities(self):
+        # Use the runners' implicit default context after checking it matches DOCKER.
+        self.report["docker_capabilities"] = capabilities = []
+        for operation, flags in DOCKER_CAPABILITIES:
+            help_text = self.command("help-" + operation.replace(" ", "-"),
+                                     ["docker", *operation.split(), "--help"])
+            for flag in flags.split():
+                require(re.search(r"(?m)^\s+[^\n]*?(?<!\S)" + re.escape(flag) + r"(?=[\s,])", help_text),
+                        "docker-capability-" + operation.replace(" ", "-") + "-" + flag.lstrip("-"))
+            capabilities.append({"operation": operation, "flags": flags.split()})
+
+        # These commands exercise filtering and output formats without creating a project.
+        label = "label=com.docker.compose.project=imp007-hosted-capability"
+        for operation, template in (
+            ("container", "{{.ID}} {{.Image}} {{.Names}}"),
+            ("network", "{{.ID}} {{.Name}}"),
+            ("volume", "{{.Name}}"),
+        ):
+            self.command("inventory-filter-" + operation, ["docker", operation, "ls", "--filter", label,
+                                                           "--format", template])
+        self.command("inventory-filter-ps", ["docker", "ps", "-aq", "--filter", label])
+
+        init = self.candidate / "src/shared/infrastructure/persistence/setup/init-roles.sh"
+        require(init.is_file() and os.access(init, os.R_OK), "postgres-init-bind-source")
+        keys = ("JUNGLE_DB_ADMIN_PASSWORD", "JUNGLE_DB_MIGRATOR_PASSWORD", "JUNGLE_DB_RUNTIME_PASSWORD")
+        saved = self.env
+        self.env = saved | dict.fromkeys(keys, "0" * 48)
+        try:
+            for name, files, services in (
+                ("postgres", ["--file", "compose.yaml"], ("postgres",)),
+                ("postgres-sqs", ["-f", "compose.yaml", "-f", "tests/integration/messaging/compose.yaml"],
+                 ("postgres", "localstack")),
+            ):
+                compose = ["docker", "compose", "--project-name", "imp007-hosted-capability", *files, "config"]
+                self.command("compose-config-" + name, compose + ["--quiet"])
+                model = json.loads(self.command("compose-model-" + name, compose + ["--format", "json"]))
+                configured = model["services"]
+                require(set(configured) == set(services), "compose-services-" + name)
+                for service, image, port in zip(services, IMAGES[:len(services)], (5432, 4566)[:len(services)],
+                                                strict=True):
+                    require(configured[service]["image"] == image, "compose-image-config-" + service)
+                    ports = configured[service]["ports"]
+                    require(len(ports) == 1 and ports[0]["target"] == port and ports[0]["host_ip"] == "127.0.0.1"
+                            and ports[0].get("published") in (None, "", "0"), "compose-loopback-" + service)
+                require(any(volume.get("type") == "bind" and volume.get("source") == str(init)
+                            and volume.get("target") == "/docker-entrypoint-initdb.d/01-jungle-roles.sh"
+                            and volume.get("read_only") is True for volume in configured["postgres"]["volumes"]),
+                        "compose-postgres-init-bind")
+                self.report.setdefault("compose_models", []).append({
+                    "name": name, "services": list(services), "dynamic_loopback": True, "readonly_init_bind": True,
+                })
+        finally:
+            self.env = saved
 
     def inventory(self, label):
         return {
@@ -165,6 +279,7 @@ class Validation:
         self.native_docker("host")
         self.baseline = self.inventory("before")
         require(not self.baseline["container"], "competing-containers")
+        self.docker_capabilities()
 
         archive = self.scratch / "bun-linux-x64.zip"
         self.command("acquire-bun", ["curl", "--fail", "--silent", "--show-error", "--location",
@@ -179,18 +294,20 @@ class Validation:
         require(self.command("bun-version", ["bun", "--version"]) == "1.4.5", "bun-version")
         self.report["bun"] = {"version": "1.4.5", "archive_sha256": BUN_ARCHIVE, "binary_sha256": digest(tool)}
 
+        self.report["images"] = images = []
         for image in IMAGES:
             self.command("acquire-image", DOCKER + ["pull", "--platform", "linux/amd64", image], timeout=240)
             info = self.command("pinned-image", DOCKER + [
-                "image", "inspect", image, "--format", "{{.Os}} {{.Architecture}} {{json .RepoDigests}}"
+                "image", "inspect", image, "--format", "{{.Os}} {{.Architecture}} {{.Id}} {{json .RepoDigests}}"
             ])
-            os_name, arch, refs = info.split(maxsplit=2)
+            os_name, arch, image_id, refs = info.split(maxsplit=3)
             name, sha = image.split("@", 1)
             canonical = name if "/" in name else "library/" + name
             approved_refs = {image, canonical + "@" + sha, "docker.io/" + canonical + "@" + sha}
-            require((os_name, arch) == ("linux", "amd64")
-                    and approved_refs.intersection(json.loads(refs)), "image-provenance")
-        self.report["images"] = list(IMAGES)
+            matched_refs = sorted(approved_refs.intersection(json.loads(refs)))
+            require((os_name, arch) == ("linux", "amd64") and re.fullmatch(r"sha256:[a-f0-9]{64}", image_id)
+                    and matched_refs, "image-provenance")
+            images.append({"requested": image, "repo_digests": matched_refs, "id": image_id, "platform": "linux/amd64"})
 
     def preflight(self):
         sampler = Path(__file__).with_name("clock.py")
@@ -203,9 +320,10 @@ class Validation:
         require(self.inventory("post-preflight") == self.baseline, "post-preflight-inventory")
 
     def phase(self, clock, name, args):
-        # Raw output stays on this ephemeral VM. Archive only recognized markers, statuses and hashes.
+        # Keep raw output ephemeral, including when the environment monitor stops a phase.
         raw_path = self.scratch / (name + ".raw")
-        phase = {"name": name, "argv": args, "exit": None}
+        criterion = "IMP7-A01–A07" if name == "runtime" else "IMP7-A08"
+        phase = {"name": name, "criterion": criterion, "argv": self.recorded_args(args), "exit": None}
         self.report["phases"].append(phase)
         with raw_path.open("xb") as raw, (self.scratch / "during.jsonl").open("a", buffering=1) as output:
             child = subprocess.Popen(args, cwd=self.candidate, env=self.env, stdout=raw, stderr=subprocess.STDOUT,
@@ -240,12 +358,16 @@ class Validation:
                             pass
                         child.wait()
                 phase.update(exit=child.returncode, sha256=digest(raw_path), bytes=raw_path.stat().st_size)
+                with raw_path.open("rb") as captured:
+                    if phase["bytes"] > LOG_LIMIT:
+                        captured.seek(-LOG_LIMIT, os.SEEK_END)
+                        captured.readline(LOG_LIMIT)  # Discard the partial first line.
+                        phase["evidence_from_log_tail"] = True
+                    log = captured.read(LOG_LIMIT).decode("utf-8", "replace")
+                phase["evidence"] = phase_evidence(name, log)
+                if phase["exit"] != 0:
+                    phase["failure_excerpt"] = failure_excerpt(log, self.source_paths)
         require(phase["bytes"] <= LOG_LIMIT, name + "-log-limit")
-        log = raw_path.read_text(errors="replace")
-        if name in ("unit-original", "unit-integrated", "unit-runtime", "postgres"):
-            phase["bun_summary"] = re.findall(r"^ *([0-9]+ (?:pass|fail|expect\(\) calls)) *$", log, re.M)[:6]
-        if name == "runtime":
-            phase["observed_markers"] = [marker for marker in RUNTIME_MARKERS if marker in log]
         require(phase["exit"] == 0, name)
         return phase, log
 
@@ -317,10 +439,110 @@ class Validation:
         if len(report.encode("utf-8")) + sum(p.stat().st_size for p in admitted) > REPORT_LIMIT:
             self.report.update(result="FAIL", artifact_status="artifact-size")
             report = json.dumps(self.report, indent=2) + "\n"
+            if len(report.encode("utf-8")) > REPORT_LIMIT:
+                report = json.dumps({
+                    "result": "FAIL", "artifact_status": "artifact-size", "candidate": CANDIDATE,
+                    "validation_head": self.report.get("validation_head"),
+                    "clock_artifacts": self.report["clock_artifacts"],
+                }) + "\n"
         else:
             for path in admitted:
                 shutil.copyfile(path, self.evidence / path.name)
         (self.evidence / "result.json").write_text(report, encoding="utf-8")
+
+
+def phase_evidence(name, log):
+    # Only emit fixed phrases, finite labels, tracked source locations and bounded numbers.
+    evidence = {}
+    if name in ("unit-original", "unit-integrated", "unit-runtime", "postgres"):
+        evidence["bun_summary"] = re.findall(r"^ *([0-9]{1,8} (?:pass|fail|expect\(\) calls)) *$", log, re.M)[:6]
+    if name == "postgres":
+        evidence.update(
+            table_counts=re.findall(r"^Product tables after migration: ([0-9]{1,6})$", log, re.M)[:3],
+            invalid_auth_rules=re.findall(r"^Non-SCRAM or invalid authentication rules: ([0-9]{1,6})$", log, re.M)[:1],
+            postgres_version_seen=bool(re.search(r"^postgres \(PostgreSQL\) 16\.14(?:\s|$)", log, re.M)),
+            cleanup="verified" if "No remaining containers, volumes or networks for jungle-imp-002-" in log
+            else "incomplete" if "Resource cleanup incomplete:" in log else "unobserved",
+        )
+    if name == "messaging":
+        phase_ids = "|".join(MESSAGING)
+        blocks = re.split(r"^Aggregate phase (" + phase_ids + r") start$", log, maxsplit=len(MESSAGING), flags=re.M)
+        evidence["aggregate"] = []
+        for phase_id, block in zip(blocks[1::2], blocks[2::2], strict=True):
+            status = re.search(r"^Aggregate phase " + phase_id + r" exit ([0-9]{1,3})$", block, re.M)
+            assertion = re.search(r"^(PASS|FAIL) " + phase_id + r" ", block, re.M)
+            cleanup = re.search(r"^Owned cleanup (verified|incomplete) for jungle-imp-006-[a-f0-9]{16}$", block, re.M)
+            evidence["aggregate"].append({
+                "phase": phase_id, "exit": int(status[1]) if status else None,
+                "assertion": assertion[1] if assertion else "unobserved",
+                "table_counts": re.findall(r"^Product tables ([0-9]{1,6}) \(expected [0-9]{1,6}\)$", block, re.M)[:3],
+                "cleanup": cleanup[1] if cleanup else "unobserved",
+                "failure_excerpt": messaging_failure(phase_id, block),
+            })
+        marker = re.search(
+            r"^PASS TECH-D01 IMP6-A01/A03 natural source FIFO redelivery and independent SQL ([0-9]{1,8}) ms$",
+            log, re.M,
+        )
+        if marker:
+            evidence["TECH-D01"] = {"assertion": "natural source FIFO redelivery and independent SQL",
+                                    "duration_ms": int(marker[1])}
+        oracle = re.search(
+            r'^\{"gate":"TECH-D01","queue":"wager-transactions\.fifo","extension":60,'
+            r'"redeliveryMs":([0-9]{1,8}),"wallMs":(-?[0-9]{1,9}),"identicalBody":true,'
+            r'"changedReceipt":true,"receiveCount":2,"duplicateEffects":0\}$', log, re.M,
+        )
+        if oracle:
+            evidence.setdefault("TECH-D01", {})["source_oracle"] = {
+                "queue": "wager-transactions.fifo", "extension_seconds": 60, "redelivery_ms": int(oracle[1]),
+                "wall_ms": int(oracle[2]), "identical_body": True, "changed_receipt": True,
+                "receive_count": 2, "duplicate_effects": 0,
+            }
+        evidence["LocalStack_4.8.1_sqs_running"] = bool(re.search(r"^LocalStack 4\.8\.1 \S+ running$", log, re.M))
+    if name == "runtime":
+        evidence["milestones"] = [
+            {"criteria": criteria, "excerpt": marker}
+            for marker, criteria in zip(RUNTIME_MARKERS, RUNTIME_CRITERIA, strict=True)
+            if re.search(r"^" + re.escape(marker) + (r" " if marker == RUNTIME_MARKERS[0] else r"$"), log, re.M)
+        ]
+        ready = re.search(r"^" + re.escape(RUNTIME_MARKERS[0]) + r"\s*(\[[\s\S]{1,512}?\]) +([0-9]{1,6})$",
+                          log, re.M)
+        if ready:
+            roles = re.findall(r'\[\s*["\x27](' + "|".join(ROLES) + r')["\x27],\s*([0-9]{1,10})\s*\]', ready[1])
+            evidence["role_readiness"] = {"roles": [role for role, _ in roles],
+                                          "distinct_processes": len({pid for _, pid in roles}),
+                                          "postgres_sessions": int(ready[2])}
+        evidence["dependency_actions"] = [
+            {"service": service, "action": action} for service, action in
+            re.findall(r"^Owned dependency action (postgres|localstack) (start|stop) [a-f0-9]{12}$", log, re.M)[:12]
+        ]
+        cleanup = re.search(r"^Owned cleanup (verified|could not be verified) for jungle-imp-007-"
+                            r"[a-f0-9]{16}$", log, re.M)
+        evidence["cleanup"] = cleanup[1] if cleanup else "unobserved"
+    return evidence
+
+
+def messaging_failure(phase_id, block):
+    line = re.search(r"^FAIL " + phase_id + r" [^\r\n]*", block, re.M)
+    if not line:
+        return None
+    for excerpt in ("source natural expiry after extension not observed", "Timed out:", "AssertionError",
+                    "UnknownFailure", "Error"):
+        if excerpt in line[0]:
+            return "FAIL " + phase_id + " " + excerpt
+    return "FAIL " + phase_id
+
+
+def failure_excerpt(log, source_paths):
+    # Never carry assertion values, arbitrary messages, raw logs, stack dumps or untracked paths.
+    categories = re.findall(
+        r"^\s*(AssertionError|TimeoutError|TypeError|ReferenceError|SyntaxError|Error|error):", log, re.M,
+    )
+    if re.search(r"^\s*(?:Error|error): Timed out waiting for ", log, re.M):
+        categories.append("Timed out waiting for fixture condition")
+    locations = re.findall(r"(?:^|[/ (])((?:tests|src)/[a-zA-Z0-9_./-]{1,240}\.ts):([0-9]{1,6}):[0-9]{1,6}",
+                           log, re.M)
+    return {"categories": list(dict.fromkeys(categories))[:8],
+            "locations": list(dict.fromkeys(f"{path}:{line}" for path, line in locations if path in source_paths))[:8]}
 
 
 def check_counts(log, count, assertions):
