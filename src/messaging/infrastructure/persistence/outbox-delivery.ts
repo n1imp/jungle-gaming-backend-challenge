@@ -8,7 +8,7 @@ const available = "lease_until IS NULL OR lease_until <= stamp.at";
 const maxBigint = "9223372036854775807::bigint";
 const clearLease = { lease_token: null, lease_until: null };
 
-export function outboxDeliveryRepository(sql: Knex.Transaction): OutboxDeliveryRepository {
+export function outboxDeliveryRepository(sql: Knex.Transaction, observeDetails = false): OutboxDeliveryRepository {
   const rows = () => sql<OutboxRecord>("jungle.outbox_messages");
   const byClaim = ({ id, token, generation }: OutboxClaim) => rows()
     .where({ id, lease_token: token, retry_generation: generation.toString() })
@@ -32,19 +32,26 @@ export function outboxDeliveryRepository(sql: Knex.Transaction): OutboxDeliveryR
             attempts = event.attempts + 1, total_claims = event.total_claims + 1
         FROM candidates
         WHERE event.id = candidates.id
-        RETURNING event.id, event.lease_token, event.retry_generation, event.attempts
+        RETURNING event.id, event.lease_token, event.retry_generation, event.attempts, event.last_error_code
       `, [limit]);
-      return claimed.map(row => ({
-        id: row.id, token: row.lease_token!, generation: operationalCounter(row.retry_generation),
-        attempts: safeCounter(row.attempts, 1),
-      }));
+      return claimed.map(row => {
+        const attempts = safeCounter(row.attempts, 1);
+        return {
+          id: row.id, token: row.lease_token!, generation: operationalCounter(row.retry_generation), attempts,
+          ...(observeDetails && attempts > 1 && {
+            retryReason: row.last_error_code === "SEND_UNCONFIRMED" ? "send_unconfirmed" as const : "lease_expired" as const,
+          }),
+        };
+      });
     },
     async verify(claim) {
       const row = await owned(claim).first("destination", "message_group_id", "dedup_id",
-        sql.raw("payload::text AS payload_text")) as (Pick<OutboxRecord, "destination" | "message_group_id" | "dedup_id">
-          & { payload_text: string }) | undefined;
+        sql.raw("payload::text AS payload_text"), sql.raw("payload->>'correlationId' AS correlation_id")) as
+        (Pick<OutboxRecord, "destination" | "message_group_id" | "dedup_id">
+          & { payload_text: string; correlation_id: string | null }) | undefined;
       return row && {
         body: row.payload_text, destination: row.destination, groupId: row.message_group_id, dedupId: row.dedup_id,
+        ...(observeDetails && row.correlation_id && { correlationId: row.correlation_id }),
       };
     },
     async publicationStatus({ id, token, generation }) {
@@ -59,8 +66,10 @@ export function outboxDeliveryRepository(sql: Knex.Transaction): OutboxDeliveryR
       if (!await lockClaim(claim)) return false;
       return await owned(claim).update({ ...clearLease, published_at: sql.raw(databaseClock), last_error_code: null }) === 1;
     },
-    async reschedule(claim, seconds) {
+    async reschedule(claim, seconds, stopping) {
+      if (stopping?.aborted) return;
       if (!await lockClaim(claim)) return false;
+      if (stopping?.aborted) return;
       const fields = { ...clearLease, last_error_code: "SEND_UNCONFIRMED" };
       const patch = claim.attempts === 8
         ? { ...fields, exhausted_at: sql.raw(databaseClock) }
@@ -90,7 +99,7 @@ export function outboxDeliveryRepository(sql: Knex.Transaction): OutboxDeliveryR
       const { rows: [row] } = await sql.raw<{ rows: { due: string; exhausted: string; oldest_ms: string }[] }>(`
         WITH stamp AS (SELECT ${databaseClock} AS at)
         SELECT count(*) FILTER (WHERE ${active} AND next_attempt_at <= stamp.at AND (${available}))::text AS due,
-          count(*) FILTER (WHERE exhausted_at IS NOT NULL)::text AS exhausted,
+          count(*) FILTER (WHERE exhausted_at IS NOT NULL AND published_at IS NULL)::text AS exhausted,
           greatest(0, coalesce(extract(epoch FROM min(stamp.at)
             - min(enqueued_at) FILTER (WHERE published_at IS NULL)) * 1000, 0))::text AS oldest_ms
         FROM jungle.outbox_messages, stamp

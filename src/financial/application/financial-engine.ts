@@ -6,13 +6,37 @@ import { decideWager, persistWagerTerminal, wagerEventData, type WagerDecision }
 import { runFinancialOperation } from "./operation-recovery";
 import type { IdentityReservation, ResultSnapshot, WagerRepositories, WagerUnitOfWork } from "./persistence";
 import { isBusinessId, validateWagerCommand, type ValidatedWagerCommand } from "./wager-command";
+import {
+  observe, type IdentityConflictClass, type OperationalObserver, type TraceIds,
+} from "../../shared/application/operational-observer";
 
 type Accepted = Readonly<{ outcome: "accepted"; snapshot: ResultSnapshot; idempotentReplay: boolean }>;
-type IdentityConflict = Readonly<{ outcome: "conflict"; code: "IDEMPOTENCY_CONFLICT" | "EXTERNAL_TRANSACTION_CONFLICT" }>;
+const classification = Symbol("identityConflictClassification");
+type IdentityConflict = Readonly<{ outcome: "conflict"; code: "IDEMPOTENCY_CONFLICT" | "EXTERNAL_TRANSACTION_CONFLICT";
+  [classification]?: IdentityConflictClass }>;
 export type WagerOutcome = Accepted | IdentityConflict;
 
 function accepted(snapshot: ResultSnapshot, idempotentReplay: boolean): Accepted {
   return Object.freeze({ outcome: "accepted", snapshot, idempotentReplay });
+}
+
+function conflict(reason: IdentityConflictClass): IdentityConflict {
+  return Object.defineProperty({
+    outcome: "conflict",
+    code: reason === "external_identity_occupied" ? "EXTERNAL_TRANSACTION_CONFLICT" : "IDEMPOTENCY_CONFLICT",
+  }, classification, { value: reason });
+}
+
+export function observeWagerClassification(
+  observer: OperationalObserver | undefined, outcome: WagerOutcome, transport: "HTTP" | "SQS", trace: TraceIds,
+): void {
+  if (outcome.outcome === "accepted") {
+    if (outcome.idempotentReplay) observe(observer, {
+      ...trace, event: "replay", transport, transactionId: outcome.snapshot.transactionId,
+    });
+  } else if (outcome[classification]) {
+    observe(observer, { ...trace, event: "identity_conflict", transport, conflict: outcome[classification] });
+  }
 }
 
 function classifyIdentity(
@@ -22,11 +46,11 @@ function classifyIdentity(
   if (byKey?.transaction.status === "PENDING" || byExternalId?.transaction.status === "PENDING") {
     throw new Error("Durable wager identity is incomplete");
   }
-  if (!byKey) return byExternalId && { outcome: "conflict", code: "EXTERNAL_TRANSACTION_CONFLICT" };
+  if (!byKey) return byExternalId && conflict("external_identity_occupied");
   const { transaction } = byKey;
   if (byExternalId?.transaction.id !== transaction.id || byKey.hashVersion !== hashVersion ||
       transaction.origin.type !== "EXTERNAL" || transaction.origin.payloadHash !== payloadHash) {
-    return { outcome: "conflict", code: "IDEMPOTENCY_CONFLICT" };
+    return conflict(byExternalId && byExternalId.transaction.id !== transaction.id ? "crossed_key_identity" : "key_hash_mismatch");
   }
   if (!byKey.initialResult) throw new Error("Accepted wager identity has no initial result");
   return accepted(byKey.initialResult, true);
@@ -45,6 +69,7 @@ export class FinancialEngine {
     private readonly nextId: () => string = randomUUID,
     private readonly creationClock?: () => number,
     private readonly pendingReferenceTtlMs = 900_000,
+    private readonly observer?: OperationalObserver,
   ) {
     if (!Number.isInteger(pendingReferenceTtlMs) || pendingReferenceTtlMs < 1 || pendingReferenceTtlMs > 2_147_483_647) {
       throw new RangeError("Invalid pending reference TTL");
@@ -53,12 +78,16 @@ export class FinancialEngine {
 
   async execute(input: unknown, metadata?: unknown, signal?: AbortSignal): Promise<WagerOutcome> {
     const command = validateWagerCommand(input, metadata);
-    return runFinancialOperation({
+    const outcome = await runFinancialOperation({
       attempt: budget => this.unitOfWork.run(repositories => this.runInUnitOfWork(command, repositories), budget),
       recover: budget => this.unitOfWork.run(async ({ wagers }) =>
         classifyIdentity(await wagers.findIdentities(command), command), budget),
       recordFailure: budget => this.unitOfWork.run(repositories => this.process(command, repositories, "record-failure"), budget),
-    }, signal);
+    }, signal, undefined, this.observer);
+    observeWagerClassification(this.observer, outcome, "HTTP", {
+      correlationId: command.correlationId, walletId: command.walletId, providerId: command.providerId,
+    });
+    return outcome;
   }
 
   // The caller owns the transaction and can compose other writes before its commit.

@@ -7,6 +7,7 @@ import { balanceChangedData, integrationEvent } from "./integration-events";
 import { runFinancialOperation } from "./operation-recovery";
 import { WalletAlreadyExists, type FinancialUnitOfWork } from "./persistence";
 import { isBusinessId } from "./wager-command";
+import type { OperationalObserver } from "../../shared/application/operational-observer";
 
 type OpenWalletCommand = Readonly<{
   playerId: string;
@@ -24,6 +25,7 @@ export class OpenWallet {
     private readonly unitOfWork: FinancialUnitOfWork,
     private readonly nextId: () => string = randomUUID,
     private readonly now: () => number = Date.now,
+    private readonly observer?: OperationalObserver,
   ) {}
 
   async execute(command: OpenWalletCommand, signal?: AbortSignal): Promise<WalletSnapshot> {
@@ -64,7 +66,7 @@ export class OpenWallet {
         if (existing.id === walletId && existing.createdAt === createdAt) return snapshot;
         return null;
       },
-    }, signal);
+    }, signal, undefined, this.observer);
     if (result === null) throw new WalletAlreadyExists();
     return result;
   }

@@ -6,7 +6,7 @@ services:
       EAGER_SERVICE_LOADING: "1"
       SQS_ENDPOINT_STRATEGY: dynamic
     ports:
-      - "127.0.0.1::4566"
+      - "127.0.0.1:${JUNGLE_RUNTIME_TEST_LOCALSTACK_PORT:-}:4566"
     volumes:
       - broker:/var/lib/localstack
     healthcheck:

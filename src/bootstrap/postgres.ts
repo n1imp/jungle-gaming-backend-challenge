@@ -1,5 +1,7 @@
 import { MikroORM } from "@mikro-orm/postgresql";
 import type { FinancialRepositories, FinancialUnitOfWork } from "../financial/application/persistence";
+import type { WagerTransaction } from "../financial/domain/wager-transaction";
+import { observe, type OperationalEvent, type OperationalObserver, type TraceIds } from "../shared/application/operational-observer";
 import { OpenWallet } from "../financial/application/open-wallet";
 import { FinancialEngine } from "../financial/application/financial-engine";
 import { FinancialTransactionError, type OperationBudget } from "../financial/application/operation-recovery";
@@ -30,9 +32,14 @@ type Repositories = Omit<FinancialRepositories, "outbox"> & {
 };
 
 export type PostgresApplicationOptions = Readonly<{
+  transactionBoundary?: TransactionBoundary;
   pendingReferenceTtlMs?: number;
+  runtime?: Readonly<{ observer: OperationalObserver; component: "sql" | "reference" | "outbox" }>;
   referenceWorker?: ReferenceSchedule & Readonly<{ diagnostics?(event: ReferenceDiagnostic): void }>;
 }>;
+
+type Transition = Extract<OperationalEvent, { event: "wager_transition" }> & { transactionId: string };
+const discardDriverLog = () => {};
 
 export async function createPostgresPersistence(
   runtimeUrl = databaseUrl("runtime"), boundary?: TransactionBoundary, options: PostgresApplicationOptions = {},
@@ -40,23 +47,66 @@ export async function createPostgresPersistence(
   const orm = await MikroORM.init({
     clientUrl: databaseUrl("runtime", { JUNGLE_DB_RUNTIME_URL: runtimeUrl }),
     entities: [walletEntity], allowGlobalContext: false, debug: false,
+    ...(options.runtime && {
+      connect: false,
+      // Knex's default sink logs raw driver messages, including SQL. Runtime
+      // diagnostics are emitted by the classified observer instead.
+      driverOptions: { log: {
+        debug: discardDriverLog, warn: discardDriverLog, error: discardDriverLog, deprecate: discardDriverLog,
+      } },
+    }),
   });
-  const database = new PostgresDatabase(orm, boundary);
+  const observer = options.runtime?.observer;
+  const database = new PostgresDatabase(orm, boundary, observer, options.runtime?.component);
+  const probes = boundary ? new PostgresDatabase(orm) : database;
   const unitOfWork = {
     async run<T>(work: (repositories: Repositories) => Promise<T>, budget?: OperationBudget): Promise<T> {
+      const transitions: Transition[] = [];
+      const traces = new Map<string, TraceIds>();
+      const capture = ({ id, walletId, origin, status }: WagerTransaction) => {
+        if (status === "PENDING") return;
+        transitions.push({ event: "wager_transition", transactionId: id, walletId, origin: origin.type, status,
+          ...(origin.type === "EXTERNAL" && { providerId: origin.providerId }) });
+      };
       try {
-        return await database.transaction("write", async (em, sql) => {
+        const outcome = await database.transaction("write", async (em, sql) => {
           const wagers = wagerRepository(sql);
           const inbox = inboxRepository(sql);
+          const outbox = outboxRepository(sql);
           const result = await work({
-            wallets: walletRepository(em, sql), wagers, ledger: ledgerRepository(sql),
-            inbox, outbox: outboxRepository(sql), pendingReferences: pendingReferenceRepository(sql),
-            jobs: referenceJobs(sql), deliveries: outboxDeliveryRepository(sql), databaseNow: () => databaseNow(sql),
+            wallets: walletRepository(em, sql),
+            wagers: observer ? {
+              ...wagers,
+              async insertOpening(transaction) {
+                await wagers.insertOpening(transaction);
+                capture(transaction);
+              },
+              async update(transaction, expectedStatus, metadata) {
+                await wagers.update(transaction, expectedStatus, metadata);
+                capture(transaction);
+              },
+            } : wagers,
+            ledger: ledgerRepository(sql),
+            inbox,
+            outbox: observer ? {
+              ...outbox,
+              async enqueue(event, walletId) {
+                await outbox.enqueue(event, walletId);
+                if (event.eventType !== "WalletBalanceChanged" && typeof event.data.transactionId === "string") {
+                  traces.set(event.data.transactionId, { correlationId: event.correlationId, eventId: event.eventId });
+                }
+              },
+            } : outbox,
+            pendingReferences: pendingReferenceRepository(sql),
+            jobs: referenceJobs(sql, !!observer), deliveries: outboxDeliveryRepository(sql, !!observer),
+            databaseNow: () => databaseNow(sql),
           });
           await wagers.assertComplete();
           await inbox.assertComplete();
           return result;
         }, budget);
+        for (const transition of transitions) observe(observer, { ...transition, ...traces.get(transition.transactionId) });
+        return outcome;
       } catch (error) {
         if (!budget) throw error;
         if (error instanceof ConfirmedRollback) throw new FinancialTransactionError("rolled-back", error.cause);
@@ -68,13 +118,22 @@ export async function createPostgresPersistence(
     },
   } satisfies FinancialUnitOfWork;
   try {
-    const financialEngine = new FinancialEngine(unitOfWork, undefined, undefined, options.pendingReferenceTtlMs);
-    const worker = options.referenceWorker && new ReferenceWorker(unitOfWork, options.referenceWorker.diagnostics);
+    const financialEngine = new FinancialEngine(unitOfWork, undefined, undefined, options.pendingReferenceTtlMs, observer);
+    const worker = options.referenceWorker && new ReferenceWorker(unitOfWork, options.referenceWorker.diagnostics, undefined, observer);
     const scheduler = worker && new ReferenceScheduler(worker, options.referenceWorker);
     const references = worker && scheduler ? { worker, scheduler } : undefined;
     let close: Promise<void> | undefined;
     return {
-      unitOfWork, reads: financialReads(database), openWallet: new OpenWallet(unitOfWork), financialEngine, references,
+      unitOfWork, reads: financialReads(database), openWallet: new OpenWallet(unitOfWork, undefined, undefined, observer),
+      financialEngine, references,
+      probe: () => probes.transaction("snapshot", async () => {}, probeBudget(), false),
+      async backlog() {
+        return probes.transaction("snapshot", async (_em, sql) => {
+          const outbox = await outboxDeliveryRepository(sql).backlog();
+          const reference = await referenceJobs(sql).backlog();
+          return { outbox, reference };
+        }, probeBudget(), false);
+      },
       close: () => close ??= (async () => {
         if (scheduler && !await scheduler.stop()) {
           // Keep the pool available for in-flight work beyond a short custom grace.
@@ -88,4 +147,9 @@ export async function createPostgresPersistence(
     await orm.close();
     throw error;
   }
+}
+
+function probeBudget() {
+  const deadline = performance.now() + 2_000;
+  return { remaining: () => deadline - performance.now() };
 }

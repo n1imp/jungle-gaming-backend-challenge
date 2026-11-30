@@ -15,7 +15,7 @@ function expectedStatus(update: ReferenceUpdate) {
   return update.action === "complete" ? ["PROCESSED", "REJECTED"] : ["PENDING_REFERENCE"];
 }
 
-export function referenceJobs(sql: Knex.Transaction): ReferenceJobs {
+export function referenceJobs(sql: Knex.Transaction, observeDetails = false): ReferenceJobs {
   const jobs = () => sql<PendingReferenceRecord>("jungle.pending_reference_jobs");
   return {
     async claim(token) {
@@ -34,7 +34,12 @@ export function referenceJobs(sql: Knex.Transaction): ReferenceJobs {
         WHERE job.transaction_id = (SELECT transaction_id FROM candidate) AND ${available("stamp.at")}
         RETURNING job.*
       `, [token]);
-      return row && pendingReferenceFromRecord(row);
+      if (!row) return undefined;
+      const job = pendingReferenceFromRecord(row);
+      if (!observeDetails || job.attempts <= 1n) return job;
+      const retryReason = row.last_error_code === "REFERENCE_RECHECK" ? "reference_recheck"
+        : row.last_error_code === "REFERENCE_INFRASTRUCTURE" ? "reference_infrastructure" : "lease_expired";
+      return { ...job, retryReason };
     },
     async confirmClaim(claim) {
       const row = await jobs().where({ transaction_id: claim.transactionId, lease_token: claim.token }).whereRaw(active)

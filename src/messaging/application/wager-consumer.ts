@@ -1,11 +1,14 @@
 import { setTimeout as sleep } from "node:timers/promises";
-import type { InboxConsumer } from "./inbox-consumer";
+import { trace, type InboxConsumer } from "./inbox-consumer";
+import { observe, type OperationalObserver, type ProcessingOutcome, type TraceIds } from "../../shared/application/operational-observer";
 import { emitDiagnostic, type MessagingDiagnostic, type MessagingDiagnostics } from "./messaging-diagnostics";
 import { drainWithin, retryDelay, workerGrace, workerSlots } from "./messaging-runtime";
 import type { QueueDelivery, WagerQueue } from "./sqs-transport";
 import { decodeWagerDelivery, walletMessageGroup } from "./wager-delivery";
 
-export type WagerConsumerOptions = Readonly<{ slots?: number; graceMs?: number; diagnostics?: MessagingDiagnostics }>;
+export type WagerConsumerOptions = Readonly<{
+  slots?: number; graceMs?: number; diagnostics?: MessagingDiagnostics; observer?: OperationalObserver;
+}>;
 
 export class WagerConsumer {
   private readonly stopping = new AbortController();
@@ -58,7 +61,10 @@ export class WagerConsumer {
           await this.change(delivery, 0, AbortSignal.timeout(5_000));
           return;
         }
-        await this.handle(delivery);
+        const started = performance.now();
+        const outcome = await this.handle(delivery);
+        observe(this.options.observer, { event: "duration", component: "delivery", outcome,
+          seconds: (performance.now() - started) / 1000 });
       } else if (!signal.aborted) {
         // Some brokers complete a long poll early.
         await sleep(250, undefined, { signal }).catch(() => {});
@@ -66,19 +72,24 @@ export class WagerConsumer {
     }
   }
 
-  private async handle(delivery: QueueDelivery): Promise<void> {
+  private async handle(delivery: QueueDelivery): Promise<ProcessingOutcome> {
     const deadline = performance.now() + 30_000;
     const operation = AbortSignal.timeout(30_000);
     let decoded;
     try {
       decoded = decodeWagerDelivery(delivery.body);
     } catch {
-      this.report("invalid");
+      this.report("invalid", undefined, delivery.receiveCount);
+      observe(this.options.observer, { event: "poison", classification: "invalid_envelope" });
+      this.observeRedelivery(delivery.receiveCount);
       await this.change(delivery, 1, operation);
-      return;
+      return "permanent";
     }
 
-    if (delivery.groupId !== walletMessageGroup(decoded.command.walletId)) this.report("group-mismatch");
+    const ids = trace(decoded);
+    this.observeRedelivery(delivery.receiveCount, ids);
+    const report = (outcome: Parameters<WagerConsumer["report"]>[0]) => this.report(outcome, ids, delivery.receiveCount);
+    if (delivery.groupId !== walletMessageGroup(decoded.command.walletId)) report("group-mismatch");
     const leaseLost = new AbortController();
     let heartbeat: Promise<void> | undefined;
     const timer = setTimeout(() => {
@@ -89,29 +100,31 @@ export class WagerConsumer {
     try {
       outcome = await this.inbox.consume(decoded, deadline, AbortSignal.any([leaseLost.signal, this.stopping.signal]));
     } catch {
-      this.report("transaction-unknown");
+      report("transaction-unknown");
     } finally {
       clearTimeout(timer);
       await heartbeat;
     }
 
-    if (leaseLost.signal.aborted || operation.aborted) return;
+    if (leaseLost.signal.aborted || operation.aborted) return "unknown";
     if (outcome === "ACK") {
       try {
         await this.queue.acknowledge(delivery.receipt, operation);
-        this.report("ack");
+        report("ack");
+        return "confirmed";
       } catch {
-        this.report("ack-unknown");
+        report("ack-unknown");
+        return "unknown";
       }
-      return;
     }
     if (outcome === "DLQ" || outcome === "CONFLICT") {
-      this.report("dlq-eligible");
+      report("dlq-eligible");
       if (!this.stopping.signal.aborted) await this.change(delivery, 1, operation);
-      return;
+      return "permanent";
     }
-    this.report("retry");
+    report("retry");
     if (!this.stopping.signal.aborted) await this.change(delivery, retryDelay(delivery.receiveCount, 120), operation);
+    return "retryable";
   }
 
   private async change(delivery: QueueDelivery, seconds: number, signal: AbortSignal): Promise<boolean> {
@@ -124,7 +137,15 @@ export class WagerConsumer {
     }
   }
 
-  private report(outcome: Exclude<Extract<MessagingDiagnostic, { role: "consumer" }>["outcome"], "dlq-depth">): void {
-    emitDiagnostic(this.options.diagnostics, { role: "consumer", outcome });
+  private observeRedelivery(attempt: number, ids?: TraceIds): void {
+    if (attempt > 1) observe(this.options.observer, {
+      ...ids, event: "retry", component: "delivery", reason: "redelivery", attempt,
+    });
+  }
+
+  private report(outcome: Exclude<Extract<MessagingDiagnostic, { role: "consumer" }>["outcome"], "dlq-depth">,
+    ids?: TraceIds, attempt?: number): void {
+    emitDiagnostic(this.options.diagnostics, { role: "consumer", outcome,
+      ...(this.options.observer && { ...ids, attempt }) });
   }
 }

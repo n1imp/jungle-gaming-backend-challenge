@@ -4,11 +4,13 @@
   "type": "module",
   "packageManager": "bun@1.4.5",
   "scripts": {
+    "start": "bun src/main.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test tests/unit",
     "db:up": "bun src/shared/infrastructure/persistence/setup/migrate.ts up",
     "db:down": "bun src/shared/infrastructure/persistence/setup/migrate.ts down",
-    "test:integration": "bash tests/integration/run-postgres.sh"
+    "test:integration": "bash tests/integration/run-postgres.sh",
+    "test:runtime": "bash tests/integration/runtime/run.sh"
   },
   "dependencies": {
     "@aws-sdk/client-sqs": "3.922.0",

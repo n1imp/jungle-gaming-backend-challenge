@@ -2,9 +2,9 @@ import "reflect-metadata";
 import { Module, type DynamicModule } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import type { Server } from "node:http";
-import { financialHttp, type FinancialHttpDiagnostics, type FinancialHttpServices } from "../financial/infrastructure/http/financial-http";
+import { financialHttp, type FinancialHttpDiagnostics, type HttpOperations } from "../financial/infrastructure/http/financial-http";
 import type { TransactionBoundary } from "../shared/infrastructure/persistence/postgres-database";
-import { createPostgresPersistence } from "./postgres";
+import { createPostgresPersistence, type PostgresApplicationOptions } from "./postgres";
 
 const HTTP_DATABASE = Symbol("HTTP_DATABASE");
 
@@ -13,17 +13,19 @@ type HttpOptions = Readonly<{
   port?: number;
   diagnostics: FinancialHttpDiagnostics;
   transactionBoundary?: TransactionBoundary;
+  runtime?: PostgresApplicationOptions["runtime"];
+  operations?(probe: () => Promise<void>): HttpOperations;
 }>;
 
 @Module({})
 class HttpModule {
-  static withPostgres({ runtimeUrl, transactionBoundary }: HttpOptions): DynamicModule {
+  static withPostgres({ runtimeUrl, transactionBoundary, runtime }: HttpOptions): DynamicModule {
     return {
       module: HttpModule,
       providers: [{
         provide: HTTP_DATABASE,
         useFactory: async () => {
-          const persistence = await createPostgresPersistence(runtimeUrl, transactionBoundary);
+          const persistence = await createPostgresPersistence(runtimeUrl, transactionBoundary, { runtime });
           return { ...persistence, onModuleDestroy: persistence.close };
         },
       }],
@@ -42,11 +44,13 @@ export async function startFinancialHttp(options: HttpOptions) {
   try {
     app.getHttpAdapter().getInstance().disable("x-powered-by");
     // Handle the raw request before Express routes, params or parsers decode it.
-    app.use(financialHttp(app.get<FinancialHttpServices>(HTTP_DATABASE), options.diagnostics));
+    const persistence = app.get<Awaited<ReturnType<typeof createPostgresPersistence>>>(HTTP_DATABASE);
+    const operations = options.operations?.(persistence.probe);
+    app.use(financialHttp(persistence, options.diagnostics, operations));
     const server: Server = await app.listen(options.port ?? 0, "127.0.0.1");
     const address = server.address();
     if (!address || typeof address === "string") throw new Error("Expected a loopback HTTP listener");
-    return { port: address.port, stop };
+    return { port: address.port, stop, ready: operations?.ready };
   } catch (error) {
     await stop();
     throw error;

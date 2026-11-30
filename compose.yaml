@@ -10,7 +10,7 @@ services:
       JUNGLE_DB_MIGRATOR_PASSWORD: ${JUNGLE_DB_MIGRATOR_PASSWORD:?set a disposable migration password}
       JUNGLE_DB_RUNTIME_PASSWORD: ${JUNGLE_DB_RUNTIME_PASSWORD:?set a disposable runtime password}
     ports:
-      - "127.0.0.1::5432"
+      - "127.0.0.1:${JUNGLE_RUNTIME_TEST_POSTGRES_PORT:-}:5432"
     volumes:
       - db:/var/lib/postgresql/data
       - ./src/shared/infrastructure/persistence/setup/init-roles.sh:/docker-entrypoint-initdb.d/01-jungle-roles.sh:ro

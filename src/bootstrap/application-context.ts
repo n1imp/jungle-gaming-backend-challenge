@@ -7,7 +7,7 @@ import type { PostgresApplicationOptions } from "./postgres";
 
 export const REFERENCE_WORKER = Symbol("REFERENCE_WORKER");
 export const FINANCIAL_READS = Symbol("FINANCIAL_READS");
-const POSTGRES_PERSISTENCE = Symbol("POSTGRES_PERSISTENCE");
+export const POSTGRES_PERSISTENCE = Symbol("POSTGRES_PERSISTENCE");
 
 type PostgresPersistence = Awaited<ReturnType<typeof import("./postgres").createPostgresPersistence>>;
 
@@ -26,7 +26,7 @@ export class BootstrapModule {
           provide: POSTGRES_PERSISTENCE,
           useFactory: async () => {
             const { createPostgresPersistence } = await import("./postgres");
-            const persistence = await createPostgresPersistence(runtimeUrl, undefined, options);
+            const persistence = await createPostgresPersistence(runtimeUrl, options?.transactionBoundary, options);
             return { ...persistence, onModuleDestroy: persistence.close };
           },
         },
@@ -46,7 +46,8 @@ export class BootstrapModule {
           useFactory: (persistence: PostgresPersistence) => persistence.references,
         }] : []),
       ],
-      exports: [OpenWallet, FinancialEngine, FINANCIAL_READS, ...(options?.referenceWorker ? [REFERENCE_WORKER] : [])],
+      exports: [OpenWallet, FinancialEngine, FINANCIAL_READS, POSTGRES_PERSISTENCE,
+        ...(options?.referenceWorker ? [REFERENCE_WORKER] : [])],
     };
   }
 }
