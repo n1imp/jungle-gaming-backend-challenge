@@ -95,6 +95,18 @@ async function metrics(actor: Actor, check: (snapshot: ReturnType<typeof latestM
   return actor.wait("metrics snapshot", line => line.event === "metrics_snapshot" && check(line), 0, 30_000);
 }
 
+function phaseEvidence(phase: string, actor: Actor, since: number, { index, line }: {
+  index: number; line: ReturnType<typeof latestMetrics>;
+}, gauge?: "database" | "broker") {
+  console.log("A02 observation", JSON.stringify({
+    phase, at: performance.now(), role: actor.role, pid: actor.pid, processSeries: line.processSeries,
+    since, index, ...(gauge ? {
+      gauge, availability: line.gauges[gauge] === null ? "unavailable" : "available",
+      depth: gauge === "broker" ? line.gauges.broker?.dlq_messages_visible : undefined,
+    } : { state: line.state }),
+  }));
+}
+
 try {
   for (const [args, errorCode] of [
     [["api", "reference-worker"], "INVALID_ROLE"],
@@ -113,7 +125,9 @@ try {
   consumer = new Actor("sqs-consumer");
   reference = new Actor("reference-worker");
   publisher = new Actor("outbox-publisher");
-  const [apiReady] = await Promise.all([api.state("ready"), consumer.state("ready"), reference.state("ready"), publisher.state("ready")]);
+  const [apiReady, , , publisherReady] = await Promise.all([
+    api.state("ready"), consumer.state("ready"), reference.state("ready"), publisher.state("ready"),
+  ]);
   origin = "http://127.0.0.1:" + apiReady.port;
   assert.equal(new Set([...actors].map(actor => actor.pid)).size, 4);
   const connections = await eventually("four independent PostgreSQL sessions", async () => {
@@ -254,25 +268,51 @@ try {
     row.labels.component === "sql" && row.labels.outcome === "unknown" && row.count === "1"));
   const replacement = new Actor("sqs-consumer");
   consumer = replacement;
-  await replacement.state("ready");
+  const replacementReady = await replacement.state("ready");
   await oracleLedger(8_000n, 5);
   assert.equal((await query("SELECT count(*) AS n FROM jungle.wager_transactions WHERE status = 'FAILED'"))[0].n, "0");
   console.log("A03/A04/A05/A07 staged consumer commit, no precommit effect, drain, uncertainty and independent durable oracle verified");
 
+  const pg = publisher.phaseObservations(publisherReady);
+  const sqs = consumer.phaseObservations(replacementReady);
+  const beforePgStop = consumer.logs.length;
   await setDependency("postgres", "stop");
+  const pgOutage = publisher.logs.length;
   assert.ok(await eventually("readiness while only PostgreSQL is down", () => health("ready", 503)));
   assert.ok(await health("live", 200));
-  await metrics(publisher, snapshot => snapshot.gauges.database === null);
+  const pgUnavailable = await eventually("PostgreSQL outage gauge",
+    () => pg.snapshot(pgOutage, snapshot => snapshot.gauges.database === null), 30_000);
+  phaseEvidence("postgres-outage", publisher, pgOutage, pgUnavailable, "database");
+  const beforePgRestart = consumer.logs.length;
   await setDependency("postgres", "start");
   assert.ok(await eventually("PostgreSQL recovery", () => health("ready", 200), 20_000));
-  await metrics(publisher, snapshot => !!snapshot.gauges.database);
+  const pgRecovery = publisher.logs.length;
+  const consumerPgRecovery = consumer.logs.length;
+  const pgAvailable = await eventually("PostgreSQL recovery gauge",
+    () => pg.snapshot(pgRecovery, snapshot => !!snapshot.gauges.database), 30_000);
+  phaseEvidence("postgres-recovered", publisher, pgRecovery, pgAvailable, "database");
+  const dependencies = Promise.all([query("SELECT 1 AS reachable"), broker.attrs(broker.dlq)]);
+  const consumerReady = await eventually("consumer ready after PostgreSQL recovery", async () => {
+    const [rows, attributes] = await dependencies;
+    assert.equal(rows[0].reachable, 1);
+    assert.match(attributes.ApproximateNumberOfMessages ?? "", /^\d+$/);
+    return sqs.postgresReady(beforePgStop, beforePgRestart, consumerPgRecovery);
+  });
+  phaseEvidence("consumer-ready-before-sqs-stop", consumer, beforePgStop, consumerReady.ready);
+  phaseEvidence("consumer-sampled-after-postgres-recovery", consumer, consumerPgRecovery, consumerReady.snapshot, "broker");
 
   const beforeSqs = consumer.logs.length;
   await setDependency("localstack", "stop");
+  const sqsOutage = consumer.logs.length;
   assert.ok(await eventually("readiness while only SQS is down", () => health("ready", 503)));
   assert.ok(await health("live", 200));
-  await consumer.state("unavailable", beforeSqs);
-  await metrics(consumer, snapshot => snapshot.gauges.broker === null);
+  const sqsUnavailable = await eventually("consumer state unavailable after SQS stop",
+    () => sqs.transition(beforeSqs, "ready", "unavailable"));
+  phaseEvidence("sqs-unavailable", consumer, beforeSqs, sqsUnavailable);
+  const sqsOutageGauge = Math.max(sqsOutage, sqsUnavailable.index + 1);
+  const sqsNull = await eventually("SQS outage gauge",
+    () => sqs.snapshot(sqsOutageGauge, snapshot => snapshot.gauges.broker === null), 30_000);
+  phaseEvidence("sqs-outage", consumer, sqsOutageGauge, sqsNull, "broker");
   const outageWager = await submit(wager("sqs-outage"));
   assert.equal(outageWager.status, 200);
   const publisherOutage = publisher.logs.length;
@@ -283,6 +323,7 @@ try {
   const startupHealth = await fetch("http://127.0.0.1:" + listener.port + "/health/ready");
   assert.equal(startupHealth.status, 503);
   await starting.close();
+  const beforeSqsRestart = consumer.logs.length;
   await setDependency("localstack", "start");
   await eventually("local SQS service", async () => {
     const response = await fetch(endpoint + "/_localstack/health", { signal: AbortSignal.timeout(2_000) }).catch(() => undefined);
@@ -290,9 +331,14 @@ try {
   }, 25_000);
   await command(["bash", "scripts/local-runtime.sh", "provision"]);
   assert.ok(await eventually("SQS recovery", () => health("ready", 200), 20_000));
-  await consumer.state("ready", beforeSqs);
-  await metrics(consumer, snapshot => snapshot.gauges.broker?.dlq_messages_visible === 0 ||
-    snapshot.gauges.broker?.dlq_messages_visible > 0);
+  const sqsReady = await eventually("consumer state ready after SQS restart",
+    () => sqs.transition(beforeSqsRestart, "unavailable", "ready"));
+  phaseEvidence("sqs-ready", consumer, beforeSqsRestart, sqsReady);
+  const sqsRecovery = sqsReady.index + 1;
+  const sqsAvailable = await eventually("SQS recovery gauge",
+    () => sqs.snapshot(sqsRecovery, snapshot => snapshot.gauges.broker?.dlq_messages_visible === 0 ||
+      snapshot.gauges.broker?.dlq_messages_visible > 0), 30_000);
+  phaseEvidence("sqs-recovered", consumer, sqsRecovery, sqsAvailable, "broker");
   await metrics(publisher, snapshot => counter(snapshot, "retries_total", { component: "outbox", reason: "send_unconfirmed" }) >= 1n);
   console.log("A02 independent PostgreSQL and SQS loss/return and startup liveness/readiness verified");
 

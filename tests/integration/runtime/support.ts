@@ -17,6 +17,57 @@ export function assertRuntimeEnvironment(): void {
 }
 
 type RecordLine = Record<string, any>;
+type Observation = { index: number; line: RecordLine };
+type ProcessSeries = { role: string; processSeries: string };
+
+function latestBefore(observations: readonly Observation[], boundary: number) {
+  for (let index = observations.length - 1; index >= 0; index--) {
+    const observation = observations[index];
+    if (observation.index < boundary) return observation;
+  }
+}
+
+export class PhaseObservations {
+  constructor(private readonly logs: readonly RecordLine[], private readonly series: ProcessSeries) {}
+
+  snapshot(since: number, check: (line: RecordLine) => boolean) {
+    return this.observations("metrics_snapshot", since).find(({ line }) => check(line));
+  }
+
+  transition(since: number, from: string, to: string) {
+    const states = this.observations("runtime_state");
+    const previous = latestBefore(states, since);
+    const next = states.filter(({ index }) => index >= since);
+    if (previous?.line.state === from && next.length === 1 && next[0].line.state === to) return next[0];
+  }
+
+  postgresReady(stop: number, restart: number, recovered: number) {
+    const states = this.observations("runtime_state");
+    const previous = latestBefore(states, stop);
+    if (previous?.line.state !== "ready") return;
+    const changes = states.filter(({ index }) => index >= stop);
+    const ready = changes.at(-1) ?? previous;
+    // A continuously ready monitor emits no duplicate state. If it saw the outage,
+    // the recovery must follow the unavailable transition and the restart boundary.
+    if (changes.length && (changes.length !== 2 || changes[0].line.state !== "unavailable" ||
+      ready.line.state !== "ready" || ready.index < restart)) return;
+    const snapshot = this.snapshot(Math.max(recovered, ready.index + 1), line =>
+      Number.isFinite(line.gauges.broker?.dlq_messages_visible) && line.gauges.broker.dlq_messages_visible >= 0);
+    if (snapshot) return { ready, snapshot };
+  }
+
+  private observations(event: string, since = 0): Observation[] {
+    const matches: Observation[] = [];
+    for (let index = since; index < this.logs.length; index++) {
+      const line = this.logs[index];
+      if (line.event === event && line.role === this.series.role && line.processSeries === this.series.processSeries) {
+        matches.push({ index, line });
+      }
+    }
+    return matches;
+  }
+}
+
 export const actors = new Set<Actor>();
 export const allActors: Actor[] = [];
 
@@ -60,6 +111,12 @@ export class Actor {
 
   state(state: string, since = 0): Promise<RecordLine> {
     return this.wait("state " + state, line => line.event === "runtime_state" && line.state === state, since);
+  }
+
+  phaseObservations(ready: RecordLine): PhaseObservations {
+    assert.equal(ready.role, this.role);
+    assert.match(ready.processSeries, /^[0-9a-f-]{36}$/);
+    return new PhaseObservations(this.logs, { role: this.role, processSeries: ready.processSeries });
   }
 
   wait(description: string, condition: (line: RecordLine) => boolean, since = 0, timeout?: number) {
