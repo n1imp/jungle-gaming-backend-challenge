@@ -20,10 +20,16 @@ type RecordLine = Record<string, any>;
 export const actors = new Set<Actor>();
 export const allActors: Actor[] = [];
 
+let verifyRestartedBinding: (() => Promise<void>) | undefined;
+
 export async function eventually<T>(description: string, check: () => T | Promise<T>, timeout = 10_000): Promise<NonNullable<T>> {
   const deadline = performance.now() + timeout;
+  // Check the binding alongside the first recovery probe under the original deadline.
+  let verify = verifyRestartedBinding;
+  verifyRestartedBinding = undefined;
   do {
-    const result = await check();
+    const result = verify ? (await Promise.all([check(), verify()]))[0] : await check();
+    verify = undefined;
     if (result) return result;
     await Bun.sleep(30);
   } while (performance.now() < deadline);
@@ -133,6 +139,16 @@ export async function setDependency(service: "postgres" | "localstack", action: 
     '{{index .Config.Labels "com.docker.compose.project"}} {{index .Config.Labels "com.docker.compose.service"}}', id!]);
   assert.equal(ownership, project + " " + service);
   await command(action === "stop" ? ["docker", "stop", "--time", "1", id!] : ["docker", "start", id!]);
+  if (action === "start") {
+    const endpoint = service === "postgres" ? connectionString : process.env.JUNGLE_SQS_ENDPOINT;
+    const containerPort = service === "postgres" ? 5432 : 4566;
+    const expected = containerPort + "/tcp -> " + new URL(endpoint ?? "").host;
+    verifyRestartedBinding = async () => {
+      const binding = await command(["docker", "port", id!]);
+      assert.equal(binding, expected, service + " binding changed after restart");
+      console.log("Owned dependency binding preserved", service, id!.slice(0, 12), binding);
+    };
+  }
   console.log("Owned dependency action", service, action, id!.slice(0, 12));
 }
 
