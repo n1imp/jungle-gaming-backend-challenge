@@ -71,6 +71,10 @@ export class PhaseObservations {
 export const actors = new Set<Actor>();
 export const allActors: Actor[] = [];
 
+export type RestartDelivery = {
+  pid: number; queue: string; messageId: string; bodyHash: string; receiptHash: string; count: number;
+};
+
 let verifyRestartedBinding: (() => Promise<void>) | undefined;
 
 export async function eventually<T>(description: string, check: () => T | Promise<T>, timeout = 10_000): Promise<NonNullable<T>> {
@@ -124,7 +128,8 @@ export class Actor {
     return eventually(this.role + " " + description, () => this.logs.slice(since).find(condition), timeout);
   }
 
-  interruptForRestart(): void {
+  interruptForRestart(marker: RestartDelivery): void {
+    assert.equal(marker.pid, this.pid, "barrier belongs to the owned consumer");
     assert.ok(this.role === "sqs-consumer" && this.child.exitCode === null && this.child.signalCode === null);
     this.interrupted = true;
     this.child.kill("SIGKILL");
@@ -247,9 +252,9 @@ export async function brokerOracle(endpoint: string) {
         const { Attributes } = await sqs.send(new GetQueueAttributesCommand({ QueueUrl: url, AttributeNames: ["All"] }), request());
         return Attributes ?? {};
       },
-      async read(url: string) {
-        return (await sqs.send(new ReceiveMessageCommand({ QueueUrl: url, MaxNumberOfMessages: 1, WaitTimeSeconds: 0 }),
-          request())).Messages?.[0];
+      async read(url: string, wait = 0) {
+        return (await sqs.send(new ReceiveMessageCommand({ QueueUrl: url, MaxNumberOfMessages: 1, WaitTimeSeconds: wait }),
+          { abortSignal: AbortSignal.timeout((wait + 5) * 1_000) })).Messages?.[0];
       },
       async remove(url: string, message: Message) {
         assert.ok(message.ReceiptHandle);

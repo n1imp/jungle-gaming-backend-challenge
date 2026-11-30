@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Future operator entry point. Sourcing this file leaves the caller and services untouched.
-val001_main() (
+val001_main() {
   set -euo pipefail
   if [[ $# != 6 || $1 != --execute || $2 != --authorized-head || $4 != --authorization || -z $5 || ! -s $6 ]]; then
     printf 'Usage: bash tests/integration/val001-run.sh --execute --authorized-head SHA --authorization REF VAL-R5-EVIDENCE\n' >&2
@@ -48,28 +48,270 @@ val001_main() (
   printf 'VAL-001 head=%s tree=%s authorization=%s VAL-R5_sha256=%s preflight_finished_epoch=%s deadline_epoch=%s\n' \
     "$head" "$tree" "$authorization" "$expected_digest" "$finished" "$deadline"
 
-  run_phase() {
-    local name=$1 status remaining
-    shift
-    remaining=$((deadline - $(date -u +%s)))
-    if (( remaining <= 0 )) || { [[ $name == VAL-DEDUP-WINDOW ]] && (( remaining <= 300 )); }; then
-      printf '%s exit=124 reason=insufficient-approved-time\n' "$name" >&2
-      return 124
-    fi
-    printf '%s start=%s command=' "$name" "$(date -u +%FT%TZ)"
-    printf ' %q' "$@"
-    printf '\n'
-    if timeout --signal=TERM "${remaining}s" "$@"; then status=0; else status=$?; fi
-    printf '%s end=%s exit=%s\n' "$name" "$(date -u +%FT%TZ)" "$status"
-    return "$status"
+  # Every budget is supplied by the separate runtime authorization.
+  local phase_limits=${VAL001_PHASE_SECONDS:-} grace=${VAL001_TERM_GRACE_SECONDS:-}
+  local reserve=${VAL001_CLEANUP_RESERVE_SECONDS:-}
+  if [[ ! $phase_limits =~ ^[1-9][0-9]{0,5}(,[1-9][0-9]{0,5}){4}$ ||
+        ! $grace =~ ^[1-9][0-9]{0,3}$ || ! $reserve =~ ^[1-9][0-9]{0,5}$ ]] ||
+     (( reserve <= grace + 2 )); then
+    printf 'Required: five VAL001_PHASE_SECONDS limits, VAL001_TERM_GRACE_SECONDS and VAL001_CLEANUP_RESERVE_SECONDS.\n' >&2
+    exit 65
+  fi
+
+  # Inventory failures must propagate even if the Docker command printed no IDs.
+  val001_inventory() {
+    local kind ids label="label=com.docker.compose.project=$1"
+    for kind in container network volume; do
+      if [[ $kind == container ]]; then
+        ids=$(command docker container ls -aq --filter "$label") || return
+      else
+        ids=$(command docker "$kind" ls -q --filter "$label") || return
+      fi
+      printf '%s' "$ids"
+    done
   }
 
-  run_phase POSTGRES bash tests/integration/run-postgres.sh
-  run_phase MESSAGING-AGGREGATE bash tests/integration/messaging/run-aggregate.sh
-  run_phase VAL-CONSUMERS bash tests/integration/messaging/run.sh VAL-CONSUMERS
-  run_phase VAL-DEDUP-WINDOW bash tests/integration/messaging/run.sh VAL-DEDUP-WINDOW
-  run_phase FINAL-RUNTIME env JUNGLE_VAL001_FINAL_RUNTIME=1 bash tests/integration/runtime/run.sh
-)
+  # The pinned legacy runners invoke Compose from Bash. Record an empty project
+  # privately before its first up and reject any down without that ownership record.
+  docker() {
+    local project action inventory
+    if [[ $1 == compose ]]; then
+      if [[ ${2-} != --project-name || ! ${3-} =~ ^jungle-imp-00[267]-[a-f0-9]{16}$ ]]; then
+        printf 'Unexpected Compose invocation in VAL-001\n' >&2
+        return 65
+      fi
+      project=$3
+      if [[ $project == jungle-imp-002-* ]]; then
+        [[ ${4-} == --file && ${5-} == compose.yaml ]] || return 65
+        action=${6-}
+      else
+        [[ ${4-} == -f && ${5-} == compose.yaml && ${6-} == -f &&
+          ${7-} == tests/integration/messaging/compose.yaml ]] || return 65
+        action=${8-}
+      fi
+      case $action in
+        up)
+          inventory=$(val001_inventory "$project") || return
+          [[ -z $inventory ]] || { printf 'Project already exists: %s\n' "$project" >&2; return 65; }
+          (umask 077; set -o noclobber; : > "$VAL001_PROJECTS/$project") || return
+          printf 'Owned Compose project %s\n' "$project"
+          ;;
+        down)
+          [[ -f $VAL001_PROJECTS/$project ]] || {
+            printf 'Unverified Compose ownership: %s\n' "$project" >&2
+            return 65
+          }
+          ;;
+        config|port|ps|exec) ;;
+        *) return 65 ;;
+      esac
+    fi
+    command docker "$@"
+  }
+
+  val001_cleanup() {
+    set -euo pipefail
+    shopt -s nullglob
+    # Compose only needs these placeholders to parse the configuration for down.
+    export JUNGLE_DB_ADMIN_PASSWORD=unused JUNGLE_DB_MIGRATOR_PASSWORD=unused JUNGLE_DB_RUNTIME_PASSWORD=unused
+    local marker project inventory pass repaired=0 count=0
+    for pass in 1 2; do
+      for marker in "$VAL001_PROJECTS"/*; do
+        project=${marker##*/}
+        [[ -f $marker && $project =~ ^jungle-imp-00[267]-[a-f0-9]{16}$ ]] || return 65
+        inventory=$(val001_inventory "$project") || return
+        if [[ -n $inventory ]]; then
+          if [[ $pass == 2 ]]; then
+            printf 'Owned resources remain: %s\n' "$project" >&2
+            return 1
+          fi
+          printf 'Recovering residual resources for %s\n' "$project" >&2
+          repaired=1
+          if [[ $project == jungle-imp-002-* ]]; then
+            docker compose --project-name "$project" --file compose.yaml down --volumes
+          else
+            docker compose --project-name "$project" -f compose.yaml -f tests/integration/messaging/compose.yaml down --volumes
+          fi
+          inventory=$(val001_inventory "$project") || return
+          [[ -z $inventory ]] || return 1
+        fi
+        if [[ $pass == 2 ]]; then
+          printf 'Verified no Compose resources for %s\n' "$project"
+          count=$((count + 1))
+        fi
+      done
+      if [[ $pass == 1 ]]; then sleep 1; fi
+    done
+    printf 'Verified Compose project inventory count=%s\n' "$count"
+    if [[ $1 == 0 && $count != 17 ]]; then
+      printf 'Expected one PostgreSQL, 13 aggregate, two VAL messaging and one runtime project\n' >&2
+      return 65
+    fi
+    # Recovery cannot convert a legacy runner's incomplete cleanup into PASS.
+    return "$repaired"
+  }
+
+  export -f docker val001_inventory val001_cleanup
+  exec python3 - "$deadline" "$phase_limits" "$grace" "$reserve" <<'PY'
+import datetime
+import os
+from pathlib import Path
+import shlex
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+
+
+def log(message):
+    stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    print(f"{stamp} {message}", flush=True)
+
+
+received_signal = None
+
+
+def cancel(signum, _frame):
+    global received_signal
+    if received_signal is None:
+        received_signal = signum
+
+
+for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+    signal.signal(sig, cancel)
+
+
+def members(leader):
+    group, other = [], []
+    for entry in Path("/proc").iterdir():
+        if not entry.name.isdecimal() or int(entry.name) == leader:
+            continue
+        try:
+            fields = (entry / "stat").read_text().rpartition(") ")[2].split()
+        except (FileNotFoundError, ProcessLookupError):
+            continue
+        if len(fields) > 3 and int(fields[3]) == leader and fields[0] not in ("Z", "X"):
+            (group if int(fields[2]) == leader else other).append(int(entry.name))
+    return group, other
+
+
+def supervise(name, command, stop_at, final_at, *, cleanup=False):
+    if time.monotonic() >= stop_at:
+        log(f"{name} exit=124 reason=insufficient-approved-time")
+        return 124, True
+    log(f"{name} start command={shlex.join(command)}")
+    # Keep the session leader unreaped while inspecting or signalling its group.
+    process = subprocess.Popen(command, stdin=subprocess.DEVNULL, start_new_session=True)
+    pid = process.pid
+
+    def state():
+        exited = os.waitid(os.P_PID, pid, os.WEXITED | os.WNOWAIT | os.WNOHANG)
+        try:
+            group, other = members(pid)
+        except OSError as error:
+            log(f"{name} process inventory failed: {error}")
+            group, other = [], None
+        return exited, group, other
+
+    def send(sig):
+        log(f"{name} group={pid} signal={sig.name}")
+        try:
+            os.killpg(pid, sig)
+        except ProcessLookupError:
+            pass
+        except PermissionError as error:
+            log(f"{name} group signal failed: {error}")
+
+    def settle(until):
+        while time.monotonic() < until:
+            exited, group, other = state()
+            if exited and not group and other == []:
+                return True
+            time.sleep(0.05)
+        exited, group, other = state()
+        return bool(exited and not group and other == [])
+
+    reason = None
+    while reason is None:
+        exited, group, other = state()
+        if received_signal is not None and not cleanup:
+            reason = f"interrupted-by-{signal.Signals(received_signal).name}"
+        elif time.monotonic() >= stop_at:
+            reason = "deadline"
+        elif other != [] or (exited and group):
+            reason = "unexpected-descendants"
+        elif exited:
+            status = process.wait()
+            log(f"{name} end child_status={status} group={pid} descendants=none")
+            return (status if status >= 0 else 128 - status), True
+        else:
+            time.sleep(0.05)
+
+    send(signal.SIGTERM)
+    graceful = settle(min(final_at - 1, time.monotonic() + term_grace))
+    if not graceful:
+        send(signal.SIGKILL)
+    verified = graceful or settle(final_at)
+    exited, group, other = state()
+    child_status = process.wait() if exited else None
+    log(f"{name} end reason={reason} child_status={child_status} group={pid} "
+        f"remaining_group_pids={group} other_session_pids={other} cleanup_verified={verified}")
+    return (128 + received_signal if reason.startswith("interrupted-by-") else 124), verified
+
+
+deadline_epoch, phase_limits, grace, reserve = sys.argv[1:]
+term_grace = int(grace)
+overall = time.monotonic() + (int(deadline_epoch) - time.time())
+stage_cutoff = overall - int(reserve)
+stages = [
+    ("POSTGRES", ["bash", "tests/integration/run-postgres.sh"]),
+    ("MESSAGING-AGGREGATE", ["bash", "tests/integration/messaging/run-aggregate.sh"]),
+    ("VAL-CONSUMERS", ["bash", "tests/integration/messaging/run.sh", "VAL-CONSUMERS"]),
+    ("VAL-DEDUP-WINDOW", ["bash", "tests/integration/messaging/run.sh", "VAL-DEDUP-WINDOW"]),
+    ("FINAL-RUNTIME", ["env", "JUNGLE_VAL001_FINAL_RUNTIME=1", "bash", "tests/integration/runtime/run.sh"]),
+]
+
+# Bind stages and cleanup to the same explicitly authorized local daemon.
+socket = os.environ.get("VAL001_DOCKER_SOCKET", "")
+try:
+    local_socket = socket.startswith("/") and stat.S_ISSOCK(os.stat(socket).st_mode)
+except OSError:
+    local_socket = False
+if not local_socket:
+    sys.exit("VAL001_DOCKER_SOCKET must name the authorized local Unix socket")
+os.environ["DOCKER_HOST"] = f"unix://{os.path.realpath(socket)}"
+os.environ.pop("DOCKER_CONTEXT", None)
+os.environ.pop("BASH_ENV", None)
+os.environ.pop("ENV", None)
+
+with tempfile.TemporaryDirectory(prefix="jungle-val001-projects-", dir="/tmp") as registry:
+    os.environ["VAL001_PROJECTS"] = registry
+    status, verified = 0, True
+    try:
+        for (name, command), limit in zip(stages, map(int, phase_limits.split(",")), strict=True):
+            if received_signal is not None:
+                status = 128 + received_signal
+                break
+            now = time.monotonic()
+            stop_at = min(now + limit, stage_cutoff) - term_grace - 1
+            if name == "VAL-DEDUP-WINDOW" and stop_at - now <= 300:
+                log(f"{name} exit=124 reason=insufficient-approved-time")
+                status = 124
+                break
+            status, verified = supervise(name, command, stop_at, min(stage_cutoff, stop_at + term_grace + 1))
+            if status:
+                break
+    finally:
+        result, cleanup_verified = supervise("COMPOSE-CLEANUP", ["bash", "-c", "val001_cleanup \"$1\"", "_", str(status)],
+                                           overall - term_grace - 1, overall, cleanup=True)
+        log(f"VAL-001 stages_exit={status} stage_descendants_verified={verified} "
+            f"compose_cleanup_exit={result} cleanup_descendants_verified={cleanup_verified} wrapper_signal={received_signal}")
+    sys.exit(status or (128 + received_signal if received_signal is not None else 0)
+             or result or (0 if verified and cleanup_verified else 1))
+PY
+}
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
   val001_main "$@"
 fi

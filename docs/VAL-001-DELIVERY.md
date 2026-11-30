@@ -10,7 +10,7 @@ BRL é operacional e OPENING é interno. Autenticação via IdP é uma extensão
 
 ## Execução futura, após os gates da missão
 
-Em host Linux exclusivo aprovado, confira Bun 1.4.5, Bash, Python 3, GNU coreutils, OpenSSL, curl e Docker/Compose. Confira os digests e a arquitetura nativa das imagens fixadas em `compose.yaml` e `tests/integration/messaging/compose.yaml` (PostgreSQL 16.14 e LocalStack 4.8.1). O lockfile fixa TypeScript 5.9.3, NestJS 11.1.6, MikroORM 6.6.2, Knex 3.1.0, pg 8.16.3 e AWS SDK SQS 3.922.0.
+Em host Linux exclusivo aprovado, confira Bun 1.4.5, Bash, Python 3.10 ou superior com `/proc` acessível, GNU coreutils, OpenSSL, curl e Docker/Compose. Confira os digests e a arquitetura nativa das imagens fixadas em `compose.yaml` e `tests/integration/messaging/compose.yaml` (PostgreSQL 16.14 e LocalStack 4.8.1). O lockfile fixa TypeScript 5.9.3, NestJS 11.1.6, MikroORM 6.6.2, Knex 3.1.0, pg 8.16.3 e AWS SDK SQS 3.922.0.
 
 Confirme o head limpo, as dependências, a autorização e seus limites. Instale com `bun install --frozen-lockfile --no-progress` apenas se a aquisição estiver aprovada. Registre as verificações estáticas e execute `bun run typecheck` e `bun run test` no head aprovado. Depois, faça o preflight VAL-R5 aplicável imediatamente antes dos estágios funcionais. Preserve o sampler, a janela passiva, os limiares e o monitor ativo previstos no contrato funcional. O operador verifica a proveniência, amostras, relógios, portas, monitoramento, orçamento e a autorização antes de iniciar.
 
@@ -20,11 +20,19 @@ Em uma cópia de evidência do transcript recém-concluído, acrescente exatamen
 VAL001_R5_SHA256="$preflight_sha256" \
 VAL001_R5_MAX_AGE_SECONDS="$approved_preflight_age" \
 VAL001_DEADLINE_UTC_EPOCH="$approved_deadline_epoch" \
+VAL001_PHASE_SECONDS="$approved_phase_limits_csv" \
+VAL001_TERM_GRACE_SECONDS="$approved_term_grace" \
+VAL001_CLEANUP_RESERVE_SECONDS="$approved_cleanup_reserve" \
+VAL001_DOCKER_SOCKET="$approved_local_docker_socket" \
 bash tests/integration/val001-run.sh --execute --authorized-head "$approved_head" \
   --authorization "$approval_ref" "$val_r5_transcript"
 ```
 
-O runner chama `run-postgres.sh` (migrations 7/0/7 e integração), as 13 fases de `messaging/run-aggregate.sh`, `VAL-CONSUMERS`, `VAL-DEDUP-WINDOW` e `runtime/run.sh` com E3/E6 no fim da suíte IMP-007. Cada runner administra os recursos próprios. A janela de deduplicação usa mais de 300 segundos após os primeiros envios e precisa de tempo adicional para setup, observações e limpeza. O wrapper registra comando, UTC e saída por estágio, para na primeira falha e solicita encerramento por SIGTERM se o prazo aprovado for atingido. Registre o código do estágio e confirme a limpeza dos recursos identificados por seu projeto, inclusive após interrupção. O aceite depende dos oráculos e do inventário final. [Mapa de evidências](VAL-001-EVIDENCE.md)
+Forneça cinco limites de estágio em segundos, separados por vírgulas, na ordem do wrapper. Ele chama `run-postgres.sh` (migrations 7/0/7 e integração), as 13 fases de `messaging/run-aggregate.sh`, `VAL-CONSUMERS`, `VAL-DEDUP-WINDOW` e `runtime/run.sh` com E3/E6 no fim da suíte IMP-007. A janela de deduplicação usa mais de 300 segundos após os primeiros envios e precisa de tempo adicional para setup e observações.
+
+O supervisor reserva a limpeza final dentro do prazo global e desconta de cada limite o período de SIGTERM e um segundo para verificar a escalada. Cada estágio executa em grupo de processos próprio. Timeout, sinal recebido ou descendente remanescente interrompe o avanço. O supervisor registra o sinal, a saída observada e os descendentes. Se o grupo próprio continuar ativo após a tolerância, envia SIGKILL a esse grupo. Um descendente em outro grupo da sessão ou um inventário de processos inconclusivo torna a verificação inconclusiva e a execução falha.
+
+O socket Unix aprovado fixa o mesmo daemon local para execução e limpeza. Cada projeto Compose entra no registro privado após inventário vazio e antes do primeiro `up`. Dentro da reserva, o wrapper consulta apenas as labels desses projetos, tenta `down --volumes` se houver resíduos e torna a consultar containers, volumes e redes. Timeout, falha do estágio, reparo de resíduo ou limpeza incerta produzem saída de falha. Preserve o transcript com os projetos registrados, sinais, saídas e inventário, e reconcilie eventual resíduo no mesmo daemon antes de reexecutar. [Mapa de evidências](VAL-001-EVIDENCE.md)
 
 ## Exemplos contratuais com resultado esperado
 
