@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "revision": "pcm-000111",
+  "revision": "pcm-000112",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -121,7 +121,8 @@
     "pcm-000108: seven prior PCM artifact SHA256 checks passed; report 7270447292 and partial owner quota evidence review 7270483987 read; main unchanged, R2 branch absent and zero R2 runs independently observed. Current preventive cap and branch policy not established; local checks executor-reported. No runtime acceptance.",
     "pcm-000109: seven prior PCM artifact SHA256 checks passed; current owner attestation 7270628118 read back SHA256 d351d33aad4087ff52fd57db4ee6f6fb77ee4bbd8c9d2ba717bcfd656e3118d8; main unchanged, R2 ref absent and zero R2 runs independently observed. Current no-overage and policy owner-confirmed, not live API verified; final mutable gates required. No runtime acceptance.",
     "pcm-000110: seven prior PCM artifact SHA256 checks passed; R2 exact run/job metadata, failure logs and artifact metadata digest independently confirmed; report values and ZIP contents not independently inspected. Main unchanged. R2 source acquisition immediately precedes VAL-R5; causal hypothesis not proven. Proposal 7270789252 SHA256 45e796fc9d8f2eacc4afb269e24d4c0ac27f99605f145caa8cec5c17334af5fb; no runtime acceptance.",
-    "pcm-000111: eight prior PCM artifact SHA256 checks passed; R3 proposal digest verified; owner local-only authorization 7270836916 read back SHA256 a87a271ab74817c26d3135e4e31df3afaf22d19d0f11fd6d90218968ad0c99f4; main unchanged, R3 remote branch absent and zero R3 runs observed. Local readiness not established; no remote execution authority."
+    "pcm-000111: eight prior PCM artifact SHA256 checks passed; R3 proposal digest verified; owner local-only authorization 7270836916 read back SHA256 a87a271ab74817c26d3135e4e31df3afaf22d19d0f11fd6d90218968ad0c99f4; main unchanged, R3 remote branch absent and zero R3 runs observed. Local readiness not established; no remote execution authority.",
+    "pcm-000112: eight prior PCM artifact SHA256 checks passed; report 7270983478 read, SHA256 e6ee99ed776a29925a44ec2ff42ce6a39cb881f92417ceef6e448162fdc0a644; main unchanged, remote R3 absent and zero R3 runs independently observed. Local commit, ZIP, fixtures, budget audit and tree reconstruction executor-reported, not independently verified. No runtime acceptance."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -236,7 +237,7 @@
     "TECH-D01 natural source FIFO expiry/redelivery accepted for IMP-006 on exact head; mandatory VAL-001 revalidation retained. Actual five-minute broker dedup NOT_RUN; historical intermittent PG failure root cause UNKNOWN; full release verification pending.",
     "Owner launches planned B01-A-R2 only, GPT-6.2 Sol medium, same frozen B01 prompt and safe independent context, after per-run controls, fixture/governance identity, tool equivalence and financial gates. Return full response and observed telemetry; stop for review before B02.",
     "Owner approves IMP-003-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7251148639, exact UTF-8 body SHA256 9b5a7020190d33250fc106922e2b40965b918e6efdcea0d589adc6bf3062eda3, base 0c58b7aea1c9316003174db227246832669eb096, IMP3-A01–A08, canonical issue creation, bounded financial engine/recovery implementation, locked dependency/image acquisition, exclusive disposable PostgreSQL resources/migrations/negative tests/fault injection and owned cleanup, branch PR and PCM. Then revalidate readiness and owner launch. No implementation, merge, closure, subagents, global or schema changes authorized now.",
-    "Owner launches Codex for IMP-007-HOSTED-VALIDATION-R3-PREP only under https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270836916 SHA256 a87a271ab74817c26d3135e4e31df3afaf22d19d0f11fd6d90218968ad0c99f4; one local preparation from exact R2 head in new sibling jungle-gaming-imp-007-hosted-r3 / validation/imp-007-hosted-r3. Fixed 180s passive settling, unchanged VAL-R5, audit 45min budget, exact review ZIP and stop. No push, job, retry, costs, backend edits, settings changes, PR, merge, closure or VAL-001.",
+    "Owner uploads existing imp007-hosted-r3-review.zip (25822 bytes, SHA256 696dd7ca175ba4e70b6babf45201087fa6809437cbe73950ff1dbcd10a7f6fcd) from local path in report https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7270983478. Independently verify both exact diffs, tree, timing/order, unchanged gates and fixtures, assess 45min budget and cleanup/evidence risk before any execution proposal. No further preparation, push, job, retry or costs authorized.",
     "Owner returns observed or safely recoverable B01-A-R2 metadata (actual runtime, preflight, prompt/fixture/tool equivalence, financial controls, elapsed and quota). No rerun. Consolidate B01 and verify frozen B02 prompt/fixtures and readiness before any B02-B-R1 dispatch."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
