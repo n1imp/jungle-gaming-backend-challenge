@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000118`
+Read-only derived projection | Source main: `6479549814c2149bd49454fb8e5f03ddfff8ff3e` | Logical revision: `pcm-000119`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–006 integrated verified; 177 unit tests reported and 116 PostgreSQL integration tests verified from VAL-R5 logs; independent runtime rerun and full product acceptance pending. Global completion unknown.**
 
@@ -458,3 +458,7 @@ Concurrent B01-B-R2 documentary PASS / metadata pending reconciled and preserved
 ## VAL-001-PREP-R2-FIX-R1 static review approved
 
 [Review and owner publication authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7273583524): exact local reported head `2c8692f8ce380c4177f3dab49414b6f9ce3267be`, reconstructed tree `a4bce49de7a12c66538f806745f9ff1548fbe05e`; F01/F02 resolved, F03 semantic typecheck pending, Regression Guard PARTIAL, runtime NOT_RUN. Preserve local worktree, no further dispatch or integration authorization. [IMP-007 canonical update](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7273540870): OCI aborted; alternative evaluation only. Assigned session reconciles its records. [Handoff](handoffs/val001-prep-r2-fix-r1-reviewed.json).
+
+## VAL-001-PREP-R2 F03 resolved
+
+[Operator-reported strict typecheck PASS and owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7274646790) on exact local head `2c8692f8ce380c4177f3dab49414b6f9ce3267be`, Bun 1.4.5 / TS 5.9.3, no new code revision or installations. Static review approved; functional Regression Guard PARTIAL and final VAL NOT_READY. Preserve worktree. [Current IMP-007 authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7274558451): focused A05 test-only correction and bounded validation, separate session; no interference. [Handoff](handoffs/val001-prep-r2-typecheck-pass.json).

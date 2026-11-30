@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "committed_revision": "pcm-000118",
+  "committed_revision": "pcm-000119",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000117",
-  "checkpoint_pointer": "checkpoints/val001-prep-r2-fix-r1-reviewed.json",
+  "parent_revision": "pcm-000118",
+  "checkpoint_pointer": "checkpoints/val001-prep-r2-typecheck-pass.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/val001-prep-r2-fix-r1-reviewed.json",
+  "handoff_pointer": "handoffs/val001-prep-r2-typecheck-pass.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -571,7 +571,10 @@
     "handoffs/val001-prep-r2-authorized.json",
     "events/val001-prep-r2-fix-r1-reviewed.jsonl",
     "checkpoints/val001-prep-r2-fix-r1-reviewed.json",
-    "handoffs/val001-prep-r2-fix-r1-reviewed.json"
+    "handoffs/val001-prep-r2-fix-r1-reviewed.json",
+    "events/val001-prep-r2-typecheck-pass.jsonl",
+    "checkpoints/val001-prep-r2-typecheck-pass.json",
+    "handoffs/val001-prep-r2-typecheck-pass.json"
   ],
   "parallel_workstreams": [
     {

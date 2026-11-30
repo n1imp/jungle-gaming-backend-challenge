@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "revision": "pcm-000118",
+  "revision": "pcm-000119",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -128,7 +128,8 @@
     "pcm-000115: ten previous PCM file hashes verified; canonical main and PCM expected head read; R3 report/review and OCI capacity/ARM64 metadata comments read back. Bun digest independently verified via release API; registry metadata owner-reported. R3 failed VAL-R5, no new functional acceptance.",
     "pcm-000116: 11 selected pcm-000115 SHA256 checks and checkpoint/core/decisions coherence verified; canonical main unchanged; private repo, push permission and no workflows in main/PCM trees observed; Issue29 comment 7272409927 read back, exact UTF-8 body SHA256 22447d1f528f891f3177c9c0edf17bfbf6bcf61462ca7828efa0eace2ede0004; 74 unique mapped IDs, 40 primary VAL, no runtime or matrix promotion. Historical full inventory not rehashed.",
     "pcm-000117: latest immutable pcm-000116 checkpoint, dashboard and decisions checksums matched; main/candidate/R3 complete recursive trees compared, all 11 allowlist paths non-overlapping, Issue29 approval comment 7272749617 exact body SHA256 2850852ddaa290ffaa594ad9aca35806e6c0b860fbd3c2904812dce5cdd17502; prior VAL proposal remains distinct.",
-    "pcm-000118: prior pcm-000117 selected nine checksums and checkpoint coherence verified; both uploaded patch SHA256 hashes independently verified, 11 paths, nine unchanged patch sections, six new Git blob IDs, 90 predicate cases, bash syntax, 74 IDs/40 primary; reconstructed tree matches reported a4bce49de7a12c66538f806745f9ff1548fbe05e. Review comment 7273583524 exact digest a67bf3daef11fba7e627def41897e4e8d3efd0a4bdcbeb87c6c34c5048e40680."
+    "pcm-000118: prior pcm-000117 selected nine checksums and checkpoint coherence verified; both uploaded patch SHA256 hashes independently verified, 11 paths, nine unchanged patch sections, six new Git blob IDs, 90 predicate cases, bash syntax, 74 IDs/40 primary; reconstructed tree matches reported a4bce49de7a12c66538f806745f9ff1548fbe05e. Review comment 7273583524 exact digest a67bf3daef11fba7e627def41897e4e8d3efd0a4bdcbeb87c6c34c5048e40680.",
+    "pcm-000119: prior pcm-000118 nine artifact checksums and checkpoint coherence verified; canonical contract and review bodies reverified; operator-reported semantic typecheck PASS recorded in https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7274646790 (SHA256 c4664c8539e0f767e70a969881995bc2b799f48cc47a416b6c98302495e04a39). F03 resolved for exact reported local head only; no independent execution."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -148,7 +149,8 @@
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
   "stale_sources": [
-    "IMP-007 canonical update https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7273540870 observed after pcm-000117: OCI route aborted, alternate evaluation proposed; existing IMP-007 records preserved for assigned session reconciliation. No OCI action permitted."
+    "IMP-007 canonical update https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7273540870 observed after pcm-000117: OCI route aborted, alternate evaluation proposed; existing IMP-007 records preserved for assigned session reconciliation. No OCI action permitted.",
+    "IMP-007 update https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7274558451 observed after pcm-000118: WSL recovery failed at A05, focused test-only correction and bounded validation authorized separately. Assigned session reconciles canonical status; historical PCM operational records preserved, not executable authority."
   ],
   "unverified": [
     "Complete cross-session history",
@@ -218,8 +220,8 @@
     "Revised validation commit/tree and product candidate tree reported only; pre-push exact identity and no additional matching workflows must be checked; live quota/control, actual remote versions, gates, suites and evidence pending.",
     "OCI capacity, actual quota/residual resource inventory, native ARM64 execution and acquisition integrity unverified. No new execution authorized.",
     "VAL-001 static mapping does not establish exhaustive assertions or functional coverage; README candidate-only commands and standalone SQS send smoke remain unverified; final head/allowlist/environment/owner runtime authorization pending. AI_ENV #22/#25 closed not_planned canonically; stale historical PCM operational records retained, no reactivation.",
-    "VAL-001-PREP-R2 local worktrees, permissions, compiler availability, implementation and static checks not observed; owner launch pending; runtime NOT_RUN. No full historical inventory rehash.",
-    "VAL-001-PREP-R2 semantic typecheck and runtime NOT_RUN; full postimage hashes of five modified existing files and local commit object/cleanliness/locks not independently verified. No full historical rehash."
+    "Historical VAL-001-PREP-R2 preflight gaps superseded by review 7273583524 and operator typecheck PASS https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7274646790; local environment not independently inspected; runtime NOT_RUN.",
+    "VAL-001-PREP-R2 typecheck PASS operator-reported; local execution, dependency inventory, five existing-file full postimage hashes and local commit object/cleanliness/locks not independently verified. Final integrated-head typecheck and runtime NOT_RUN. No full historical rehash."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",

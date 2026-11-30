@@ -2141,7 +2141,7 @@
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7273583524",
       "priority": null,
       "blockers": [
-        "F03 semantic typecheck NOT_RUN; final VAL-001 dependency and owner execution gates remain"
+        "Final VAL-001 dependency and owner execution gates remain; integrated-head typecheck required"
       ],
       "baseline": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
       "contract_revision": "VAL-001-PREP-R2-SPEC-R1",
@@ -2174,14 +2174,17 @@
       "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7273583524",
       "review_comment_sha256": "a67bf3daef11fba7e627def41897e4e8d3efd0a4bdcbeb87c6c34c5048e40680",
       "patch_sha256": "e51a4578ae634524d211c2c5965688e3bf3cac16e0d070c006fe733f44eb292f",
-      "regression_guard": "PARTIAL",
+      "regression_guard": "PARTIAL_FUNCTIONAL_STATIC_ACCEPTED_WITH_REPORTED_TYPECHECK",
       "integration_authorized": false,
       "review_findings": [
         "F01 RESOLVED",
         "F02 RESOLVED",
-        "F03 OPEN VALIDATION DEBT"
+        "F03 RESOLVED_OPERATOR_REPORTED_TYPECHECK_PASS"
       ],
-      "validation_status": "NOT_RUN_FUNCTIONAL"
+      "validation_status": "NOT_RUN_FUNCTIONAL",
+      "typecheck_status": "PASS_OPERATOR_REPORTED_EXACT_LOCAL_HEAD",
+      "typecheck_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7274646790",
+      "typecheck_comment_sha256": "c4664c8539e0f767e70a969881995bc2b799f48cc47a416b6c98302495e04a39"
     }
   ],
   "acceptance_matrix": {
