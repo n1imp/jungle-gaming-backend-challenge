@@ -1620,8 +1620,8 @@
       "branch": "feat/imp-007-operations-observability",
       "mode": "IMPLEMENTATION",
       "risk": "STANDARD High",
-      "readiness": "BLOCKED_HOSTED_REVISION_OWNER_GATE",
-      "next_action": "Owner approves exact alternate Docker tuple 28.0.4/28.0.4/Compose2.38.2 and bounded local harness revision under https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268686259 SHA256 da6d5ffc27c11fbd2f2f042ffa493a04f2885f257b3a58938f949c1e3e1f36f5; provide exact full diff for technical review; no push, tests, installs, sampling or remote trigger.",
+      "readiness": "BLOCKED_HOSTED_REVISION_AUTHORIZED_LOCAL_GATE_PENDING",
+      "next_action": "Owner resumes Codex in existing validation worktree/branch at 07339fb72e6316c1a98bcf0533c05415915c443e under https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268738869 SHA256 b32b1956aeb16593de626b1e90f0900c247804e06014098ca2863b8138113f88. One bounded local revision: exact alternate tuple 28.0.4/28.0.4/2.38.2 conditional, evidence retention, exact full diff for independent review; no push, tests, installs, sampling or trigger.",
       "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
       "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
       "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -1809,7 +1809,7 @@
       },
       "proposed_hosted_validation": {
         "id": "IMP-007-HOSTED-VALIDATION-R1",
-        "status": "LOCAL_PREPARATION_COMPLETED_REVIEW_CHANGES_PROPOSED",
+        "status": "LOCAL_REVISION_AUTHORIZED",
         "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268365504",
         "sha256": "5b554d63869a8bdc7b08395fd1faf7dd776115123af5d8fbbfed90f7aec15d46",
         "runner": "ubuntu-24.04 x64 private hosted VM",
@@ -1845,7 +1845,11 @@
         "diff_review": "NOT_INDEPENDENTLY_INSPECTED",
         "revision_proposal": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268686259",
         "revision_proposal_sha256": "da6d5ffc27c11fbd2f2f042ffa493a04f2885f257b3a58938f949c1e3e1f36f5",
-        "alternate_toolchain": "PROPOSED_EXACT_28.0.4_28.0.4_2.38.2_CONDITIONAL"
+        "alternate_toolchain": "OWNER_APPROVED_EXACT_28.0.4_28.0.4_2.38.2_CONDITIONAL_NOT_RUNTIME_PASS",
+        "revision": "AUTHORIZED_LOCAL_ONLY",
+        "revision_authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7268738869",
+        "revision_authorization_sha256": "b32b1956aeb16593de626b1e90f0900c247804e06014098ca2863b8138113f88",
+        "revision_passes_consumed": 0
       }
     },
     {
