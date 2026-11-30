@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000122",
+  "state_revision": "pcm-000123",
   "status": "PARTIAL",
-  "phase": "IMP-007 exact local A02 binding correction awaiting technical review",
-  "focus": "IMP-007-A02-BINDING-FIX-R1 validation FAIL; Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision.",
+  "phase": "IMP-007 exact local A02 diagnosis awaiting technical review",
+  "focus": "IMP-007-A02-SQS-ORACLE-R1 diagnostic runtime DIAGNOSTIC_PASS_ONLY; Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -152,21 +152,21 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "VAL-001-PREP-R2 static review APPROVED; F03 resolved by operator-reported strict typecheck PASS on exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be; preserve worktree and patches, no further prep dispatch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, rerun typecheck on integrated head and obtain owner runtime authorization. No push, PR, merge, closure, installation or functional execution. IMP-007-A02-BINDING-FIX-R1 validation FAIL; Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision.",
+  "next_eligible_action": "VAL-001-PREP-R2 static review APPROVED; F03 resolved by operator-reported strict typecheck PASS on exact local head 2c8692f8ce380c4177f3dab49414b6f9ce3267be; preserve worktree and patches, no further prep dispatch. Final VAL-001 NOT_READY: wait for IMP-007 integration, revalidate final base/contract/allowlist/environment, rerun typecheck on integrated head and obtain owner runtime authorization. No push, PR, merge, closure, installation or functional execution. IMP-007-A02-BINDING-FIX-R1 validation FAIL; Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision. IMP-007-A02-SQS-ORACLE-R1 diagnostic runtime DIAGNOSTIC_PASS_ONLY; Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
     "status": "BLOCKED",
     "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
     "acceptance_status": "PARTIAL",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7276681588",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277047334",
     "dependencies": [
       "IMP-005",
       "IMP-006"
     ],
     "priority": null,
     "blockers": [
-      "Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision."
+      "Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision."
     ],
     "implementation_status": "LOCAL_TEST_ONLY_BINDING_CORRECTION_COMMITTED_NO_PR",
     "objective": "Operations and observability",
@@ -176,8 +176,8 @@
     "branch": "feat/imp-007-operations-observability",
     "mode": "IMPLEMENTATION",
     "risk": "STANDARD High",
-    "readiness": "TECHNICAL_REVIEW_PENDING",
-    "next_action": "Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision.",
+    "readiness": "DIAGNOSTIC_REVIEW_PENDING",
+    "next_action": "Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision.",
     "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
     "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -190,8 +190,8 @@
     "preflight_status": "PASS",
     "recommended_model": "gpt-6.2-sol",
     "reasoning_effort": "high",
-    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7276681588",
-    "executor_evidence_sha256": "e7c4d95129f7830d0806f4f21af23c033f8e438b9890694480f558ddbb3f79d3",
+    "executor_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277047334",
+    "executor_evidence_sha256": "f701d2f39edbd851d3960726408f55aa38353c1a3e2adaa0ce90c4959227d36e",
     "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493",
     "review_comment_sha256": "a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a",
     "head": "169cd2f485b56d3174073e75edc1e3b7f04408bc",
@@ -893,6 +893,267 @@
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7276681588",
       "evidence_sha256": "737a0f9ffe03684bca0e92d3a3072644cdf255a116e07a38b4f248921026ea53",
       "next": "Tech Lead reviews the binding correction and validation evidence on the exact local head. Further execution or publication requires a new owner decision.",
+      "new_execution_authority": false
+    },
+    "a02_sqs_oracle_r1": {
+      "mission": "IMP-007-A02-SQS-ORACLE-R1",
+      "path": "DIAG",
+      "selection_reason": "Prior logs lack same-actor state/gauge/probe chronology needed to establish test-boundary cause.",
+      "head": "169cd2f485b56d3174073e75edc1e3b7f04408bc",
+      "tree": "b9e4ff0837d28e9ff6662b0bf534a71c7fa312b7",
+      "src_tree": "a84d4c5db9d32be3678adc669775d79a461d5005",
+      "temporary_paths": [
+        "tests/integration/runtime/acceptance.ts",
+        "tests/integration/runtime/support.ts"
+      ],
+      "clean_worktree": true,
+      "instrumentation_sha256": "67988b777196617ebaa28c5f68cd953b40087c19ee130c6f91309c40e142d2fb",
+      "preflight_status": "PASS",
+      "preflight_exit": 0,
+      "preflight_samples": 84,
+      "preflight_elapsed_seconds": 165.00031651,
+      "preflight_budget_used": 1,
+      "preflight_stop": [],
+      "runtime_command": [
+        "bun",
+        "run",
+        "test:runtime"
+      ],
+      "runtime_exit": 0,
+      "runtime_status": "DIAGNOSTIC_PASS_ONLY",
+      "runtime_budget_used": 1,
+      "runtime_timeout": null,
+      "during_samples": 53,
+      "monitor_stops": [],
+      "diagnostic_event_counts": {
+        "runtime_state": 19,
+        "metrics_snapshot": 75,
+        "pg_stop_begin": 1,
+        "pg_stop_done": 1,
+        "pg_stopped": 2,
+        "pg_http_outage": 1,
+        "pg_gauge_wait_done": 1,
+        "pg_start_begin": 1,
+        "pg_start_done": 1,
+        "pg_http_recovery": 3,
+        "pg_recovery_gauge_wait_done": 1,
+        "sqs_stop_begin": 1,
+        "consumer": 4,
+        "publisher": 5,
+        "sqs_stop_done": 1,
+        "sqs_stopped": 2,
+        "sqs_http_outage": 1,
+        "consumer_unavailable_wait_begin": 1,
+        "consumer_unavailable_wait_done": 1,
+        "consumer_unavailable_wait_end": 1,
+        "sqs_gauge_wait_done": 1,
+        "sqs_start_begin": 1,
+        "sqs_start_done": 1,
+        "sqs_http_recovery": 3,
+        "consumer_ready_wait_done": 1,
+        "sqs_recovery_gauge_wait_done": 1,
+        "suite_cleanup_begin": 1,
+        "before_suite_cleanup": 2
+      },
+      "postgres_recovery_and_binding": "OBSERVED",
+      "localstack_restart_and_binding": "OBSERVED",
+      "native_probe_observations": [
+        {
+          "at": 54508.845057,
+          "phase": "pg_stopped",
+          "service": "localstack",
+          "result": "reachable",
+          "started": 54491.68391,
+          "elapsed": 17.158540999997058
+        },
+        {
+          "at": 55989.243855,
+          "phase": "pg_http_recovery",
+          "service": "localstack",
+          "result": "reachable",
+          "started": 55961.674364,
+          "elapsed": 27.566889000001538
+        },
+        {
+          "at": 56000.058145,
+          "phase": "pg_http_recovery",
+          "service": "postgres",
+          "result": "reachable",
+          "started": 55961.205186,
+          "elapsed": 38.85085799999797
+        },
+        {
+          "at": 56493.708349,
+          "phase": "pg_stopped",
+          "service": "postgres",
+          "result": "other_failure",
+          "started": 54490.890582,
+          "elapsed": 2002.8155659999975
+        },
+        {
+          "at": 57726.822968,
+          "phase": "sqs_stopped",
+          "service": "localstack",
+          "result": "ECONNRESET",
+          "started": 57700.437233,
+          "elapsed": 26.38373500000307
+        },
+        {
+          "at": 57761.762187,
+          "phase": "sqs_stopped",
+          "service": "postgres",
+          "result": "reachable",
+          "started": 57698.216174,
+          "elapsed": 63.544113999996625
+        },
+        {
+          "at": 62909.652275,
+          "phase": "sqs_http_recovery",
+          "service": "localstack",
+          "result": "reachable",
+          "started": 62898.119661,
+          "elapsed": 11.530620000005001
+        },
+        {
+          "at": 62920.732464,
+          "phase": "sqs_http_recovery",
+          "service": "postgres",
+          "result": "reachable",
+          "started": 62897.628544,
+          "elapsed": 23.102922999998555
+        }
+      ],
+      "owned_health_before_cleanup": [
+        {
+          "at": 83949.320836,
+          "phase": "before_suite_cleanup",
+          "service": "POSTGRES",
+          "started": 83856.855795,
+          "id": "6d8905e925a7",
+          "status": "running",
+          "health": "healthy"
+        },
+        {
+          "at": 83953.289981,
+          "phase": "before_suite_cleanup",
+          "service": "LOCALSTACK",
+          "started": 83857.522081,
+          "id": "3f370b1f57a3",
+          "status": "running",
+          "health": "healthy"
+        }
+      ],
+      "binding_observations": {
+        "postgres": "6d8905e925a7 5432/tcp -> 127.0.0.1:60969",
+        "localstack": "3f370b1f57a3 4566/tcp -> 127.0.0.1:45029"
+      },
+      "cleanup_inventory_exit": 0,
+      "owned_runner_cleanup": true,
+      "historical_root_cause": "UNKNOWN",
+      "historical_raw_wsl_evidence": "PARTIAL",
+      "actual_five_minute_dedup": "NOT_RUN",
+      "VAL-001": "NOT_RUN",
+      "full_regression": "NOT_RUN_IN_DIAG",
+      "full_acceptance": "PARTIAL",
+      "publication": "LOCAL_HEAD_PRESERVED",
+      "independent_review": "PENDING",
+      "stop_condition": "OWNER_RESERVED_GATE",
+      "current_diagnosis": "RECOVERY_GAUGE_STALE_MATCHES_CONFIRMED; PRIOR_SQS_STATE_TIMEOUT_NOT_REPRODUCED",
+      "production_defect_indicated": false,
+      "same_consumer_states": [
+        {
+          "at": 53691.649164,
+          "index": 0,
+          "pid": 30425,
+          "role": "sqs-consumer",
+          "processSeries": "1f67f5f5-df50-4edc-8ad7-f5ee64a2b340",
+          "phase": "runtime_state",
+          "state": "starting"
+        },
+        {
+          "at": 53853.532644,
+          "index": 1,
+          "pid": 30425,
+          "role": "sqs-consumer",
+          "processSeries": "1f67f5f5-df50-4edc-8ad7-f5ee64a2b340",
+          "phase": "runtime_state",
+          "state": "ready"
+        },
+        {
+          "at": 57969.342421,
+          "index": 5,
+          "pid": 30425,
+          "role": "sqs-consumer",
+          "processSeries": "1f67f5f5-df50-4edc-8ad7-f5ee64a2b340",
+          "phase": "runtime_state",
+          "state": "unavailable"
+        },
+        {
+          "at": 64046.071487,
+          "index": 12,
+          "pid": 30425,
+          "role": "sqs-consumer",
+          "processSeries": "1f67f5f5-df50-4edc-8ad7-f5ee64a2b340",
+          "phase": "runtime_state",
+          "state": "ready"
+        }
+      ],
+      "recovery_gauges": {
+        "postgres": {
+          "matched": {
+            "at": 4228.350877,
+            "index": 2,
+            "pid": 30315,
+            "role": "outbox-publisher",
+            "processSeries": "0cbdd5e7-e57a-42e6-859c-18c78b60f79e",
+            "phase": "metrics_snapshot",
+            "database": "available",
+            "broker": "unobserved"
+          },
+          "first_fresh": {
+            "at": 57224.690301,
+            "index": 54,
+            "pid": 30315,
+            "role": "outbox-publisher",
+            "processSeries": "0cbdd5e7-e57a-42e6-859c-18c78b60f79e",
+            "phase": "metrics_snapshot",
+            "database": "available",
+            "broker": "unobserved"
+          }
+        },
+        "localstack": {
+          "matched": {
+            "at": 53878.666463,
+            "index": 2,
+            "pid": 30425,
+            "role": "sqs-consumer",
+            "processSeries": "1f67f5f5-df50-4edc-8ad7-f5ee64a2b340",
+            "phase": "metrics_snapshot",
+            "database": "unobserved",
+            "broker": "available",
+            "depth": 2
+          },
+          "first_fresh": {
+            "at": 64069.449917,
+            "index": 13,
+            "pid": 30425,
+            "role": "sqs-consumer",
+            "processSeries": "1f67f5f5-df50-4edc-8ad7-f5ee64a2b340",
+            "phase": "metrics_snapshot",
+            "database": "unobserved",
+            "broker": "available",
+            "depth": 0
+          }
+        }
+      },
+      "sqs_unavailable_after_stop_ms": 271.145,
+      "sqs_unavailable_wait_ms": 241.237,
+      "sqs_ready_after_http_recovery_ms": 1148.456,
+      "fresh_consumer_ready_between_pg_recovery_and_sqs_stop": false,
+      "typecheck_exit": 0,
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277047334",
+      "evidence_sha256": "40d959a196c1ed617ef1addbf3ee703b504111320a5f79ff3b921b32e4227970",
+      "next": "Tech Lead reviews the A02 diagnostic evidence on the exact local head. Further execution or correction requires a new decision.",
       "new_execution_authority": false
     }
   },
