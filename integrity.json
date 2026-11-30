@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "revision": "pcm-000127",
+  "revision": "pcm-000128",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -137,7 +137,8 @@
     "pcm-000124: parent 08b0389f1d343e1ce11dc652d7c86011b9f95e3b; bounded A02 test correction stopped at static typecheck, recorded at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277259396, SHA-256 a95c002241b8e23f908292bd5c57444ec250440633f428cc07208d167505699b.",
     "pcm-000125: parent c5c382495579579e374f0238e29fe770647a2b8c; bounded A02 static recovery and original-cycle outcome recorded at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7277781391, SHA-256 295ce7c79a33d564729e5d415a8bd3b5ceea269c9eecfdd7542e85b5206b8203.",
     "pcm-000126: reconciled parent 955af6e2e3c5e5f6478826087297385ffe7c6b07; canonical Docker forwarding blocker and verified regression evidence https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7278079874, SHA-256 5a768ef52af9cc8c82d098b557c717faea499747e1382058cd0eec25a131847c.",
-    "pcm-000127: reconciled pcm-000126 at ea4ae7af5756f2153981c195e0be9f48668038ea; contract and authorization, 81 indexed files, and canonical report at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7280343139 verified."
+    "pcm-000127: reconciled pcm-000126 at ea4ae7af5756f2153981c195e0be9f48668038ea; contract and authorization, 81 indexed files, and canonical report at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7280343139 verified.",
+    "pcm-000128: TL-P17 and prior 390 checksums verified; exact base and local HEAD retained; A1 stopped at typecheck exit 2. Read back https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7280909343, SHA-256 7c716164ecdab47a2805891790a6da5e9369ef4068b1fde3e8d09bc6360aa853."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -235,7 +236,8 @@
     "IMP-007-A02 historical cause remains UNKNOWN; independent technical review pending.",
     "IMP-007-A02 historical cause remains UNKNOWN; independent technical review pending.",
     "IMP-007 exact-head functional runtime, independent acceptance review, origin of Windows port exclusions and historical application timeout cause remain pending or unknown.",
-    "IMP-007 outbox unknown-commit histogram boundary finding based on static flow; no runtime measurement or new independent review."
+    "IMP-007 outbox unknown-commit histogram boundary finding based on static flow; no runtime measurement or new independent review.",
+    "IMP-007 A1 candidate has no validated commit; observer and runtime oracles, new regressions and independent review remain pending."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -267,7 +269,8 @@
     "Owner approves IMP-003-SPEC-R1 at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7251148639, exact UTF-8 body SHA256 9b5a7020190d33250fc106922e2b40965b918e6efdcea0d589adc6bf3062eda3, base 0c58b7aea1c9316003174db227246832669eb096, IMP3-A01–A08, canonical issue creation, bounded financial engine/recovery implementation, locked dependency/image acquisition, exclusive disposable PostgreSQL resources/migrations/negative tests/fault injection and owned cleanup, branch PR and PCM. Then revalidate readiness and owner launch. No implementation, merge, closure, subagents, global or schema changes authorized now.",
     "Tech Lead reviews the failed gate on the exact local head. Any further validation or correction requires a new decision.",
     "Owner returns observed or safely recoverable B01-A-R2 metadata (actual runtime, preflight, prompt/fixture/tool equivalence, financial controls, elapsed and quota). No rerun. Consolidate B01 and verify frozen B02 prompt/fixtures and readiness before any B02-B-R1 dispatch.",
-    "Tech Lead reviews the production histogram boundary and the owner authorizes any production correction before execution resumes."
+    "Tech Lead reviews the production histogram boundary and the owner authorizes any production correction before execution resumes.",
+    "Tech Lead revisa o patch preservado e o FAIL de typecheck. Correção de tipos e retomada exigem decisão explícita."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }

@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "committed_revision": "pcm-000127",
+  "committed_revision": "pcm-000128",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000126",
-  "checkpoint_pointer": "checkpoints/imp007-review-fix-r1-blocked.json",
+  "parent_revision": "pcm-000127",
+  "checkpoint_pointer": "checkpoints/imp007-review-fix-r1-a1-typecheck-blocked.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/imp007-review-fix-r1-blocked.json",
+  "handoff_pointer": "handoffs/imp007-review-fix-r1-a1-typecheck-blocked.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -598,7 +598,10 @@
     "handoffs/imp007-runtime-completion-r1-blocked.json",
     "events/imp007-review-fix-r1-blocked.jsonl",
     "checkpoints/imp007-review-fix-r1-blocked.json",
-    "handoffs/imp007-review-fix-r1-blocked.json"
+    "handoffs/imp007-review-fix-r1-blocked.json",
+    "events/imp007-review-fix-r1-a1-typecheck-blocked.jsonl",
+    "checkpoints/imp007-review-fix-r1-a1-typecheck-blocked.json",
+    "handoffs/imp007-review-fix-r1-a1-typecheck-blocked.json"
   ],
   "parallel_workstreams": [
     {
