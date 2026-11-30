@@ -4,6 +4,10 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../../.."
 
 # Keep both sockets open during selection so the kernel assigns distinct ports.
 # Docker owns the actual reservation. A collision during startup fails this run.
+if [[ -v JUNGLE_RUNTIME_TEST_POSTGRES_PORT || -v JUNGLE_RUNTIME_TEST_LOCALSTACK_PORT ]]; then
+  postgres_port="${JUNGLE_RUNTIME_TEST_POSTGRES_PORT-}"
+  localstack_port="${JUNGLE_RUNTIME_TEST_LOCALSTACK_PORT-}"
+else
 ports=$(python3 - <<'PY'
 from socket import AF_INET, SOCK_STREAM, socket
 
@@ -14,6 +18,7 @@ with socket(AF_INET, SOCK_STREAM) as postgres, socket(AF_INET, SOCK_STREAM) as l
 PY
 )
 read -r postgres_port localstack_port <<< "$ports"
+fi
 if [[ ! $postgres_port =~ ^[1-9][0-9]{3,4}$ || ! $localstack_port =~ ^[1-9][0-9]{3,4}$ ]] ||
    (( postgres_port < 1024 || postgres_port > 65535 ||
       localstack_port < 1024 || localstack_port > 65535 || postgres_port == localstack_port )); then
