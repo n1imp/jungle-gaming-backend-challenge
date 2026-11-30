@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "revision": "pcm-000130",
+  "revision": "pcm-000131",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -140,7 +140,8 @@
     "pcm-000127: reconciled pcm-000126 at ea4ae7af5756f2153981c195e0be9f48668038ea; contract and authorization, 81 indexed files, and canonical report at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7280343139 verified.",
     "pcm-000128: TL-P17 and prior 390 checksums verified; exact base and local HEAD retained; A1 stopped at typecheck exit 2. Read back https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7280909343, SHA-256 7c716164ecdab47a2805891790a6da5e9369ef4068b1fde3e8d09bc6360aa853.",
     "pcm-000129: TL-P17 and the prior 393 checksums verified. Candidate 2f354024a59a64ea908cfa01e85c6d69b5e7e967; result EVIDENCE_READY_FOR_REVIEW; evidence https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7281637710, SHA-256 a15c0bcaf2a98d1092bc43b84dc44c5ea029584286784127e953b74ed245a8f4.",
-    "pcm-000130: R2 TL-P17 and prior 396 checksums verified. Typecheck exit 2, no candidate commit. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7282749038, SHA-256 e7232788163f8663de0962663160520114e2ee567c12c5d200425793b8ee0bdc."
+    "pcm-000130: R2 TL-P17 and prior 396 checksums verified. Typecheck exit 2, no candidate commit. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7282749038, SHA-256 e7232788163f8663de0962663160520114e2ee567c12c5d200425793b8ee0bdc.",
+    "pcm-000131: TL-P17 and the prior 399 checksums verified. Candidate 6c81d9fc60333f513a649af07b18f1bc5f3deb2f; result BLOCKED; evidence https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7283084078, SHA-256 971beb0cee5245f54ac391912c7470fb61f9a8e0c039ecf4a1d1c7b9476daaeb."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -239,7 +240,7 @@
     "IMP-007-A02 historical cause remains UNKNOWN; independent technical review pending.",
     "IMP-007 exact-head functional runtime, independent acceptance review, origin of Windows port exclusions and historical application timeout cause remain pending or unknown.",
     "IMP-007 outbox unknown-commit histogram boundary finding based on static flow; no runtime measurement or new independent review.",
-    "IMP-007 R2 F03: demonstração independente de contagem, soma e buckets pendente. Patch local preservado sem commit; zero retries."
+    "IMP-007 R2 F03 permanece aberto. Runtime e evidência independente dos histogramas ao vivo pendentes."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -272,7 +273,7 @@
     "Tech Lead reviews the failed gate on the exact local head. Any further validation or correction requires a new decision.",
     "Owner returns observed or safely recoverable B01-A-R2 metadata (actual runtime, preflight, prompt/fixture/tool equivalence, financial controls, elapsed and quota). No rerun. Consolidate B01 and verify frozen B02 prompt/fixtures and readiness before any B02-B-R1 dispatch.",
     "Tech Lead reviews the production histogram boundary and the owner authorizes any production correction before execution resumes.",
-    "Revisar independentemente o patch preservado e a falha R2-A03. Corrigir e reexecutar o gate depende de nova decisão explícita do proprietário."
+    "Revisar independentemente o HEAD local 6c81d9fc60333f513a649af07b18f1bc5f3deb2f e o pacote privado. Qualquer novo ciclo temporal depende de decisão explícita do proprietário."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
