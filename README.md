@@ -30,13 +30,16 @@ cada comando em um terminal com as variáveis do projeto exportadas ou inicie os
 quatro no mesmo Bash para registrar seus PIDs:
 
 ```bash
-bash scripts/local-runtime.sh run api & api_pid=$!
+JUNGLE_HTTP_PORT=3000 bash scripts/local-runtime.sh run api & api_pid=$!
 JUNGLE_OBSERVE_SHARED=1 bash scripts/local-runtime.sh run sqs-consumer & consumer_pid=$!
 bash scripts/local-runtime.sh run reference-worker & reference_pid=$!
 JUNGLE_OBSERVE_SHARED=1 bash scripts/local-runtime.sh run outbox-publisher & publisher_pid=$!
 curl -fsS http://127.0.0.1:3000/health/live
 curl -fsS http://127.0.0.1:3000/health/ready
 ```
+
+Consulte as rotas health após a API publicar o endereço no log. Aguarde
+`ready` retornar HTTP 200 antes de enviar os exemplos financeiros.
 
 Cada role aceita exatamente um argumento. Também pode ser iniciada com
 `bun run start ROLE` quando `JUNGLE_DB_RUNTIME_URL` e `JUNGLE_SQS_ENDPOINT`
@@ -92,7 +95,7 @@ As validações descartáveis podem ser executadas com
 Execute-as em sequência em um ambiente local isolado. O emulador local
 exercita a integração, o redrive e a recuperação para esta configuração.
 
-O guia VAL-001 reúne exemplos HTTP/SQS, a sequência de validação integral e a
-coleta de evidências. O runner integral requer autorização vinculada ao head,
-preflight VAL-R5 aplicável e orçamento aprovado. A execução funcional VAL-001
-está `NOT_RUN` nesta preparação. [Guia de entrega](docs/VAL-001-DELIVERY.md) · [Mapa de evidências](docs/VAL-001-EVIDENCE.md)
+O guia VAL-001 reúne os exemplos HTTP/SQS, os estágios de validação e a
+coleta de evidências. A preparação de recuperação preserva o resultado da
+execução anterior. O candidato de recuperação aguarda revisão estática
+independente e autorização para execução. [Guia de entrega](docs/VAL-001-DELIVERY.md) · [Mapa de evidências](docs/VAL-001-EVIDENCE.md)

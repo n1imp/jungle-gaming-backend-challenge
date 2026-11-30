@@ -416,7 +416,158 @@ async function finalRestartScenario() {
   inbox: 2, outbox: events.size, referenceJobs: 1, walletVersion: 3, mismatchDetected: true }));
 }
 
-try {
+async function recoveryExamples() {
+  const running = [new Actor("api"), new Actor("sqs-consumer"), new Actor("reference-worker"), new Actor("outbox-publisher")];
+  const [listener] = await Promise.all(running.map(actor => actor.state("ready")));
+  assert.equal(new Set(running.map(actor => actor.pid)).size, 4);
+  origin = "http://127.0.0.1:" + listener.port;
+  const read = async (path: string, status: number, init?: RequestInit) => {
+    const response = await fetch(origin + path, { ...init, signal: AbortSignal.timeout(12_000) });
+    assert.equal(response.status, status, path);
+    return response.json();
+  };
+  for (const path of ["/health/live", "/health/ready"]) {
+    const response = await read(path, 200);
+    assert.deepEqual(response, { status: "ok", correlationId: response.correlationId });
+    assert.match(response.correlationId, /^[0-9a-f-]{36}$/);
+  }
+  const money = (amount: string) => ({ amount, currency: "BRL" });
+  const post = (path: string, status: number, body: unknown, key?: string) => read(path, status, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...(key && { "Idempotency-Key": key }) },
+    body: JSON.stringify(body),
+  });
+  const opened = await post("/wallets", 201, { playerId: "player-1", initialBalance: money("100.00") });
+  const id: string = opened.id;
+  assert.ok(typeof id === "string" && id.length > 0);
+  assert.deepEqual(opened, { id, playerId: "player-1", balance: money("100.00"), version: 1 });
+  const bet = {
+    providerId: "provider-a", externalTransactionId: "bet-1", playerId: "player-1", walletId: id,
+    roundId: "round-1", gameId: "game-1", kind: "BET", money: money("25.00"),
+  };
+  const betPath = "/wagering/transactions";
+  const first = await post(betPath, 200, bet, "provider-a:bet-1");
+  assert.ok(typeof first.transactionId === "string" && first.transactionId.length > 0);
+  assert.deepEqual(first, {
+    transactionId: first.transactionId, status: "PROCESSED", balance: money("75.00"), idempotentReplay: false,
+  });
+  const walletPath = "/wallets/" + encodeURIComponent(id);
+  const providerPath = "/providers/provider-a/wagering/transactions/";
+  const envelope = {
+    messageId: "msg-2", type: "WagerTransactionRequested", occurredAt: "2026-11-30T00:00:00.000Z",
+    data: {
+      providerId: "provider-a", externalTransactionId: "bet-2", idempotencyKey: "provider-a:bet-2",
+      playerId: "player-1", walletId: id, roundId: "round-1", gameId: "game-1", kind: "BET", money: money("10.00"),
+    },
+  };
+  const sourceBody = JSON.stringify(envelope);
+  const group = "wallet:" + digest(id);
+  const sent = await broker.send(sourceBody, id, group, digest(sourceBody));
+  assert.ok(sent.MessageId && sent.SequenceNumber);
+  const inboxRows = await eventually("documented SQS BET durable ACK", async () => {
+    const rows = await query(`SELECT message_id, disposition, outcome_code, transaction_id, payload_hash, hash_version
+      FROM jungle.inbox_messages WHERE message_id=$1`, [envelope.messageId]);
+    return rows.length > 0 ? rows : undefined;
+  });
+  assert.equal(inboxRows.length, 1);
+  const [inbox] = inboxRows;
+  assert.deepEqual(inbox, {
+    message_id: envelope.messageId, disposition: "ACK", outcome_code: "PROCESSED",
+    transaction_id: inbox.transaction_id, payload_hash: digest(sourceBody), hash_version: 1,
+  });
+  assert.ok(inbox.transaction_id && inbox.transaction_id !== first.transactionId);
+
+  assert.deepEqual(await post(betPath, 200, bet, "provider-a:bet-1"), { ...first, idempotentReplay: true });
+  assert.deepEqual(await read(walletPath, 200), { id, playerId: "player-1", balance: money("65.00"), version: 3 });
+  const ledger = await read(walletPath + "/ledger?limit=50", 200);
+  assert.equal(ledger.walletId, id);
+  assert.equal(ledger.highWaterVersion, 3);
+  assert.equal(ledger.nextCursor, null);
+  assert.deepEqual(ledger.entries.map((row: { walletVersion: number; direction: string; money: unknown }) =>
+    [row.walletVersion, row.direction, row.money]), [[3, "DEBIT", money("10.00")], [2, "DEBIT", money("25.00")],
+    [1, "CREDIT", money("100.00")]]);
+  const firstRead = await read(betPath + "/" + encodeURIComponent(first.transactionId), 200);
+  assert.equal(firstRead.transactionId, first.transactionId);
+  assert.equal(firstRead.status, "PROCESSED");
+  assert.deepEqual(firstRead.balance, money("75.00"));
+  assert.deepEqual(await read(providerPath + "bet-1", 200), firstRead);
+  const secondRead = await read(providerPath + "bet-2", 200);
+  assert.equal(secondRead.transactionId, inbox.transaction_id);
+  assert.equal(secondRead.status, "PROCESSED");
+  assert.deepEqual(secondRead.balance, money("65.00"));
+  assert.deepEqual(await read(walletPath + "/reconciliation", 200, { method: "POST" }), {
+    walletId: id, storedBalance: money("65.00"), calculatedBalance: money("65.00"), difference: money("0.00"),
+    consistent: true, checkedEntries: 3,
+  });
+
+  await eventually("all six example outbox events published", async () =>
+    (await query("SELECT count(*) AS n FROM jungle.outbox_messages WHERE published_at IS NOT NULL"))[0].n === "6", 15_000);
+  const observer = client();
+  await observer.connect();
+  async function snapshot() {
+    const durable: Record<string, unknown> = {};
+    const wallet = await inspectWallet(observer, id, async db => {
+      for (const [name, sql] of Object.entries({
+        wagers: "SELECT id, provider_id, external_transaction_id, status FROM jungle.wager_transactions ORDER BY id",
+        inbox: "SELECT message_id, payload_hash, disposition, transaction_id FROM jungle.inbox_messages ORDER BY message_id",
+        outbox: "SELECT id, aggregate_id, event_type, payload, destination, dedup_id, published_at FROM jungle.outbox_messages ORDER BY id",
+        jobs: "SELECT transaction_id FROM jungle.pending_reference_jobs ORDER BY transaction_id",
+      })) durable[name] = (await db.query(sql)).rows;
+    });
+    return { wallet, durable };
+  }
+  try {
+    const before = await snapshot();
+    assert.deepEqual(before.wallet, { stored: 6_500n, calculated: 6_500n, consistent: true, version: 3n, transactions: 3,
+      effects: [{ kind: "OPENING", direction: "CREDIT", amount: 10_000n, version: 1n },
+        { kind: "BET", direction: "DEBIT", amount: 2_500n, version: 2n },
+        { kind: "BET", direction: "DEBIT", amount: 1_000n, version: 3n }] });
+    assert.deepEqual(Object.fromEntries(Object.entries(before.durable).map(([table, rows]) =>
+      [table, (rows as unknown[]).length])), { wagers: 3, inbox: 1, outbox: 6, jobs: 0 });
+    assert.equal(await brokerDepth(), 0);
+    const source = await eventually("valid control leaves source FIFO empty", async () => {
+      const attrs = await broker.attrs(broker.source);
+      const empty = attrs.ApproximateNumberOfMessages === "0" && attrs.ApproximateNumberOfMessagesNotVisible === "0" &&
+        attrs.ApproximateNumberOfMessagesDelayed === "0";
+      return empty ? attrs : undefined;
+    });
+    assert.equal(source.VisibilityTimeout, "60");
+    assert.equal(source.ContentBasedDeduplication, "false");
+    assert.equal(Number(JSON.parse(source.RedrivePolicy!).maxReceiveCount), 5);
+    // Keep the valid BET fields and change only the provider within the command.
+    // The fresh transport identity permits direct matching of the native DLQ body.
+    const invalid = { ...envelope, messageId: "invalid-provider-message",
+      data: { ...envelope.data, providerId: "provider/a" } };
+    const invalidBody = JSON.stringify(invalid);
+    const receipt = await broker.send(invalidBody, id, group, digest(invalidBody));
+    assert.ok(receipt.MessageId && receipt.SequenceNumber);
+    const dead = await eventually("invalid provider reaches native DLQ", () => broker.read(broker.dlq, 2), 35_000);
+    assert.ok(dead.Body === invalidBody, "Unexpected DLQ body for invalid provider");
+    await broker.remove(broker.dlq, dead);
+    running.forEach(actor => actor.signal());
+    await Promise.all(running.map(actor => actor.close()));
+    const poison = running[1].logs.filter(line => line.event === "poison");
+    assert.equal(poison.length, 5);
+    assert.ok(poison.every(line => line.classification === "invalid_envelope"));
+    for (const queue of [broker.source, broker.dlq]) {
+      assert.equal(await broker.read(queue, 2), undefined);
+      const facts = await broker.attrs(queue);
+      assert.equal(facts.ApproximateNumberOfMessages, "0");
+      assert.equal(facts.ApproximateNumberOfMessagesNotVisible, "0");
+      assert.equal(facts.ApproximateNumberOfMessagesDelayed, "0");
+    }
+    assert.deepEqual(await snapshot(), before, "Invalid provider changed durable state");
+    console.log("VAL-001 RECOVERY-EXAMPLES", JSON.stringify({
+      httpRoutes: 9, bet1Minor: 7_500, bet2Minor: 6_500, checkedEntries: 3, replay: true,
+      sourceBodySha256: digest(sourceBody), invalidBodySha256: digest(invalidBody), poisonAttempts: poison.length,
+      nativeDlq: true, durableStateUnchanged: true, shutdown: running.map(actor => ({ role: actor.role, pid: actor.pid })),
+    }));
+  } finally {
+    await observer.end();
+  }
+}
+
+async function legacyRuntimeAcceptance() {
   for (const [args, errorCode] of [
     [["api", "reference-worker"], "INVALID_ROLE"],
     [["api"], "INVALID_DATABASE_URL"],
@@ -908,6 +1059,16 @@ try {
   for (const actor of [...actors]) actor.signal();
   await Promise.all([...actors].map(actor => actor.close()));
   if (process.env.JUNGLE_VAL001_FINAL_RUNTIME === "1") await finalRestartScenario();
+}
+
+try {
+  const examples = process.env.JUNGLE_VAL001_RECOVERY_EXAMPLES;
+  if (examples === undefined) await legacyRuntimeAcceptance();
+  else {
+    assert.equal(examples, "1");
+    assert.equal(process.env.JUNGLE_VAL001_FINAL_RUNTIME, undefined);
+    await recoveryExamples();
+  }
   for (const actor of allActors) {
     assert.equal(actor.raw.length, actor.logs.length, actor.role + " line format");
     for (const row of actor.logs) {
@@ -927,7 +1088,8 @@ try {
       }
     }
   }
-  console.log("A01–A07 local runtime acceptance completed");
+  if (examples === undefined) console.log("A01–A07 local runtime acceptance completed");
+  else console.log("VAL-001 RECOVERY-EXAMPLES completed");
 } finally {
   broker.close();
   const remaining = [...actors];

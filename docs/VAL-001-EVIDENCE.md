@@ -9,7 +9,15 @@ Preparação estática `VAL-001-FINAL-PREP-R1` sobre a base IMP-007 integrada `9
 - **E3** — A etapa aguarda quatro roles prontas e mantém o worker de referência e o publisher antes do primeiro claim. O WIN dependente recebe HTTP 202. A fixture do consumidor vincula a entrega do WIN à tentativa de ACK pela identidade do broker e pela impressão digital do recibo. A barreira impede permanentemente o envio de `DeleteMessage`. O pai verifica o inbox confirmado por SQL, o PID próprio e a barreira antes do prazo de SIGKILL. Um BET do mesmo grupo permanece no broker. Esperam-se referência pendente e três eventos outbox ainda sem publicação. Após confirmar que o consumidor terminou por SIGKILL, as quatro roles reiniciam sobre o mesmo estado. A redelivery natural do WIN deve ter o mesmo ID do broker, recibo diferente, contagem 2 e ACK confirmado. A evidência registra a troca do recibo sem divulgar seu valor. O BET é recebido uma vez, o job termina com o prazo original, o POST replay devolve o HTTP 202 inicial e os GETs retornam PROCESSED com BRL 105,00.
 - **E6 final** — Após os ACKs e a publicação dos sete eventos esperados, reconcilia três wagers, dois registros de inbox e um job concluído em snapshot `REPEATABLE READ READ ONLY`. Depois que as quatro roles param, o oráculo independente consulta as filas de origem e eventos. Uma entrega duplicada ou inesperada reprova a etapa. Eventos legados são identificados pelo ID e conteúdo do outbox conhecido. Três amostras limpas consecutivas dentro da observação limitada combinam recepções diretas vazias e atributos aproximados em zero para mensagens visíveis, em voo e atrasadas. A reconciliação SQL deve permanecer idêntica, com OPENING +10000, BET −1000 e WIN +1500 em centavos, versão 3 e saldo 10500. A divergência deliberada do IMP-007 continua detectada sem reparo em 6001 contra 6000 reconstruído. A evidência se limita à fixture e à janela observada.
 
-Os registros anteriores de 177 testes unitários, 116 casos PostgreSQL, 13 fases de mensageria e runtime IMP-007 pertencem a heads históricos. VAL-001 funcional, TECH-D01 final e a janela real de deduplicação estão `NOT_RUN`. A aptidão do ambiente final está `UNKNOWN`. A fase histórica `C8` do runner de mensageria cobre timeout de lock. §13-C8 exige restart e reconciliação final. [Plano e histórico](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272409927) · [Integração IMP-007](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284192802)
+Os registros IMP-007 de 177 testes unitários, 116 casos PostgreSQL, 13 fases de mensageria e runtime pertencem a heads históricos. A fase histórica `C8` do runner de mensageria cobre timeout de lock. §13-C8 exige restart e reconciliação final. [Plano e histórico](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7272409927) · [Integração IMP-007](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/45#issuecomment-7284192802)
+
+## Histórico da tentativa final e preparação da recuperação
+
+No candidato anterior `d6c28815f28f9a5f6678ccfba7237e36fb1a4de9`, o executor registrou 53 PASS, 18 PARTIAL e 3 NOT_RUN para 74 IDs. As 13 fases legadas passaram, incluindo TECH-D01 com redelivery natural em 62,041 s. A primeira falha foi `VAL-DEDUP-WINDOW`, saída 1, após entrega de origem e inbox ACK/PROCESSED. A consulta usou o ID interno da transação na coluna de agregado da wallet. O primeiro envio de evento, os reenvios além de 300 s, o oráculo SQLite e E3/E6 ficaram sem execução. A linha da fixture no predicado corrigido ficou sem leitura dinâmica antes da limpeza. O pacote histórico e sua atribuição permanecem vinculados ao candidato anterior. [Parecer e contrato REC-A01–A06](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7287870961)
+
+No candidato de recuperação, os registros funcionais do novo head seguem `NOT_RUN` e o Regression Guard permanece `PARTIAL`. O inventário do outbox seleciona por transação e inclui linhas vinculadas à wallet ou à causa para que anomalias de tipo, agregado ou cardinalidade apareçam. O teste seleciona o tipo processado dentro desse inventário, confere os campos do envelope, identidade e roteamento, e compara as linhas depois do replay. A espera monotônica e os oráculos de inbox, SQL financeiro e SQLite são os mesmos da tentativa anterior.
+
+O pacote privado de recuperação contém a matriz de impacto completa com os 74 IDs e o índice de estágios. Ele reflete as fontes preservadas, os registros do head anterior e as lacunas que ainda exigem observação. A aceitação do reúso de TECH-D01 natural, das 13 fases, dos testes originais e completos, do ciclo 7/0/7 e de `VAL-CONSUMERS` cabe à revisão independente.
 
 ## Modelo de registro por verificação
 
@@ -51,7 +59,7 @@ Registre a execução futura autorizada por ID e por comando. Guarde evidência 
 | API-03 | IMP5 | http-contract, http-projections, strict-json | NOT_RUN |
 | API-04 | IMP5 | reads, http-contract, runtime IMP-007, E3/E6 | NOT_RUN |
 | API-05 | IMP7 | runtime IMP-007 | NOT_RUN |
-| MSG-01 | IMP6 | broker, CROSS, sqs-envelope, local-sqs | NOT_RUN |
+| MSG-01 | IMP6 | broker, CROSS, sqs-envelope, local-sqs, RECOVERY-EXAMPLES (BET válido e redrive de provider inválido) | NOT_RUN |
 | MSG-02 | IMP6 | `TECH-D01`, `INBOX`, `CONSUMERS`, `ACK-FAILURE`, `OUTAGE`, `R2-RECOVERY`, `R2-HEARTBEAT`, `VAL-DEDUP-WINDOW` | NOT_RUN |
 | MSG-03 | IMP7 | CONSUMERS, runtime IMP-007, E3 | NOT_RUN |
 | MSG-04 | IMP3 | unit-of-work, open-wallet, INBOX, CONSUMERS | NOT_RUN |
@@ -65,9 +73,9 @@ Registre a execução futura autorizada por ID e por comando. Guarde evidência 
 | TST-03 | VAL | financial-engine, unit-of-work, CONSUMERS | NOT_RUN |
 | TST-04 | VAL | CONSUMERS, PUBLISHERS, reference-worker, runtime IMP-007, E3–E5 | NOT_RUN |
 | TST-05 | VAL | `val001-oracle.ts`, E1/E6 e E3/E6 no runtime final | NOT_RUN |
-| DOC-01 | VAL | README.md, VAL-001-DELIVERY.md e reprodução no head autorizado | NOT_RUN |
+| DOC-01 | VAL | README.md, VAL-001-DELIVERY.md, RECOVERY-EXAMPLES (nove rotas, FIFO e lifecycle) | NOT_RUN |
 | SCP-01 | IMP1 | money, wallet-ledger, schema | NOT_RUN |
-| SCP-02 | IMP5 | http-contract, ARCHITECTURE; HTTP adapter | NOT_RUN |
+| SCP-02 | IMP5 | http-contract, ARCHITECTURE, HTTP adapter, RECOVERY-EXAMPLES | NOT_RUN |
 | SCP-03 | VAL | PLN-D07, README limitations | NOT_RUN |
 | SCP-04 | TECH | Issue30 Q-11, ARCHITECTURE, compose, schema/unit-of-work | NOT_RUN |
 | §13-C1 | VAL | `val001-financial.test.ts`, E1/E6 | NOT_RUN |

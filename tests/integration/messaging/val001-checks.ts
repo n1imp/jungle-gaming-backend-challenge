@@ -170,14 +170,47 @@ export async function valDedupWindow(db: Client, broker: Broker) {
     assert.equal(saved.disposition, "ACK");
     assert.equal(saved.payload_hash, sourceId);
     assert.equal(saved.outcome_code, "PROCESSED");
-    const { rows: [event] } = await db.query<{ id: string; payload: unknown; dedup_id: string; message_group_id: string }>(
-      "SELECT id, payload, dedup_id, message_group_id FROM jungle.outbox_messages WHERE aggregate_id=$1 AND event_type='WagerTransactionProcessed'",
-      [saved.transaction_id]);
-    assert.ok(event);
+    const transactionId: unknown = saved.transaction_id;
+    assert.ok(typeof transactionId === "string" && transactionId.length > 0);
+    assert.notEqual(transactionId, wallet);
+    const processedType = "WagerTransactionProcessed";
+    const readOutbox = async () => (await db.query<{
+      id: string; aggregate_id: string; event_type: string; processed: boolean; destination: string;
+      dedup_id: string; message_group_id: string;
+      payload: {
+        eventId: string; eventType: string; aggregateId: string; causationId: string;
+        correlationId: string; version: number; data: Record<string, unknown>;
+      };
+    }>(`
+      SELECT id, aggregate_id, event_type, event_type=$2 AS processed, payload, destination, dedup_id, message_group_id
+      FROM jungle.outbox_messages
+      WHERE payload #>> '{data,transactionId}'=$1 OR aggregate_id=$3 OR payload->>'causationId'=$4
+      ORDER BY event_type, id
+    `, [transactionId, processedType, wallet, input.messageId])).rows;
+    const outbox = await readOutbox();
+    assert.deepEqual(outbox.map(row => row.event_type), [processedType, "WalletBalanceChanged"]);
+    assert.equal(new Set(outbox.map(row => row.id)).size, 2);
+    for (const row of outbox) {
+      assert.ok(row.id);
+      assert.equal(row.aggregate_id, wallet);
+      assert.equal(row.payload.aggregateId, wallet);
+      assert.equal(row.payload.data.walletId, wallet);
+      assert.equal(row.payload.data.transactionId, transactionId);
+      assert.equal(row.payload.eventType, row.event_type);
+      assert.equal(row.payload.eventId, row.id);
+      assert.equal(row.payload.causationId, input.messageId);
+      assert.match(row.payload.correlationId, /^[0-9a-f-]{36}$/);
+      assert.equal(row.payload.version, 1);
+      assert.equal(row.destination, "wager-events.fifo");
+      assert.equal(row.dedup_id, digest(row.id));
+      assert.equal(row.message_group_id, group);
+    }
+    const [event, ...duplicates] = outbox.filter(row => row.processed);
+    assert.ok(event && duplicates.length === 0, "Expected exactly one processed event");
+    const { idempotencyKey: _key, ...expectedData } = input.data;
+    assert.deepEqual(event.payload.data, { ...expectedData, transactionId, origin: "EXTERNAL", status: "PROCESSED" });
     const eventBody = JSON.stringify(event.payload);
     const eventId = digest(event.id);
-    assert.equal(event.dedup_id, eventId);
-    assert.equal(event.message_group_id, group);
     const eventSend = await send(broker.events, eventBody, eventId, "original");
     const firstEvent = await receive(broker.events, eventBody, eventId, eventSend.id);
     const path = await mkdtemp(join(tmpdir(), "jungle-val001-downstream-"));
@@ -214,6 +247,7 @@ export async function valDedupWindow(db: Client, broker: Broker) {
       const repeatedEvent = await receive(broker.events, eventBody, eventId, eventAgain.id, firstEvent);
       await consume(repeatedSource);
       assert.deepEqual(await inboxFacts(db, input.messageId), saved);
+      assert.deepEqual(await readOutbox(), outbox, "Source replay changed outbox identities, routing or event bytes");
       assert.deepEqual(await inspectWallet(db, wallet), credited);
       const reopened = probeEventStore(file);
       try {

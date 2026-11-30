@@ -2,14 +2,23 @@
 # Future operator entry point. Sourcing this file leaves the caller and services untouched.
 val001_main() {
   set -euo pipefail
-  if [[ $# != 6 || $1 != --execute || $2 != --authorized-head || $4 != --authorization || -z $5 || ! -s $6 ]]; then
-    printf 'Usage: bash tests/integration/val001-run.sh --execute --authorized-head SHA --authorization REF VAL-R5-EVIDENCE\n' >&2
+  local recovery_stages=VAL-DEDUP-WINDOW,FINAL-RUNTIME,RECOVERY-EXAMPLES
+  if [[ ( $# != 6 && $# != 8 ) || $1 != --execute || $2 != --authorized-head || $4 != --authorization ||
+        -z $5 || ! -s ${!#} ]] ||
+     [[ $# == 8 && ( $6 != --stages || $7 != "$recovery_stages" ) ]]; then
+    printf 'Usage: bash tests/integration/val001-run.sh --execute --authorized-head SHA --authorization REF [--stages %s] VAL-R5-EVIDENCE\n' "$recovery_stages" >&2
     printf 'Separate runtime authorization and applicable VAL-R5 evidence are required.\n' >&2
     exit 64
   fi
   local expected_head=$3 authorization=$5
+  local profile=full expected_projects=17 expected_limits=5
+  if [[ $# == 8 ]]; then
+    profile=$recovery_stages
+    expected_projects=3
+    expected_limits=3
+  fi
   local preflight
-  preflight=$(realpath -- "$6")
+  preflight=$(realpath -- "${!#}")
   cd "$(dirname "${BASH_SOURCE[0]}")/../.."
   local head tree preflight_digest
   head=$(git rev-parse HEAD)
@@ -51,10 +60,17 @@ val001_main() {
   # Every budget is supplied by the separate runtime authorization.
   local phase_limits=${VAL001_PHASE_SECONDS:-} grace=${VAL001_TERM_GRACE_SECONDS:-}
   local reserve=${VAL001_CLEANUP_RESERVE_SECONDS:-}
-  if [[ ! $phase_limits =~ ^[1-9][0-9]{0,5}(,[1-9][0-9]{0,5}){4}$ ||
+  local limits_pattern="^[1-9][0-9]{0,5}(,[1-9][0-9]{0,5}){$((expected_limits - 1))}$"
+  if [[ ! $phase_limits =~ $limits_pattern ||
         ! $grace =~ ^[1-9][0-9]{0,3}$ || ! $reserve =~ ^[1-9][0-9]{0,5}$ ]] ||
      (( reserve <= grace + 2 )); then
-    printf 'Required: five VAL001_PHASE_SECONDS limits, VAL001_TERM_GRACE_SECONDS and VAL001_CLEANUP_RESERVE_SECONDS.\n' >&2
+    printf 'Required: %s VAL001_PHASE_SECONDS limits, VAL001_TERM_GRACE_SECONDS and VAL001_CLEANUP_RESERVE_SECONDS.\n' "$expected_limits" >&2
+    exit 65
+  fi
+  if [[ $profile != full ]] &&
+     [[ $max_age -gt 120 || ${JUNGLE_RUNTIME_TEST_POSTGRES_PORT-} != 24071 ||
+        ${JUNGLE_RUNTIME_TEST_LOCALSTACK_PORT-} != 24072 ]]; then
+    printf 'Selective stages require the reviewed port pair and VAL-R5 max age <=120s.\n' >&2
     exit 65
   fi
 
@@ -74,7 +90,7 @@ val001_main() {
   # The pinned legacy runners invoke Compose from Bash. Record an empty project
   # privately before its first up and reject any down without that ownership record.
   docker() {
-    local project action inventory
+    local project action inventory binding expected_binding
     if [[ $1 == compose ]]; then
       if [[ ${2-} != --project-name || ! ${3-} =~ ^jungle-imp-00[267]-[a-f0-9]{16}$ ]]; then
         printf 'Unexpected Compose invocation in VAL-001\n' >&2
@@ -102,7 +118,23 @@ val001_main() {
             return 65
           }
           ;;
-        config|port|ps|exec) ;;
+        port)
+          if [[ $VAL001_SELECTED_PROFILE != full && $project != jungle-imp-002-* ]]; then
+            case "${9-}:${10-}" in
+              postgres:5432) expected_binding=127.0.0.1:24071 ;;
+              localstack:4566) expected_binding=127.0.0.1:24072 ;;
+              *) return 65 ;;
+            esac
+            binding=$(command docker "$@") || return
+            [[ $binding == "$expected_binding" ]] || {
+              printf 'Unexpected binding for owned project %s service %s\n' "$project" "$9" >&2
+              return 65
+            }
+            printf '%s\n' "$binding"
+            return
+          fi
+          ;;
+        config|ps|exec) ;;
         *) return 65 ;;
       esac
     fi
@@ -143,8 +175,8 @@ val001_main() {
       if [[ $pass == 1 ]]; then sleep 1; fi
     done
     printf 'Verified Compose project inventory count=%s\n' "$count"
-    if [[ $1 == 0 && $count != 17 ]]; then
-      printf 'Expected one PostgreSQL, 13 aggregate, two VAL messaging and one runtime project\n' >&2
+    if [[ $1 == 0 && $count != "$2" ]]; then
+      printf 'Unexpected owned Compose inventory count: expected %s, got %s\n' "$2" "$count" >&2
       return 65
     fi
     # Recovery cannot convert a legacy runner's incomplete cleanup into PASS.
@@ -152,7 +184,7 @@ val001_main() {
   }
 
   export -f docker val001_inventory val001_cleanup
-  exec python3 - "$deadline" "$phase_limits" "$grace" "$reserve" <<'PY'
+  exec python3 - "$deadline" "$phase_limits" "$grace" "$reserve" "$profile" "$expected_projects" <<'PY'
 import datetime
 import os
 from pathlib import Path
@@ -261,7 +293,7 @@ def supervise(name, command, stop_at, final_at, *, cleanup=False):
     return (128 + received_signal if reason.startswith("interrupted-by-") else 124), verified
 
 
-deadline_epoch, phase_limits, grace, reserve = sys.argv[1:]
+deadline_epoch, phase_limits, grace, reserve, profile, expected_projects = sys.argv[1:]
 term_grace = int(grace)
 overall = time.monotonic() + (int(deadline_epoch) - time.time())
 stage_cutoff = overall - int(reserve)
@@ -272,6 +304,12 @@ stages = [
     ("VAL-DEDUP-WINDOW", ["bash", "tests/integration/messaging/run.sh", "VAL-DEDUP-WINDOW"]),
     ("FINAL-RUNTIME", ["env", "JUNGLE_VAL001_FINAL_RUNTIME=1", "bash", "tests/integration/runtime/run.sh"]),
 ]
+if profile == "VAL-DEDUP-WINDOW,FINAL-RUNTIME,RECOVERY-EXAMPLES":
+    stages = stages[-2:] + [
+        ("RECOVERY-EXAMPLES", ["env", "JUNGLE_VAL001_RECOVERY_EXAMPLES=1", "bash", "tests/integration/runtime/run.sh"]),
+    ]
+elif profile != "full":
+    sys.exit("Unknown VAL-001 execution profile")
 
 # Bind stages and cleanup to the same explicitly authorized local daemon.
 socket = os.environ.get("VAL001_DOCKER_SOCKET", "")
@@ -285,6 +323,9 @@ os.environ["DOCKER_HOST"] = f"unix://{os.path.realpath(socket)}"
 os.environ.pop("DOCKER_CONTEXT", None)
 os.environ.pop("BASH_ENV", None)
 os.environ.pop("ENV", None)
+os.environ.pop("JUNGLE_VAL001_FINAL_RUNTIME", None)
+os.environ.pop("JUNGLE_VAL001_RECOVERY_EXAMPLES", None)
+os.environ["VAL001_SELECTED_PROFILE"] = profile
 
 with tempfile.TemporaryDirectory(prefix="jungle-val001-projects-", dir="/tmp") as registry:
     os.environ["VAL001_PROJECTS"] = registry
@@ -304,7 +345,8 @@ with tempfile.TemporaryDirectory(prefix="jungle-val001-projects-", dir="/tmp") a
             if status:
                 break
     finally:
-        result, cleanup_verified = supervise("COMPOSE-CLEANUP", ["bash", "-c", "val001_cleanup \"$1\"", "_", str(status)],
+        result, cleanup_verified = supervise("COMPOSE-CLEANUP",
+                                           ["bash", "-c", 'val001_cleanup "$1" "$2"', "_", str(status), expected_projects],
                                            overall - term_grace - 1, overall, cleanup=True)
         log(f"VAL-001 stages_exit={status} stage_descendants_verified={verified} "
             f"compose_cleanup_exit={result} cleanup_descendants_verified={cleanup_verified} wrapper_signal={received_signal}")
