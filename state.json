@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "6479549814c2149bd49454fb8e5f03ddfff8ff3e",
-  "state_revision": "pcm-000087",
+  "state_revision": "pcm-000088",
   "status": "PARTIAL",
-  "phase": "IMP-007 final validation authorized; local readiness pending",
-  "focus": "IMP-007 corrected local HEAD authorized for one bounded final validation cycle. Historical failures retained; no runtime acceptance or PR yet; AI_ENV preserved.",
+  "phase": "IMP-007 final VAL-R5 failed; diagnostic proposed",
+  "focus": "IMP-007 corrected local HEAD preserved; final preflight failed on clock offset and all suites NOT_RUN. No retry or publication authority; bounded read-only diagnostic proposed. AI_ENV preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -104,7 +104,7 @@
   "preserved_locks": [
     "Owner final integration authority; Tech Lead specification/review; Codex bounded execution",
     "No direct main push; no merge or issue closure without authorization; GOV-002 native approvals and bounded recovery",
-    "PLN-001 approved; TECH-001 accepted; IMP-001–006 integrated verified; IMP-007 final validation only authorized in Issue44 comment 7267732417, subject to local readiness; no further mission execution authorized; TECH-D01/VAL-001 mandatory; integration requires separate authorization",
+    "PLN-001 approved; TECH-001 accepted; IMP-001–006 integrated verified; IMP-007 final validation authorization consumed by preflight FAIL; no further execution authorized; TECH-D01/VAL-001 mandatory; integration requires separate authorization",
     "Q-11 selected stack per Issue30 owner decision; preserve TECH-D01 mandatory IMP-006/VAL-001, Q-13 owner-confirmed; no functional PASS",
     "ARC-004 only documentary scope in issue #15; preserve BR, requirements, domain model, prior ADRs, P1–P9; no code, database, migrations, dependencies, CI or benchmarks",
     "PCM never modifies development branches/issues/PRs or grants authorization",
@@ -151,14 +151,14 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner resumes existing Codex session after local TL-P15/P17 checks; https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267732417 SHA256 08469f6718d210a77e45be3f644276f3e452526cc77eb1c619148aa9f950c4b4. One additional passive VAL-R5 max180s, then one full exact-head validation pass only on PASS; publish branch/PR only on complete PASS, otherwise stop and preserve evidence.",
+  "next_eligible_action": "Owner decision on IMP-007-CLOCK-DIAG-R1 proposed at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267861738 SHA256 f2b6f26017915f615010afe69a3e0c0d73527ae07f4111aa79d5624a06a42e00: one bounded read-only diagnostic pass max10min on retained sampler/logs and existing clock/WSL/Windows status/logs, no fresh sampling, runtime, remediation, retries or PR. Stop at report.",
   "active_delivery": {
     "task_id": "IMP-007",
     "phase": "IMP",
-    "status": "AUTHORIZED",
+    "status": "BLOCKED",
     "authorization": "OWNER_EXPLICIT_BOUNDED_IMPLEMENTATION_PINNED_DEPS_IMAGES_EXCLUSIVE_DISPOSABLE_RESOURCES_EXISTING_REVERSIBLE_MIGRATIONS_NEGATIVE_TESTS_CONTROLLED_FAULTS_OWNED_SIGNALS_RESTARTS_CLEANUP_PR_PCM; NO_MERGE_CLOSURE_SUBAGENTS_GLOBAL_SCHEMA_SCOPE_EXPANSION",
     "acceptance_status": "PARTIAL",
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267732417",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267843215",
     "dependencies": [
       "IMP-005",
       "IMP-006"
@@ -166,7 +166,8 @@
     "priority": null,
     "blockers": [
       "Corrected HEAD local only; remote branch/commit unavailable in prior verification; no PR or independent source review.",
-      "Prior runtime suite failed at wallet fixture; corrected fixture and two production changes not runtime validated."
+      "Prior runtime suite failed at wallet fixture; corrected fixture and two production changes not runtime validated.",
+      "Final VAL-R5 preflight failed at sample6/10.003105541s: consecutive offset bounds +108.190640..+108.196059ms outside +/-100ms; sole final preflight consumed, all suites NOT_RUN; root cause UNKNOWN."
     ],
     "implementation_status": "IMPLEMENTED_LOCALLY_REPORTED_NOT_PUBLISHED",
     "objective": "Operations and observability",
@@ -176,8 +177,8 @@
     "branch": "feat/imp-007-operations-observability",
     "mode": "IMPLEMENTATION",
     "risk": "STANDARD High",
-    "readiness": "OWNER_AUTHORIZED_LOCAL_PREFLIGHT_PENDING",
-    "next_action": "Owner resumes existing Codex session after local TL-P15/P17 checks; https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267732417 SHA256 08469f6718d210a77e45be3f644276f3e452526cc77eb1c619148aa9f950c4b4. One additional passive VAL-R5 max180s, then one full exact-head validation pass only on PASS; publish branch/PR only on complete PASS, otherwise stop and preserve evidence.",
+    "readiness": "BLOCKED_CLOCK_PREFLIGHT_FAILED_BUDGET_EXHAUSTED",
+    "next_action": "Owner decision on IMP-007-CLOCK-DIAG-R1 proposed at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267861738 SHA256 f2b6f26017915f615010afe69a3e0c0d73527ae07f4111aa79d5624a06a42e00: one bounded read-only diagnostic pass max10min on retained sampler/logs and existing clock/WSL/Windows status/logs, no fresh sampling, runtime, remediation, retries or PR. Stop at report.",
     "acceptance_criteria_ref": "IMP7-A01–A08 in proposed contract",
     "worktree": "Dedicated sibling jungle-gaming-imp-007; actual path/ownership and clean state mandatory preflight",
     "issue": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44",
@@ -253,15 +254,16 @@
     },
     "pending_owner_decision": {
       "id": "IMP-007-VAL-R5-FINAL-CYCLE",
-      "status": "AUTHORIZED",
+      "status": "AUTHORIZED_BUDGET_EXHAUSTED_PREFLIGHT_FAIL",
       "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267584493",
       "sha256": "a443423a0d339d90aa06ef4bc91012e27f0093b728a65b3088dda99dcddafe1a",
       "preflight_windows": 1,
       "validation_passes": 1,
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267732417",
       "authorization_comment_sha256": "08469f6718d210a77e45be3f644276f3e452526cc77eb1c619148aa9f950c4b4",
-      "preflight_windows_consumed": 0,
-      "validation_passes_consumed": 0
+      "preflight_windows_consumed": 1,
+      "validation_passes_consumed": 0,
+      "conditional_validation_authority": "EXPIRED_ON_PREFLIGHT_FAIL"
     },
     "reported_validation": {
       "candidate": "ff8597cc88d63277dc11c3228b466e7de67f8e8b",
@@ -286,6 +288,33 @@
         "assertions": 230,
         "runtime": "NOT_RUN"
       }
+    },
+    "final_cycle_result": {
+      "evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267843215",
+      "report_sha256": "0d441957196d1dd5717998339efe6a1bad3c25044fbc99d91c66bbeb669ebcf1",
+      "head": "5928db5f9e7421852f48a7ef355939407b31fd8e",
+      "preflight_exit": 1,
+      "samples": 6,
+      "elapsed_seconds": 10.003105541,
+      "offset_bounds_ms": [
+        108.19064,
+        108.196059
+      ],
+      "limit_ms": 100,
+      "root_cause": "UNKNOWN",
+      "raw_jsonl_sha256": "0a7ae661f06f9cfbd3bab810a571d0cb26d04ead4710a250f8b034a3c61313f5",
+      "raw_evidence": "REPORTED_NOT_INDEPENDENTLY_INSPECTED",
+      "suites": "NOT_RUN",
+      "pr": "NOT_CREATED",
+      "retries": 0
+    },
+    "proposed_clock_diagnostic": {
+      "id": "IMP-007-CLOCK-DIAG-R1",
+      "status": "PROPOSED_NOT_AUTHORIZED",
+      "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/44#issuecomment-7267861738",
+      "sha256": "f2b6f26017915f615010afe69a3e0c0d73527ae07f4111aa79d5624a06a42e00",
+      "mode": "READ_ONLY",
+      "max_minutes": 10
     }
   },
   "parallel_workstreams": [
