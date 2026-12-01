@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000153",
+  "state_revision": "pcm-000154",
   "status": "PARTIAL",
-  "phase": "VAL-001 blocked pre-wrapper; direct PostgreSQL evidence proposed",
-  "focus": "Consolidated functional run blocked at original VAL-R5; exact-head typecheck/unit evidence reviewed; direct PostgreSQL evidence-only alternative proposed, owner gate.",
+  "phase": "VAL-001 direct PostgreSQL evidence collection authorized",
+  "focus": "Direct PostgreSQL evidence-only collection authorized; exact local readiness pending; additional 1800s, one owned project, zero retries; consolidated block and temporal acceptance debt preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -160,7 +160,8 @@
     "Bounded recovery authorized, additional 1800s only, prior balance UNKNOWN, CONIMPL-F06/F07 historical deviations preserved, local readiness pending. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313232959",
     "Consolidated static/synthetic recovery accepted, independent 52/53 and local input gate executor-reported; historical deviations and temporal risk retained. Functional 74 NOT_RUN; owner gate. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314174198",
     "Fresh consolidated functional execution authorized; 9900s additional, one VAL-R5, one wrapper, zero retries, no historical reuse or integration; local gates pending. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314285859",
-    "VAL-R5 BLOCKED_PRE_WRAPPER confirmed independently: +792.248032/+792.253488ms; root cause UNKNOWN, no wrapper starts. Exact-head unit/typecheck logs reviewed. Direct PG evidence-only mission proposed, no temporal acceptance. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315121288"
+    "VAL-R5 BLOCKED_PRE_WRAPPER confirmed independently: +792.248032/+792.253488ms; root cause UNKNOWN, no wrapper starts. Exact-head unit/typecheck logs reviewed. Direct PG evidence-only mission proposed, no temporal acceptance. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315121288",
+    "Direct PostgreSQL evidence-only mission authorized; prior consolidated temporal block preserved, local readiness pending. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315219334"
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
@@ -169,12 +170,12 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner decides whether to approve the exact VAL-001-PG-DIRECT-R1 evidence-only alternative, one disposable PostgreSQL project, additional 1800s active ceiling, no VAL-R5 or wrapper invocation for this separate mission, no retries, no temporal acceptance or code edits. Remaining integration stages retain their gates.",
+  "next_eligible_action": "Owner manually launches exact candidate; verify full local readiness and conservative ledger; direct canonical PostgreSQL command equivalents once in one owned disposable project, no VAL-R5/consolidated wrapper or retries; preserve temporal limitations and return indexed evidence for independent review.",
   "active_delivery": {
     "task_id": "VAL-001-PG-DIRECT-R1",
     "phase": "VAL",
-    "status": "PROPOSED",
-    "authorization": "NOT_AUTHORIZED",
+    "status": "AUTHORIZED",
+    "authorization": "OWNER_AUTHORIZED_BOUNDED_DIRECT_PG_EVIDENCE_ONLY",
     "acceptance_status": "UNKNOWN",
     "implementation_status": "NOT_STARTED",
     "dependencies": [
@@ -183,8 +184,8 @@
     "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315121288",
     "priority": null,
     "blockers": [
-      "Explicit owner approval required for distinct evidence-only direct PG mission with no global VAL-R5 gate",
-      "Local exact candidate and isolated native Docker readiness pending"
+      "Full local TL-P15/P17, indexed and Git-only PCM integrity, exact candidate, dependencies, pinned image and port readiness pending",
+      "Temporal acceptance remains pending; no consolidated execution authority"
     ],
     "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
     "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
@@ -194,19 +195,19 @@
     "unit_tree": "cf059b813faa36654e850ebff333f91e667ad2d4",
     "contract_revision": "VAL-001-PG-DIRECT-R1",
     "contract_comment_sha256": "40fb9f990a881b61eebc716b7c8a41a407e731c4a362c50f2e52f75e6ffa74a9",
-    "authorization_evidence": null,
-    "authorization_comment_sha256": null,
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315219334",
+    "authorization_comment_sha256": "0e772497b0332fca8e2e1a1d38fd9dc35398ed59d2d6506f9fe84437a457d318",
     "branch": "test/val-001-final-prep-r1",
     "worktree": "../jungle-gaming-val-001-final-prep-r1",
     "risk": "R3",
     "mode": "EVIDENCE_ONLY",
     "objective": "Run canonical PostgreSQL commands directly in one owned project; preserve all test oracles and mark temporal evidence inconclusive unless independently supported",
-    "readiness": "OWNER_RESERVED_GATE",
+    "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
     "allowlist": [],
-    "next_action": "Owner decides whether to approve the exact VAL-001-PG-DIRECT-R1 evidence-only alternative, one disposable PostgreSQL project, additional 1800s active ceiling, no VAL-R5 or wrapper invocation for this separate mission, no retries, no temporal acceptance or code edits. Remaining integration stages retain their gates.",
+    "next_action": "Owner manually launches exact candidate; verify full local readiness and conservative ledger; direct canonical PostgreSQL command equivalents once in one owned disposable project, no VAL-R5/consolidated wrapper or retries; preserve temporal limitations and return indexed evidence for independent review.",
     "validation_status": "NOT_RUN",
     "integration_authorized": false,
-    "functional_execution_authorized": false,
+    "functional_execution_authorized": true,
     "regression_guard": "PARTIAL",
     "review_status": "PENDING",
     "prior_blocked_execution": "VAL-001-FINAL-CONSOLIDATED-EXEC-R1",
@@ -268,9 +269,9 @@
     },
     "budget_ledger": {
       "proposed_additional_active_seconds": 1800,
-      "authorized_additional_active_seconds": 0,
+      "authorized_additional_active_seconds": 1800,
       "started": false,
-      "pg_attempts_authorized": 0,
+      "pg_attempts_authorized": 1,
       "val_r5_attempts_authorized": 0,
       "wrapper_attempts_authorized": 0,
       "retries_authorized": 0,
@@ -278,12 +279,15 @@
         "readiness_seconds": 600,
         "pg_including_cleanup_seconds": 900,
         "final_evidence_reserve_seconds": 300
-      }
+      },
+      "consumed_seconds": 0,
+      "remaining_seconds": 1800,
+      "pg_attempts_consumed": 0
     },
-    "budget_note": "New separate 1800s evidence-only proposal; no authority yet; prior execution remains blocked.",
+    "budget_note": "Separate new 1800s evidence-only ceiling authorized, not started; one PG sequence, zero retries, no VAL-R5 or consolidated wrapper; no temporal acceptance or integration authority.",
     "proposed_expected_projects": 1,
     "proposed_port": 24071,
-    "proposed_functional_budget_authorized": false,
+    "proposed_functional_budget_authorized": true,
     "external_acquisition_authorized": false
   },
   "parallel_workstreams": [

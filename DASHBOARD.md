@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000153`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000154`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 interrupted at VAL1-A04; static recovery accepted, monitor preparation authorized; global completion unknown.**
 
@@ -600,3 +600,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Consolidated execution blocked; direct PG evidence proposed
 
 [Review and new proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315121288). VAL-R5 FAIL +792.248032/+792.253488ms, root cause UNKNOWN; one preflight consumed, zero wrapper starts. 49/49 archive checks, original84/full198 unit logs PASS. Direct PG evidence-only additional 1800s proposed, no new authority; timing-sensitive acceptance remains pending. [Handoff](handoffs/val001-final-consolidated-exec-r1-blocked-pg-proposed.json).
+
+## Direct PostgreSQL evidence collection authorized
+
+[Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315219334). Additional 1800s, one owned PG project, zero retries, no VAL-R5/consolidated wrapper. Prior temporal block preserved; exact local readiness pending. [Handoff](handoffs/val001-pg-direct-r1-authorized.json).
