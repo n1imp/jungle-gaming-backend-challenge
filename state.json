@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000156",
+  "state_revision": "pcm-000157",
   "status": "PARTIAL",
-  "phase": "VAL-001 SQS readiness recovery proposed",
-  "focus": "SQS NOT_READY independently reviewed, 0/13 phases reported; F01-F05 readiness recovery proposed, owner gate; temporal debt preserved.",
+  "phase": "VAL-001 SQS readiness recovery authorized",
+  "focus": "SQS readiness-only recovery READ-A01–A05 authorized; maximum 600 active seconds, no workloads, no retries; prior SQS NOT_READY and temporal debt preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -164,7 +164,8 @@
     "Direct PostgreSQL evidence-only mission authorized; prior consolidated temporal block preserved, local readiness pending. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315219334",
     "PG evidence-only accepted with limits; entry monotonic missing; 5 PASS_UNIT/60 PARTIAL/9 NOT_RUN executor-attributed; no matrix promotion. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316112895",
     "Direct SQS authorized evidence-only; no temporal qualification. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316237818",
-    "SQS readiness stopped; no new functional evidence, prior budget UNKNOWN, F01-F05 and temporal debt open. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316694485"
+    "SQS readiness stopped; no new functional evidence, prior budget UNKNOWN, F01-F05 and temporal debt open. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316694485",
+    "Readiness-only recovery authorized; no SQS execution authority or new functional budget. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316887209"
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
@@ -173,12 +174,12 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner approves exact readiness-only recovery contract; 600s proposed; no workload, no retries, no new scripts; separate review and future functional authorization.",
+  "next_eligible_action": "Owner manually launches bounded read-only readiness recovery READ-A01–A05 once. Actual owner-side UTC/CLOCK_MONOTONIC before launch and after exit; maximum 600 active seconds, no workloads, no retries; independent review. SQS execution remains prohibited.",
   "active_delivery": {
     "task_id": "VAL-001-SQS-READINESS-R1",
     "phase": "VAL",
-    "status": "PROPOSED",
-    "authorization": "NOT_AUTHORIZED",
+    "status": "AUTHORIZED",
+    "authorization": "OWNER_AUTHORIZED_READINESS_ONLY",
     "acceptance_status": "UNKNOWN",
     "implementation_status": "NOT_STARTED",
     "dependencies": [
@@ -187,8 +188,8 @@
     "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316694485",
     "priority": null,
     "blockers": [
-      "Owner approval pending",
-      "Existing SQS readiness gaps F01-F05"
+      "Existing SQS readiness gaps F01-F05",
+      "Owner-side entry and exit anchors and bounded accounting required"
     ],
     "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
     "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
@@ -203,9 +204,9 @@
     "risk": "R0",
     "mode": "READ_ONLY",
     "objective": "Recover readiness evidence only; READ-A01–A05; no functional workload.",
-    "readiness": "OWNER_RESERVED_GATE",
+    "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
     "allowlist": [],
-    "next_action": "Owner approves exact readiness-only recovery contract; 600s proposed; no workload, no retries, no new scripts; separate review and future functional authorization.",
+    "next_action": "Owner manually launches bounded read-only readiness recovery READ-A01–A05 once. Actual owner-side UTC/CLOCK_MONOTONIC before launch and after exit; maximum 600 active seconds, no workloads, no retries; independent review. SQS execution remains prohibited.",
     "validation_status": "NOT_RUN",
     "integration_authorized": false,
     "functional_execution_authorized": false,
@@ -214,12 +215,16 @@
     "external_acquisition_authorized": false,
     "budget_ledger": {
       "proposed_additional_active_seconds": 600,
-      "authorized_additional_active_seconds": 0,
+      "authorized_additional_active_seconds": 600,
       "started": false,
       "phase_attempts_authorized": 0,
       "projects_authorized": 0,
-      "retries_authorized": 0
-    }
+      "retries_authorized": 0,
+      "consumed_seconds": 0,
+      "remaining_seconds": 600
+    },
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316887209",
+    "authorization_comment_sha256": "67bb1185e2664604e01eda0169509d5f8f38357909f84ed7936e0226ff5d4a08"
   },
   "parallel_workstreams": [
     {

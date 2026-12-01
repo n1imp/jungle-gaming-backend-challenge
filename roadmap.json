@@ -4991,8 +4991,8 @@
     {
       "task_id": "VAL-001-SQS-READINESS-R1",
       "phase": "VAL",
-      "status": "PROPOSED",
-      "authorization": "NOT_AUTHORIZED",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_AUTHORIZED_READINESS_ONLY",
       "acceptance_status": "UNKNOWN",
       "implementation_status": "NOT_STARTED",
       "dependencies": [
@@ -5001,8 +5001,8 @@
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316694485",
       "priority": null,
       "blockers": [
-        "Owner approval pending",
-        "Existing SQS readiness gaps F01-F05"
+        "Existing SQS readiness gaps F01-F05",
+        "Owner-side entry and exit anchors and bounded accounting required"
       ],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
       "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
@@ -5017,9 +5017,9 @@
       "risk": "R0",
       "mode": "READ_ONLY",
       "objective": "Recover readiness evidence only; READ-A01–A05; no functional workload.",
-      "readiness": "OWNER_RESERVED_GATE",
+      "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
       "allowlist": [],
-      "next_action": "Owner approves exact readiness-only recovery contract; 600s proposed; no workload, no retries, no new scripts; separate review and future functional authorization.",
+      "next_action": "Owner manually launches bounded read-only readiness recovery READ-A01–A05 once. Actual owner-side UTC/CLOCK_MONOTONIC before launch and after exit; maximum 600 active seconds, no workloads, no retries; independent review. SQS execution remains prohibited.",
       "validation_status": "NOT_RUN",
       "integration_authorized": false,
       "functional_execution_authorized": false,
@@ -5028,12 +5028,16 @@
       "external_acquisition_authorized": false,
       "budget_ledger": {
         "proposed_additional_active_seconds": 600,
-        "authorized_additional_active_seconds": 0,
+        "authorized_additional_active_seconds": 600,
         "started": false,
         "phase_attempts_authorized": 0,
         "projects_authorized": 0,
-        "retries_authorized": 0
-      }
+        "retries_authorized": 0,
+        "consumed_seconds": 0,
+        "remaining_seconds": 600
+      },
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316887209",
+      "authorization_comment_sha256": "67bb1185e2664604e01eda0169509d5f8f38357909f84ed7936e0226ff5d4a08"
     }
   ],
   "acceptance_matrix": {

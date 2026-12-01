@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000156`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000157`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 temporal qualification remains blocked; deterministic PG evidence accepted with limits, SQS NOT_READY; global completion unknown.**
 
@@ -612,3 +612,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Direct SQS stopped at readiness
 
 [Independent review and recovery proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316694485). 4/4 archive checks, 74/74 prior ledger preserved; zero phase starts reported; F01-F05, exact remaining budget UNKNOWN. Readiness-only 600s proposed, no workload authority. [Handoff](handoffs/val001-sqs-direct-r1-not-ready-recovery-proposed.json).
+
+## SQS readiness recovery authorized
+
+[Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316887209). READ-A01–A05, 600 active seconds, no workloads or retries; temporal debt and prior SQS NOT_READY preserved. [Handoff](handoffs/val001-sqs-readiness-r1-authorized.json).
