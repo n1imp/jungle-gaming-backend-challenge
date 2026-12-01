@@ -4328,25 +4328,24 @@
     {
       "task_id": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1-RECOVERY-R1",
       "phase": "VAL",
-      "status": "AUTHORIZED",
+      "status": "COMPLETED",
       "authorization": "OWNER_AUTHORIZED_BOUNDED_LOCAL_RECOVERY_STATIC_SYNTHETIC_ONLY",
-      "acceptance_status": "UNKNOWN",
-      "implementation_status": "NOT_STARTED",
+      "acceptance_status": "APPROVED_STATIC_SYNTHETIC",
+      "implementation_status": "LOCAL_COMMIT_REVIEWED_STATIC_SYNTHETIC",
       "dependencies": [
         "VAL-001-FINAL-CONSOLIDATED-IMPL-R1"
       ],
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313164083",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314174198",
       "priority": null,
       "blockers": [
-        "Full local pre-mutation integrity and exact dirty identity revalidation pending",
-        "Future exact-head independent review and separate functional authorization required"
+        "Functional execution separately requires owner approval; full local readiness pending"
       ],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-      "expected_parent": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
-      "head": "0988867b3afa4acfed407ef3be6343dbba8abd11",
-      "tree": "12a1b0b48072383d08543283bb7a5c787061e791",
+      "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
+      "head": "9264dfc060d3d0528352e209741527ef7adad4e8",
+      "tree": "d3c638a3fbf63e45c6b454800328e189cb08a58f",
       "src_tree": "dfd0fc2a041be8d2fdbe7ce492f833bfe4714a76",
-      "patch_sha256": "d4b7ef466d23b37ae34ad566a11479a35228b3b6aa66d5ac96fed87ca38b7b2c",
+      "patch_sha256": "0b46dd30042e59267c2f24291ea2f68cb944c1f6dddc2cb11b042eb5f2d7a100",
       "contract_revision": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1-RECOVERY-R1",
       "contract_comment_sha256": "6e818aa6768507bd3da37fa97168755248d696bf3d97cbe7b5046042d77d8b4a",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313232959",
@@ -4356,11 +4355,11 @@
       "risk": "R1",
       "mode": "IMPLEMENTATION",
       "objective": "Complete existing partial wrapper and unbound monitor under original restrictions; resolve CONIMPL-F01–F05, preserve gate and ledger deviations",
-      "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
+      "readiness": "COMPLETE_STATIC_SYNTHETIC",
       "allowlist": [
         "tests/integration/val001-run.sh"
       ],
-      "next_action": "Owner launches bounded recovery in existing dirty worktree; full local TL-P15/P17, indexed/unindexed integrity and identity checks before further mutation; resolve CONIMPL-F01–F05, preserve F06/F07; complete static/synthetic suite; one total local commit only after PASS; return indexed evidence for independent review or stop on failed gate.",
+      "next_action": "Owner explicitly approves exact VAL-001-FINAL-CONSOLIDATED-EXEC-R1 contract and unbound adapter; separate additional 9900s active ceiling, deterministic two-placeholder binding, full local gates, one VAL-R5 and one consolidated six-stage wrapper, zero retries; no code edits or integration.",
       "validation_status": "74_NOT_RUN",
       "integration_authorized": false,
       "functional_execution_authorized": false,
@@ -4439,14 +4438,14 @@
         "wrapper_attempts_consumed": 0,
         "retries_consumed": 0
       },
-      "budget_note": "Original implementation cap 1800s consumed/remaining UNKNOWN; new separate recovery cap 1800s authorized, not started; no reset, one total local commit, no functional authority.",
+      "budget_note": "Historical balances UNKNOWN. Recovery bound 1483.518153s including unobserved reserve, one commit consumed, no functional authority.",
       "cache_only_recovery_authorized": false,
       "external_acquisition_authorized": false,
       "prep_operational_cap_seconds": 1200,
-      "approved_unbound_adapter_sha256": "dd1e291353aa86b7fa74eb2e6c37ad72028f02b74925f66713b175f4238b9f4c",
+      "approved_unbound_adapter_sha256": "fadca06c5b3cfadc6170fd8a8b0d296eac6a110f30b0fc7a3adc691e0627aaa4",
       "prior_bound_adapter_sha256": "5543001682e02c0588c1a781d0cfb61ab787c6f0ab17eae44fdf3c054415759a",
-      "wrapper_blob": "ae6b585035dfd50d2ad9d5a3b4ca018e4b93bbb0",
-      "wrapper_sha256": "6b9f372eb820403f84632fed8aa6557312847ea0b5f3114b83f8eb6ab96bd919",
+      "wrapper_blob": "1088444eadfa7a6d45bf598cbb9859197979c5f5",
+      "wrapper_sha256": "a1e927e69cdfe332d7ebd7308038e0f2c84aa5855460595cd79ea2df368fab67",
       "owner_observed_docker": {
         "client": "29.6.1",
         "engine": "29.6.1",
@@ -4487,21 +4486,21 @@
       "proposed_local_commit_count": 1,
       "implementation_budget_ledger": {
         "authorized_additional_active_seconds": 1800,
-        "started": false,
-        "consumed_seconds": 0,
-        "remaining_seconds": 1800,
+        "started": true,
+        "consumed_seconds": "UNKNOWN_EXACT",
+        "conservative_upper_including_unobserved_closure_reserve_seconds": 1483.518153,
+        "remaining_seconds": "NO_FURTHER_AUTHORITY",
         "local_commits_authorized": 1,
-        "local_commits_consumed": 0,
-        "prior_single_commit_allowance_unconsumed": true,
+        "local_commits_consumed": 1,
         "functional_slots_authorized": 0
       },
-      "review_status": "PENDING",
-      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313164083",
-      "review_comment_sha256": "6e818aa6768507bd3da37fa97168755248d696bf3d97cbe7b5046042d77d8b4a",
-      "evidence_archive_sha256": "07de820bec30a4026ce222b95571108401eaefa125d29bc33b54f057496d64f4",
+      "review_status": "APPROVED_WITH_EVIDENCE_LIMITS",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314174198",
+      "review_comment_sha256": "e896e9e38c26d0d2756b6e0131af5e8b6da936e37c8501c98a9b1fda292b60d6",
+      "evidence_archive_sha256": "597e8e0b0437dda05e76fd1f132adb668e73b9c7b87e482c535fc1269f0befbd",
       "dirty_wrapper_diff_sha256": "39768764185c7d799b27777f50209ce64143d555134762d828c912785edf07ca",
       "draft_adapter_sha256": "5a20da1ff00d50a605f842c189b7e091a1bc8d7dccd5817059a900f0ce7d2364",
-      "closure_sha256": "f7370528a9005fea8c2fcb9785724e473b03b61389737303d624a1b5c9cb50cf",
+      "closure_sha256": "1283dc9fd5b6044b373f91dc5101ef8aaee9c1e9c5ae9258e799edfea93e888b",
       "prior_implementation_budget_ledger": {
         "authorized_additional_active_seconds": 1800,
         "started": true,
@@ -4512,7 +4511,202 @@
         "functional_slots_authorized": 0,
         "wall_seconds_to_closure_anchor": 484.254027,
         "closure_excludes_later_response": true
+      },
+      "parent_to_final_patch_sha256": "be60a6db5440d5b017b76023d489da1f139be9ff6b4376be346803473aa528cb",
+      "prior_approved_unbound_adapter_sha256": "dd1e291353aa86b7fa74eb2e6c37ad72028f02b74925f66713b175f4238b9f4c",
+      "prior_partial_evidence_archive_sha256": "07de820bec30a4026ce222b95571108401eaefa125d29bc33b54f057496d64f4",
+      "closure_readback_sha256": "012bb9d619b88fcb63aa081b98fe879bad9f792098ff047b12b1168f4bd87048",
+      "archive_checks": "57/57_INDEPENDENT",
+      "synthetic_results": {
+        "executor": "53/53_PASS_PRE_AND_POST_COMMIT",
+        "independent": "52/53_PASS_AFTER_BOUNDED_NATIVE_PYTHON_REPRODUCTION",
+        "input_gate": "EXECUTOR_REPORTED_LOCAL_DEPENDENCIES_REQUIRED",
+        "historical_and_consolidated_supervision": "20/20_PASS_NATIVE_PYTHON; INITIAL_TIMING_FAILURES_PRESERVED"
       }
+    },
+    {
+      "task_id": "VAL-001-FINAL-CONSOLIDATED-EXEC-R1",
+      "phase": "VAL",
+      "status": "PROPOSED",
+      "authorization": "NOT_AUTHORIZED",
+      "acceptance_status": "UNKNOWN",
+      "implementation_status": "NOT_STARTED",
+      "dependencies": [
+        "VAL-001-FINAL-CONSOLIDATED-IMPL-R1-RECOVERY-R1"
+      ],
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314174198",
+      "priority": null,
+      "blockers": [
+        "Owner functional authorization required",
+        "Full local TL-P15/P17 readiness and binding checks pending"
+      ],
+      "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
+      "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
+      "head": "9264dfc060d3d0528352e209741527ef7adad4e8",
+      "tree": "d3c638a3fbf63e45c6b454800328e189cb08a58f",
+      "src_tree": "dfd0fc2a041be8d2fdbe7ce492f833bfe4714a76",
+      "patch_sha256": "0b46dd30042e59267c2f24291ea2f68cb944c1f6dddc2cb11b042eb5f2d7a100",
+      "parent_to_final_patch_sha256": "be60a6db5440d5b017b76023d489da1f139be9ff6b4376be346803473aa528cb",
+      "wrapper_blob": "1088444eadfa7a6d45bf598cbb9859197979c5f5",
+      "wrapper_sha256": "a1e927e69cdfe332d7ebd7308038e0f2c84aa5855460595cd79ea2df368fab67",
+      "approved_unbound_adapter_sha256": "fadca06c5b3cfadc6170fd8a8b0d296eac6a110f30b0fc7a3adc691e0627aaa4",
+      "aggregate_blob": "31e6f38568435333ddbe7e2e86628d0f17e950bf",
+      "contract_revision": "VAL-001-FINAL-CONSOLIDATED-EXEC-R1",
+      "contract_comment_sha256": "e896e9e38c26d0d2756b6e0131af5e8b6da936e37c8501c98a9b1fda292b60d6",
+      "authorization_evidence": null,
+      "authorization_comment_sha256": null,
+      "branch": "test/val-001-final-prep-r1",
+      "worktree": "../jungle-gaming-val-001-final-prep-r1",
+      "risk": "R3",
+      "mode": "IMPLEMENTATION",
+      "objective": "Fresh exact-head consolidated functional validation with 18 disposable projects and evidence for all 74 criteria",
+      "readiness": "OWNER_RESERVED_GATE",
+      "allowlist": [],
+      "next_action": "Owner explicitly approves exact VAL-001-FINAL-CONSOLIDATED-EXEC-R1 contract and unbound adapter; separate additional 9900s active ceiling, deterministic two-placeholder binding, full local gates, one VAL-R5 and one consolidated six-stage wrapper, zero retries; no code edits or integration.",
+      "validation_status": "74_NOT_RUN",
+      "integration_authorized": false,
+      "functional_execution_authorized": false,
+      "regression_guard": "PARTIAL",
+      "review_status": "PENDING_FUNCTIONAL",
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314174198",
+      "evidence_archive_sha256": "597e8e0b0437dda05e76fd1f132adb668e73b9c7b87e482c535fc1269f0befbd",
+      "prior_budget_ledger": {
+        "original_seconds": 9000,
+        "prior_active_consumed_seconds": 426,
+        "prior_elapsed_attribution": "EXECUTOR_REPORTED_SESSION_LOG_NOT_INDEPENDENTLY_INSPECTED",
+        "remaining_before_recovery_seconds": 8574,
+        "recovery_max_active_seconds": 600,
+        "owner_wait_intervals_excluded": true,
+        "preflight_attempts_remaining": 0,
+        "wrapper_attempts_remaining": 0,
+        "retries_consumed": 0,
+        "recovery_active_consumed_seconds": 564,
+        "total_active_consumed_seconds": 2905,
+        "remaining_active_seconds": 6095,
+        "elapsed_attribution": "EXECUTOR_CONSERVATIVE_UPPER_BOUND; NO NEW AUTHORITY",
+        "execution_active_upper_bound_seconds": 1915,
+        "total_active_consumed_upper_bound_seconds": 2905,
+        "remaining_active_lower_bound_at_seal_seconds": 6095
+      },
+      "prior_functional_budget_ledger": {
+        "historical_original_seconds": 9000,
+        "historical_consumed_upper_bound_at_seal_seconds": 2905,
+        "historical_remaining_lower_bound_at_seal_seconds": 6095,
+        "historical_remaining_now": "UNKNOWN",
+        "historical_unreconciled_active_time": "UNKNOWN",
+        "reported_intervals": [
+          {
+            "seconds": 508.2,
+            "approval_wait_included": true,
+            "closure_included": false
+          },
+          {
+            "seconds": 273.38,
+            "approval_wait_included": false,
+            "closure_included": false
+          },
+          {
+            "seconds": 354.93,
+            "approval_wait_included": false,
+            "closure_included": false
+          },
+          {
+            "seconds": 134.92,
+            "approval_wait_included": false,
+            "closure_included": false
+          }
+        ],
+        "new_authorized_additional_active_seconds": 3600,
+        "new_execution_started": true,
+        "new_consumed_seconds": "UNKNOWN",
+        "preflight_attempts_authorized": 1,
+        "wrapper_attempts_authorized": 1,
+        "retries_authorized": 0,
+        "limits": {
+          "readiness_seconds": 300,
+          "passive_preflight_seconds": 180,
+          "wrapper_seconds": 2820,
+          "wrapper_minimum_strictly_greater_than_seconds": 2760,
+          "final_evidence_reserve_seconds": 300,
+          "phase_seconds": [
+            900,
+            1200,
+            480
+          ],
+          "term_grace_seconds": 45,
+          "wrapper_cleanup_reserve_seconds": 180,
+          "marker_max_age_seconds": 120
+        },
+        "observed_elapsed_including_native_wait_seconds": 534.190950549,
+        "unmeasured_startup_and_final_response": true,
+        "remaining_active_seconds": "UNKNOWN",
+        "preflight_attempts_consumed": 0,
+        "wrapper_attempts_consumed": 0,
+        "retries_consumed": 0
+      },
+      "prior_implementation_budget_ledger": {
+        "authorized_additional_active_seconds": 1800,
+        "started": true,
+        "consumed_seconds": "UNKNOWN",
+        "remaining_seconds": "UNKNOWN",
+        "local_commits_authorized": 1,
+        "local_commits_consumed": 0,
+        "functional_slots_authorized": 0,
+        "wall_seconds_to_closure_anchor": 484.254027,
+        "closure_excludes_later_response": true
+      },
+      "completed_recovery_budget_ledger": {
+        "authorized_additional_active_seconds": 1800,
+        "started": true,
+        "consumed_seconds": "UNKNOWN_EXACT",
+        "conservative_upper_including_unobserved_closure_reserve_seconds": 1483.518153,
+        "remaining_seconds": "NO_FURTHER_AUTHORITY",
+        "local_commits_authorized": 1,
+        "local_commits_consumed": 1,
+        "functional_slots_authorized": 0
+      },
+      "budget_ledger": {
+        "historical_remaining_now": "UNKNOWN",
+        "proposed_additional_active_seconds": 9900,
+        "authorized_additional_active_seconds": 0,
+        "started": false,
+        "preflight_attempts_authorized": 0,
+        "wrapper_attempts_authorized": 0,
+        "retries_authorized": 0,
+        "limits": {
+          "readiness_seconds": 1200,
+          "passive_preflight_seconds": 180,
+          "wrapper_seconds": 7800,
+          "wrapper_minimum_strictly_greater_than_seconds": 7560,
+          "final_evidence_reserve_seconds": 300,
+          "phase_seconds": [
+            600,
+            3600,
+            600,
+            900,
+            1200,
+            480
+          ],
+          "term_grace_seconds": 45,
+          "wrapper_cleanup_reserve_seconds": 180,
+          "marker_max_age_seconds": 120
+        }
+      },
+      "budget_note": "Separate additional 9900s proposed only; historical balances UNKNOWN; no new slots or functional authority.",
+      "cache_only_recovery_authorized": false,
+      "external_acquisition_authorized": false,
+      "conditional_historical_reuse": false,
+      "proposed_stages": [
+        "POSTGRES",
+        "MESSAGING-AGGREGATE",
+        "VAL-CONSUMERS",
+        "VAL-DEDUP-WINDOW",
+        "FINAL-RUNTIME",
+        "RECOVERY-EXAMPLES"
+      ],
+      "proposed_expected_projects": 18,
+      "proposed_functional_cap_seconds": 9900,
+      "proposed_functional_budget_authorized": false
     }
   ],
   "acceptance_matrix": {

@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000150`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000151`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 interrupted at VAL1-A04; static recovery accepted, monitor preparation authorized; global completion unknown.**
 
@@ -588,3 +588,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Consolidated implementation recovery authorized
 
 [Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313232959). Separate additional 1800s, original balance UNKNOWN, one total local commit after static/synthetic PASS. Existing dirty worktree preserved; local readiness pending; 74 NOT_RUN; no functional authority. [Handoff](handoffs/val001-final-consolidated-impl-r1-recovery-r1-authorized.json).
+
+## Consolidated recovery accepted; functional execution proposed
+
+[Review and functional contract](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314174198). Static/synthetic APPROVED, 57/57 archive checks, independent 52/53 (one local input gate executor-reported), 20/20 supervisor native-Python reproduction; exact head 9264dfc060d3d0528352e209741527ef7adad4e8. Separate 9900s functional budget proposed, one VAL-R5 and one wrapper, zero retries, no authority yet. 74 NOT_RUN. [Handoff](handoffs/val001-final-consolidated-impl-r1-recovery-reviewed.json).
