@@ -3319,22 +3319,20 @@
       "status": "BLOCKED",
       "authorization": "OWNER_AUTHORIZED_CONDITIONAL_RESUME_EXISTING_FUNCTIONAL_CYCLE",
       "acceptance_status": "PARTIAL",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311741802",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312411711",
       "dependencies": [
         "IMP-007"
       ],
       "priority": null,
       "blockers": [
-        "Candidate dependencies absent; offline cache completeness/effective isolation unverified",
-        "Docker owner-observed available; full local identity/readiness pending",
-        "Existing wrapper profiles do not cover all mandatory stages in one invocation"
+        "Explicit owner approval required for wrapper/adapter implementation and synthetic tests; later exact-head functional authorization"
       ],
-      "implementation_status": "CONSOLIDATED_PREPARATION_AUTHORIZED",
+      "implementation_status": "CONSOLIDATED_IMPL_PROPOSED",
       "objective": "Integral acceptance and delivery",
       "contract_revision": "VAL-001-FINAL-SELECTIVE-EXEC-R1",
       "contract_comment_sha256": "a35906000ba663dd1d144f50736ef33ac493b258dae7a9aa38c8aedbc6ea9824",
-      "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
-      "next_action": "Owner launches CONPREP-A01–A05 only: verify exact local candidate/PCM/tools and native Docker; recover ignored node_modules solely from frozen existing cache with proven offline mechanism; prepare consolidated six-stage validation contract and review-only private proposal, no tracked edits or functional/synthetic execution. Persist indexed evidence outside /tmp; stop for review.",
+      "readiness": "OWNER_RESERVED_GATE",
+      "next_action": "Owner explicitly approves proposed VAL-001-FINAL-CONSOLIDATED-IMPL-R1 at exact comment digest, only wrapper tracked change and external adapter/synthetic tests, one local commit; no functional execution. Subsequent exact-head review and new functional authorization required.",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7310787098",
       "resume_authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7286878395"
     },
@@ -3986,21 +3984,17 @@
     {
       "task_id": "VAL-001-FINAL-CONSOLIDATED-PREP-R1",
       "phase": "VAL",
-      "status": "AUTHORIZED",
+      "status": "VERIFIED",
       "authorization": "OWNER_AUTHORIZED_CACHE_ONLY_ENVIRONMENT_AND_CONTRACT_PREPARATION",
-      "acceptance_status": "UNKNOWN",
-      "implementation_status": "NOT_STARTED",
+      "acceptance_status": "PREPARATION_DOCUMENTARY_ONLY",
+      "implementation_status": "PREPARATION_COMPLETE",
       "dependencies": [
         "VAL-001-FINAL-SELECTIVE-EXEC-R1",
         "VAL-001-FINAL-RECOVERY-MONITOR-R1"
       ],
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311741802",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312411711",
       "priority": null,
-      "blockers": [
-        "Candidate dependencies absent; offline cache completeness/effective isolation unverified",
-        "Docker owner-observed available; full local identity/readiness pending",
-        "Existing wrapper profiles do not cover all mandatory stages in one invocation"
-      ],
+      "blockers": [],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
       "expected_parent": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
       "head": "0988867b3afa4acfed407ef3be6343dbba8abd11",
@@ -4016,10 +4010,10 @@
       "risk": "R1",
       "mode": "DOCUMENTARY",
       "objective": "Recover exact ignored dependencies from existing local cache, verify native environment and prepare consolidated validation contract without functional execution or tracked edits",
-      "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
+      "readiness": "STATIC_PREPARATION_COMPLETE",
       "allowlist": [],
-      "next_action": "Owner launches CONPREP-A01–A05 only: verify exact local candidate/PCM/tools and native Docker; recover ignored node_modules solely from frozen existing cache with proven offline mechanism; prepare consolidated six-stage validation contract and review-only private proposal, no tracked edits or functional/synthetic execution. Persist indexed evidence outside /tmp; stop for review.",
-      "validation_status": "FUNCTIONAL_NOT_RUN",
+      "next_action": "Owner explicitly approves proposed VAL-001-FINAL-CONSOLIDATED-IMPL-R1 at exact comment digest, only wrapper tracked change and external adapter/synthetic tests, one local commit; no functional execution. Subsequent exact-head review and new functional authorization required.",
+      "validation_status": "74_NOT_RUN",
       "integration_authorized": false,
       "functional_execution_authorized": false,
       "regression_guard": "PARTIAL",
@@ -4140,7 +4134,176 @@
         480
       ],
       "proposed_wrapper_cap_seconds": 7800,
-      "proposed_cleanup_reserve_seconds": 180
+      "proposed_cleanup_reserve_seconds": 180,
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312411711",
+      "review_comment_sha256": "3cfcdad43b1eeab21c752496f6b5531963e51a4e1fde5d2ce5dae97a1058b47f",
+      "review_status": "APPROVED_PREPARATION",
+      "evidence_archive_sha256": "46a48db9330877f1c89f31c06f56d18db88e6fde2d287c0d7557623b8f5161c4",
+      "environment_recovery": "EXECUTOR_REPORTED_PASS_REVALIDATE_BEFORE_EXECUTION",
+      "dependency_inventory_paths": 267,
+      "dependency_inventory_distinct_tree_digests": 254,
+      "preparation_observed_seconds_to_snapshot": 659.693126394,
+      "preparation_closure_seconds": "UNKNOWN"
+    },
+    {
+      "task_id": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1",
+      "phase": "VAL",
+      "status": "PROPOSED",
+      "authorization": "NOT_AUTHORIZED",
+      "acceptance_status": "UNKNOWN",
+      "implementation_status": "NOT_STARTED",
+      "dependencies": [
+        "VAL-001-FINAL-CONSOLIDATED-PREP-R1"
+      ],
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312411711",
+      "priority": null,
+      "blockers": [
+        "Explicit owner approval required for wrapper/adapter implementation and synthetic tests; later exact-head functional authorization"
+      ],
+      "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
+      "expected_parent": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
+      "head": "0988867b3afa4acfed407ef3be6343dbba8abd11",
+      "tree": "12a1b0b48072383d08543283bb7a5c787061e791",
+      "src_tree": "dfd0fc2a041be8d2fdbe7ce492f833bfe4714a76",
+      "patch_sha256": "d4b7ef466d23b37ae34ad566a11479a35228b3b6aa66d5ac96fed87ca38b7b2c",
+      "contract_revision": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1",
+      "contract_comment_sha256": "3cfcdad43b1eeab21c752496f6b5531963e51a4e1fde5d2ce5dae97a1058b47f",
+      "authorization_evidence": null,
+      "authorization_comment_sha256": null,
+      "branch": "test/val-001-final-prep-r1",
+      "worktree": "../jungle-gaming-val-001-final-prep-r1",
+      "risk": "R1",
+      "mode": "IMPLEMENTATION",
+      "objective": "Minimal consolidated six-stage test wrapper and external F07-derived monitor with isolated static/synthetic proof",
+      "readiness": "OWNER_RESERVED_GATE",
+      "allowlist": [
+        "tests/integration/val001-run.sh"
+      ],
+      "next_action": "Owner explicitly approves proposed VAL-001-FINAL-CONSOLIDATED-IMPL-R1 at exact comment digest, only wrapper tracked change and external adapter/synthetic tests, one local commit; no functional execution. Subsequent exact-head review and new functional authorization required.",
+      "validation_status": "74_NOT_RUN",
+      "integration_authorized": false,
+      "functional_execution_authorized": false,
+      "regression_guard": "PARTIAL",
+      "prior_budget_ledger": {
+        "original_seconds": 9000,
+        "prior_active_consumed_seconds": 426,
+        "prior_elapsed_attribution": "EXECUTOR_REPORTED_SESSION_LOG_NOT_INDEPENDENTLY_INSPECTED",
+        "remaining_before_recovery_seconds": 8574,
+        "recovery_max_active_seconds": 600,
+        "owner_wait_intervals_excluded": true,
+        "preflight_attempts_remaining": 0,
+        "wrapper_attempts_remaining": 0,
+        "retries_consumed": 0,
+        "recovery_active_consumed_seconds": 564,
+        "total_active_consumed_seconds": 2905,
+        "remaining_active_seconds": 6095,
+        "elapsed_attribution": "EXECUTOR_CONSERVATIVE_UPPER_BOUND; NO NEW AUTHORITY",
+        "execution_active_upper_bound_seconds": 1915,
+        "total_active_consumed_upper_bound_seconds": 2905,
+        "remaining_active_lower_bound_at_seal_seconds": 6095
+      },
+      "budget_ledger": {
+        "historical_original_seconds": 9000,
+        "historical_consumed_upper_bound_at_seal_seconds": 2905,
+        "historical_remaining_lower_bound_at_seal_seconds": 6095,
+        "historical_remaining_now": "UNKNOWN",
+        "historical_unreconciled_active_time": "UNKNOWN",
+        "reported_intervals": [
+          {
+            "seconds": 508.2,
+            "approval_wait_included": true,
+            "closure_included": false
+          },
+          {
+            "seconds": 273.38,
+            "approval_wait_included": false,
+            "closure_included": false
+          },
+          {
+            "seconds": 354.93,
+            "approval_wait_included": false,
+            "closure_included": false
+          },
+          {
+            "seconds": 134.92,
+            "approval_wait_included": false,
+            "closure_included": false
+          }
+        ],
+        "new_authorized_additional_active_seconds": 3600,
+        "new_execution_started": true,
+        "new_consumed_seconds": "UNKNOWN",
+        "preflight_attempts_authorized": 1,
+        "wrapper_attempts_authorized": 1,
+        "retries_authorized": 0,
+        "limits": {
+          "readiness_seconds": 300,
+          "passive_preflight_seconds": 180,
+          "wrapper_seconds": 2820,
+          "wrapper_minimum_strictly_greater_than_seconds": 2760,
+          "final_evidence_reserve_seconds": 300,
+          "phase_seconds": [
+            900,
+            1200,
+            480
+          ],
+          "term_grace_seconds": 45,
+          "wrapper_cleanup_reserve_seconds": 180,
+          "marker_max_age_seconds": 120
+        },
+        "observed_elapsed_including_native_wait_seconds": 534.190950549,
+        "unmeasured_startup_and_final_response": true,
+        "remaining_active_seconds": "UNKNOWN",
+        "preflight_attempts_consumed": 0,
+        "wrapper_attempts_consumed": 0,
+        "retries_consumed": 0
+      },
+      "budget_note": "Historical original and prior additional active remaining UNKNOWN; preparation ledger separate, no functional budget/slots authorized.",
+      "cache_only_recovery_authorized": false,
+      "external_acquisition_authorized": false,
+      "prep_operational_cap_seconds": 1200,
+      "approved_unbound_adapter_sha256": "dd1e291353aa86b7fa74eb2e6c37ad72028f02b74925f66713b175f4238b9f4c",
+      "prior_bound_adapter_sha256": "5543001682e02c0588c1a781d0cfb61ab787c6f0ab17eae44fdf3c054415759a",
+      "wrapper_blob": "ae6b585035dfd50d2ad9d5a3b4ca018e4b93bbb0",
+      "wrapper_sha256": "6b9f372eb820403f84632fed8aa6557312847ea0b5f3114b83f8eb6ab96bd919",
+      "owner_observed_docker": {
+        "client": "29.6.1",
+        "engine": "29.6.1",
+        "compose": "5.3.0",
+        "socket_present": true,
+        "architecture": "linux/amd64",
+        "image_prefixes": [
+          "57c72fd2a128",
+          "8c9756bddc44"
+        ],
+        "executor_revalidation_required": true
+      },
+      "historical_archive_sha256": "6bcbfc0e1e9778ea3426c23fd88195fd996176b3adcc6d5ae4fdda6a59fa3a93",
+      "historical_archive_checks": "4/4",
+      "conditional_historical_reuse": false,
+      "proposed_stages": [
+        "POSTGRES",
+        "MESSAGING-AGGREGATE",
+        "VAL-CONSUMERS",
+        "VAL-DEDUP-WINDOW",
+        "FINAL-RUNTIME",
+        "RECOVERY-EXAMPLES"
+      ],
+      "proposed_expected_projects": 18,
+      "proposed_functional_cap_seconds": 9900,
+      "proposed_functional_budget_authorized": false,
+      "proposed_phase_seconds": [
+        600,
+        3600,
+        600,
+        900,
+        1200,
+        480
+      ],
+      "proposed_wrapper_cap_seconds": 7800,
+      "proposed_cleanup_reserve_seconds": 180,
+      "proposed_implementation_cap_seconds": 1800,
+      "proposed_local_commit_count": 1
     }
   ],
   "acceptance_matrix": {
