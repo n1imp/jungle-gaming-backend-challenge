@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000171`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000172`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 temporal qualification remains blocked; deterministic PG evidence accepted with limits, SQS NOT_READY; global completion unknown.**
 
@@ -672,3 +672,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Runtime selective R2 authorized
 
 [Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7326593164) exact final contract; <=3720s from residual3723.376973549s, deterministic two-identity adapter and two authorization placeholders, one original VAL-R5, one selective wrapper, zero retries. Owner launch and local readiness pending. Functional acceptance remains BLOCKED; no integration authority. [Handoff](handoffs/val001-selective-r2-authorized.json).
+
+## Runtime selective R2 blocked / R3 proposed
+
+[Final review and proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7329848311): effective never from owner-selected --yolo conflicts with required on-request; zero VAL-R5/wrapper/projects/retries; 72/72 archive checked. SIGTERM exit, charge349.353170835s, cumulative8085.976197286s, residual3374.023802714s. R3 <=3370s proposed, native on-request, group related approved requests, new authority binding and local gates. No execution authorization. [Handoff](handoffs/val001-selective-r2-blocked-r3-proposed.json).
