@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "revision": "pcm-000152",
+  "revision": "pcm-000153",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -163,7 +163,8 @@
     "PCM-000149: selected prior 8/8 indexed projections verified; archive 8/8 checks and external digest matched, isolated profile-selection logic reproduced wrong 3-stage selection; partial review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313164083 SHA-256 6e818aa6768507bd3da37fa97168755248d696bf3d97cbe7b5046042d77d8b4a. No new runtime or full local integrity verification.",
     "PCM-000150: 8/8 selected prior indexed projections verified; recovery contract SHA-256 verified; owner authorization https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313232959 SHA-256 5193214562447278efff958d945eeff0c2b1e45c1f305f6f8283884cb9a29303 read back; no local/runtime verification.",
     "PCM-000151: 8/8 selected prior indexed projections verified; archive 57/57, exact wrapper old/new hash reconstruction, independent 52/53 synthetic including bounded native Python 20/20 supervisor recheck; review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314174198 SHA-256 e896e9e38c26d0d2756b6e0131af5e8b6da936e37c8501c98a9b1fda292b60d6. No functional PASS.",
-    "PCM-000152: 8/8 selected prior indexed projections verified; contract SHA-256 verified; owner authorization https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314285859 SHA-256 d016b5e12500308af7fd4b67342fd5d2d5c5b29c4860642b0334b7b19279ce03 read back; no local or functional verification."
+    "PCM-000152: 8/8 selected prior indexed projections verified; contract SHA-256 verified; owner authorization https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314285859 SHA-256 d016b5e12500308af7fd4b67342fd5d2d5c5b29c4860642b0334b7b19279ce03 read back; no local or functional verification.",
+    "PCM-000153: 8/8 selected prior indexed projections verified; execution archive 49/49 internal files, criteria copy 74 IDs, bound adapter byte reconstruction and clock failure recomputation verified; unit/typecheck logs reviewed; review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315121288 SHA-256 40fb9f990a881b61eebc716b7c8a41a407e731c4a362c50f2e52f75e6ffa74a9."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -274,7 +275,8 @@
     "Executor-reported 453 indexed checks before mutation, 16 unindexed blobs after mutation, local dependencies and partial tests; original active balance UNKNOWN; actual dirty worktree must be revalidated.",
     "Full local indexed/unindexed PCM integrity, dirty diff/draft identity, dependency/monitor identities, time anchors, readiness and synthetic completion pending; no functional authority.",
     "Exact local commit/tree/src/cleanliness, 459+16 pre-mutation PCM object checks, complete input gate and ShellCheck executor-reported; local runtime, clock eligibility, full PCM validation and future functional evidence pending. Historical budgets UNKNOWN; closure reserve unobserved.",
-    "Full local PCM indexed/unindexed checks, exact candidate, environment and clock eligibility, deterministic binding and all fresh functional evidence pending; original balances UNKNOWN."
+    "Full local PCM indexed/unindexed checks, exact candidate, environment and clock eligibility, deterministic binding and all fresh functional evidence pending; original balances UNKNOWN.",
+    "Full local 465+16 PCM checks, exact checkout/dependencies, raw private inventories and actual runtime tests executor-reported; root cause UNKNOWN, all six integration stages NOT_RUN, closing reserve unobserved; no temporal acceptance."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -319,7 +321,8 @@
     "Owner explicitly approves proposed bounded recovery at exact comment digest, new separate 1800s active ceiling, preserve dirty diff and prior UNKNOWN balance; full gates before further mutation; one total local commit after static/synthetic PASS; no functional execution.",
     "Owner launches bounded recovery in existing dirty worktree; full local TL-P15/P17, indexed/unindexed integrity and identity checks before further mutation; resolve CONIMPL-F01–F05, preserve F06/F07; complete static/synthetic suite; one total local commit only after PASS; return indexed evidence for independent review or stop on failed gate.",
     "Owner explicitly approves exact VAL-001-FINAL-CONSOLIDATED-EXEC-R1 contract and unbound adapter; separate additional 9900s active ceiling, deterministic two-placeholder binding, full local gates, one VAL-R5 and one consolidated six-stage wrapper, zero retries; no code edits or integration.",
-    "Owner manually launches exact candidate; establish conservative UTC/monotonic ledger, verify local TL-P15/P17 and full PCM integrity, deterministically bind only two placeholders, run authorized readiness/typecheck/unit, one original VAL-R5 and one six-stage wrapper only after gates; zero retries, owned cleanup, indexed evidence and independent functional review."
+    "Owner manually launches exact candidate; establish conservative UTC/monotonic ledger, verify local TL-P15/P17 and full PCM integrity, deterministically bind only two placeholders, run authorized readiness/typecheck/unit, one original VAL-R5 and one six-stage wrapper only after gates; zero retries, owned cleanup, indexed evidence and independent functional review.",
+    "Owner decides whether to approve the exact VAL-001-PG-DIRECT-R1 evidence-only alternative, one disposable PostgreSQL project, additional 1800s active ceiling, no VAL-R5 or wrapper invocation for this separate mission, no retries, no temporal acceptance or code edits. Remaining integration stages retain their gates."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
