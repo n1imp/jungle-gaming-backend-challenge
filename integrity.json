@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "revision": "pcm-000168",
+  "revision": "pcm-000169",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -179,7 +179,8 @@
     "PCM-000165: prior index and 8 selected projections rehashed; exact owner authorization readback SHA-256 2ad4c4d30e741642b81c51f21922f59483a3bde6f74538de75ea3444c8d707ee at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7322710646.",
     "PCM-000166: prior index and 8 selected projections rehashed; RECOVERY-R2 archive55/55, 13/13 delta blobs, 74 IDs/statuses/sources, adapter diff and isolated fixtures, actual owner anchors verified; review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7323653009 SHA-256 ce481f56e6d7b287898cb93300a548e9e2f94e657915069a6376b9abb2f8b13f.",
     "PCM-000167: prior index and 8 selected projections rehashed; exact owner authorization readback SHA-256 41e0eecb7180d68a51ff0b755df6f6e214799340bce2b84ccfb587e4138b670f at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7323844918.",
-    "PCM-000168: prior index and 8 selected projections rehashed; archive130/130, four authority digests, original tools, exact binding, 74 IDs and historical statuses/sources, original temporal logs and owner anchors independently reviewed; https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7324824565 SHA-256 055a82ce43a9c2a351025f50f08f4b51dce6885273b9fd8fe64a30681a6cdba4."
+    "PCM-000168: prior index and 8 selected projections rehashed; archive130/130, four authority digests, original tools, exact binding, 74 IDs and historical statuses/sources, original temporal logs and owner anchors independently reviewed; https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7324824565 SHA-256 055a82ce43a9c2a351025f50f08f4b51dce6885273b9fd8fe64a30681a6cdba4.",
+    "PCM-000169: ten prior indexed artifacts rehashed; 513 indexed paths consistent with manifest convention and 529-blob pinned base inventory; prior checkpoint/projection equivalence and five canonical comment digests verified in preceding reconciliation. No historical acceptance promoted. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325627551 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325657642"
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -306,7 +307,8 @@
     "Full historical PCM not independently rehashed; new execution not launched, mutable readiness/package equivalence and runtime/port causes unverified.",
     "Full historical PCM and complete candidate checkout not independently reproduced; Bun and package content equivalence executor-reported; runtime, port causes, DOC-01/SCP-04 and actual future readiness pending.",
     "Full historical PCM not independently rehashed; selective execution not launched, local mutable gates and functional evidence pending.",
-    "Complete local candidate and full historical PCM not independently reproduced; primary runtime cause/child fixture identity and historical port conflict cause UNKNOWN; no new functional acceptance."
+    "Complete local candidate and full historical PCM not independently reproduced; primary runtime cause/child fixture identity and historical port conflict cause UNKNOWN; no new functional acceptance.",
+    "Exact external adapter bytes absent; compatibility, full local candidate, functional readiness, primary failure, DOC-01/SCP-04 and complete historical byte rehash pending. No runtime executed or authorized."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -361,7 +363,8 @@
     "Owner manually launches R2 once after confirming/reconciling any prior readiness session and no concurrent workload. Verify all local gates and owner UTC/CLOCK_MONOTONIC boundaries; 9900 active seconds maximum, one VAL-R5 and one consolidated wrapper only, zero retries; independent evidence review.",
     "Owner approves exact bounded diagnostic contract; at most 1200 active seconds reallocated from nominal R2 residual, zero functional workload; independent review of exact diff and proposed unbound two-stage adapter before future functional authorization.",
     "Owner manually launches bounded test-only diagnostics once. DIAG-A01–A05, <=1200 active seconds reallocated from R2 nominal residual; at most one local commit within two-path allowlist; no runtime/VAL-R5/wrapper or retries. Independent review before any further functional authority.",
-    "Owner exports tracked exact-candidate runtime source and wrapper read-only, without Codex or runtime execution; review final restart scenario and diagnostic loss before proposing any bounded recovery."
+    "Owner exports tracked exact-candidate runtime source and wrapper read-only, without Codex or runtime execution; review final restart scenario and diagnostic loss before proposing any bounded recovery.",
+    "Owner attaches existing private selective execution archive SHA256 d4d9fe2657c3aeff2c34f30b77dddfd92ef7bb26def2be4c79d78f5ec67056c6 for read-only adapter compatibility review. Finalize contract before separate functional owner authorization; no Codex/runtime launch."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
