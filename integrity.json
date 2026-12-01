@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "revision": "pcm-000172",
+  "revision": "pcm-000173",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -183,7 +183,8 @@
     "PCM-000169: ten prior indexed artifacts rehashed; 513 indexed paths consistent with manifest convention and 529-blob pinned base inventory; prior checkpoint/projection equivalence and five canonical comment digests verified in preceding reconciliation. No historical acceptance promoted. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325627551 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325657642",
     "PCM-000170: prior verified immutable checkpoint, index and dashboard rehashed; R1 archive 130/130, exact adapter and original tool digests, prior binding reconstructed, new unbound digest and reverse two-identity replacement verified; static/synthetic helper checks, historical failed log still rejected. Final proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7326457619 SHA256 7bcdaf730d526d9430753e313288fdb0a562b1f3311f5ef55ca9433bb15369f4",
     "PCM-000171: prior immutable checkpoint/index/dashboard rehashed; final owner authorization readback SHA256 e812ca779c8dad6489a15f4bac52fe951de1bf19058b270e01cce2c3883aac39 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7326593164; no functional acceptance promoted.",
-    "PCM-000172: prior immutable checkpoint/index/dashboard rehashed; R2 final review readback 87be4507ada6a74f14576e2ca456942f4463d3885fa63f22bafa396302373149 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7329848311; owner exit arithmetic independently reconciled, 349.353170835s conservative charge; no functional acceptance promoted."
+    "PCM-000172: prior immutable checkpoint/index/dashboard rehashed; R2 final review readback 87be4507ada6a74f14576e2ca456942f4463d3885fa63f22bafa396302373149 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7329848311; owner exit arithmetic independently reconciled, 349.353170835s conservative charge; no functional acceptance promoted.",
+    "PCM-000173: prior immutable checkpoint/index/dashboard rehashed; exact owner authorization readback SHA256 35ab49e6cfa22ba20681e1da44c4c26604e827d445434661e27e11a0fcd56112 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7329965732; no functional acceptance promoted."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -314,7 +315,8 @@
     "Exact external adapter bytes absent; compatibility, full local candidate, functional readiness, primary failure, DOC-01/SCP-04 and complete historical byte rehash pending. No runtime executed or authorized.",
     "No full historical PCM byte rehash or live local checkout/package/daemon/clock/port readiness verified in this session. Proposed adapter not materialized on owner machine or bound to future authority. Actual functional acceptance and historical root cause unknown.",
     "Local checkout, dependency, clock, daemon, port readiness, adapted/bound monitor and functional results not independently verified or executed yet. Historical full byte rehash pending.",
-    "No full historical byte rehash; prior process/workload absence and live local permission/dependency/clock/ports readiness pending. No new execution authorized."
+    "No full historical byte rehash; prior process/workload absence and live local permission/dependency/clock/ports readiness pending. No new execution authorized.",
+    "Effective local permission profile, prior session absence, dependency/clock/ports, fresh binding and functional results pending; full historical byte rehash not performed."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -373,7 +375,8 @@
     "Owner attaches existing private selective execution archive SHA256 d4d9fe2657c3aeff2c34f30b77dddfd92ef7bb26def2be4c79d78f5ec67056c6 for read-only adapter compatibility review. Finalize contract before separate functional owner authorization; no Codex/runtime launch.",
     "Owner explicitly approves final proposed SELECTIVE-EXEC-R2 contract 7326457619 SHA256 7bcdaf730d526d9430753e313288fdb0a562b1f3311f5ef55ca9433bb15369f4 and exact two-identity external adapter materialization, two new owner placeholder bindings and bounded functional run; then coordinator revalidates and provides manual launch command. No execution now.",
     "Owner manually launches Codex in existing final prep worktree under exact authorization 7326593164; verify all mandatory readiness gates before any workload, deterministic two-identity adapter materialization and two owner placeholders, one VAL-R5 and one conditional selective wrapper, zero retries, <=3720s including owner entry/exit. Stop on failed gate or for independent evidence review.",
-    "Owner explicitly approves proposed SELECTIVE-EXEC-R3 contract 7329848311 SHA256 87be4507ada6a74f14576e2ca456942f4463d3885fa63f22bafa396302373149 with <=3370s and native on-request, grouped related authorized requests where supported; no execution before exact new authorization and readiness."
+    "Owner explicitly approves proposed SELECTIVE-EXEC-R3 contract 7329848311 SHA256 87be4507ada6a74f14576e2ca456942f4463d3885fa63f22bafa396302373149 with <=3370s and native on-request, grouped related authorized requests where supported; no execution before exact new authorization and readiness.",
+    "Owner manually launches Codex under exact authorization 7329965732, workspace-write/on-request; first verify effective profile and no surviving R2 session/workload. Reuse verified unbound adapter, fresh two-placeholder binding, all readiness gates, one VAL-R5 and one conditional selective wrapper, zero retries, <=3370s including owner entry/exit. Stop on failed gate or for independent evidence review."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
