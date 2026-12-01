@@ -4527,8 +4527,8 @@
     {
       "task_id": "VAL-001-FINAL-CONSOLIDATED-EXEC-R1",
       "phase": "VAL",
-      "status": "PROPOSED",
-      "authorization": "NOT_AUTHORIZED",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_AUTHORIZED_ONE_BOUNDED_CONSOLIDATED_FUNCTIONAL_EXECUTION",
       "acceptance_status": "UNKNOWN",
       "implementation_status": "NOT_STARTED",
       "dependencies": [
@@ -4537,8 +4537,8 @@
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314174198",
       "priority": null,
       "blockers": [
-        "Owner functional authorization required",
-        "Full local TL-P15/P17 readiness and binding checks pending"
+        "Full local TL-P15/P17, indexed/unindexed integrity, exact candidate and environment readiness pending",
+        "Deterministic two-placeholder binding and original VAL-R5 gates pending"
       ],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
       "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
@@ -4553,19 +4553,19 @@
       "aggregate_blob": "31e6f38568435333ddbe7e2e86628d0f17e950bf",
       "contract_revision": "VAL-001-FINAL-CONSOLIDATED-EXEC-R1",
       "contract_comment_sha256": "e896e9e38c26d0d2756b6e0131af5e8b6da936e37c8501c98a9b1fda292b60d6",
-      "authorization_evidence": null,
-      "authorization_comment_sha256": null,
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314285859",
+      "authorization_comment_sha256": "d016b5e12500308af7fd4b67342fd5d2d5c5b29c4860642b0334b7b19279ce03",
       "branch": "test/val-001-final-prep-r1",
       "worktree": "../jungle-gaming-val-001-final-prep-r1",
       "risk": "R3",
       "mode": "IMPLEMENTATION",
       "objective": "Fresh exact-head consolidated functional validation with 18 disposable projects and evidence for all 74 criteria",
-      "readiness": "OWNER_RESERVED_GATE",
+      "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
       "allowlist": [],
-      "next_action": "Owner explicitly approves exact VAL-001-FINAL-CONSOLIDATED-EXEC-R1 contract and unbound adapter; separate additional 9900s active ceiling, deterministic two-placeholder binding, full local gates, one VAL-R5 and one consolidated six-stage wrapper, zero retries; no code edits or integration.",
+      "next_action": "Owner manually launches exact candidate; establish conservative UTC/monotonic ledger, verify local TL-P15/P17 and full PCM integrity, deterministically bind only two placeholders, run authorized readiness/typecheck/unit, one original VAL-R5 and one six-stage wrapper only after gates; zero retries, owned cleanup, indexed evidence and independent functional review.",
       "validation_status": "74_NOT_RUN",
       "integration_authorized": false,
-      "functional_execution_authorized": false,
+      "functional_execution_authorized": true,
       "regression_guard": "PARTIAL",
       "review_status": "PENDING_FUNCTIONAL",
       "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314174198",
@@ -4668,10 +4668,10 @@
       "budget_ledger": {
         "historical_remaining_now": "UNKNOWN",
         "proposed_additional_active_seconds": 9900,
-        "authorized_additional_active_seconds": 0,
+        "authorized_additional_active_seconds": 9900,
         "started": false,
-        "preflight_attempts_authorized": 0,
-        "wrapper_attempts_authorized": 0,
+        "preflight_attempts_authorized": 1,
+        "wrapper_attempts_authorized": 1,
         "retries_authorized": 0,
         "limits": {
           "readiness_seconds": 1200,
@@ -4690,9 +4690,13 @@
           "term_grace_seconds": 45,
           "wrapper_cleanup_reserve_seconds": 180,
           "marker_max_age_seconds": 120
-        }
+        },
+        "consumed_seconds": 0,
+        "remaining_seconds": 9900,
+        "preflight_attempts_consumed": 0,
+        "wrapper_attempts_consumed": 0
       },
-      "budget_note": "Separate additional 9900s proposed only; historical balances UNKNOWN; no new slots or functional authority.",
+      "budget_note": "Separate new 9900s active ceiling authorized, not started; historical balances UNKNOWN, no reset; one VAL-R5, one wrapper, zero retries; no code or integration authority.",
       "cache_only_recovery_authorized": false,
       "external_acquisition_authorized": false,
       "conditional_historical_reuse": false,
@@ -4706,7 +4710,7 @@
       ],
       "proposed_expected_projects": 18,
       "proposed_functional_cap_seconds": 9900,
-      "proposed_functional_budget_authorized": false
+      "proposed_functional_budget_authorized": true
     }
   ],
   "acceptance_matrix": {
