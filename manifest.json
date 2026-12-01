@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "committed_revision": "pcm-000158",
+  "committed_revision": "pcm-000159",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000157",
-  "checkpoint_pointer": "checkpoints/val001-environment-diagnostic-pass-consolidated-r2-proposed.json",
+  "parent_revision": "pcm-000158",
+  "checkpoint_pointer": "checkpoints/val001-final-consolidated-exec-r2-authorized.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/val001-environment-diagnostic-pass-consolidated-r2-proposed.json",
+  "handoff_pointer": "handoffs/val001-final-consolidated-exec-r2-authorized.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -691,7 +691,10 @@
     "handoffs/val001-sqs-readiness-r1-authorized.json",
     "events/val001-environment-diagnostic-pass-consolidated-r2-proposed.jsonl",
     "checkpoints/val001-environment-diagnostic-pass-consolidated-r2-proposed.json",
-    "handoffs/val001-environment-diagnostic-pass-consolidated-r2-proposed.json"
+    "handoffs/val001-environment-diagnostic-pass-consolidated-r2-proposed.json",
+    "events/val001-final-consolidated-exec-r2-authorized.jsonl",
+    "checkpoints/val001-final-consolidated-exec-r2-authorized.json",
+    "handoffs/val001-final-consolidated-exec-r2-authorized.json"
   ],
   "parallel_workstreams": [
     {
