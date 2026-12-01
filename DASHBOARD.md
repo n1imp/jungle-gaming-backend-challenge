@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000147`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000148`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 interrupted at VAL1-A04; static recovery accepted, monitor preparation authorized; global completion unknown.**
 
@@ -576,3 +576,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Consolidated preparation reviewed
 
 [Independent review and proposed implementation](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312411711). Preparation approved, 74 NOT_RUN; one minimal six-stage wrapper and external monitor proposed; no implementation or functional authorization. [Handoff](handoffs/val001-final-consolidated-prep-r1-reviewed.json).
+
+## Consolidated harness implementation authorized
+
+[Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312728805). One local wrapper change and private unbound adapter, isolated static/synthetic only, maximum 1800 active seconds, one local commit after PASS. Local gates pending; 74 NOT_RUN; no functional authority. [Handoff](handoffs/val001-final-consolidated-impl-r1-authorized.json).

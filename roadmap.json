@@ -4148,8 +4148,8 @@
     {
       "task_id": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1",
       "phase": "VAL",
-      "status": "PROPOSED",
-      "authorization": "NOT_AUTHORIZED",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_AUTHORIZED_LOCAL_WRAPPER_EXTERNAL_ADAPTER_STATIC_SYNTHETIC_ONLY",
       "acceptance_status": "UNKNOWN",
       "implementation_status": "NOT_STARTED",
       "dependencies": [
@@ -4158,7 +4158,7 @@
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312411711",
       "priority": null,
       "blockers": [
-        "Explicit owner approval required for wrapper/adapter implementation and synthetic tests; later exact-head functional authorization"
+        "Full local identity/dependency/PCM verification pending; future exact-head functional authorization required"
       ],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
       "expected_parent": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
@@ -4168,18 +4168,18 @@
       "patch_sha256": "d4b7ef466d23b37ae34ad566a11479a35228b3b6aa66d5ac96fed87ca38b7b2c",
       "contract_revision": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1",
       "contract_comment_sha256": "3cfcdad43b1eeab21c752496f6b5531963e51a4e1fde5d2ce5dae97a1058b47f",
-      "authorization_evidence": null,
-      "authorization_comment_sha256": null,
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312728805",
+      "authorization_comment_sha256": "bade23bc5a09136ba1824d3b59fdb1812979c604dd647dff4d8506230ecdcaef",
       "branch": "test/val-001-final-prep-r1",
       "worktree": "../jungle-gaming-val-001-final-prep-r1",
       "risk": "R1",
       "mode": "IMPLEMENTATION",
       "objective": "Minimal consolidated six-stage test wrapper and external F07-derived monitor with isolated static/synthetic proof",
-      "readiness": "OWNER_RESERVED_GATE",
+      "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
       "allowlist": [
         "tests/integration/val001-run.sh"
       ],
-      "next_action": "Owner explicitly approves proposed VAL-001-FINAL-CONSOLIDATED-IMPL-R1 at exact comment digest, only wrapper tracked change and external adapter/synthetic tests, one local commit; no functional execution. Subsequent exact-head review and new functional authorization required.",
+      "next_action": "Owner launches existing candidate worktree for bounded static/synthetic wrapper and external adapter implementation only; full local TL-P15/P17 and PCM checks before mutation; one local commit after PASS; stop at independent exact-head review or failed gate. No functional run.",
       "validation_status": "74_NOT_RUN",
       "integration_authorized": false,
       "functional_execution_authorized": false,
@@ -4258,7 +4258,7 @@
         "wrapper_attempts_consumed": 0,
         "retries_consumed": 0
       },
-      "budget_note": "Historical original and prior additional active remaining UNKNOWN; preparation ledger separate, no functional budget/slots authorized.",
+      "budget_note": "Historical original and previous functional remaining UNKNOWN; separate additional implementation cap 1800 active seconds, not started; no functional budget or slots authorized.",
       "cache_only_recovery_authorized": false,
       "external_acquisition_authorized": false,
       "prep_operational_cap_seconds": 1200,
@@ -4303,7 +4303,16 @@
       "proposed_wrapper_cap_seconds": 7800,
       "proposed_cleanup_reserve_seconds": 180,
       "proposed_implementation_cap_seconds": 1800,
-      "proposed_local_commit_count": 1
+      "proposed_local_commit_count": 1,
+      "implementation_budget_ledger": {
+        "authorized_additional_active_seconds": 1800,
+        "started": false,
+        "consumed_seconds": 0,
+        "remaining_seconds": 1800,
+        "local_commits_authorized": 1,
+        "local_commits_consumed": 0,
+        "functional_slots_authorized": 0
+      }
     }
   ],
   "acceptance_matrix": {
