@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "revision": "pcm-000164",
+  "revision": "pcm-000165",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -175,7 +175,8 @@
     "PCM-000161: prior index digest and 8 selected projections matched; diagnostic contract and owner authorization verified/read back https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7320127591 SHA-256 f846d3c4abd9b6c5421457fc956b0d97550784941163b1644b03342043b3600d.",
     "PCM-000162: prior index digest and 8 selected projections matched; DIAG archive33/33 and actual owner boundaries rehashed, charge1023.539132689s, canonical review/proposal readback https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7321135941 SHA-256 7c74c0b3e6f0e2ca7e651cf92abee9c201ed7c57e65b710352e1983073c55ae8.",
     "PCM-000163: prior index digest and 8 selected projection hashes verified; main and PCM refs revalidated; owner authorization read back with SHA-256 d57626f69efdfcc5543f5cffd1465f717421302ae3a98e26f2079c1b55a5f5bf at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7321307371.",
-    "PCM-000164: prior index digest and 8 selected projections matched; RECOVERY-R1 archive21/21, 74 IDs/statuses and actual owner anchors verified; review/proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7322622007 SHA-256 dea1f744f716e95a82cae33a41a532a2c5dece7cfb1e63f7d09cc935045ec457."
+    "PCM-000164: prior index digest and 8 selected projections matched; RECOVERY-R1 archive21/21, 74 IDs/statuses and actual owner anchors verified; review/proposal https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7322622007 SHA-256 dea1f744f716e95a82cae33a41a532a2c5dece7cfb1e63f7d09cc935045ec457.",
+    "PCM-000165: prior index and 8 selected projections rehashed; exact owner authorization readback SHA-256 2ad4c4d30e741642b81c51f21922f59483a3bde6f74538de75ea3444c8d707ee at https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7322710646."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -298,7 +299,8 @@
     "Full historical PCM contents not independently rehashed; DIAG-R1 not executed; local source/permissions/readiness and original runtime exception remain unverified.",
     "Full historical PCM not independently rehashed; wrapper full source absent from DIAG archive, static refusal executor-reported; no new local checkout/runtime proof; original failure causes unknown.",
     "Full historical PCM not independently rehashed; recovery not launched, local readiness and runtime/port failure causes remain unverified.",
-    "Full historical PCM not independently rehashed; executor reports 514 blobs and 267 package identities, package content equivalence and original runtime/port causes remain unverified."
+    "Full historical PCM not independently rehashed; executor reports 514 blobs and 267 package identities, package content equivalence and original runtime/port causes remain unverified.",
+    "Full historical PCM not independently rehashed; new execution not launched, mutable readiness/package equivalence and runtime/port causes unverified."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -353,7 +355,7 @@
     "Owner manually launches R2 once after confirming/reconciling any prior readiness session and no concurrent workload. Verify all local gates and owner UTC/CLOCK_MONOTONIC boundaries; 9900 active seconds maximum, one VAL-R5 and one consolidated wrapper only, zero retries; independent evidence review.",
     "Owner approves exact bounded diagnostic contract; at most 1200 active seconds reallocated from nominal R2 residual, zero functional workload; independent review of exact diff and proposed unbound two-stage adapter before future functional authorization.",
     "Owner manually launches bounded test-only diagnostics once. DIAG-A01–A05, <=1200 active seconds reallocated from R2 nominal residual; at most one local commit within two-path allowlist; no runtime/VAL-R5/wrapper or retries. Independent review before any further functional authority.",
-    "Owner approves exact RECOVERY-R2 contract for <=1200s from R2 residual; delta readiness and same three-path scope, one local commit maximum, >=300s closure reserve, static/synthetic only."
+    "Owner launches RECOVERY-R2 once; verify incremental PCM and current mutable readiness including package content before mutation; <=900s substantive work and >=300s closure; stop for independent review or failed gate."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }

@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000164`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000165`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 temporal qualification remains blocked; deterministic PG evidence accepted with limits, SQS NOT_READY; global completion unknown.**
 
@@ -644,3 +644,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Runtime diagnostic recovery R1 blocked / R2 proposed
 
 [Review and proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7322622007). Archive21/21, 74 IDs preserved, no diff; owner charge1160.282149463s, cumulative4676.992528380s, nominal residual5223.007471620s. Delta readiness and <=1200s preparation proposed, >=300s closure reserve, no functional authority. [Handoff](handoffs/val001-runtime-diag-recovery-r1-blocked-r2-proposed.json).
+
+## Runtime diagnostic recovery R2 authorized
+
+[Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7322710646). <=1200s reallocated from R2 residual5223.007471620s; <=900s substantive work, >=300s closure, delta readiness, three test paths, one local commit maximum, unbound adapter and static/synthetic only. No functional authority or retries. [Handoff](handoffs/val001-runtime-diag-recovery-r2-authorized.json).
