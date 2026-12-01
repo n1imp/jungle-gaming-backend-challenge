@@ -3,19 +3,25 @@
 val001_main() {
   set -euo pipefail
   local recovery_stages=VAL-DEDUP-WINDOW,FINAL-RUNTIME,RECOVERY-EXAMPLES
+  local consolidated_stages=POSTGRES,MESSAGING-AGGREGATE,VAL-CONSUMERS,VAL-DEDUP-WINDOW,FINAL-RUNTIME,RECOVERY-EXAMPLES
   if [[ ( $# != 6 && $# != 8 ) || $1 != --execute || $2 != --authorized-head || $4 != --authorization ||
         -z $5 || ! -s ${!#} ]] ||
-     [[ $# == 8 && ( $6 != --stages || $7 != "$recovery_stages" ) ]]; then
-    printf 'Usage: bash tests/integration/val001-run.sh --execute --authorized-head SHA --authorization REF [--stages %s] VAL-R5-EVIDENCE\n' "$recovery_stages" >&2
+     [[ $# == 8 && ( $6 != --stages || ( $7 != "$recovery_stages" && $7 != "$consolidated_stages" ) ) ]]; then
+    printf 'Usage: bash tests/integration/val001-run.sh --execute --authorized-head SHA --authorization REF [--stages {%s|%s}] VAL-R5-EVIDENCE\n' "$recovery_stages" "$consolidated_stages" >&2
     printf 'Separate runtime authorization and applicable VAL-R5 evidence are required.\n' >&2
     exit 64
   fi
   local expected_head=$3 authorization=$5
   local profile=full expected_projects=17 expected_limits=5
   if [[ $# == 8 ]]; then
-    profile=$recovery_stages
-    expected_projects=3
-    expected_limits=3
+    profile=$7
+    if [[ $profile == "$consolidated_stages" ]]; then
+      expected_projects=18
+      expected_limits=6
+    else
+      expected_projects=3
+      expected_limits=3
+    fi
   fi
   local preflight
   preflight=$(realpath -- "${!#}")
@@ -73,6 +79,12 @@ val001_main() {
     printf 'Selective stages require the reviewed port pair and VAL-R5 max age <=120s.\n' >&2
     exit 65
   fi
+  if [[ $profile == "$consolidated_stages" ]] &&
+     { [[ $phase_limits != 600,3600,600,900,1200,480 || $grace != 45 || $reserve != 180 ]] ||
+       (( deadline - now <= 7560 || deadline - now > 7800 )); }; then
+    printf 'Consolidated stages require the approved limits and execution window.\n' >&2
+    exit 65
+  fi
 
   # Inventory failures must propagate even if the Docker command printed no IDs.
   val001_inventory() {
@@ -107,10 +119,51 @@ val001_main() {
       fi
       case $action in
         up)
+          if [[ $VAL001_SELECTED_PROFILE == "$consolidated_stages" ]]; then
+            if [[ $project == jungle-imp-002-* ]]; then
+              [[ $# == 12 && ${7-} == -d && ${8-} == --wait && ${9-} == --wait-timeout && ${10-} == 45 && ${11-} == --pull && ${12-} == missing ]] || return 65
+            else
+              [[ $# == 14 && ${9-} == -d && ${10-} == --wait && ${11-} == --wait-timeout && ${12-} == 60 && ${13-} == --pull ]] || return 65
+              if [[ $project == jungle-imp-006-* ]]; then
+                [[ ${14-} == missing ]] || return 65
+              else
+                [[ ${14-} == never ]] || return 65
+              fi
+            fi
+            if [[ ${!#} == missing ]]; then set -- "${@:1:$(($#-1))}" never; fi
+          fi
           inventory=$(val001_inventory "$project") || return
           [[ -z $inventory ]] || { printf 'Project already exists: %s\n' "$project" >&2; return 65; }
           (umask 077; set -o noclobber; : > "$VAL001_PROJECTS/$project") || return
           printf 'Owned Compose project %s\n' "$project"
+          if [[ $VAL001_SELECTED_PROFILE == "$consolidated_stages" ]]; then
+            command docker "$@" || return
+            local id identity service image private_port host_port prefix=7
+            local -a services=(postgres localstack)
+            if [[ $project == jungle-imp-002-* ]]; then
+              prefix=5
+              services=(postgres)
+            fi
+            for service in "${services[@]}"; do
+              if [[ $service == postgres ]]; then
+                image=sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777
+                private_port=5432 host_port=24071
+              else
+                image=sha256:8c9756bddc44625cd6e890f5e4bcc29b045eebe108b268482b848f4f832ec153
+                private_port=4566 host_port=24072
+              fi
+              id=$(command docker "${@:1:prefix}" ps -q "$service") || return
+              [[ $id =~ ^[a-f0-9]{64}$ ]] || return 65
+              identity=$(command docker inspect --format '{{.Image}} {{index .Config.Labels "com.docker.compose.project"}} {{index .Config.Labels "com.docker.compose.service"}}' "$id") || return
+              binding=$(command docker port "$id") || return
+              [[ $identity == "$image $project $service" && $binding == "$private_port/tcp -> 127.0.0.1:$host_port" ]] || {
+                printf 'Unexpected image, owner or binding for %s service %s\n' "$project" "$service" >&2
+                return 65
+              }
+              printf 'Verified Compose dependency %s %s %s %s %s\n' "$project" "$service" "$id" "$image" "$binding"
+            done
+            return 0
+          fi
           ;;
         down)
           [[ -f $VAL001_PROJECTS/$project ]] || {
@@ -119,15 +172,23 @@ val001_main() {
           }
           ;;
         port)
-          if [[ $VAL001_SELECTED_PROFILE != full && $project != jungle-imp-002-* ]]; then
-            case "${9-}:${10-}" in
+          if [[ $VAL001_SELECTED_PROFILE != full && ( $project != jungle-imp-002-* || $VAL001_SELECTED_PROFILE == "$consolidated_stages" ) ]]; then
+            local service port
+            if [[ $project == jungle-imp-002-* ]]; then
+              [[ $# == 8 ]] || return 65
+              service=${7-} port=${8-}
+            else
+              if [[ $VAL001_SELECTED_PROFILE == "$consolidated_stages" ]]; then [[ $# == 10 ]] || return 65; fi
+              service=${9-} port=${10-}
+            fi
+            case "$service:$port" in
               postgres:5432) expected_binding=127.0.0.1:24071 ;;
-              localstack:4566) expected_binding=127.0.0.1:24072 ;;
+              localstack:4566) [[ $project != jungle-imp-002-* ]] || return 65; expected_binding=127.0.0.1:24072 ;;
               *) return 65 ;;
             esac
             binding=$(command docker "$@") || return
             [[ $binding == "$expected_binding" ]] || {
-              printf 'Unexpected binding for owned project %s service %s\n' "$project" "$9" >&2
+              printf 'Unexpected binding for owned project %s service %s\n' "$project" "$service" >&2
               return 65
             }
             printf '%s\n' "$binding"
@@ -184,6 +245,7 @@ val001_main() {
   }
 
   export -f docker val001_inventory val001_cleanup
+  export consolidated_stages
   exec python3 - "$deadline" "$phase_limits" "$grace" "$reserve" "$profile" "$expected_projects" <<'PY'
 import datetime
 import os
@@ -304,10 +366,11 @@ stages = [
     ("VAL-DEDUP-WINDOW", ["bash", "tests/integration/messaging/run.sh", "VAL-DEDUP-WINDOW"]),
     ("FINAL-RUNTIME", ["env", "JUNGLE_VAL001_FINAL_RUNTIME=1", "bash", "tests/integration/runtime/run.sh"]),
 ]
+recovery = ("RECOVERY-EXAMPLES", ["env", "JUNGLE_VAL001_RECOVERY_EXAMPLES=1", "bash", "tests/integration/runtime/run.sh"])
 if profile == "VAL-DEDUP-WINDOW,FINAL-RUNTIME,RECOVERY-EXAMPLES":
-    stages = stages[-2:] + [
-        ("RECOVERY-EXAMPLES", ["env", "JUNGLE_VAL001_RECOVERY_EXAMPLES=1", "bash", "tests/integration/runtime/run.sh"]),
-    ]
+    stages = stages[-2:] + [recovery]
+elif profile == "POSTGRES,MESSAGING-AGGREGATE,VAL-CONSUMERS,VAL-DEDUP-WINDOW,FINAL-RUNTIME,RECOVERY-EXAMPLES":
+    stages = stages + [recovery]
 elif profile != "full":
     sys.exit("Unknown VAL-001 execution profile")
 
