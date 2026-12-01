@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000148",
+  "state_revision": "pcm-000149",
   "status": "PARTIAL",
-  "phase": "VAL-001 consolidated harness implementation authorized",
-  "focus": "Owner authorized bounded consolidated harness implementation; local readiness pending; functional execution NOT_AUTHORIZED.",
+  "phase": "VAL-001 consolidated implementation partial reviewed",
+  "focus": "Partial implementation reviewed; incorrect profile selection, incomplete parser/deadline/image checks, late gate and incomplete time ledger; bounded recovery proposed only.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -130,7 +130,7 @@
       "ARC-006",
       "ARC-007"
     ],
-    "active": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1"
+    "active": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1-RECOVERY-R1"
   },
   "debts": [
     "Q-11 selected owner-approved stack; final product adapters/migrations and runtime integration still unverified",
@@ -155,7 +155,8 @@
     "SEL-A01/A04 blocked; 74 NOT_RUN, 0/1 VAL-R5 and wrapper consumed, no reuse, historical/current budget UNKNOWN. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311281258",
     "Historical reuse remains blocked; owner observed Docker available; exact dependency cache restore and six-stage contract proposal only authorized. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311741802",
     "Preparation approved, executor-reported cache/environment recovery; no historical reuse; 74 NOT_RUN; exact implementation authorization required. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312411711",
-    "Bounded wrapper/external monitor implementation authorized only; functional 74 NOT_RUN, historical balance UNKNOWN. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312728805"
+    "Bounded wrapper/external monitor implementation authorized only; functional 74 NOT_RUN, historical balance UNKNOWN. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312728805",
+    "Partial implementation reviewed: CONIMPL-F01–F07, dirty worktree preserved; original balance UNKNOWN; recovery NOT_AUTHORIZED. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313164083"
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
@@ -164,21 +165,21 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner launches existing candidate worktree for bounded static/synthetic wrapper and external adapter implementation only; full local TL-P15/P17 and PCM checks before mutation; one local commit after PASS; stop at independent exact-head review or failed gate. No functional run.",
+  "next_eligible_action": "Owner explicitly approves proposed bounded recovery at exact comment digest, new separate 1800s active ceiling, preserve dirty diff and prior UNKNOWN balance; full gates before further mutation; one total local commit after static/synthetic PASS; no functional execution.",
   "active_delivery": {
-    "task_id": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1",
+    "task_id": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1-RECOVERY-R1",
     "phase": "VAL",
-    "status": "AUTHORIZED",
-    "authorization": "OWNER_AUTHORIZED_LOCAL_WRAPPER_EXTERNAL_ADAPTER_STATIC_SYNTHETIC_ONLY",
+    "status": "PROPOSED",
+    "authorization": "NOT_AUTHORIZED",
     "acceptance_status": "UNKNOWN",
     "implementation_status": "NOT_STARTED",
     "dependencies": [
-      "VAL-001-FINAL-CONSOLIDATED-PREP-R1"
+      "VAL-001-FINAL-CONSOLIDATED-IMPL-R1"
     ],
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312411711",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313164083",
     "priority": null,
     "blockers": [
-      "Full local identity/dependency/PCM verification pending; future exact-head functional authorization required"
+      "Explicit owner recovery approval required; original balance UNKNOWN; full local readiness pending"
     ],
     "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
     "expected_parent": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
@@ -186,20 +187,20 @@
     "tree": "12a1b0b48072383d08543283bb7a5c787061e791",
     "src_tree": "dfd0fc2a041be8d2fdbe7ce492f833bfe4714a76",
     "patch_sha256": "d4b7ef466d23b37ae34ad566a11479a35228b3b6aa66d5ac96fed87ca38b7b2c",
-    "contract_revision": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1",
-    "contract_comment_sha256": "3cfcdad43b1eeab21c752496f6b5531963e51a4e1fde5d2ce5dae97a1058b47f",
-    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312728805",
-    "authorization_comment_sha256": "bade23bc5a09136ba1824d3b59fdb1812979c604dd647dff4d8506230ecdcaef",
+    "contract_revision": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1-RECOVERY-R1",
+    "contract_comment_sha256": "6e818aa6768507bd3da37fa97168755248d696bf3d97cbe7b5046042d77d8b4a",
+    "authorization_evidence": null,
+    "authorization_comment_sha256": null,
     "branch": "test/val-001-final-prep-r1",
     "worktree": "../jungle-gaming-val-001-final-prep-r1",
     "risk": "R1",
     "mode": "IMPLEMENTATION",
-    "objective": "Minimal consolidated six-stage test wrapper and external F07-derived monitor with isolated static/synthetic proof",
-    "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
+    "objective": "Complete existing partial wrapper and unbound monitor under original restrictions; resolve CONIMPL-F01–F05, preserve gate and ledger deviations",
+    "readiness": "OWNER_RESERVED_GATE",
     "allowlist": [
       "tests/integration/val001-run.sh"
     ],
-    "next_action": "Owner launches existing candidate worktree for bounded static/synthetic wrapper and external adapter implementation only; full local TL-P15/P17 and PCM checks before mutation; one local commit after PASS; stop at independent exact-head review or failed gate. No functional run.",
+    "next_action": "Owner explicitly approves proposed bounded recovery at exact comment digest, new separate 1800s active ceiling, preserve dirty diff and prior UNKNOWN balance; full gates before further mutation; one total local commit after static/synthetic PASS; no functional execution.",
     "validation_status": "74_NOT_RUN",
     "integration_authorized": false,
     "functional_execution_authorized": false,
@@ -278,7 +279,7 @@
       "wrapper_attempts_consumed": 0,
       "retries_consumed": 0
     },
-    "budget_note": "Historical original and previous functional remaining UNKNOWN; separate additional implementation cap 1800 active seconds, not started; no functional budget or slots authorized.",
+    "budget_note": "Prior original implementation cap 1800s; consumed/remaining UNKNOWN; separate additional 1800s proposed, NOT_AUTHORIZED; no functional authority.",
     "cache_only_recovery_authorized": false,
     "external_acquisition_authorized": false,
     "prep_operational_cap_seconds": 1200,
@@ -325,13 +326,32 @@
     "proposed_implementation_cap_seconds": 1800,
     "proposed_local_commit_count": 1,
     "implementation_budget_ledger": {
-      "authorized_additional_active_seconds": 1800,
+      "authorized_additional_active_seconds": 0,
+      "proposed_additional_active_seconds": 1800,
       "started": false,
       "consumed_seconds": 0,
-      "remaining_seconds": 1800,
+      "remaining_seconds": 0,
+      "local_commits_authorized": 0,
+      "prior_single_commit_allowance_unconsumed": true,
+      "functional_slots_authorized": 0
+    },
+    "review_status": "PENDING",
+    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313164083",
+    "review_comment_sha256": "6e818aa6768507bd3da37fa97168755248d696bf3d97cbe7b5046042d77d8b4a",
+    "evidence_archive_sha256": "07de820bec30a4026ce222b95571108401eaefa125d29bc33b54f057496d64f4",
+    "dirty_wrapper_diff_sha256": "39768764185c7d799b27777f50209ce64143d555134762d828c912785edf07ca",
+    "draft_adapter_sha256": "5a20da1ff00d50a605f842c189b7e091a1bc8d7dccd5817059a900f0ce7d2364",
+    "closure_sha256": "f7370528a9005fea8c2fcb9785724e473b03b61389737303d624a1b5c9cb50cf",
+    "prior_implementation_budget_ledger": {
+      "authorized_additional_active_seconds": 1800,
+      "started": true,
+      "consumed_seconds": "UNKNOWN",
+      "remaining_seconds": "UNKNOWN",
       "local_commits_authorized": 1,
       "local_commits_consumed": 0,
-      "functional_slots_authorized": 0
+      "functional_slots_authorized": 0,
+      "wall_seconds_to_closure_anchor": 484.254027,
+      "closure_excludes_later_response": true
     }
   },
   "parallel_workstreams": [
