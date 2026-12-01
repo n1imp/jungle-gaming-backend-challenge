@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000166",
+  "state_revision": "pcm-000167",
   "status": "PARTIAL",
   "phase": "VAL-001 runtime diagnostic recovery proposed",
-  "focus": "RECOVERY-R2 reviewed static/synthetic with limits, owner charge1170.259519782s, residual4052.747951838s; selective functional R1 proposed, no launch authority.",
+  "focus": "Selective functional execution owner-authorized, <=3720s from existing R2 residual; one VAL-R5 and one two-stage wrapper, no code edits or retries; local gates pending.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -179,12 +179,12 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner approves exact SELRT-A01–A05 contract for <=3720s from existing R2 residual, one VAL-R5 and one selective wrapper, two stages, no retries; local readiness before any workload.",
+  "next_eligible_action": "Owner launches exact selective execution once; SELRT-A01–A05, local gates before workload, fresh VAL-R5 and one reviewed wrapper, zero retries; stop for independent review or failed gate.",
   "active_delivery": {
     "task_id": "VAL-001-FINAL-RUNTIME-SELECTIVE-EXEC-R1",
     "phase": "VAL",
-    "status": "PROPOSED",
-    "authorization": "NOT_AUTHORIZED",
+    "status": "AUTHORIZED",
+    "authorization": "OWNER_AUTHORIZED_BOUNDED_SELECTIVE_FUNCTIONAL_EXECUTION",
     "acceptance_status": "UNKNOWN",
     "implementation_status": "NOT_STARTED",
     "dependencies": [
@@ -193,7 +193,6 @@
     "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7323653009",
     "priority": null,
     "blockers": [
-      "Explicit owner approval pending",
       "Local exact candidate and incremental readiness, no surviving prior workload",
       "Fresh temporal qualification and functional evidence; DOC-01/SCP-04 unresolved"
     ],
@@ -210,12 +209,12 @@
     "risk": "R3",
     "mode": "EVIDENCE_ONLY",
     "objective": "Fresh monitored FINAL-RUNTIME and RECOVERY-EXAMPLES only, conditional historical reuse of four earlier stages, no functional acceptance before review.",
-    "readiness": "OWNER_RESERVED_GATE",
+    "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
     "allowlist": [],
-    "next_action": "Owner approves exact SELRT-A01–A05 contract for <=3720s from existing R2 residual, one VAL-R5 and one selective wrapper, two stages, no retries; local readiness before any workload.",
+    "next_action": "Owner launches exact selective execution once; SELRT-A01–A05, local gates before workload, fresh VAL-R5 and one reviewed wrapper, zero retries; stop for independent review or failed gate.",
     "validation_status": "NOT_RUN",
     "integration_authorized": false,
-    "functional_execution_authorized": false,
+    "functional_execution_authorized": true,
     "regression_guard": "PARTIAL",
     "review_status": "PENDING",
     "external_acquisition_authorized": false,
@@ -227,14 +226,19 @@
       "proposed_reallocation_seconds": 3720,
       "authorized_additional_active_seconds": 0,
       "started": false,
-      "val_r5_attempts_authorized": 0,
-      "wrapper_attempts_authorized": 0,
-      "projects_authorized": 0,
+      "val_r5_attempts_authorized": 1,
+      "wrapper_attempts_authorized": 1,
+      "projects_authorized": 2,
       "retries_authorized": 0,
       "proposed_readiness_seconds": 1200,
       "proposed_val_r5_seconds": 180,
       "proposed_wrapper_seconds": 2040,
-      "proposed_final_reserve_seconds": 300
+      "proposed_final_reserve_seconds": 300,
+      "authorized_reallocation_seconds": 3720,
+      "consumed_seconds": 0,
+      "remaining_seconds": 3720,
+      "source_reserved_seconds": 3720,
+      "source_unallocated_nominal_seconds": 332.747951838
     },
     "proposed_phases": [
       "FINAL-RUNTIME",
@@ -244,7 +248,9 @@
     "approved_unbound_adapter_sha256": "6ad5f9bf79b7f833b274aba020088321fa34259f706ee623556bd3ff70ae8c2c",
     "wrapper_blob": "090fe83fb6ba2974d1c21da4f68170ec533a74c9",
     "wrapper_sha256": "b1687a64eee28b6229f1fa2d9ea1536a25a3f68c9c6c5cefce5a0c42c784424f",
-    "proposed_expected_projects": 2
+    "proposed_expected_projects": 2,
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7323844918",
+    "authorization_comment_sha256": "41e0eecb7180d68a51ff0b755df6f6e214799340bce2b84ccfb587e4138b670f"
   },
   "parallel_workstreams": [
     {
