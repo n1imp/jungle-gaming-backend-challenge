@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000143`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000144`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 interrupted at VAL1-A04; static recovery accepted, monitor preparation authorized; global completion unknown.**
 
@@ -560,3 +560,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Latest canonical reconciliation — monitor F07-only correction
 
 [Independent review and owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7310364151). Adapter bc3234bccc29a5df5a694e1264c8f5a9c0435ebbf7e5af67c87a755e49fc0810: F03–F06 resolved, parser 5/5, historical synthetic 10/10, but F07 six-argument real cleanup mismatch. Minimal private correction authorized. Candidate 0988867b3afa4acfed407ef3be6343dbba8abd11 preserved; functional NOT_RUN, current budget UNKNOWN. [Handoff](handoffs/val001-final-recovery-monitor-r1-f07-authorized.json).
+
+## Latest canonical reconciliation — selective functional execution
+
+[Final monitor review and conditional owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7310787098). Adapter dd1e291353aa86b7fa74eb2e6c37ad72028f02b74925f66713b175f4238b9f4c approved unbound, F01–F07 resolved, 19 independent synthetic tests PASS. Exact binding and all local readiness/reuse gates required. Candidate 0988867b3afa4acfed407ef3be6343dbba8abd11 unchanged, functional NOT_RUN. New additional 3600s active maximum, one VAL-R5 and one wrapper, zero retries; historical balance UNKNOWN. No installations or integration. [Handoff](handoffs/val001-final-selective-exec-r1-authorized.json).
