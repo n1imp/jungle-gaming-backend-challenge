@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000169",
+  "state_revision": "pcm-000170",
   "status": "PARTIAL",
-  "phase": "VAL-001 selective R2 contract preparation",
-  "focus": "Diagnostic preparation reviewed with limits; owner accepted recorded 7.975041894s overrun and increased nominal budget by 1560s; residual3723.376973549s; exact adapter compatibility pending, no functional authority.",
+  "phase": "VAL-001 selective R2 final contract owner gate",
+  "focus": "R1 archive 130/130 verified, exact proposed external adapter changes only HEAD and TREE; static/synthetic compatible, final SELECTIVE-EXEC-R2 contract proposed; residual3723.376973549s, functional execution not authorized.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -173,7 +173,8 @@
     "RECOVERY-R2 accepted static/synthetic with limits; no functional execution; full local checkout/Bun proof executor-reported, historical cause and DOC-01/SCP-04 pending; launcher exit124 after archive export. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7323653009",
     "SELECTIVE-EXEC-R1 BLOCKED at FINAL-RUNTIME; diagnostic failureAt lost original exception site, SQS actor exit1 secondary, causal relationship UNKNOWN. Quiescence3.391401075s deviation; final port/inventory pass; RECOVERY-EXAMPLES NOT_RUN; DOC-01/SCP-04 pending. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7324824565",
     "DIAG-R2-PREP-R1 reviewed exact diff and synthetic helpers with limitations; full local candidate/Bun rerun unavailable; owner accepted time deviation without procedural PASS; primary runtime cause UNKNOWN. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325519446 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325627551",
-    "SELECTIVE-EXEC-R2 draft; wrapper profile unchanged but adapter compatibility NOT_VERIFIED, no functional authorization. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325657642"
+    "SELECTIVE-EXEC-R2 draft; wrapper profile unchanged but adapter compatibility NOT_VERIFIED, no functional authorization. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325657642",
+    "SELECTIVE-EXEC-R2 final proposal: exact minimal adapter identity adaptation reviewed static/synthetic; live local readiness and separate functional authorization pending, historical cause UNKNOWN, E3/E6/RECOVERY-EXAMPLES/DOC-01/SCP-04 unresolved. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7326457619"
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
@@ -182,7 +183,7 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner attaches existing private selective execution archive SHA256 d4d9fe2657c3aeff2c34f30b77dddfd92ef7bb26def2be4c79d78f5ec67056c6 for read-only adapter compatibility review. Finalize contract before separate functional owner authorization; no Codex/runtime launch.",
+  "next_eligible_action": "Owner explicitly approves final proposed SELECTIVE-EXEC-R2 contract 7326457619 SHA256 7bcdaf730d526d9430753e313288fdb0a562b1f3311f5ef55ca9433bb15369f4 and exact two-identity external adapter materialization, two new owner placeholder bindings and bounded functional run; then coordinator revalidates and provides manual launch command. No execution now.",
   "active_delivery": {
     "phase": "VAL",
     "priority": null,
@@ -208,21 +209,21 @@
     "dependencies": [
       "VAL-001-FINAL-RUNTIME-DIAG-R2-PREP-R1"
     ],
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325657642",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7326457619",
     "blockers": [
-      "Exact original unbound adapter unavailable; identity/log parser compatibility NOT_VERIFIED",
+      "Separate exact owner authorization required for adapter materialization/binding and functional execution",
+      "Local readiness and full candidate/protected dependency identity verification pending",
       "Historical primary failure/fixture identity UNKNOWN; E3/E6 absent",
-      "RECOVERY-EXAMPLES NOT_RUN; DOC-01/SCP-04 unresolved",
-      "Final contract and separate functional owner approval required"
+      "RECOVERY-EXAMPLES NOT_RUN; DOC-01/SCP-04 unresolved"
     ],
-    "contract_revision": "VAL-001-FINAL-RUNTIME-SELECTIVE-EXEC-R2-DRAFT",
-    "contract_comment_sha256": "8241b00b175e036767c49a815e1c5f016b77fe2c40ef801ec4d589db7556e0f7",
+    "contract_revision": "VAL-001-FINAL-RUNTIME-SELECTIVE-EXEC-R2",
+    "contract_comment_sha256": "7bcdaf730d526d9430753e313288fdb0a562b1f3311f5ef55ca9433bb15369f4",
     "risk": "R3",
     "objective": "Fresh monitored FINAL-RUNTIME and RECOVERY-EXAMPLES only, conditional historical reuse of four earlier stages, no functional acceptance before review.",
-    "readiness": "EXTERNAL_RESULT_REQUIRED",
+    "readiness": "OWNER_RESERVED_GATE",
     "allowlist": [],
-    "next_action": "Owner attaches existing private selective execution archive SHA256 d4d9fe2657c3aeff2c34f30b77dddfd92ef7bb26def2be4c79d78f5ec67056c6 for read-only adapter compatibility review. Finalize contract before separate functional owner authorization; no Codex/runtime launch.",
-    "review_status": "DRAFT_NOT_READY",
+    "next_action": "Owner explicitly approves final proposed SELECTIVE-EXEC-R2 contract 7326457619 SHA256 7bcdaf730d526d9430753e313288fdb0a562b1f3311f5ef55ca9433bb15369f4 and exact two-identity external adapter materialization, two new owner placeholder bindings and bounded functional run; then coordinator revalidates and provides manual launch command. No execution now.",
+    "review_status": "FINAL_PROPOSED_STATIC_SYNTHETIC_ADAPTER_COMPATIBILITY_ACCEPTED_LOCAL_READINESS_NOT_VERIFIED",
     "budget_ledger": {
       "source_mission": "VAL-001-FINAL-CONSOLIDATED-EXEC-R2",
       "source_original_seconds": 9900,
@@ -258,10 +259,19 @@
     "review_comment_sha256": "aef7f0184b00db3481a5e3146d2d666b4016c426afe67247893e8290063889cd",
     "evidence": {
       "prior_selective_archive_sha256": "d4d9fe2657c3aeff2c34f30b77dddfd92ef7bb26def2be4c79d78f5ec67056c6",
-      "adapter_compatibility": "NOT_VERIFIED",
+      "adapter_compatibility": "STATIC_SYNTHETIC_ACCEPTED_FOR_PROPOSED_TWO_IDENTITY_REPLACEMENTS_ONLY",
       "wrapper_profile": "STATIC_UNCHANGED",
-      "diagnostic_preparation_review": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325519446"
-    }
+      "diagnostic_preparation_review": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325519446",
+      "original_unbound_adapter_sha256": "6ad5f9bf79b7f833b274aba020088321fa34259f706ee623556bd3ff70ae8c2c",
+      "original_bound_adapter_sha256": "6e08d59646103f277dfa5371e05419f2f4861967a4ce9fc53f7e81fb8825b0bc",
+      "proposed_unbound_adapter_sha256": "d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15",
+      "archive_verified_entries": 130,
+      "archive_index_sha256": "5420547c2dfbe961aecd21cbe469d2e628cddf743a5945f154df79c6634d288c",
+      "adapter_review": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7326457619",
+      "adapter_local_materialization": "NOT_AUTHORIZED_NOT_EXECUTED",
+      "historical_failure_preserved": true
+    },
+    "proposed_unbound_adapter_sha256": "d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15"
   },
   "parallel_workstreams": [
     {

@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "committed_revision": "pcm-000169",
+  "committed_revision": "pcm-000170",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000168",
-  "checkpoint_pointer": "checkpoints/val001-selective-r2-budget-approved-adapter-pending.json",
+  "parent_revision": "pcm-000169",
+  "checkpoint_pointer": "checkpoints/val001-selective-r2-final-contract-proposed.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/val001-selective-r2-budget-approved-adapter-pending.json",
+  "handoff_pointer": "handoffs/val001-selective-r2-final-contract-proposed.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -724,7 +724,10 @@
     "handoffs/val001-runtime-selective-exec-r1-blocked.json",
     "events/val001-selective-r2-budget-approved-adapter-pending.jsonl",
     "checkpoints/val001-selective-r2-budget-approved-adapter-pending.json",
-    "handoffs/val001-selective-r2-budget-approved-adapter-pending.json"
+    "handoffs/val001-selective-r2-budget-approved-adapter-pending.json",
+    "events/val001-selective-r2-final-contract-proposed.jsonl",
+    "checkpoints/val001-selective-r2-final-contract-proposed.json",
+    "handoffs/val001-selective-r2-final-contract-proposed.json"
   ],
   "parallel_workstreams": [
     {
