@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000170`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000171`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 temporal qualification remains blocked; deterministic PG evidence accepted with limits, SQS NOT_READY; global completion unknown.**
 
@@ -668,3 +668,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Runtime selective R2 final contract proposed
 
 [Compatibility review and final proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7326457619): archive130/130, exact two-value external adapter HEAD/TREE adaptation reviewed in memory, proposed unbound digest `d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15`. No gate/parser/production change. Residual3723.376973549s; proposed <=3720s, no new execution authority, owner gate and local readiness pending. [Handoff](handoffs/val001-selective-r2-final-contract-proposed.json).
+
+## Runtime selective R2 authorized
+
+[Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7326593164) exact final contract; <=3720s from residual3723.376973549s, deterministic two-identity adapter and two authorization placeholders, one original VAL-R5, one selective wrapper, zero retries. Owner launch and local readiness pending. Functional acceptance remains BLOCKED; no integration authority. [Handoff](handoffs/val001-selective-r2-authorized.json).

@@ -5621,12 +5621,12 @@
       "mode": "EVIDENCE_ONLY",
       "validation_status": "PARTIAL",
       "integration_authorized": false,
-      "functional_execution_authorized": false,
+      "functional_execution_authorized": true,
       "regression_guard": "PARTIAL",
       "external_acquisition_authorized": false,
       "task_id": "VAL-001-FINAL-RUNTIME-SELECTIVE-EXEC-R2",
-      "status": "PROPOSED",
-      "authorization": "OWNER_BUDGET_DECISION_AND_READ_ONLY_CONTRACT_PREPARATION_ONLY_NO_FUNCTIONAL_EXECUTION",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_AUTHORIZED_BOUNDED_SELECTIVE_FUNCTIONAL_EXECUTION",
       "acceptance_status": "BLOCKED",
       "implementation_status": "NOT_STARTED",
       "dependencies": [
@@ -5634,7 +5634,6 @@
       ],
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7326457619",
       "blockers": [
-        "Separate exact owner authorization required for adapter materialization/binding and functional execution",
         "Local readiness and full candidate/protected dependency identity verification pending",
         "Historical primary failure/fixture identity UNKNOWN; E3/E6 absent",
         "RECOVERY-EXAMPLES NOT_RUN; DOC-01/SCP-04 unresolved"
@@ -5643,10 +5642,10 @@
       "contract_comment_sha256": "7bcdaf730d526d9430753e313288fdb0a562b1f3311f5ef55ca9433bb15369f4",
       "risk": "R3",
       "objective": "Fresh monitored FINAL-RUNTIME and RECOVERY-EXAMPLES only, conditional historical reuse of four earlier stages, no functional acceptance before review.",
-      "readiness": "OWNER_RESERVED_GATE",
+      "readiness": "OWNER_CODEX_LAUNCH_OR_RESUME",
       "allowlist": [],
-      "next_action": "Owner explicitly approves final proposed SELECTIVE-EXEC-R2 contract 7326457619 SHA256 7bcdaf730d526d9430753e313288fdb0a562b1f3311f5ef55ca9433bb15369f4 and exact two-identity external adapter materialization, two new owner placeholder bindings and bounded functional run; then coordinator revalidates and provides manual launch command. No execution now.",
-      "review_status": "FINAL_PROPOSED_STATIC_SYNTHETIC_ADAPTER_COMPATIBILITY_ACCEPTED_LOCAL_READINESS_NOT_VERIFIED",
+      "next_action": "Owner manually launches Codex in existing final prep worktree under exact authorization 7326593164; verify all mandatory readiness gates before any workload, deterministic two-identity adapter materialization and two owner placeholders, one VAL-R5 and one conditional selective wrapper, zero retries, <=3720s including owner entry/exit. Stop on failed gate or for independent evidence review.",
+      "review_status": "FINAL_CONTRACT_AUTHORIZED_LOCAL_READINESS_NOT_VERIFIED",
       "budget_ledger": {
         "source_mission": "VAL-001-FINAL-CONSOLIDATED-EXEC-R2",
         "source_original_seconds": 9900,
@@ -5657,27 +5656,28 @@
         "proposed_reallocation_seconds": 3720,
         "source_unallocated_nominal_seconds": 3.376973549,
         "started": false,
-        "val_r5_attempts_authorized": 0,
-        "wrapper_attempts_authorized": 0,
-        "projects_authorized": 0,
+        "val_r5_attempts_authorized": 1,
+        "wrapper_attempts_authorized": 1,
+        "projects_authorized": 2,
         "retries_authorized": 0,
         "proposed_readiness_seconds": 1200,
         "proposed_val_r5_seconds": 180,
         "proposed_wrapper_seconds": 2040,
         "proposed_final_reserve_seconds": 300,
-        "remaining_authority": "NO_FUNCTIONAL_AUTHORITY"
+        "remaining_authority": "ONE_CONDITIONAL_SELECTIVE_EXECUTION_ONLY",
+        "authorized_reallocation_seconds": 3720
       },
       "proposed_phases": [
         "FINAL-RUNTIME",
         "RECOVERY-EXAMPLES"
       ],
       "conditional_historical_reuse": true,
-      "approved_unbound_adapter_sha256": "6ad5f9bf79b7f833b274aba020088321fa34259f706ee623556bd3ff70ae8c2c",
+      "approved_unbound_adapter_sha256": "d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15",
       "wrapper_blob": "090fe83fb6ba2974d1c21da4f68170ec533a74c9",
       "wrapper_sha256": "b1687a64eee28b6229f1fa2d9ea1536a25a3f68c9c6c5cefce5a0c42c784424f",
       "proposed_expected_projects": 2,
-      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325627551",
-      "authorization_comment_sha256": "7cf80a74243bb7eeb54824b26e21eb7544d0bd7512e15423c1136cd5ec849ad3",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7326593164",
+      "authorization_comment_sha256": "e812ca779c8dad6489a15f4bac52fe951de1bf19058b270e01cce2c3883aac39",
       "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7325519446",
       "review_comment_sha256": "aef7f0184b00db3481a5e3146d2d666b4016c426afe67247893e8290063889cd",
       "evidence": {
@@ -5691,8 +5691,9 @@
         "archive_verified_entries": 130,
         "archive_index_sha256": "5420547c2dfbe961aecd21cbe469d2e628cddf743a5945f154df79c6634d288c",
         "adapter_review": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7326457619",
-        "adapter_local_materialization": "NOT_AUTHORIZED_NOT_EXECUTED",
-        "historical_failure_preserved": true
+        "adapter_local_materialization": "AUTHORIZED_CONDITIONAL_NOT_EXECUTED",
+        "historical_failure_preserved": true,
+        "functional_execution": "NOT_STARTED"
       },
       "proposed_unbound_adapter_sha256": "d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15"
     }
