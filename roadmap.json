@@ -4328,8 +4328,8 @@
     {
       "task_id": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1-RECOVERY-R1",
       "phase": "VAL",
-      "status": "PROPOSED",
-      "authorization": "NOT_AUTHORIZED",
+      "status": "AUTHORIZED",
+      "authorization": "OWNER_AUTHORIZED_BOUNDED_LOCAL_RECOVERY_STATIC_SYNTHETIC_ONLY",
       "acceptance_status": "UNKNOWN",
       "implementation_status": "NOT_STARTED",
       "dependencies": [
@@ -4338,7 +4338,8 @@
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313164083",
       "priority": null,
       "blockers": [
-        "Explicit owner recovery approval required; original balance UNKNOWN; full local readiness pending"
+        "Full local pre-mutation integrity and exact dirty identity revalidation pending",
+        "Future exact-head independent review and separate functional authorization required"
       ],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
       "expected_parent": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
@@ -4348,18 +4349,18 @@
       "patch_sha256": "d4b7ef466d23b37ae34ad566a11479a35228b3b6aa66d5ac96fed87ca38b7b2c",
       "contract_revision": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1-RECOVERY-R1",
       "contract_comment_sha256": "6e818aa6768507bd3da37fa97168755248d696bf3d97cbe7b5046042d77d8b4a",
-      "authorization_evidence": null,
-      "authorization_comment_sha256": null,
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313232959",
+      "authorization_comment_sha256": "5193214562447278efff958d945eeff0c2b1e45c1f305f6f8283884cb9a29303",
       "branch": "test/val-001-final-prep-r1",
       "worktree": "../jungle-gaming-val-001-final-prep-r1",
       "risk": "R1",
       "mode": "IMPLEMENTATION",
       "objective": "Complete existing partial wrapper and unbound monitor under original restrictions; resolve CONIMPL-F01–F05, preserve gate and ledger deviations",
-      "readiness": "OWNER_RESERVED_GATE",
+      "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
       "allowlist": [
         "tests/integration/val001-run.sh"
       ],
-      "next_action": "Owner explicitly approves proposed bounded recovery at exact comment digest, new separate 1800s active ceiling, preserve dirty diff and prior UNKNOWN balance; full gates before further mutation; one total local commit after static/synthetic PASS; no functional execution.",
+      "next_action": "Owner launches bounded recovery in existing dirty worktree; full local TL-P15/P17, indexed/unindexed integrity and identity checks before further mutation; resolve CONIMPL-F01–F05, preserve F06/F07; complete static/synthetic suite; one total local commit only after PASS; return indexed evidence for independent review or stop on failed gate.",
       "validation_status": "74_NOT_RUN",
       "integration_authorized": false,
       "functional_execution_authorized": false,
@@ -4438,7 +4439,7 @@
         "wrapper_attempts_consumed": 0,
         "retries_consumed": 0
       },
-      "budget_note": "Prior original implementation cap 1800s; consumed/remaining UNKNOWN; separate additional 1800s proposed, NOT_AUTHORIZED; no functional authority.",
+      "budget_note": "Original implementation cap 1800s consumed/remaining UNKNOWN; new separate recovery cap 1800s authorized, not started; no reset, one total local commit, no functional authority.",
       "cache_only_recovery_authorized": false,
       "external_acquisition_authorized": false,
       "prep_operational_cap_seconds": 1200,
@@ -4485,12 +4486,12 @@
       "proposed_implementation_cap_seconds": 1800,
       "proposed_local_commit_count": 1,
       "implementation_budget_ledger": {
-        "authorized_additional_active_seconds": 0,
-        "proposed_additional_active_seconds": 1800,
+        "authorized_additional_active_seconds": 1800,
         "started": false,
         "consumed_seconds": 0,
-        "remaining_seconds": 0,
-        "local_commits_authorized": 0,
+        "remaining_seconds": 1800,
+        "local_commits_authorized": 1,
+        "local_commits_consumed": 0,
         "prior_single_commit_allowance_unconsumed": true,
         "functional_slots_authorized": 0
       },

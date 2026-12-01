@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000149`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000150`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 interrupted at VAL1-A04; static recovery accepted, monitor preparation authorized; global completion unknown.**
 
@@ -584,3 +584,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Consolidated implementation partial review
 
 [Review and recovery proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313164083). CHANGES_REQUESTED, CONIMPL-F01–F07; preserve dirty wrapper and draft, 484.254027s wall time, exact active balance UNKNOWN. Additional 1800s recovery proposed only. No functional authority; 74 NOT_RUN. [Handoff](handoffs/val001-final-consolidated-impl-r1-partial-reviewed.json).
+
+## Consolidated implementation recovery authorized
+
+[Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313232959). Separate additional 1800s, original balance UNKNOWN, one total local commit after static/synthetic PASS. Existing dirty worktree preserved; local readiness pending; 74 NOT_RUN; no functional authority. [Handoff](handoffs/val001-final-consolidated-impl-r1-recovery-r1-authorized.json).

@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "revision": "pcm-000149",
+  "revision": "pcm-000150",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -160,7 +160,8 @@
     "PCM-000146 preparation: exact parent c8c49b13163f9fa799bc0ec50b37b42b064a649c, main 9f13ec208be3e8f23bc7036e3b3a0134e79f9fac, seven prior projection/handoff SHA256 matched. Original archive 6bcbfc0e1e9778ea3426c23fd88195fd996176b3adcc6d5ae4fdda6a59fa3a93 4/4 verified; recovery archive 17/17 and monitor F07 archive 20/20 reverified. No raw historical recovery or new functional PASS. Owner Docker observation not independent runtime validation. Authorization https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311741802 digest a25c41a0c4b787fec87d07536f708cd88171f313c77760ed7984531b1b44cd28.",
     "PCM-000147: prior projection/handoff 7 hashes verified; preparation archive 46a48db9330877f1c89f31c06f56d18db88e6fde2d287c0d7557623b8f5161c4 8/8, recovery 17/17, F07 20/20 independently verified; 74 IDs and primary assignments unchanged; 267 paths/254 distinct hashes. Environment/cache recovery executor-reported; no functional PASS. Review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312411711 digest 3cfcdad43b1eeab21c752496f6b5531963e51a4e1fde5d2ce5dae97a1058b47f.",
     "PCM-000148: main and prior ref revalidated, 8/8 selected prior indexed files checked, contract and owner authorization digests verified from canonical comments; https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7312728805 SHA-256 bade23bc5a09136ba1824d3b59fdb1812979c604dd647dff4d8506230ecdcaef. No functional or local readiness verification.",
-    "PCM-000149: selected prior 8/8 indexed projections verified; archive 8/8 checks and external digest matched, isolated profile-selection logic reproduced wrong 3-stage selection; partial review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313164083 SHA-256 6e818aa6768507bd3da37fa97168755248d696bf3d97cbe7b5046042d77d8b4a. No new runtime or full local integrity verification."
+    "PCM-000149: selected prior 8/8 indexed projections verified; archive 8/8 checks and external digest matched, isolated profile-selection logic reproduced wrong 3-stage selection; partial review https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313164083 SHA-256 6e818aa6768507bd3da37fa97168755248d696bf3d97cbe7b5046042d77d8b4a. No new runtime or full local integrity verification.",
+    "PCM-000150: 8/8 selected prior indexed projections verified; recovery contract SHA-256 verified; owner authorization https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313232959 SHA-256 5193214562447278efff958d945eeff0c2b1e45c1f305f6f8283884cb9a29303 read back; no local/runtime verification."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -268,7 +269,8 @@
     "420/420 prior executor checksum PASS and 426s session duration executor-reported; local actual adapter, signals, cleanup, functional environment not verified; no runtime tests.",
     "Synthetic tests 10/10 executor-reported, not independently rerun; 990s prior active elapsed executor-reported and conservatively rounded, owner accepted; actual environment, adapter bytes at local launch, functional and cleanup NOT_RUN. Archived review not freshly re-inspected.",
     "Full prior/current PCM inventory bytes and local execution readiness must be verified by executor before mutation; no claim of functional PASS.",
-    "Executor-reported 453 indexed checks before mutation, 16 unindexed blobs after mutation, local dependencies and partial tests; original active balance UNKNOWN; actual dirty worktree must be revalidated."
+    "Executor-reported 453 indexed checks before mutation, 16 unindexed blobs after mutation, local dependencies and partial tests; original active balance UNKNOWN; actual dirty worktree must be revalidated.",
+    "Full local indexed/unindexed PCM integrity, dirty diff/draft identity, dependency/monitor identities, time anchors, readiness and synthetic completion pending; no functional authority."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -310,7 +312,8 @@
     "Owner manually launches Codex for MONITOR-R1 external adapter only, max 600s active within original remaining 8574s; verify exact candidate, original tools and contract/authorization, full PCM integrity. Static and isolated synthetic checks only; return adapter/diff/harness/digests, timing and evidence for independent review. Functional execution remains blocked pending reviewed adapter and separate owner gate.",
     "Owner manually resumes existing VAL-001-FINAL-EXEC-R1. Verify exact candidate and original contract/authorization plus resumption digest, latest full PCM integrity, existing reviewed adapter SHA-256 and original tools, local TL-P15/P17, offline environment, daemon/socket and ports. Enforce 8010s remaining active ceiling jointly with all original stage/cleanup bounds. One original preflight and one conditional wrapper invocation, zero retries. Return private indexed evidence; stop at failed gate or independent review.",
     "Owner launches existing candidate worktree for bounded static/synthetic wrapper and external adapter implementation only; full local TL-P15/P17 and PCM checks before mutation; one local commit after PASS; stop at independent exact-head review or failed gate. No functional run.",
-    "Owner explicitly approves proposed bounded recovery at exact comment digest, new separate 1800s active ceiling, preserve dirty diff and prior UNKNOWN balance; full gates before further mutation; one total local commit after static/synthetic PASS; no functional execution."
+    "Owner explicitly approves proposed bounded recovery at exact comment digest, new separate 1800s active ceiling, preserve dirty diff and prior UNKNOWN balance; full gates before further mutation; one total local commit after static/synthetic PASS; no functional execution.",
+    "Owner launches bounded recovery in existing dirty worktree; full local TL-P15/P17, indexed/unindexed integrity and identity checks before further mutation; resolve CONIMPL-F01–F05, preserve F06/F07; complete static/synthetic suite; one total local commit only after PASS; return indexed evidence for independent review or stop on failed gate."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
