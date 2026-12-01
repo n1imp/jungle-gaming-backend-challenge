@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000165`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000166`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 temporal qualification remains blocked; deterministic PG evidence accepted with limits, SQS NOT_READY; global completion unknown.**
 
@@ -648,3 +648,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Runtime diagnostic recovery R2 authorized
 
 [Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7322710646). <=1200s reallocated from R2 residual5223.007471620s; <=900s substantive work, >=300s closure, delta readiness, three test paths, one local commit maximum, unbound adapter and static/synthetic only. No functional authority or retries. [Handoff](handoffs/val001-runtime-diag-recovery-r2-authorized.json).
+
+## Runtime selective validation proposed
+
+[Review and proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7323653009). Archive55/55, 74 IDs unchanged, three-path preparation reviewed static/synthetic with limits. Charge1170.259519782s, cumulative5847.252048162s, residual4052.747951838s. Proposed <=3720s, one fresh VAL-R5 and one two-stage wrapper, zero retries; conditional historical reuse, owner gate. [Handoff](handoffs/val001-runtime-diag-recovery-r2-reviewed-selective-proposed.json).
