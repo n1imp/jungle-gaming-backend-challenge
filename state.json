@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000155",
+  "state_revision": "pcm-000156",
   "status": "PARTIAL",
-  "phase": "VAL-001 direct messaging evidence collection authorized",
-  "focus": "Direct PG deterministic evidence accepted with temporal deviation; 124/124, 1585 assertions, migrations 7/0/7. Direct SQS authorized, local gates pending.",
+  "phase": "VAL-001 SQS readiness recovery proposed",
+  "focus": "SQS NOT_READY independently reviewed, 0/13 phases reported; F01-F05 readiness recovery proposed, owner gate; temporal debt preserved.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -130,7 +130,7 @@
       "ARC-006",
       "ARC-007"
     ],
-    "active": "VAL-001-SQS-DIRECT-R1"
+    "active": "VAL-001-SQS-READINESS-R1"
   },
   "debts": [
     "Q-11 selected owner-approved stack; final product adapters/migrations and runtime integration still unverified",
@@ -163,7 +163,8 @@
     "VAL-R5 BLOCKED_PRE_WRAPPER confirmed independently: +792.248032/+792.253488ms; root cause UNKNOWN, no wrapper starts. Exact-head unit/typecheck logs reviewed. Direct PG evidence-only mission proposed, no temporal acceptance. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315121288",
     "Direct PostgreSQL evidence-only mission authorized; prior consolidated temporal block preserved, local readiness pending. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315219334",
     "PG evidence-only accepted with limits; entry monotonic missing; 5 PASS_UNIT/60 PARTIAL/9 NOT_RUN executor-attributed; no matrix promotion. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316112895",
-    "Direct SQS authorized evidence-only; no temporal qualification. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316237818"
+    "Direct SQS authorized evidence-only; no temporal qualification. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316237818",
+    "SQS readiness stopped; no new functional evidence, prior budget UNKNOWN, F01-F05 and temporal debt open. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316694485"
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
@@ -172,22 +173,22 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner manually launches exact candidate once; TL-P15/P17, full PCM/local readiness and genuine entry CLOCK_MONOTONIC/UTC required before workload; direct 13 canonical messaging phases sequentially, max13 projects, zero retries; independent review.",
+  "next_eligible_action": "Owner approves exact readiness-only recovery contract; 600s proposed; no workload, no retries, no new scripts; separate review and future functional authorization.",
   "active_delivery": {
-    "task_id": "VAL-001-SQS-DIRECT-R1",
+    "task_id": "VAL-001-SQS-READINESS-R1",
     "phase": "VAL",
-    "status": "AUTHORIZED",
-    "authorization": "OWNER_AUTHORIZED_BOUNDED_DIRECT_SQS_EVIDENCE_ONLY",
+    "status": "PROPOSED",
+    "authorization": "NOT_AUTHORIZED",
     "acceptance_status": "UNKNOWN",
     "implementation_status": "NOT_STARTED",
     "dependencies": [
-      "VAL-001-PG-DIRECT-R1"
+      "VAL-001-SQS-DIRECT-R1"
     ],
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316112895",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316694485",
     "priority": null,
     "blockers": [
-      "Full local readiness and actual entry CLOCK_MONOTONIC plus UTC anchors required",
-      "Temporal qualification pending"
+      "Owner approval pending",
+      "Existing SQS readiness gaps F01-F05"
     ],
     "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
     "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
@@ -195,62 +196,30 @@
     "tree": "d3c638a3fbf63e45c6b454800328e189cb08a58f",
     "src_tree": "dfd0fc2a041be8d2fdbe7ce492f833bfe4714a76",
     "unit_tree": "cf059b813faa36654e850ebff333f91e667ad2d4",
-    "contract_revision": "VAL-001-SQS-DIRECT-R1",
-    "contract_comment_sha256": "97dd3a6128e8699ac9025b61025d9af72f7a61d6c6b1615c6513e07f25088847",
-    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316237818",
-    "authorization_comment_sha256": "e5a35f4a334f45f638faa41e3da2afe2414806efd2b9e9097ce9ce4eba98795a",
+    "contract_revision": "VAL-001-SQS-READINESS-R1",
+    "contract_comment_sha256": "b9aabd1abd25d6cd815868ce074eee7100d2c197434bef5e423eaf31dfbb802c",
     "branch": "test/val-001-final-prep-r1",
     "worktree": "../jungle-gaming-val-001-final-prep-r1",
-    "risk": "R3",
-    "mode": "EVIDENCE_ONLY",
-    "objective": "Collect existing 13 messaging phase evidence directly; preserve all oracles and temporal limits.",
-    "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
+    "risk": "R0",
+    "mode": "READ_ONLY",
+    "objective": "Recover readiness evidence only; READ-A01–A05; no functional workload.",
+    "readiness": "OWNER_RESERVED_GATE",
     "allowlist": [],
-    "next_action": "Owner manually launches exact candidate once; TL-P15/P17, full PCM/local readiness and genuine entry CLOCK_MONOTONIC/UTC required before workload; direct 13 canonical messaging phases sequentially, max13 projects, zero retries; independent review.",
+    "next_action": "Owner approves exact readiness-only recovery contract; 600s proposed; no workload, no retries, no new scripts; separate review and future functional authorization.",
     "validation_status": "NOT_RUN",
     "integration_authorized": false,
-    "functional_execution_authorized": true,
+    "functional_execution_authorized": false,
     "regression_guard": "PARTIAL",
     "review_status": "PENDING",
-    "proposed_expected_projects": 13,
-    "proposed_ports": [
-      24071,
-      24072
-    ],
-    "proposed_functional_budget_authorized": true,
     "external_acquisition_authorized": false,
     "budget_ledger": {
-      "proposed_additional_active_seconds": 4500,
-      "authorized_additional_active_seconds": 4500,
+      "proposed_additional_active_seconds": 600,
+      "authorized_additional_active_seconds": 0,
       "started": false,
-      "phase_attempts_authorized": 13,
-      "phase_attempts_consumed": 0,
-      "val_r5_attempts_authorized": 0,
-      "wrapper_attempts_authorized": 0,
-      "retries_authorized": 0,
-      "consumed_seconds": 0,
-      "remaining_seconds": 4500,
-      "limits": {
-        "readiness_seconds": 600,
-        "messaging_including_cleanup_seconds": 3600,
-        "final_evidence_reserve_seconds": 300
-      }
-    },
-    "proposed_phases": [
-      "R2-RECOVERY",
-      "R2-HEARTBEAT",
-      "TECH-D01",
-      "INBOX",
-      "CONSUMERS",
-      "C8",
-      "ACK-FAILURE",
-      "OUTAGE",
-      "CROSS",
-      "PUBLISHERS",
-      "REARM",
-      "CLAIM",
-      "SEND-MARK"
-    ]
+      "phase_attempts_authorized": 0,
+      "projects_authorized": 0,
+      "retries_authorized": 0
+    }
   },
   "parallel_workstreams": [
     {
