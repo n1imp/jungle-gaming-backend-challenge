@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000157",
+  "state_revision": "pcm-000158",
   "status": "PARTIAL",
-  "phase": "VAL-001 SQS readiness recovery authorized",
-  "focus": "SQS readiness-only recovery READ-A01–A05 authorized; maximum 600 active seconds, no workloads, no retries; prior SQS NOT_READY and temporal debt preserved.",
+  "phase": "VAL-001 consolidated R2 proposed",
+  "focus": "Owner-reported WSL diagnostic PASS after environmental intervention; hold SQS readiness dispatch, consolidated R2 proposed; temporal qualification pending.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -130,7 +130,7 @@
       "ARC-006",
       "ARC-007"
     ],
-    "active": "VAL-001-SQS-READINESS-R1"
+    "active": "VAL-001-FINAL-CONSOLIDATED-EXEC-R2"
   },
   "debts": [
     "Q-11 selected owner-approved stack; final product adapters/migrations and runtime integration still unverified",
@@ -165,7 +165,8 @@
     "PG evidence-only accepted with limits; entry monotonic missing; 5 PASS_UNIT/60 PARTIAL/9 NOT_RUN executor-attributed; no matrix promotion. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316112895",
     "Direct SQS authorized evidence-only; no temporal qualification. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316237818",
     "SQS readiness stopped; no new functional evidence, prior budget UNKNOWN, F01-F05 and temporal debt open. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316694485",
-    "Readiness-only recovery authorized; no SQS execution authority or new functional budget. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316887209"
+    "Readiness-only recovery authorized; no SQS execution authority or new functional budget. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316887209",
+    "Environmental diagnostic PASS owner-reported only; original VAL-R5 failure and temporal debt remain; readiness-only mission held, actual launch/closure unverified; no new workload authority. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7318378942"
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
@@ -174,22 +175,25 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner manually launches bounded read-only readiness recovery READ-A01–A05 once. Actual owner-side UTC/CLOCK_MONOTONIC before launch and after exit; maximum 600 active seconds, no workloads, no retries; independent review. SQS execution remains prohibited.",
+  "next_eligible_action": "Owner approve exact R2 contract; confirm no active prior session or reconcile its closure before dispatch. Revalidate original local gates and execute one VAL-R5 and one reviewed consolidated wrapper only if ready.",
   "active_delivery": {
-    "task_id": "VAL-001-SQS-READINESS-R1",
+    "task_id": "VAL-001-FINAL-CONSOLIDATED-EXEC-R2",
     "phase": "VAL",
-    "status": "AUTHORIZED",
-    "authorization": "OWNER_AUTHORIZED_READINESS_ONLY",
+    "status": "PROPOSED",
+    "authorization": "NOT_AUTHORIZED",
     "acceptance_status": "UNKNOWN",
     "implementation_status": "NOT_STARTED",
     "dependencies": [
-      "VAL-001-SQS-DIRECT-R1"
+      "VAL-001-FINAL-CONSOLIDATED-IMPL-R1-RECOVERY-R1",
+      "VAL-001-FINAL-CONSOLIDATED-EXEC-R1",
+      "VAL-001-SQS-READINESS-R1"
     ],
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316694485",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7318378942",
     "priority": null,
     "blockers": [
-      "Existing SQS readiness gaps F01-F05",
-      "Owner-side entry and exit anchors and bounded accounting required"
+      "Owner approval pending",
+      "Prior readiness dispatch/closure reconciliation",
+      "F01–F05 local readiness, original VAL-R5 and active monitoring"
     ],
     "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
     "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
@@ -197,16 +201,16 @@
     "tree": "d3c638a3fbf63e45c6b454800328e189cb08a58f",
     "src_tree": "dfd0fc2a041be8d2fdbe7ce492f833bfe4714a76",
     "unit_tree": "cf059b813faa36654e850ebff333f91e667ad2d4",
-    "contract_revision": "VAL-001-SQS-READINESS-R1",
-    "contract_comment_sha256": "b9aabd1abd25d6cd815868ce074eee7100d2c197434bef5e423eaf31dfbb802c",
+    "contract_revision": "VAL-001-FINAL-CONSOLIDATED-EXEC-R2",
+    "contract_comment_sha256": "f3e7dd3ebea94e771dc19802bbf9f90bc76d1e82925498de3ac16d43066dc28e",
     "branch": "test/val-001-final-prep-r1",
     "worktree": "../jungle-gaming-val-001-final-prep-r1",
-    "risk": "R0",
-    "mode": "READ_ONLY",
-    "objective": "Recover readiness evidence only; READ-A01–A05; no functional workload.",
-    "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
+    "risk": "R3",
+    "mode": "EVIDENCE_ONLY",
+    "objective": "Revalidate original consolidated six-stage profile after material environmental change; fresh full evidence.",
+    "readiness": "OWNER_RESERVED_GATE",
     "allowlist": [],
-    "next_action": "Owner manually launches bounded read-only readiness recovery READ-A01–A05 once. Actual owner-side UTC/CLOCK_MONOTONIC before launch and after exit; maximum 600 active seconds, no workloads, no retries; independent review. SQS execution remains prohibited.",
+    "next_action": "Owner approve exact R2 contract; confirm no active prior session or reconcile its closure before dispatch. Revalidate original local gates and execute one VAL-R5 and one reviewed consolidated wrapper only if ready.",
     "validation_status": "NOT_RUN",
     "integration_authorized": false,
     "functional_execution_authorized": false,
@@ -214,17 +218,36 @@
     "review_status": "PENDING",
     "external_acquisition_authorized": false,
     "budget_ledger": {
-      "proposed_additional_active_seconds": 600,
-      "authorized_additional_active_seconds": 600,
+      "proposed_additional_active_seconds": 9900,
+      "authorized_additional_active_seconds": 0,
       "started": false,
-      "phase_attempts_authorized": 0,
-      "projects_authorized": 0,
-      "retries_authorized": 0,
-      "consumed_seconds": 0,
-      "remaining_seconds": 600
+      "val_r5_attempts_authorized": 0,
+      "wrapper_attempts_authorized": 0,
+      "retries_authorized": 0
     },
-    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316887209",
-    "authorization_comment_sha256": "67bb1185e2664604e01eda0169509d5f8f38357909f84ed7936e0226ff5d4a08"
+    "proposed_expected_projects": 18,
+    "proposed_phases": [
+      "POSTGRES",
+      "MESSAGING-AGGREGATE",
+      "VAL-CONSUMERS",
+      "VAL-DEDUP-WINDOW",
+      "FINAL-RUNTIME",
+      "RECOVERY-EXAMPLES"
+    ],
+    "environment_diagnostic": {
+      "status": "DIAGNOSTIC_PASS_OWNER_REPORTED",
+      "samples_before": 90,
+      "samples_after": 90,
+      "max_abs_utc_mono_ms_before": 973.753,
+      "max_abs_utc_mono_ms_after": 3.443,
+      "above_100ms_before": 6,
+      "above_100ms_after": 0,
+      "max_abs_mono_raw_ms_before": 67.965,
+      "max_abs_mono_raw_ms_after": 1.29,
+      "temporal_qualification": "PENDING",
+      "causal_isolation": "NOT_ESTABLISHED",
+      "source": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7318378942"
+    }
   },
   "parallel_workstreams": [
     {
