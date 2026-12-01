@@ -3,11 +3,12 @@
 val001_main() {
   set -euo pipefail
   local recovery_stages=VAL-DEDUP-WINDOW,FINAL-RUNTIME,RECOVERY-EXAMPLES
+  local runtime_stages=FINAL-RUNTIME,RECOVERY-EXAMPLES
   local consolidated_stages=POSTGRES,MESSAGING-AGGREGATE,VAL-CONSUMERS,VAL-DEDUP-WINDOW,FINAL-RUNTIME,RECOVERY-EXAMPLES
   if [[ ( $# != 6 && $# != 8 ) || $1 != --execute || $2 != --authorized-head || $4 != --authorization ||
         -z $5 || ! -s ${!#} ]] ||
-     [[ $# == 8 && ( $6 != --stages || ( $7 != "$recovery_stages" && $7 != "$consolidated_stages" ) ) ]]; then
-    printf 'Usage: bash tests/integration/val001-run.sh --execute --authorized-head SHA --authorization REF [--stages {%s|%s}] VAL-R5-EVIDENCE\n' "$recovery_stages" "$consolidated_stages" >&2
+     [[ $# == 8 && ( $6 != --stages || ( $7 != "$recovery_stages" && $7 != "$consolidated_stages" && $7 != "$runtime_stages" ) ) ]]; then
+    printf 'Usage: bash tests/integration/val001-run.sh --execute --authorized-head SHA --authorization REF [--stages {%s|%s|%s}] VAL-R5-EVIDENCE\n' "$recovery_stages" "$consolidated_stages" "$runtime_stages" >&2
     printf 'Separate runtime authorization and applicable VAL-R5 evidence are required.\n' >&2
     exit 64
   fi
@@ -18,6 +19,9 @@ val001_main() {
     if [[ $profile == "$consolidated_stages" ]]; then
       expected_projects=18
       expected_limits=6
+    elif [[ $profile == "$runtime_stages" ]]; then
+      expected_projects=2
+      expected_limits=2
     else
       expected_projects=3
       expected_limits=3
@@ -85,6 +89,12 @@ val001_main() {
     printf 'Consolidated stages require the approved limits and execution window.\n' >&2
     exit 65
   fi
+  if [[ $profile == "$runtime_stages" ]] &&
+     { [[ $phase_limits != 1200,480 || $grace != 45 || $reserve != 180 ]] ||
+       (( deadline - now <= 1860 || deadline - now > 2040 )); }; then
+    printf 'Runtime stages require the approved limits and execution window.\n' >&2
+    exit 65
+  fi
 
   # Inventory failures must propagate even if the Docker command printed no IDs.
   val001_inventory() {
@@ -109,6 +119,10 @@ val001_main() {
         return 65
       fi
       project=$3
+      if [[ $VAL001_SELECTED_PROFILE == "$runtime_stages" && $project != jungle-imp-007-* ]]; then
+        printf 'Unexpected runtime Compose project: %s\n' "$project" >&2
+        return 65
+      fi
       if [[ $project == jungle-imp-002-* ]]; then
         [[ ${4-} == --file && ${5-} == compose.yaml ]] || return 65
         action=${6-}
@@ -119,7 +133,7 @@ val001_main() {
       fi
       case $action in
         up)
-          if [[ $VAL001_SELECTED_PROFILE == "$consolidated_stages" ]]; then
+          if [[ $VAL001_SELECTED_PROFILE == "$consolidated_stages" || $VAL001_SELECTED_PROFILE == "$runtime_stages" ]]; then
             if [[ $project == jungle-imp-002-* ]]; then
               [[ $# == 12 && ${7-} == -d && ${8-} == --wait && ${9-} == --wait-timeout && ${10-} == 45 && ${11-} == --pull && ${12-} == missing ]] || return 65
             else
@@ -136,7 +150,7 @@ val001_main() {
           [[ -z $inventory ]] || { printf 'Project already exists: %s\n' "$project" >&2; return 65; }
           (umask 077; set -o noclobber; : > "$VAL001_PROJECTS/$project") || return
           printf 'Owned Compose project %s\n' "$project"
-          if [[ $VAL001_SELECTED_PROFILE == "$consolidated_stages" ]]; then
+          if [[ $VAL001_SELECTED_PROFILE == "$consolidated_stages" || $VAL001_SELECTED_PROFILE == "$runtime_stages" ]]; then
             command docker "$@" || return
             local id identity service image private_port host_port prefix=7
             local -a services=(postgres localstack)
@@ -178,7 +192,9 @@ val001_main() {
               [[ $# == 8 ]] || return 65
               service=${7-} port=${8-}
             else
-              if [[ $VAL001_SELECTED_PROFILE == "$consolidated_stages" ]]; then [[ $# == 10 ]] || return 65; fi
+              if [[ $VAL001_SELECTED_PROFILE == "$consolidated_stages" || $VAL001_SELECTED_PROFILE == "$runtime_stages" ]]; then
+                [[ $# == 10 ]] || return 65
+              fi
               service=${9-} port=${10-}
             fi
             case "$service:$port" in
@@ -236,7 +252,8 @@ val001_main() {
       if [[ $pass == 1 ]]; then sleep 1; fi
     done
     printf 'Verified Compose project inventory count=%s\n' "$count"
-    if [[ $1 == 0 && $count != "$2" ]]; then
+    if [[ ( $1 == 0 && $count != "$2" ) ||
+          ( $VAL001_SELECTED_PROFILE == "$runtime_stages" && $count -gt $2 ) ]]; then
       printf 'Unexpected owned Compose inventory count: expected %s, got %s\n' "$2" "$count" >&2
       return 65
     fi
@@ -245,7 +262,7 @@ val001_main() {
   }
 
   export -f docker val001_inventory val001_cleanup
-  export consolidated_stages
+  export consolidated_stages runtime_stages
   exec python3 - "$deadline" "$phase_limits" "$grace" "$reserve" "$profile" "$expected_projects" <<'PY'
 import datetime
 import os
@@ -371,6 +388,8 @@ if profile == "VAL-DEDUP-WINDOW,FINAL-RUNTIME,RECOVERY-EXAMPLES":
     stages = stages[-2:] + [recovery]
 elif profile == "POSTGRES,MESSAGING-AGGREGATE,VAL-CONSUMERS,VAL-DEDUP-WINDOW,FINAL-RUNTIME,RECOVERY-EXAMPLES":
     stages = stages + [recovery]
+elif profile == "FINAL-RUNTIME,RECOVERY-EXAMPLES":
+    stages = stages[-1:] + [recovery]
 elif profile != "full":
     sys.exit("Unknown VAL-001 execution profile")
 

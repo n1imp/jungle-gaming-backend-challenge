@@ -7,10 +7,63 @@ import { validateWagerCommand } from "../../../src/financial/application/wager-c
 import { digest } from "../messaging/broker";
 import { inspectWallet } from "../val001-oracle";
 import {
-  actors, allActors, Actor, assertOutboxDurations, assertRuntimeEnvironment, assertStableBrokerDepth, brokerOracle, client,
+  actors, allActors, Actor as OwnedActor, assertOutboxDurations, assertRuntimeEnvironment, assertStableBrokerDepth, brokerOracle, client,
   command, counter, counterDelta, durationDelta, eventually, findLockRetrySnapshot, latestMetrics, outboxTimings,
   query, setDependency, type OutboxTraceEntry, type RestartDelivery,
 } from "./support";
+
+function failureAt(step: string, reason: unknown): Error {
+  const site = reason instanceof Error && reason.stack?.match(/^\s+at .*\/tests\/integration\/runtime\/acceptance\.ts:(\d+):\d+\)?$/m)?.[1];
+  const kind = reason instanceof assert.AssertionError ? "assertion" : reason instanceof Error ? "error" : "rejection";
+  return new Error(`${step}: ${kind}${site ? ` (acceptance.ts:${site})` : ""}`);
+}
+
+const closeFailures = new WeakSet<Error>();
+
+class Actor extends OwnedActor {
+  override async close(expected = 0): Promise<void> {
+    try {
+      await super.close(expected);
+    } catch (reason) {
+      // Observe the already-owned subprocess without modifying its wait, signal or ownership rules.
+      const { exitCode, signalCode } = this["child"];
+      const role = /^(api|sqs-consumer|reference-worker|outbox-publisher)$/.test(this.role) ? this.role : "unknown";
+      const detail = reason instanceof assert.AssertionError ? {
+        [this.role + " stderr"]: "stderr-nonempty",
+        [this.role + " process exit"]: "unexpected-exit",
+        [this.role + " interrupted process must exit"]: "interrupted-exit-timeout",
+        [this.role + " restart signal"]: "unexpected-restart-signal",
+      }[reason.message.split("\n", 1)[0]] ?? "assertion" : "close-rejected";
+      const signal = signalCode && /^SIG[A-Z0-9]+$/.test(signalCode) ? signalCode : "none";
+      const failure = new Error(`actor close: role=${role} pid=${this.pid} exit=${exitCode ?? "pending"} signal=${signal} reason=${detail}`);
+      if (detail === "stderr-nonempty" && reason instanceof assert.AssertionError && typeof reason.actual === "string") {
+        for (const line of reason.actual.split("\n")) {
+          if (line.startsWith(`actor fixture cleanup: mode=outbox-timing pid=${this.pid} reason=`) &&
+              /reason=(transaction-restore|send-restore|log-restore|flush-restore|duration-restore|journal-write)$/.test(line)) {
+            const step = line.slice(line.lastIndexOf("=") + 1);
+            console.error(`actor fixture cleanup: role=${role} pid=${this.pid} reason=${step}`);
+          }
+        }
+      }
+      closeFailures.add(failure);
+      console.error(failure.message);
+      throw failure;
+    }
+  }
+}
+
+async function finishAcceptance(run: () => Promise<void>, cleanup: () => Promise<Error[]>) {
+  let primary: Error | undefined;
+  try {
+    await run();
+  } catch (reason) {
+    primary = reason instanceof Error && closeFailures.has(reason) ? reason : failureAt("runtime acceptance", reason);
+  }
+  const secondary = await cleanup();
+  if (primary && secondary.length) throw new AggregateError([primary, ...secondary], "Runtime acceptance and cleanup failed");
+  if (primary) throw primary;
+  if (secondary.length) throw new AggregateError(secondary, "Runtime cleanup failed");
+}
 
 assertRuntimeEnvironment();
 
@@ -1061,7 +1114,7 @@ async function legacyRuntimeAcceptance() {
   if (process.env.JUNGLE_VAL001_FINAL_RUNTIME === "1") await finalRestartScenario();
 }
 
-try {
+await finishAcceptance(async () => {
   const examples = process.env.JUNGLE_VAL001_RECOVERY_EXAMPLES;
   if (examples === undefined) await legacyRuntimeAcceptance();
   else {
@@ -1090,12 +1143,25 @@ try {
   }
   if (examples === undefined) console.log("A01–A07 local runtime acceptance completed");
   else console.log("VAL-001 RECOVERY-EXAMPLES completed");
-} finally {
-  broker.close();
+}, async () => {
+  const failures: Error[] = [];
+  async function attempt(step: string, effect: () => unknown) {
+    try { await effect(); } catch (reason) { failures.push(failureAt(step, reason)); }
+  }
   const remaining = [...actors];
-  remaining.forEach(actor => actor.signal());
+  await attempt("broker close", () => broker.close());
+  await Promise.all(remaining.map(actor => attempt(`actor signal pid=${actor.pid}`, () => actor.signal())));
   const cleanup = await Promise.allSettled(remaining.map(actor => actor.close()));
-  if (!outboxTraceReported && await outboxTraceFile.exists()) console.log("A05 outbox source journal", await outboxTraceFile.text());
-  await rm(root, { recursive: true, force: true });
-  assert.ok(cleanup.every(result => result.status === "fulfilled"), "owned actor cleanup");
-}
+  for (const result of cleanup) if (result.status === "rejected") failures.push(result.reason);
+  await attempt("outbox journal", async () => {
+    if (!outboxTraceReported && await outboxTraceFile.exists()) {
+      const journal = await outboxTraceFile.json() as { pid: number; failed: boolean; snapshots: unknown[]; trace: unknown[] };
+      console.log("A05 outbox source journal summary", JSON.stringify({
+        pid: Number.isSafeInteger(journal.pid) ? journal.pid : null, failed: journal.failed === true,
+        snapshots: journal.snapshots.length, entries: journal.trace.length,
+      }));
+    }
+  });
+  await attempt("actor directory removal", () => rm(root, { recursive: true, force: true }));
+  return failures;
+});

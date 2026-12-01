@@ -104,23 +104,47 @@ async function traceOutbox(directory: string) {
     return duration.value.call(this, labels, seconds);
   } });
 
+  let runtimeFailed = false;
   try {
     await runRuntime(config);
+  } catch (reason) {
+    runtimeFailed = true;
+    throw reason;
   } finally {
-    database.transaction = transaction;
-    if (ownSend) Object.defineProperty(sdk, "send", ownSend);
-    else Reflect.deleteProperty(sdk, "send");
-    telemetry.log = log;
-    telemetry.flush = flush;
-    Object.defineProperty(telemetry, "duration", duration);
-    await Bun.write(resolve(directory, "outbox-trace.json"), JSON.stringify({ pid: process.pid, failed, snapshots, trace }));
+    const finalize = async (step: string, effect: () => unknown) => {
+      try {
+        await effect();
+        return true;
+      } catch {
+        console.error(`actor fixture cleanup: mode=outbox-timing pid=${process.pid} reason=${step}`);
+        return false;
+      }
+    };
+    const results = await Promise.all([
+      finalize("transaction-restore", () => { database.transaction = transaction; }),
+      finalize("send-restore", () => {
+        if (ownSend) Object.defineProperty(sdk, "send", ownSend);
+        else Reflect.deleteProperty(sdk, "send");
+      }),
+      finalize("log-restore", () => { telemetry.log = log; }),
+      finalize("flush-restore", () => { telemetry.flush = flush; }),
+      finalize("duration-restore", () => Object.defineProperty(telemetry, "duration", duration)),
+      finalize("journal-write", () =>
+        Bun.write(resolve(directory, "outbox-trace.json"), JSON.stringify({ pid: process.pid, failed, snapshots, trace }))),
+    ]);
+    if (!runtimeFailed && results.includes(false)) throw new Error("Outbox fixture cleanup failed");
   }
 }
 
-if (mode === "outbox-timing") await traceOutbox(dir);
-else if (mode === "val001-before-ack" || mode === "val001-redelivery") await observeAcknowledgement(dir, mode);
-else if (mode === "val001-before-work") await stopBeforeWork(dir);
-else await runBarrier(dir, mode);
+try {
+  if (mode === "outbox-timing") await traceOutbox(dir);
+  else if (mode === "val001-before-ack" || mode === "val001-redelivery") await observeAcknowledgement(dir, mode);
+  else if (mode === "val001-before-work") await stopBeforeWork(dir);
+  else await runBarrier(dir, mode);
+} catch (reason) {
+  const kind = reason instanceof Error ? "error" : "rejection";
+  throw new Error(`actor fixture: mode=${mode} pid=${process.pid} outcome=${kind}`);
+}
 
 async function stopBeforeWork(directory: string) {
   const config = readRuntimeConfig(process.argv.slice(2), process.env);
