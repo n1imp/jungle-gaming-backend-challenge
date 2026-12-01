@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000144`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000145`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 interrupted at VAL1-A04; static recovery accepted, monitor preparation authorized; global completion unknown.**
 
@@ -564,3 +564,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Latest canonical reconciliation — selective functional execution
 
 [Final monitor review and conditional owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7310787098). Adapter dd1e291353aa86b7fa74eb2e6c37ad72028f02b74925f66713b175f4238b9f4c approved unbound, F01–F07 resolved, 19 independent synthetic tests PASS. Exact binding and all local readiness/reuse gates required. Candidate 0988867b3afa4acfed407ef3be6343dbba8abd11 unchanged, functional NOT_RUN. New additional 3600s active maximum, one VAL-R5 and one wrapper, zero retries; historical balance UNKNOWN. No installations or integration. [Handoff](handoffs/val001-final-selective-exec-r1-authorized.json).
+
+## Latest canonical reconciliation — selective execution blocked
+
+[Independent evidence review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311281258). Exact bound adapter 5543001682e02c0588c1a781d0cfb61ab787c6f0ab17eae44fdf3c054415759a PASS static only. Native Docker/socket and candidate node_modules absent; historical raw wrapper/transcript unavailable. 74 NOT_RUN, 0/1 VAL-R5 and wrapper consumed, zero retries. Current active remaining UNKNOWN. No new workload authority. [Handoff](handoffs/val001-final-selective-exec-r1-blocked-pre-r5.json).

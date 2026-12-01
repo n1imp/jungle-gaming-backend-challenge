@@ -3319,20 +3319,22 @@
       "status": "BLOCKED",
       "authorization": "OWNER_AUTHORIZED_CONDITIONAL_RESUME_EXISTING_FUNCTIONAL_CYCLE",
       "acceptance_status": "PARTIAL",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7310787098",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311281258",
       "dependencies": [
         "IMP-007"
       ],
       "priority": null,
       "blockers": [
-        "Local readiness, binding and conditional reuse gate; final functional evidence and owner integration pending"
+        "SEL-A01 native Docker CLI/socket and candidate node_modules unavailable",
+        "SEL-A04 historical raw wrapper.log and preflight.bound.log absent; other indexed/raw differences; environment/dependency equivalence unverified",
+        "Remaining active budget UNKNOWN; readiness cap exceeded on observed elapsed including unisolated wait; owner decision needed"
       ],
-      "implementation_status": "SELECTIVE_EXECUTION_CONDITIONALLY_AUTHORIZED",
+      "implementation_status": "SELECTIVE_EXECUTION_BLOCKED_PRE_VAL_R5",
       "objective": "Integral acceptance and delivery",
       "contract_revision": "VAL-001-FINAL-SELECTIVE-EXEC-R1",
       "contract_comment_sha256": "a35906000ba663dd1d144f50736ef33ac493b258dae7a9aa38c8aedbc6ea9824",
-      "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
-      "next_action": "Owner launches VAL-001-FINAL-SELECTIVE-EXEC-R1; record new 3600s active ledger immediately, verify TL-P15/P17/full PCM/provenance/host and conditional historical reuse, bind only exact two placeholders and verify bytes, perform one fresh VAL-R5 and one exact selective wrapper only after all gates. No installs, retries, tracked changes or integration. Return indexed evidence and stop independent review.",
+      "readiness": "BLOCKED",
+      "next_action": "Owner supplies existing Downloads VAL-001-FINAL-EXEC-R1-evidence.tar.gz for read-only historical raw evidence recovery. Owner restores existing Docker Desktop availability; candidate dependencies need verified authorized offline recovery. Reassess budget and required evidence before any resumed workload; no new authority.",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7310787098",
       "resume_authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7286878395"
     },
@@ -3845,19 +3847,21 @@
     {
       "task_id": "VAL-001-FINAL-SELECTIVE-EXEC-R1",
       "phase": "VAL",
-      "status": "AUTHORIZED",
+      "status": "BLOCKED",
       "authorization": "OWNER_AUTHORIZED_CONDITIONAL_SELECTIVE_EXECUTION",
       "acceptance_status": "UNKNOWN",
-      "implementation_status": "NOT_STARTED",
+      "implementation_status": "BLOCKED_PRE_VAL_R5",
       "dependencies": [
         "VAL-001-FINAL-RECOVERY-MONITOR-R1",
         "VAL-001-FINAL-RECOVERY-R1",
         "VAL-001-FINAL-EXEC-R1"
       ],
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7310787098",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311281258",
       "priority": null,
       "blockers": [
-        "Mandatory local provenance, adapter binding, time budget, environment and conditional historical reuse gates not yet verified"
+        "SEL-A01 native Docker CLI/socket and candidate node_modules unavailable",
+        "SEL-A04 historical raw wrapper.log and preflight.bound.log absent; other indexed/raw differences; environment/dependency equivalence unverified",
+        "Remaining active budget UNKNOWN; readiness cap exceeded on observed elapsed including unisolated wait; owner decision needed"
       ],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
       "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
@@ -3874,12 +3878,12 @@
       "risk": "R3",
       "mode": "IMPLEMENTATION",
       "objective": "One conditional selective functional validation with historical evidence reuse, exact immutable candidate and approved external monitor; no tracked edits",
-      "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
+      "readiness": "BLOCKED",
       "allowlist": [],
-      "next_action": "Owner launches VAL-001-FINAL-SELECTIVE-EXEC-R1; record new 3600s active ledger immediately, verify TL-P15/P17/full PCM/provenance/host and conditional historical reuse, bind only exact two placeholders and verify bytes, perform one fresh VAL-R5 and one exact selective wrapper only after all gates. No installs, retries, tracked changes or integration. Return indexed evidence and stop independent review.",
-      "validation_status": "NOT_RUN_NEW_HEAD",
+      "next_action": "Owner supplies existing Downloads VAL-001-FINAL-EXEC-R1-evidence.tar.gz for read-only historical raw evidence recovery. Owner restores existing Docker Desktop availability; candidate dependencies need verified authorized offline recovery. Reassess budget and required evidence before any resumed workload; no new authority.",
+      "validation_status": "74_NOT_RUN_NO_REUSE",
       "integration_authorized": false,
-      "functional_execution_authorized": true,
+      "functional_execution_authorized": false,
       "regression_guard": "PARTIAL",
       "prior_evidence_archive_sha256": "f4da9145b123b4f5d4846d08ced55c9fc97479bcd4556a63882aedabcc36331e",
       "prior_budget_ledger": {
@@ -3929,8 +3933,8 @@
           }
         ],
         "new_authorized_additional_active_seconds": 3600,
-        "new_execution_started": false,
-        "new_consumed_seconds": 0,
+        "new_execution_started": true,
+        "new_consumed_seconds": "UNKNOWN",
         "preflight_attempts_authorized": 1,
         "wrapper_attempts_authorized": 1,
         "retries_authorized": 0,
@@ -3948,11 +3952,17 @@
           "term_grace_seconds": 45,
           "wrapper_cleanup_reserve_seconds": 180,
           "marker_max_age_seconds": 120
-        }
+        },
+        "observed_elapsed_including_native_wait_seconds": 534.190950549,
+        "unmeasured_startup_and_final_response": true,
+        "remaining_active_seconds": "UNKNOWN",
+        "preflight_attempts_consumed": 0,
+        "wrapper_attempts_consumed": 0,
+        "retries_consumed": 0
       },
-      "budget_note": "Additional 3600s expressly authorized; historical balance UNKNOWN and not reset. Ledger starts at launch; no workload started.",
+      "budget_note": "Prior new authorization 3600s, observed 534.190950549s inclusive native wait, startup and final response unmeasured. Active remaining UNKNOWN, historical balance UNKNOWN. No new budget or permission to restart. Slots unused.",
       "approved_unbound_adapter_sha256": "dd1e291353aa86b7fa74eb2e6c37ad72028f02b74925f66713b175f4238b9f4c",
-      "bound_adapter_sha256": "PENDING",
+      "bound_adapter_sha256": "5543001682e02c0588c1a781d0cfb61ab787c6f0ab17eae44fdf3c054415759a",
       "monitor_evidence_archive_sha256": "86d2e201ed29e289d22c1dee3701f64e70279cf6464969a47e5bfd0473b4ba8b",
       "wrapper_blob": "ae6b585035dfd50d2ad9d5a3b4ca018e4b93bbb0",
       "wrapper_sha256": "6b9f372eb820403f84632fed8aa6557312847ea0b5f3114b83f8eb6ab96bd919",
@@ -3967,7 +3977,12 @@
       "wrapper_attempts_remaining": 1,
       "retries_remaining": 0,
       "conditional_historical_reuse": true,
-      "installation_authorized": false
+      "installation_authorized": false,
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311281258",
+      "review_comment_sha256": "6a089710be439fdfba08d7ed6429c79a8dd7941abf6c9a2886d4718134a2e3a2",
+      "review_status": "BLOCKED",
+      "binding_review": "PASS_STATIC_EXACT_TWO_SUBSTITUTIONS",
+      "evidence_archive_sha256": "d83b309ebf96c3526cecaad9bd633b4b29de425324c7fff1827d171e56b0f505"
     }
   ],
   "acceptance_matrix": {
