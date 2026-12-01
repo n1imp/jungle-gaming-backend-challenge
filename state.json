@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000154",
+  "state_revision": "pcm-000155",
   "status": "PARTIAL",
-  "phase": "VAL-001 direct PostgreSQL evidence collection authorized",
-  "focus": "Direct PostgreSQL evidence-only collection authorized; exact local readiness pending; additional 1800s, one owned project, zero retries; consolidated block and temporal acceptance debt preserved.",
+  "phase": "VAL-001 direct messaging evidence collection authorized",
+  "focus": "Direct PG deterministic evidence accepted with temporal deviation; 124/124, 1585 assertions, migrations 7/0/7. Direct SQS authorized, local gates pending.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -130,7 +130,7 @@
       "ARC-006",
       "ARC-007"
     ],
-    "active": "VAL-001-PG-DIRECT-R1"
+    "active": "VAL-001-SQS-DIRECT-R1"
   },
   "debts": [
     "Q-11 selected owner-approved stack; final product adapters/migrations and runtime integration still unverified",
@@ -161,7 +161,9 @@
     "Consolidated static/synthetic recovery accepted, independent 52/53 and local input gate executor-reported; historical deviations and temporal risk retained. Functional 74 NOT_RUN; owner gate. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314174198",
     "Fresh consolidated functional execution authorized; 9900s additional, one VAL-R5, one wrapper, zero retries, no historical reuse or integration; local gates pending. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314285859",
     "VAL-R5 BLOCKED_PRE_WRAPPER confirmed independently: +792.248032/+792.253488ms; root cause UNKNOWN, no wrapper starts. Exact-head unit/typecheck logs reviewed. Direct PG evidence-only mission proposed, no temporal acceptance. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315121288",
-    "Direct PostgreSQL evidence-only mission authorized; prior consolidated temporal block preserved, local readiness pending. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315219334"
+    "Direct PostgreSQL evidence-only mission authorized; prior consolidated temporal block preserved, local readiness pending. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315219334",
+    "PG evidence-only accepted with limits; entry monotonic missing; 5 PASS_UNIT/60 PARTIAL/9 NOT_RUN executor-attributed; no matrix promotion. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316112895",
+    "Direct SQS authorized evidence-only; no temporal qualification. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316237818"
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
@@ -170,22 +172,22 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner manually launches exact candidate; verify full local readiness and conservative ledger; direct canonical PostgreSQL command equivalents once in one owned disposable project, no VAL-R5/consolidated wrapper or retries; preserve temporal limitations and return indexed evidence for independent review.",
+  "next_eligible_action": "Owner manually launches exact candidate once; TL-P15/P17, full PCM/local readiness and genuine entry CLOCK_MONOTONIC/UTC required before workload; direct 13 canonical messaging phases sequentially, max13 projects, zero retries; independent review.",
   "active_delivery": {
-    "task_id": "VAL-001-PG-DIRECT-R1",
+    "task_id": "VAL-001-SQS-DIRECT-R1",
     "phase": "VAL",
     "status": "AUTHORIZED",
-    "authorization": "OWNER_AUTHORIZED_BOUNDED_DIRECT_PG_EVIDENCE_ONLY",
+    "authorization": "OWNER_AUTHORIZED_BOUNDED_DIRECT_SQS_EVIDENCE_ONLY",
     "acceptance_status": "UNKNOWN",
     "implementation_status": "NOT_STARTED",
     "dependencies": [
-      "VAL-001-FINAL-CONSOLIDATED-EXEC-R1"
+      "VAL-001-PG-DIRECT-R1"
     ],
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315121288",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316112895",
     "priority": null,
     "blockers": [
-      "Full local TL-P15/P17, indexed and Git-only PCM integrity, exact candidate, dependencies, pinned image and port readiness pending",
-      "Temporal acceptance remains pending; no consolidated execution authority"
+      "Full local readiness and actual entry CLOCK_MONOTONIC plus UTC anchors required",
+      "Temporal qualification pending"
     ],
     "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
     "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
@@ -193,102 +195,62 @@
     "tree": "d3c638a3fbf63e45c6b454800328e189cb08a58f",
     "src_tree": "dfd0fc2a041be8d2fdbe7ce492f833bfe4714a76",
     "unit_tree": "cf059b813faa36654e850ebff333f91e667ad2d4",
-    "contract_revision": "VAL-001-PG-DIRECT-R1",
-    "contract_comment_sha256": "40fb9f990a881b61eebc716b7c8a41a407e731c4a362c50f2e52f75e6ffa74a9",
-    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315219334",
-    "authorization_comment_sha256": "0e772497b0332fca8e2e1a1d38fd9dc35398ed59d2d6506f9fe84437a457d318",
+    "contract_revision": "VAL-001-SQS-DIRECT-R1",
+    "contract_comment_sha256": "97dd3a6128e8699ac9025b61025d9af72f7a61d6c6b1615c6513e07f25088847",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316237818",
+    "authorization_comment_sha256": "e5a35f4a334f45f638faa41e3da2afe2414806efd2b9e9097ce9ce4eba98795a",
     "branch": "test/val-001-final-prep-r1",
     "worktree": "../jungle-gaming-val-001-final-prep-r1",
     "risk": "R3",
     "mode": "EVIDENCE_ONLY",
-    "objective": "Run canonical PostgreSQL commands directly in one owned project; preserve all test oracles and mark temporal evidence inconclusive unless independently supported",
+    "objective": "Collect existing 13 messaging phase evidence directly; preserve all oracles and temporal limits.",
     "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
     "allowlist": [],
-    "next_action": "Owner manually launches exact candidate; verify full local readiness and conservative ledger; direct canonical PostgreSQL command equivalents once in one owned disposable project, no VAL-R5/consolidated wrapper or retries; preserve temporal limitations and return indexed evidence for independent review.",
+    "next_action": "Owner manually launches exact candidate once; TL-P15/P17, full PCM/local readiness and genuine entry CLOCK_MONOTONIC/UTC required before workload; direct 13 canonical messaging phases sequentially, max13 projects, zero retries; independent review.",
     "validation_status": "NOT_RUN",
     "integration_authorized": false,
     "functional_execution_authorized": true,
     "regression_guard": "PARTIAL",
     "review_status": "PENDING",
-    "prior_blocked_execution": "VAL-001-FINAL-CONSOLIDATED-EXEC-R1",
-    "prior_evidence_archive_sha256": "d37448a8d3e918bac257f2affb10d564310bb91f54e82d7dda66eb8b37bdabbf",
-    "prior_fresh_unit_evidence": {
-      "typecheck": "PASS_EXIT_0_LOG_REVIEWED",
-      "original": {
-        "tests": 84,
-        "assertions": 435,
-        "failures": 0
-      },
-      "full": {
-        "tests": 198,
-        "assertions": 798,
-        "failures": 0
-      },
-      "attribution": "EXECUTOR_RUN_LOGS_INDEPENDENTLY_INSPECTED",
-      "pass_unit_ids": [
-        "FIN-01",
-        "TX-02",
-        "EVT-02",
-        "TST-01",
-        "BR-A1"
-      ]
-    },
-    "prior_functional_budget_ledger": {
-      "historical_remaining_now": "UNKNOWN",
-      "proposed_additional_active_seconds": 9900,
-      "authorized_additional_active_seconds": 9900,
-      "started": true,
-      "preflight_attempts_authorized": 1,
-      "wrapper_attempts_authorized": 1,
-      "retries_authorized": 0,
-      "limits": {
-        "readiness_seconds": 1200,
-        "passive_preflight_seconds": 180,
-        "wrapper_seconds": 7800,
-        "wrapper_minimum_strictly_greater_than_seconds": 7560,
-        "final_evidence_reserve_seconds": 300,
-        "phase_seconds": [
-          600,
-          3600,
-          600,
-          900,
-          1200,
-          480
-        ],
-        "term_grace_seconds": 45,
-        "wrapper_cleanup_reserve_seconds": 180,
-        "marker_max_age_seconds": 120
-      },
-      "consumed_seconds": "UNKNOWN_EXACT",
-      "remaining_seconds": "NO_FURTHER_AUTHORITY",
-      "preflight_attempts_consumed": 1,
-      "wrapper_attempts_consumed": 0,
-      "conservative_charge_including_unobserved_closure_reserve_seconds": 931.4470012187958,
-      "conditional_remaining_lower_bound_at_seal_seconds": 8968.552998781204,
-      "retries_consumed": 0
-    },
+    "proposed_expected_projects": 13,
+    "proposed_ports": [
+      24071,
+      24072
+    ],
+    "proposed_functional_budget_authorized": true,
+    "external_acquisition_authorized": false,
     "budget_ledger": {
-      "proposed_additional_active_seconds": 1800,
-      "authorized_additional_active_seconds": 1800,
+      "proposed_additional_active_seconds": 4500,
+      "authorized_additional_active_seconds": 4500,
       "started": false,
-      "pg_attempts_authorized": 1,
+      "phase_attempts_authorized": 13,
+      "phase_attempts_consumed": 0,
       "val_r5_attempts_authorized": 0,
       "wrapper_attempts_authorized": 0,
       "retries_authorized": 0,
+      "consumed_seconds": 0,
+      "remaining_seconds": 4500,
       "limits": {
         "readiness_seconds": 600,
-        "pg_including_cleanup_seconds": 900,
+        "messaging_including_cleanup_seconds": 3600,
         "final_evidence_reserve_seconds": 300
-      },
-      "consumed_seconds": 0,
-      "remaining_seconds": 1800,
-      "pg_attempts_consumed": 0
+      }
     },
-    "budget_note": "Separate new 1800s evidence-only ceiling authorized, not started; one PG sequence, zero retries, no VAL-R5 or consolidated wrapper; no temporal acceptance or integration authority.",
-    "proposed_expected_projects": 1,
-    "proposed_port": 24071,
-    "proposed_functional_budget_authorized": true,
-    "external_acquisition_authorized": false
+    "proposed_phases": [
+      "R2-RECOVERY",
+      "R2-HEARTBEAT",
+      "TECH-D01",
+      "INBOX",
+      "CONSUMERS",
+      "C8",
+      "ACK-FAILURE",
+      "OUTAGE",
+      "CROSS",
+      "PUBLISHERS",
+      "REARM",
+      "CLAIM",
+      "SEND-MARK"
+    ]
   },
   "parallel_workstreams": [
     {
@@ -971,103 +933,84 @@
     "AI-ENV-007": "Owner returns observed or safely recoverable B01-A-R2 metadata (actual runtime, preflight, prompt/fixture/tool equivalence, financial controls, elapsed and quota). No rerun. Consolidate B01 and verify frozen B02 prompt/fixtures and readiness before any B02-B-R1 dispatch."
   },
   "last_completed_delivery": {
-    "task_id": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1-RECOVERY-R1",
+    "task_id": "VAL-001-PG-DIRECT-R1",
     "phase": "VAL",
     "status": "COMPLETED",
-    "authorization": "OWNER_AUTHORIZED_BOUNDED_LOCAL_RECOVERY_STATIC_SYNTHETIC_ONLY",
-    "acceptance_status": "APPROVED_STATIC_SYNTHETIC",
-    "implementation_status": "LOCAL_COMMIT_REVIEWED_STATIC_SYNTHETIC",
+    "authorization": "OWNER_AUTHORIZED_BOUNDED_DIRECT_PG_EVIDENCE_ONLY",
+    "acceptance_status": "PARTIAL",
+    "implementation_status": "STOP_INDEPENDENT_REVIEW_WITH_DEVIATION",
     "dependencies": [
-      "VAL-001-FINAL-CONSOLIDATED-IMPL-R1"
+      "VAL-001-FINAL-CONSOLIDATED-EXEC-R1"
     ],
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314174198",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315121288",
     "priority": null,
     "blockers": [
-      "Functional execution separately requires owner approval; full local readiness pending"
+      "Entry CLOCK_MONOTONIC missing; temporal evidence PARTIAL/INCONCLUSIVE; prior VAL-R5 failure preserved"
     ],
     "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
     "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
     "head": "9264dfc060d3d0528352e209741527ef7adad4e8",
     "tree": "d3c638a3fbf63e45c6b454800328e189cb08a58f",
     "src_tree": "dfd0fc2a041be8d2fdbe7ce492f833bfe4714a76",
-    "patch_sha256": "0b46dd30042e59267c2f24291ea2f68cb944c1f6dddc2cb11b042eb5f2d7a100",
-    "contract_revision": "VAL-001-FINAL-CONSOLIDATED-IMPL-R1-RECOVERY-R1",
-    "contract_comment_sha256": "6e818aa6768507bd3da37fa97168755248d696bf3d97cbe7b5046042d77d8b4a",
-    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7313232959",
-    "authorization_comment_sha256": "5193214562447278efff958d945eeff0c2b1e45c1f305f6f8283884cb9a29303",
+    "unit_tree": "cf059b813faa36654e850ebff333f91e667ad2d4",
+    "contract_revision": "VAL-001-PG-DIRECT-R1",
+    "contract_comment_sha256": "40fb9f990a881b61eebc716b7c8a41a407e731c4a362c50f2e52f75e6ffa74a9",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7315219334",
+    "authorization_comment_sha256": "0e772497b0332fca8e2e1a1d38fd9dc35398ed59d2d6506f9fe84437a457d318",
     "branch": "test/val-001-final-prep-r1",
     "worktree": "../jungle-gaming-val-001-final-prep-r1",
-    "risk": "R1",
-    "mode": "IMPLEMENTATION",
-    "objective": "Complete existing partial wrapper and unbound monitor under original restrictions; resolve CONIMPL-F01–F05, preserve gate and ledger deviations",
-    "readiness": "COMPLETE_STATIC_SYNTHETIC",
-    "allowlist": [
-      "tests/integration/val001-run.sh"
-    ],
-    "next_action": "Owner explicitly approves exact VAL-001-FINAL-CONSOLIDATED-EXEC-R1 contract and unbound adapter; separate additional 9900s active ceiling, deterministic two-placeholder binding, full local gates, one VAL-R5 and one consolidated six-stage wrapper, zero retries; no code edits or integration.",
-    "validation_status": "74_NOT_RUN",
+    "risk": "R3",
+    "mode": "EVIDENCE_ONLY",
+    "objective": "Run canonical PostgreSQL commands directly in one owned project; preserve all test oracles and mark temporal evidence inconclusive unless independently supported",
+    "readiness": "ATTEMPT_CONSUMED",
+    "allowlist": [],
+    "next_action": "No PG repeat; preserve deterministic evidence and temporal debt.",
+    "validation_status": "5_PASS_UNIT_60_PARTIAL_9_NOT_RUN_EXECUTOR_ATTRIBUTED",
     "integration_authorized": false,
     "functional_execution_authorized": false,
     "regression_guard": "PARTIAL",
-    "prior_budget_ledger": {
-      "original_seconds": 9000,
-      "prior_active_consumed_seconds": 426,
-      "prior_elapsed_attribution": "EXECUTOR_REPORTED_SESSION_LOG_NOT_INDEPENDENTLY_INSPECTED",
-      "remaining_before_recovery_seconds": 8574,
-      "recovery_max_active_seconds": 600,
-      "owner_wait_intervals_excluded": true,
-      "preflight_attempts_remaining": 0,
-      "wrapper_attempts_remaining": 0,
-      "retries_consumed": 0,
-      "recovery_active_consumed_seconds": 564,
-      "total_active_consumed_seconds": 2905,
-      "remaining_active_seconds": 6095,
-      "elapsed_attribution": "EXECUTOR_CONSERVATIVE_UPPER_BOUND; NO NEW AUTHORITY",
-      "execution_active_upper_bound_seconds": 1915,
-      "total_active_consumed_upper_bound_seconds": 2905,
-      "remaining_active_lower_bound_at_seal_seconds": 6095
+    "review_status": "APPROVED_WITH_EVIDENCE_LIMITS",
+    "prior_blocked_execution": "VAL-001-FINAL-CONSOLIDATED-EXEC-R1",
+    "prior_evidence_archive_sha256": "d37448a8d3e918bac257f2affb10d564310bb91f54e82d7dda66eb8b37bdabbf",
+    "prior_fresh_unit_evidence": {
+      "typecheck": "PASS_EXIT_0_LOG_REVIEWED",
+      "original": {
+        "tests": 84,
+        "assertions": 435,
+        "failures": 0
+      },
+      "full": {
+        "tests": 198,
+        "assertions": 798,
+        "failures": 0
+      },
+      "attribution": "EXECUTOR_RUN_LOGS_INDEPENDENTLY_INSPECTED",
+      "pass_unit_ids": [
+        "FIN-01",
+        "TX-02",
+        "EVT-02",
+        "TST-01",
+        "BR-A1"
+      ]
     },
-    "budget_ledger": {
-      "historical_original_seconds": 9000,
-      "historical_consumed_upper_bound_at_seal_seconds": 2905,
-      "historical_remaining_lower_bound_at_seal_seconds": 6095,
+    "prior_functional_budget_ledger": {
       "historical_remaining_now": "UNKNOWN",
-      "historical_unreconciled_active_time": "UNKNOWN",
-      "reported_intervals": [
-        {
-          "seconds": 508.2,
-          "approval_wait_included": true,
-          "closure_included": false
-        },
-        {
-          "seconds": 273.38,
-          "approval_wait_included": false,
-          "closure_included": false
-        },
-        {
-          "seconds": 354.93,
-          "approval_wait_included": false,
-          "closure_included": false
-        },
-        {
-          "seconds": 134.92,
-          "approval_wait_included": false,
-          "closure_included": false
-        }
-      ],
-      "new_authorized_additional_active_seconds": 3600,
-      "new_execution_started": true,
-      "new_consumed_seconds": "UNKNOWN",
+      "proposed_additional_active_seconds": 9900,
+      "authorized_additional_active_seconds": 9900,
+      "started": true,
       "preflight_attempts_authorized": 1,
       "wrapper_attempts_authorized": 1,
       "retries_authorized": 0,
       "limits": {
-        "readiness_seconds": 300,
+        "readiness_seconds": 1200,
         "passive_preflight_seconds": 180,
-        "wrapper_seconds": 2820,
-        "wrapper_minimum_strictly_greater_than_seconds": 2760,
+        "wrapper_seconds": 7800,
+        "wrapper_minimum_strictly_greater_than_seconds": 7560,
         "final_evidence_reserve_seconds": 300,
         "phase_seconds": [
+          600,
+          3600,
+          600,
           900,
           1200,
           480
@@ -1076,97 +1019,56 @@
         "wrapper_cleanup_reserve_seconds": 180,
         "marker_max_age_seconds": 120
       },
-      "observed_elapsed_including_native_wait_seconds": 534.190950549,
-      "unmeasured_startup_and_final_response": true,
-      "remaining_active_seconds": "UNKNOWN",
-      "preflight_attempts_consumed": 0,
+      "consumed_seconds": "UNKNOWN_EXACT",
+      "remaining_seconds": "NO_FURTHER_AUTHORITY",
+      "preflight_attempts_consumed": 1,
       "wrapper_attempts_consumed": 0,
+      "conservative_charge_including_unobserved_closure_reserve_seconds": 931.4470012187958,
+      "conditional_remaining_lower_bound_at_seal_seconds": 8968.552998781204,
       "retries_consumed": 0
     },
-    "budget_note": "Historical balances UNKNOWN. Recovery bound 1483.518153s including unobserved reserve, one commit consumed, no functional authority.",
-    "cache_only_recovery_authorized": false,
-    "external_acquisition_authorized": false,
-    "prep_operational_cap_seconds": 1200,
-    "approved_unbound_adapter_sha256": "fadca06c5b3cfadc6170fd8a8b0d296eac6a110f30b0fc7a3adc691e0627aaa4",
-    "prior_bound_adapter_sha256": "5543001682e02c0588c1a781d0cfb61ab787c6f0ab17eae44fdf3c054415759a",
-    "wrapper_blob": "1088444eadfa7a6d45bf598cbb9859197979c5f5",
-    "wrapper_sha256": "a1e927e69cdfe332d7ebd7308038e0f2c84aa5855460595cd79ea2df368fab67",
-    "owner_observed_docker": {
-      "client": "29.6.1",
-      "engine": "29.6.1",
-      "compose": "5.3.0",
-      "socket_present": true,
-      "architecture": "linux/amd64",
-      "image_prefixes": [
-        "57c72fd2a128",
-        "8c9756bddc44"
-      ],
-      "executor_revalidation_required": true
-    },
-    "historical_archive_sha256": "6bcbfc0e1e9778ea3426c23fd88195fd996176b3adcc6d5ae4fdda6a59fa3a93",
-    "historical_archive_checks": "4/4",
-    "conditional_historical_reuse": false,
-    "proposed_stages": [
-      "POSTGRES",
-      "MESSAGING-AGGREGATE",
-      "VAL-CONSUMERS",
-      "VAL-DEDUP-WINDOW",
-      "FINAL-RUNTIME",
-      "RECOVERY-EXAMPLES"
-    ],
-    "proposed_expected_projects": 18,
-    "proposed_functional_cap_seconds": 9900,
-    "proposed_functional_budget_authorized": false,
-    "proposed_phase_seconds": [
-      600,
-      3600,
-      600,
-      900,
-      1200,
-      480
-    ],
-    "proposed_wrapper_cap_seconds": 7800,
-    "proposed_cleanup_reserve_seconds": 180,
-    "proposed_implementation_cap_seconds": 1800,
-    "proposed_local_commit_count": 1,
-    "implementation_budget_ledger": {
+    "budget_ledger": {
+      "proposed_additional_active_seconds": 1800,
       "authorized_additional_active_seconds": 1800,
       "started": true,
+      "pg_attempts_authorized": 1,
+      "val_r5_attempts_authorized": 0,
+      "wrapper_attempts_authorized": 0,
+      "retries_authorized": 0,
+      "limits": {
+        "readiness_seconds": 600,
+        "pg_including_cleanup_seconds": 900,
+        "final_evidence_reserve_seconds": 300
+      },
       "consumed_seconds": "UNKNOWN_EXACT",
-      "conservative_upper_including_unobserved_closure_reserve_seconds": 1483.518153,
       "remaining_seconds": "NO_FURTHER_AUTHORITY",
-      "local_commits_authorized": 1,
-      "local_commits_consumed": 1,
-      "functional_slots_authorized": 0
+      "pg_attempts_consumed": 1,
+      "reported_charge_seconds": 763.856312,
+      "nominal_balance_seconds": 1036.143688,
+      "entry_monotonic": "MISSING",
+      "unobserved_reserves_seconds": 120
     },
-    "review_status": "APPROVED_WITH_EVIDENCE_LIMITS",
-    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7314174198",
-    "review_comment_sha256": "e896e9e38c26d0d2756b6e0131af5e8b6da936e37c8501c98a9b1fda292b60d6",
-    "evidence_archive_sha256": "597e8e0b0437dda05e76fd1f132adb668e73b9c7b87e482c535fc1269f0befbd",
-    "dirty_wrapper_diff_sha256": "39768764185c7d799b27777f50209ce64143d555134762d828c912785edf07ca",
-    "draft_adapter_sha256": "5a20da1ff00d50a605f842c189b7e091a1bc8d7dccd5817059a900f0ce7d2364",
-    "closure_sha256": "1283dc9fd5b6044b373f91dc5101ef8aaee9c1e9c5ae9258e799edfea93e888b",
-    "prior_implementation_budget_ledger": {
-      "authorized_additional_active_seconds": 1800,
-      "started": true,
-      "consumed_seconds": "UNKNOWN",
-      "remaining_seconds": "UNKNOWN",
-      "local_commits_authorized": 1,
-      "local_commits_consumed": 0,
-      "functional_slots_authorized": 0,
-      "wall_seconds_to_closure_anchor": 484.254027,
-      "closure_excludes_later_response": true
-    },
-    "parent_to_final_patch_sha256": "be60a6db5440d5b017b76023d489da1f139be9ff6b4376be346803473aa528cb",
-    "prior_approved_unbound_adapter_sha256": "dd1e291353aa86b7fa74eb2e6c37ad72028f02b74925f66713b175f4238b9f4c",
-    "prior_partial_evidence_archive_sha256": "07de820bec30a4026ce222b95571108401eaefa125d29bc33b54f057496d64f4",
-    "closure_readback_sha256": "012bb9d619b88fcb63aa081b98fe879bad9f792098ff047b12b1168f4bd87048",
-    "archive_checks": "57/57_INDEPENDENT",
-    "synthetic_results": {
-      "executor": "53/53_PASS_PRE_AND_POST_COMMIT",
-      "independent": "52/53_PASS_AFTER_BOUNDED_NATIVE_PYTHON_REPRODUCTION",
-      "input_gate": "EXECUTOR_REPORTED_LOCAL_DEPENDENCIES_REQUIRED",
-      "historical_and_consolidated_supervision": "20/20_PASS_NATIVE_PYTHON; INITIAL_TIMING_FAILURES_PRESERVED"
+    "budget_note": "One PG attempt consumed; no retry; estimate not proven monotonic upper bound.",
+    "proposed_expected_projects": 1,
+    "proposed_port": 24071,
+    "proposed_functional_budget_authorized": true,
+    "external_acquisition_authorized": false,
+    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7316112895",
+    "review_comment_sha256": "97dd3a6128e8699ac9025b61025d9af72f7a61d6c6b1615c6513e07f25088847",
+    "evidence_archive_sha256": "b6baba7247b1e2cf2e5f0341fb17abf5c7d23d5571ad4ff6efa6a8322aad127a",
+    "closure_sha256": "6e35c9261a09a684ae0209b4d015272b19fe85cfc3968ebccf86ff632096161a",
+    "criteria_sha256": "92c3513f28de3ec26519b23ca17345d71ab9eb36bd7991677c5f46053d0850ea",
+    "archive_checks": "31/31_INDEPENDENT",
+    "pg_tests": {
+      "passed": 124,
+      "failed": 0,
+      "assertions": 1585,
+      "migrations": [
+        7,
+        0,
+        7
+      ],
+      "attribution": "EXECUTOR_RUN_LOGS_INDEPENDENTLY_INSPECTED"
     }
   },
   "last_completed_parallel_delivery": {
