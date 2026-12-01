@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000145",
+  "state_revision": "pcm-000146",
   "status": "PARTIAL",
-  "phase": "VAL-001 blocked before VAL-R5",
-  "focus": "Exact monitor binding independently PASS; environment and historical raw evidence unavailable; no new functional run or reuse; recover evidence before owner decision.",
+  "phase": "VAL-001 consolidated validation preparation",
+  "focus": "Original archive verified 4/4 but raw proof unavailable; owner reopened Docker; cache-only environment recovery and consolidated contract preparation authorized, no functional execution.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -130,7 +130,7 @@
       "ARC-006",
       "ARC-007"
     ],
-    "active": "VAL-001-FINAL-SELECTIVE-EXEC-R1"
+    "active": "VAL-001-FINAL-CONSOLIDATED-PREP-R1"
   },
   "debts": [
     "Q-11 selected owner-approved stack; final product adapters/migrations and runtime integration still unverified",
@@ -152,7 +152,8 @@
     "Monitor residual F03–F06, independent historical synthetic 7/10 vs executor 10/10; one additional correction cycle authorized. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7309353060",
     "F03–F06 resolved, historical synthetic 10/10 independently rerun, three earlier failures not reproduced cause UNKNOWN. F07 exact cleanup argv mismatch; one narrow correction authorized. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7310364151",
     "Monitor F07 resolved; independent 19 synthetic tests PASS. Exact two-placeholder binding and all local readiness/reuse gates pending. New additional 3600s, one VAL-R5 and wrapper each, zero retries; historical balance UNKNOWN. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7310787098",
-    "SEL-A01/A04 blocked; 74 NOT_RUN, 0/1 VAL-R5 and wrapper consumed, no reuse, historical/current budget UNKNOWN. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311281258"
+    "SEL-A01/A04 blocked; 74 NOT_RUN, 0/1 VAL-R5 and wrapper consumed, no reuse, historical/current budget UNKNOWN. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311281258",
+    "Historical reuse remains blocked; owner observed Docker available; exact dependency cache restore and six-stage contract proposal only authorized. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311741802"
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
@@ -161,49 +162,47 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner supplies existing Downloads VAL-001-FINAL-EXEC-R1-evidence.tar.gz for read-only historical raw evidence recovery. Owner restores existing Docker Desktop availability; candidate dependencies need verified authorized offline recovery. Reassess budget and required evidence before any resumed workload; no new authority.",
+  "next_eligible_action": "Owner launches CONPREP-A01–A05 only: verify exact local candidate/PCM/tools and native Docker; recover ignored node_modules solely from frozen existing cache with proven offline mechanism; prepare consolidated six-stage validation contract and review-only private proposal, no tracked edits or functional/synthetic execution. Persist indexed evidence outside /tmp; stop for review.",
   "active_delivery": {
-    "task_id": "VAL-001-FINAL-SELECTIVE-EXEC-R1",
+    "task_id": "VAL-001-FINAL-CONSOLIDATED-PREP-R1",
     "phase": "VAL",
-    "status": "BLOCKED",
-    "authorization": "OWNER_AUTHORIZED_CONDITIONAL_SELECTIVE_EXECUTION",
+    "status": "AUTHORIZED",
+    "authorization": "OWNER_AUTHORIZED_CACHE_ONLY_ENVIRONMENT_AND_CONTRACT_PREPARATION",
     "acceptance_status": "UNKNOWN",
-    "implementation_status": "BLOCKED_PRE_VAL_R5",
+    "implementation_status": "NOT_STARTED",
     "dependencies": [
-      "VAL-001-FINAL-RECOVERY-MONITOR-R1",
-      "VAL-001-FINAL-RECOVERY-R1",
-      "VAL-001-FINAL-EXEC-R1"
+      "VAL-001-FINAL-SELECTIVE-EXEC-R1",
+      "VAL-001-FINAL-RECOVERY-MONITOR-R1"
     ],
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311281258",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311741802",
     "priority": null,
     "blockers": [
-      "SEL-A01 native Docker CLI/socket and candidate node_modules unavailable",
-      "SEL-A04 historical raw wrapper.log and preflight.bound.log absent; other indexed/raw differences; environment/dependency equivalence unverified",
-      "Remaining active budget UNKNOWN; readiness cap exceeded on observed elapsed including unisolated wait; owner decision needed"
+      "Candidate dependencies absent; offline cache completeness/effective isolation unverified",
+      "Docker owner-observed available; full local identity/readiness pending",
+      "Existing wrapper profiles do not cover all mandatory stages in one invocation"
     ],
     "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-    "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
+    "expected_parent": "d6c28815f28f9a5f6678ccfba7237e36fb1a4de9",
     "head": "0988867b3afa4acfed407ef3be6343dbba8abd11",
     "tree": "12a1b0b48072383d08543283bb7a5c787061e791",
     "src_tree": "dfd0fc2a041be8d2fdbe7ce492f833bfe4714a76",
     "patch_sha256": "d4b7ef466d23b37ae34ad566a11479a35228b3b6aa66d5ac96fed87ca38b7b2c",
-    "contract_revision": "VAL-001-FINAL-SELECTIVE-EXEC-R1",
-    "contract_comment_sha256": "a35906000ba663dd1d144f50736ef33ac493b258dae7a9aa38c8aedbc6ea9824",
-    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7310787098",
-    "authorization_comment_sha256": "a35906000ba663dd1d144f50736ef33ac493b258dae7a9aa38c8aedbc6ea9824",
+    "contract_revision": "VAL-001-FINAL-CONSOLIDATED-PREP-R1",
+    "contract_comment_sha256": "a25c41a0c4b787fec87d07536f708cd88171f313c77760ed7984531b1b44cd28",
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311741802",
+    "authorization_comment_sha256": "a25c41a0c4b787fec87d07536f708cd88171f313c77760ed7984531b1b44cd28",
     "branch": "test/val-001-final-prep-r1",
     "worktree": "../jungle-gaming-val-001-final-prep-r1",
-    "risk": "R3",
-    "mode": "IMPLEMENTATION",
-    "objective": "One conditional selective functional validation with historical evidence reuse, exact immutable candidate and approved external monitor; no tracked edits",
-    "readiness": "BLOCKED",
+    "risk": "R1",
+    "mode": "DOCUMENTARY",
+    "objective": "Recover exact ignored dependencies from existing local cache, verify native environment and prepare consolidated validation contract without functional execution or tracked edits",
+    "readiness": "OWNER_LAUNCH_LOCAL_GATES_REQUIRED",
     "allowlist": [],
-    "next_action": "Owner supplies existing Downloads VAL-001-FINAL-EXEC-R1-evidence.tar.gz for read-only historical raw evidence recovery. Owner restores existing Docker Desktop availability; candidate dependencies need verified authorized offline recovery. Reassess budget and required evidence before any resumed workload; no new authority.",
-    "validation_status": "74_NOT_RUN_NO_REUSE",
+    "next_action": "Owner launches CONPREP-A01–A05 only: verify exact local candidate/PCM/tools and native Docker; recover ignored node_modules solely from frozen existing cache with proven offline mechanism; prepare consolidated six-stage validation contract and review-only private proposal, no tracked edits or functional/synthetic execution. Persist indexed evidence outside /tmp; stop for review.",
+    "validation_status": "FUNCTIONAL_NOT_RUN",
     "integration_authorized": false,
     "functional_execution_authorized": false,
     "regression_guard": "PARTIAL",
-    "prior_evidence_archive_sha256": "f4da9145b123b4f5d4846d08ced55c9fc97479bcd4556a63882aedabcc36331e",
     "prior_budget_ledger": {
       "original_seconds": 9000,
       "prior_active_consumed_seconds": 426,
@@ -278,29 +277,50 @@
       "wrapper_attempts_consumed": 0,
       "retries_consumed": 0
     },
-    "budget_note": "Prior new authorization 3600s, observed 534.190950549s inclusive native wait, startup and final response unmeasured. Active remaining UNKNOWN, historical balance UNKNOWN. No new budget or permission to restart. Slots unused.",
+    "budget_note": "Historical original and prior additional active remaining UNKNOWN; preparation ledger separate, no functional budget/slots authorized.",
+    "cache_only_recovery_authorized": true,
+    "external_acquisition_authorized": false,
+    "prep_operational_cap_seconds": 1200,
     "approved_unbound_adapter_sha256": "dd1e291353aa86b7fa74eb2e6c37ad72028f02b74925f66713b175f4238b9f4c",
-    "bound_adapter_sha256": "5543001682e02c0588c1a781d0cfb61ab787c6f0ab17eae44fdf3c054415759a",
-    "monitor_evidence_archive_sha256": "86d2e201ed29e289d22c1dee3701f64e70279cf6464969a47e5bfd0473b4ba8b",
+    "prior_bound_adapter_sha256": "5543001682e02c0588c1a781d0cfb61ab787c6f0ab17eae44fdf3c054415759a",
     "wrapper_blob": "ae6b585035dfd50d2ad9d5a3b4ca018e4b93bbb0",
     "wrapper_sha256": "6b9f372eb820403f84632fed8aa6557312847ea0b5f3114b83f8eb6ab96bd919",
+    "owner_observed_docker": {
+      "client": "29.6.1",
+      "engine": "29.6.1",
+      "compose": "5.3.0",
+      "socket_present": true,
+      "architecture": "linux/amd64",
+      "image_prefixes": [
+        "57c72fd2a128",
+        "8c9756bddc44"
+      ],
+      "executor_revalidation_required": true
+    },
+    "historical_archive_sha256": "6bcbfc0e1e9778ea3426c23fd88195fd996176b3adcc6d5ae4fdda6a59fa3a93",
+    "historical_archive_checks": "4/4",
+    "conditional_historical_reuse": false,
     "proposed_stages": [
+      "POSTGRES",
+      "MESSAGING-AGGREGATE",
+      "VAL-CONSUMERS",
       "VAL-DEDUP-WINDOW",
       "FINAL-RUNTIME",
       "RECOVERY-EXAMPLES"
     ],
-    "proposed_functional_cap_seconds": 3600,
-    "proposed_functional_budget_authorized": true,
-    "preflight_attempts_remaining": 1,
-    "wrapper_attempts_remaining": 1,
-    "retries_remaining": 0,
-    "conditional_historical_reuse": true,
-    "installation_authorized": false,
-    "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7311281258",
-    "review_comment_sha256": "6a089710be439fdfba08d7ed6429c79a8dd7941abf6c9a2886d4718134a2e3a2",
-    "review_status": "BLOCKED",
-    "binding_review": "PASS_STATIC_EXACT_TWO_SUBSTITUTIONS",
-    "evidence_archive_sha256": "d83b309ebf96c3526cecaad9bd633b4b29de425324c7fff1827d171e56b0f505"
+    "proposed_expected_projects": 18,
+    "proposed_functional_cap_seconds": 9900,
+    "proposed_functional_budget_authorized": false,
+    "proposed_phase_seconds": [
+      600,
+      3600,
+      600,
+      900,
+      1200,
+      480
+    ],
+    "proposed_wrapper_cap_seconds": 7800,
+    "proposed_cleanup_reserve_seconds": 180
   },
   "parallel_workstreams": [
     {
