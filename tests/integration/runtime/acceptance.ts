@@ -8,17 +8,15 @@ import { digest } from "../messaging/broker";
 import { inspectWallet } from "../val001-oracle";
 import {
   actors, allActors, Actor as OwnedActor, assertOutboxDurations, assertRuntimeEnvironment, assertStableBrokerDepth, brokerOracle, client,
-  command, counter, counterDelta, durationDelta, eventually, findLockRetrySnapshot, latestMetrics, outboxTimings,
-  query, setDependency, type OutboxTraceEntry, type RestartDelivery,
+  closeActors, diagnosticFailure, finishAcceptance, command, counter, counterDelta, durationDelta, eventually, findLockRetrySnapshot, latestMetrics, outboxTimings,
+  query, setDependency, type AcceptanceStep, type OutboxTraceEntry, type RestartDelivery,
 } from "./support";
 
-function failureAt(step: string, reason: unknown): Error {
-  const site = reason instanceof Error && reason.stack?.match(/^\s+at .*\/tests\/integration\/runtime\/acceptance\.ts:(\d+):\d+\)?$/m)?.[1];
-  const kind = reason instanceof assert.AssertionError ? "assertion" : reason instanceof Error ? "error" : "rejection";
-  return new Error(`${step}: ${kind}${site ? ` (acceptance.ts:${site})` : ""}`);
+let step: AcceptanceStep = "runtime-acceptance";
+function checkpoint(next: AcceptanceStep): void {
+  step = next;
+  console.log("runtime diagnostic checkpoint", next);
 }
-
-const closeFailures = new WeakSet<Error>();
 
 class Actor extends OwnedActor {
   override async close(expected = 0): Promise<void> {
@@ -26,7 +24,6 @@ class Actor extends OwnedActor {
       await super.close(expected);
     } catch (reason) {
       // Observe the already-owned subprocess without modifying its wait, signal or ownership rules.
-      const { exitCode, signalCode } = this["child"];
       const role = /^(api|sqs-consumer|reference-worker|outbox-publisher)$/.test(this.role) ? this.role : "unknown";
       const detail = reason instanceof assert.AssertionError ? {
         [this.role + " stderr"]: "stderr-nonempty",
@@ -34,10 +31,14 @@ class Actor extends OwnedActor {
         [this.role + " interrupted process must exit"]: "interrupted-exit-timeout",
         [this.role + " restart signal"]: "unexpected-restart-signal",
       }[reason.message.split("\n", 1)[0]] ?? "assertion" : "close-rejected";
-      const signal = signalCode && /^SIG[A-Z0-9]+$/.test(signalCode) ? signalCode : "none";
-      const failure = new Error(`actor close: role=${role} pid=${this.pid} exit=${exitCode ?? "pending"} signal=${signal} reason=${detail}`);
+      const failure = this.closeDiagnostic(detail, reason);
       if (detail === "stderr-nonempty" && reason instanceof assert.AssertionError && typeof reason.actual === "string") {
         for (const line of reason.actual.split("\n")) {
+          const prefix = `actor fixture diagnostic: pid=${this.pid} `;
+          if (line.startsWith(prefix) &&
+              /^(configuration|outbox-observation|receive|hold-ack|redelivery-ack|before-work|commit-barrier|runtime): (timeout|assertion|error|rejection)( code=(ERR_ASSERTION|ECONNREFUSED|ETIMEDOUT|55P03|57014))?( frame=tests\/integration\/runtime\/(acceptance|actor|support)\.ts:[0-9]{1,6})?$/.test(line.slice(prefix.length))) {
+            console.error(line);
+          }
           if (line.startsWith(`actor fixture cleanup: mode=outbox-timing pid=${this.pid} reason=`) &&
               /reason=(transaction-restore|send-restore|log-restore|flush-restore|duration-restore|journal-write)$/.test(line)) {
             const step = line.slice(line.lastIndexOf("=") + 1);
@@ -45,24 +46,10 @@ class Actor extends OwnedActor {
           }
         }
       }
-      closeFailures.add(failure);
       console.error(failure.message);
       throw failure;
     }
   }
-}
-
-async function finishAcceptance(run: () => Promise<void>, cleanup: () => Promise<Error[]>) {
-  let primary: Error | undefined;
-  try {
-    await run();
-  } catch (reason) {
-    primary = reason instanceof Error && closeFailures.has(reason) ? reason : failureAt("runtime acceptance", reason);
-  }
-  const secondary = await cleanup();
-  if (primary && secondary.length) throw new AggregateError([primary, ...secondary], "Runtime acceptance and cleanup failed");
-  if (primary) throw primary;
-  if (secondary.length) throw new AggregateError(secondary, "Runtime cleanup failed");
 }
 
 assertRuntimeEnvironment();
@@ -186,6 +173,7 @@ function phaseEvidence(phase: string, actor: Actor, since: number, { index, line
 }
 
 async function finalRestartScenario() {
+  checkpoint("restart-entry");
   const db = client();
   await db.connect();
   try {
@@ -199,6 +187,7 @@ async function finalRestartScenario() {
     await db.end();
   }
 
+  checkpoint("restart-readiness");
   const directory = join(root, "val001-restart");
   await mkdir(directory);
   const beforeWork = { JUNGLE_RUNTIME_FIXTURE_BARRIER: directory, JUNGLE_RUNTIME_FIXTURE_MODE: "val001-before-work" };
@@ -250,6 +239,7 @@ async function finalRestartScenario() {
   const running = [before.api, heldConsumer, before.reference, before.publisher];
   const ready = [apiReady, await heldConsumer.state("ready"), referenceReady, publisherReady];
   assert.equal(new Set(running.map(actor => actor.pid)).size, 4);
+  checkpoint("held-receive");
   const interruptDeadline = performance.now() + 25_000;
   const sentWin = await broker.send(winBody, id);
   assert.ok(sentWin.MessageId);
@@ -265,9 +255,11 @@ async function finalRestartScenario() {
     });
   }
   const held = await readDelivery("before-ack", heldConsumer, 1);
+  heldConsumer.observeHeldDelivery();
   const sentBet = await broker.send(betBody, id);
   assert.ok(sentBet.MessageId && sentWin.MessageId !== sentBet.MessageId);
 
+  checkpoint("durable-checks");
   const inboxSql = `SELECT consumer_name, message_id, payload_hash, disposition, outcome_code, transaction_id,
       received_at::text, processed_at::text FROM jungle.inbox_messages
     WHERE message_id = ANY($1::text[]) OR transaction_id = ANY($2::text[]) ORDER BY message_id`;
@@ -302,13 +294,15 @@ async function finalRestartScenario() {
   await eventually("source receipt still in flight at restart", async () =>
     (await broker.attrs(broker.source)).ApproximateNumberOfMessagesNotVisible === "1", 5_000);
   // The marker is only published from the irreversible hold path. Recheck it and the owned process at the kill.
+  checkpoint("restart-interrupt");
   const active = await readDelivery("before-ack", heldConsumer, 1);
   assert.ok(active.receiptHash === held.receiptHash && performance.now() < interruptDeadline,
     "The original before-ACK barrier must still be held within its parent deadline");
   heldConsumer.interruptForRestart(active);
   for (const actor of running) actor.signal();
-  await Promise.all(running.map(actor => actor.close()));
+  await closeActors(running, "restart-interrupt");
 
+  checkpoint("replacement-readiness");
   const replacements = running.map(actor => actor === heldConsumer
     ? new Actor(actor.role, { ...fixture, JUNGLE_RUNTIME_FIXTURE_MODE: "val001-redelivery" }, true)
     : new Actor(actor.role));
@@ -318,6 +312,7 @@ async function finalRestartScenario() {
   restarted.forEach((line, index) => assert.notEqual(line.processSeries, ready[index].processSeries));
   origin = "http://127.0.0.1:" + restarted[0].port;
   assert.ok(await health("ready", 200));
+  checkpoint("native-redelivery");
   await restartedConsumer.wait("native redelivery ACK for the committed inbox row", line =>
     line.event === "consumer" && line.outcome === "ack" && line.messageId === winMessage && line.attempt === 2, 0, 90_000);
   const redelivery = await readDelivery("redelivery-ack", restartedConsumer, 2);
@@ -328,6 +323,7 @@ async function finalRestartScenario() {
   await eventually("pending WIN completed by the restarted worker", async () =>
     (await query(jobSql, [id]))[0]?.completed_at, 30_000);
 
+  checkpoint("reconciliation");
   const replay = await submit(win);
   assert.equal(replay.status, 202);
   assert.deepEqual(await replay.json(), { ...initial, idempotentReplay: true });
@@ -437,9 +433,10 @@ async function finalRestartScenario() {
       await observer.end();
     }
   }
+  checkpoint("restart-close");
   const beforeStop = await reconcile();
   for (const actor of replacements) actor.signal();
-  await Promise.all(replacements.map(actor => actor.close()));
+  await closeActors(replacements, "restart-close");
 
   // Direct deliveries are definitive. Approximate counts corroborate the bounded receive window.
   let postStopSamples = 0;
@@ -1109,8 +1106,9 @@ async function legacyRuntimeAcceptance() {
   }
   console.log("A05/A06 exact C2, SQL retries, mismatch, poison, uncertainty, fenced update and independent shared-gauge oracles verified");
 
+  checkpoint("legacy-close");
   for (const actor of [...actors]) actor.signal();
-  await Promise.all([...actors].map(actor => actor.close()));
+  await closeActors([...actors], "legacy-close");
   if (process.env.JUNGLE_VAL001_FINAL_RUNTIME === "1") await finalRestartScenario();
 }
 
@@ -1144,16 +1142,19 @@ await finishAcceptance(async () => {
   if (examples === undefined) console.log("A01–A07 local runtime acceptance completed");
   else console.log("VAL-001 RECOVERY-EXAMPLES completed");
 }, async () => {
+  checkpoint("final-cleanup");
   const failures: Error[] = [];
-  async function attempt(step: string, effect: () => unknown) {
-    try { await effect(); } catch (reason) { failures.push(failureAt(step, reason)); }
+  async function attempt(step: AcceptanceStep, effect: () => unknown) {
+    try { await effect(); } catch (reason) { failures.push(diagnosticFailure(step, reason)); }
   }
   const remaining = [...actors];
-  await attempt("broker close", () => broker.close());
-  await Promise.all(remaining.map(actor => attempt(`actor signal pid=${actor.pid}`, () => actor.signal())));
+  await attempt("broker-close", () => broker.close());
+  await Promise.all(remaining.map(actor => attempt("actor-signal", () => actor.signal())));
   const cleanup = await Promise.allSettled(remaining.map(actor => actor.close()));
-  for (const result of cleanup) if (result.status === "rejected") failures.push(result.reason);
-  await attempt("outbox journal", async () => {
+  for (const result of cleanup) if (result.status === "rejected") {
+    failures.push(diagnosticFailure("final-cleanup", result.reason));
+  }
+  await attempt("outbox-journal", async () => {
     if (!outboxTraceReported && await outboxTraceFile.exists()) {
       const journal = await outboxTraceFile.json() as { pid: number; failed: boolean; snapshots: unknown[]; trace: unknown[] };
       console.log("A05 outbox source journal summary", JSON.stringify({
@@ -1162,6 +1163,6 @@ await finishAcceptance(async () => {
       }));
     }
   });
-  await attempt("actor directory removal", () => rm(root, { recursive: true, force: true }));
+  await attempt("actor-directory-removal", () => rm(root, { recursive: true, force: true }));
   return failures;
-});
+}, () => step);

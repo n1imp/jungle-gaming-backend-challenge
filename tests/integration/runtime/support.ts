@@ -75,6 +75,85 @@ export type RestartDelivery = {
   pid: number; queue: string; messageId: string; bodyHash: string; receiptHash: string; count: number;
 };
 
+export type AcceptanceStep = "runtime-acceptance" | "legacy-close" | "restart-entry" | "restart-readiness" |
+  "held-receive" | "durable-checks" | "restart-interrupt" | "replacement-readiness" |
+  "native-redelivery" | "reconciliation" | "restart-close" | "final-cleanup" |
+  "broker-close" | "actor-signal" | "outbox-journal" | "actor-directory-removal";
+
+export type FixtureStep = "configuration" | "outbox-observation" | "receive" | "hold-ack" |
+  "redelivery-ack" | "before-work" | "commit-barrier" | "runtime";
+
+class DiagnosticError extends Error {}
+class WaitTimeout extends Error {}
+class CloseFailures extends AggregateError {}
+
+export function diagnosticFailure(step: AcceptanceStep | FixtureStep, reason: unknown): Error {
+  if (reason instanceof DiagnosticError || reason instanceof CloseFailures) return reason;
+  const code = reason instanceof Error && "code" in reason ? reason.code : undefined;
+  const allowedCode = code === "ERR_ASSERTION" || code === "ECONNREFUSED" ||
+    code === "ETIMEDOUT" || code === "55P03" || code === "57014" ? code : undefined;
+  const kind = reason instanceof WaitTimeout ? "timeout" : reason instanceof assert.AssertionError ? "assertion"
+    : reason instanceof Error ? "error" : "rejection";
+  const frame = reason instanceof Error && typeof reason.stack === "string"
+    ? reason.stack.match(/^\s+at [^\n]*[\/\\]tests[\/\\]integration[\/\\]runtime[\/\\](acceptance|actor|support)\.ts:([0-9]{1,6}):[0-9]{1,6}\)?$/m)
+    : null;
+  return new DiagnosticError(`${step}: ${kind}${allowedCode ? ` code=${allowedCode}` : ""}${
+    frame ? ` frame=tests/integration/runtime/${frame[1]}.ts:${frame[2]}` : ""}`);
+}
+
+export async function closeActors(owned: readonly { close(): Promise<void> }[], step: AcceptanceStep) {
+  const results = await Promise.allSettled(owned.map(async actor => actor.close()));
+  const failures = results.flatMap(result =>
+    result.status === "rejected" ? [diagnosticFailure(step, result.reason)] : []);
+  if (failures.length) throw new CloseFailures(failures, step + ": actor close failures");
+}
+
+export async function finishAcceptance(run: () => Promise<void>, cleanup: () => Promise<Error[]>,
+  step: () => AcceptanceStep) {
+  let primary: Error | undefined;
+  try {
+    await run();
+  } catch (reason) {
+    primary = diagnosticFailure(step(), reason);
+  }
+  let secondary: Error[];
+  try {
+    secondary = await cleanup();
+  } catch (reason) {
+    secondary = [diagnosticFailure("final-cleanup", reason)];
+  }
+  if (primary && secondary.length) throw new AggregateError([primary, ...secondary], "Runtime acceptance and cleanup failed");
+  if (primary) throw primary;
+  if (secondary.length) throw new AggregateError(secondary, "Runtime cleanup failed");
+}
+
+const fixtureModes = ["consumer", "publisher", "outbox-timing", "val001-before-ack", "val001-redelivery", "val001-before-work"];
+const runtimeStates = ["starting", "ready", "unavailable", "draining", "stopped", "grace_expired", "startup_failed"];
+const roles = ["api", "sqs-consumer", "reference-worker", "outbox-publisher"];
+
+export function actorDiagnostic(identity: {
+  role: string; fixture: string; pid: number; exitCode: number | null; signalCode: string | null;
+}, logs: readonly RecordLine[], held: boolean, interrupted: boolean) {
+  const role = roles.includes(identity.role) ? identity.role : "unknown";
+  let last: RecordLine | undefined;
+  for (let i = logs.length - 1; i >= 0 && role !== "unknown"; i--) {
+    const line = logs[i];
+    if (line && line.event === "runtime_state" && line.role === role && runtimeStates.includes(line.state) &&
+        typeof line.processSeries === "string" &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(line.processSeries)) {
+      last = line;
+      break;
+    }
+  }
+  const { pid, exitCode, signalCode } = identity;
+  const restart = interrupted ? "interrupt-requested" : held ? "held-without-interrupt" : "hold-not-observed";
+  return { role, fixture: identity.fixture === "direct" || fixtureModes.includes(identity.fixture) ? identity.fixture : "unknown",
+    pid: Number.isSafeInteger(pid) && pid > 0 ? pid : null, exitCode: Number.isSafeInteger(exitCode) ? exitCode : null,
+    signalCode: signalCode === "SIGTERM" || signalCode === "SIGKILL" || signalCode === "SIGINT" ||
+      signalCode === "SIGABRT" || signalCode === "SIGSEGV" ? signalCode : signalCode === null ? null : "other",
+    restart, state: last?.state ?? null, processSeries: last?.processSeries ?? null };
+}
+
 let verifyRestartedBinding: (() => Promise<void>) | undefined;
 
 export async function eventually<T>(description: string, check: () => T | Promise<T>, timeout = 10_000): Promise<NonNullable<T>> {
@@ -88,7 +167,7 @@ export async function eventually<T>(description: string, check: () => T | Promis
     if (result) return result;
     await Bun.sleep(30);
   } while (performance.now() < deadline);
-  throw new Error("Timed out waiting for " + description);
+  throw new WaitTimeout("Timed out waiting for " + description);
 }
 
 export class Actor {
@@ -100,8 +179,11 @@ export class Actor {
   private readonly errors;
   private signaled = false;
   private interrupted = false;
+  private held = false;
+  private readonly fixtureMode: string;
 
   constructor(readonly role: string, extras: Record<string, string> = {}, fixture = false) {
+    this.fixtureMode = fixture ? extras.JUNGLE_RUNTIME_FIXTURE_MODE ?? "unknown" : "direct";
     this.child = Bun.spawn([process.execPath, fixture ? "tests/integration/runtime/actor.ts" : "src/main.ts", role], {
       env: { ...process.env, JUNGLE_HTTP_PORT: "0", JUNGLE_WORKER_SLOTS: "1",
         JUNGLE_OBSERVE_SHARED: role === "sqs-consumer" || role === "outbox-publisher" ? "1" : "0", ...extras },
@@ -126,6 +208,18 @@ export class Actor {
 
   wait(description: string, condition: (line: RecordLine) => boolean, since = 0, timeout?: number) {
     return eventually(this.role + " " + description, () => this.logs.slice(since).find(condition), timeout);
+  }
+
+  observeHeldDelivery(): void {
+    this.held = true;
+  }
+
+  protected closeDiagnostic(detail: string, reason: unknown): Error {
+    const { exitCode, signalCode } = this.child;
+    const status = actorDiagnostic({ role: this.role, fixture: this.fixtureMode, pid: this.pid, exitCode, signalCode },
+      this.logs, this.held, this.interrupted);
+    const error = diagnosticFailure("runtime", reason);
+    return new DiagnosticError(`actor close: ${JSON.stringify(status)} reason=${detail}; ${error.message}`);
   }
 
   interruptForRestart(marker: RestartDelivery): void {

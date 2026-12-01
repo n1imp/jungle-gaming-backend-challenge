@@ -9,8 +9,9 @@ import { ReferenceScheduler } from "../../../src/messaging/application/reference
 import { OperationalTelemetry } from "../../../src/shared/infrastructure/observability/operational-telemetry";
 import { PostgresDatabase } from "../../../src/shared/infrastructure/persistence/postgres-database";
 import { digest } from "../messaging/broker";
-import type { OutboxTraceEntry, RestartDelivery } from "./support";
+import { diagnosticFailure, type FixtureStep, type OutboxTraceEntry, type RestartDelivery } from "./support";
 
+let fixtureStep: FixtureStep = "configuration";
 const dir = process.env.JUNGLE_RUNTIME_FIXTURE_BARRIER;
 const mode = process.env.JUNGLE_RUNTIME_FIXTURE_MODE;
 const project = process.env.JUNGLE_RUNTIME_PROJECT;
@@ -25,6 +26,7 @@ async function traceOutbox(directory: string) {
   const config = readRuntimeConfig(process.argv.slice(2), process.env);
   if (config.role !== "outbox-publisher" || config.slots !== 1) throw new Error("Expected one publisher slot");
 
+  fixtureStep = "outbox-observation";
   const trace: OutboxTraceEntry[] = [];
   const snapshots: number[] = [];
   let failed = false;
@@ -137,13 +139,15 @@ async function traceOutbox(directory: string) {
 }
 
 try {
+  fixtureStep = "runtime";
   if (mode === "outbox-timing") await traceOutbox(dir);
   else if (mode === "val001-before-ack" || mode === "val001-redelivery") await observeAcknowledgement(dir, mode);
   else if (mode === "val001-before-work") await stopBeforeWork(dir);
   else await runBarrier(dir, mode);
 } catch (reason) {
-  const kind = reason instanceof Error ? "error" : "rejection";
-  throw new Error(`actor fixture: mode=${mode} pid=${process.pid} outcome=${kind}`);
+  const failure = diagnosticFailure(fixtureStep, reason);
+  console.error(`actor fixture diagnostic: pid=${process.pid} ${failure.message}`);
+  throw failure;
 }
 
 async function stopBeforeWork(directory: string) {
@@ -153,7 +157,10 @@ async function stopBeforeWork(directory: string) {
   const start = worker.start;
   // Let the real role reach readiness, then stop before the first claim.
   // Its replacement uses the regular worker start and recovers from durable storage.
-  worker.start = () => writeFileSync(resolve(directory, config.role), String(process.pid));
+  worker.start = () => {
+    fixtureStep = "before-work";
+    writeFileSync(resolve(directory, config.role), String(process.pid));
+  };
   try {
     await runRuntime(config);
   } finally {
@@ -179,6 +186,7 @@ async function observeAcknowledgement(directory: string, phase: "val001-before-a
   sdk.send = new Proxy(sdk.send, { async apply(original, receiver, args) {
     const [command] = args;
     if (command instanceof ReceiveMessageCommand) {
+      fixtureStep = "receive";
       const result: ReceiveMessageCommandOutput = await Reflect.apply(original, receiver, args);
       const message = result.Messages?.[0];
       if (message?.Body && digest(message.Body) === bodyHash) {
@@ -195,6 +203,7 @@ async function observeAcknowledgement(directory: string, phase: "val001-before-a
       throw new Error("Visibility changes are forbidden in the before-ACK fixture");
     }
     if (command instanceof DeleteMessageCommand) {
+      fixtureStep = hold ? "hold-ack" : "redelivery-ack";
       const matches = delivery && command.input.QueueUrl === delivery.queue &&
         command.input.ReceiptHandle && digest(command.input.ReceiptHandle) === delivery.receiptHash;
       if (hold) {
@@ -226,6 +235,7 @@ async function runBarrier(dir: string, mode: "consumer" | "publisher") {
       await finish();
       return;
     }
+    fixtureStep = "commit-barrier";
     if (mode === "publisher") await finish();
     arrivedAt = performance.now();
     await Bun.write(resolve(dir, "arrived"), "arrived");
