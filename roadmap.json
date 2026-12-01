@@ -3319,20 +3319,20 @@
       "status": "BLOCKED",
       "authorization": "OWNER_AUTHORIZED_CONDITIONAL_RESUME_EXISTING_FUNCTIONAL_CYCLE",
       "acceptance_status": "PARTIAL",
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7288557875",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7309353060",
       "dependencies": [
         "IMP-007"
       ],
       "priority": null,
       "blockers": [
-        "Selective runtime not authorized; monitor review and fresh readiness required"
+        "Monitor F03–F06 and historical synthetic 7/10; functional authorization pending"
       ],
-      "implementation_status": "RECOVERY_MONITOR_PREPARATION_AUTHORIZED",
+      "implementation_status": "MONITOR_SYNTHETIC_CORRECTION_REQUIRED",
       "objective": "Integral acceptance and delivery",
       "contract_revision": "VAL-001-FINAL-RECOVERY-MONITOR-R1",
       "contract_comment_sha256": "d163908cbf322ab4d09730695898f193bb0c873a8d850a38576afd47170db390",
-      "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
-      "next_action": "Owner launches VAL-001-FINAL-RECOVERY-MONITOR-R1; verify TL-P15/P17, full PCM and exact candidate/adapter/proposal; adapt private copy and validate static/synthetic only with owned fake processes. Keep future authorization placeholders fail-closed; return indexed evidence for independent review. No workload, new functional slots or budget.",
+      "readiness": "OWNER_RESUME_LOCAL_PROVENANCE_REQUIRED",
+      "next_action": "Resume same monitor mission; verify TL-P15/P17, full PCM, exact prior adapter and archive. One bounded F03–F06 correction cycle plus diagnose three historical synthetic failures; private external copy/harness only, all synthetic cases and placeholders, indexed evidence, independent review. No live workload or functional budget.",
       "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7288557875",
       "resume_authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7286878395"
     },
@@ -3764,17 +3764,21 @@
       "task_id": "VAL-001-FINAL-RECOVERY-MONITOR-R1",
       "phase": "VAL",
       "status": "AUTHORIZED",
-      "authorization": "OWNER_AUTHORIZED_EXTERNAL_MONITOR_STATIC_SYNTHETIC_ONLY",
+      "authorization": "OWNER_AUTHORIZED_ONE_ADDITIONAL_STATIC_SYNTHETIC_RECOVERY",
       "acceptance_status": "UNKNOWN",
-      "implementation_status": "NOT_STARTED",
+      "implementation_status": "CORRECTION_REQUIRED",
       "dependencies": [
         "VAL-001-FINAL-RECOVERY-R1",
         "VAL-001-FINAL-EXEC-R1"
       ],
-      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7288557875",
+      "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7309353060",
       "priority": null,
       "blockers": [
-        "Local exact candidate/tool provenance and TL-P15/P17 checks required"
+        "F03 chronology",
+        "F04 cleanup evidence",
+        "F05 E3/E6 message identity",
+        "F06 dedup success ordering",
+        "Historical synthetic suite independent 7/10; cause UNKNOWN"
       ],
       "baseline": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
       "expected_parent": "0988867b3afa4acfed407ef3be6343dbba8abd11",
@@ -3784,17 +3788,17 @@
       "patch_sha256": "d4b7ef466d23b37ae34ad566a11479a35228b3b6aa66d5ac96fed87ca38b7b2c",
       "contract_revision": "VAL-001-FINAL-RECOVERY-MONITOR-R1",
       "contract_comment_sha256": "d163908cbf322ab4d09730695898f193bb0c873a8d850a38576afd47170db390",
-      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7288557875",
-      "authorization_comment_sha256": "d163908cbf322ab4d09730695898f193bb0c873a8d850a38576afd47170db390",
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7309353060",
+      "authorization_comment_sha256": "3dd2158d935f8737ef19cecc21684f8e4fe95582f0cabc3ec36a6f13a381482e",
       "branch": "test/val-001-final-prep-r1",
       "worktree": "../jungle-gaming-val-001-final-prep-r1",
       "risk": "R1",
       "mode": "EXTERNAL_STATIC_SYNTHETIC_ONLY",
       "objective": "Adapt private copy of historical monitor to selective profile, verify fail-closed controls and evidence parser; no live workload",
-      "readiness": "OWNER_LAUNCH_LOCAL_PREFLIGHT_REQUIRED",
+      "readiness": "OWNER_RESUME_LOCAL_PROVENANCE_REQUIRED",
       "allowlist": [],
-      "next_action": "Owner launches VAL-001-FINAL-RECOVERY-MONITOR-R1; verify TL-P15/P17, full PCM and exact candidate/adapter/proposal; adapt private copy and validate static/synthetic only with owned fake processes. Keep future authorization placeholders fail-closed; return indexed evidence for independent review. No workload, new functional slots or budget.",
-      "validation_status": "NOT_RUN_ADAPTER",
+      "next_action": "Resume same monitor mission; verify TL-P15/P17, full PCM, exact prior adapter and archive. One bounded F03–F06 correction cycle plus diagnose three historical synthetic failures; private external copy/harness only, all synthetic cases and placeholders, indexed evidence, independent review. No live workload or functional budget.",
+      "validation_status": "SYNTHETIC_PARTIAL_CHANGES_REQUESTED",
       "integration_authorized": false,
       "functional_execution_authorized": false,
       "regression_guard": "PARTIAL",
@@ -3817,7 +3821,7 @@
         "total_active_consumed_upper_bound_seconds": 2905,
         "remaining_active_lower_bound_at_seal_seconds": 6095
       },
-      "budget_note": "Historical upper bound 2905s consumed, lower bound 6095s at prior seal; subsequent preparation elapsed not reconciled, no current available budget claimed or new slots",
+      "budget_note": "Current remaining UNKNOWN; 508.20s interval includes approval wait/excludes closure, 273.38s excludes approval wait/excludes closure, initial historical interval UNKNOWN; 6095s lower bound at previous seal not current budget. No new functional authority.",
       "historical_adapter_sha256": "4fda578543fca9bb59ef9adc6aeab1d48af2b912d813515d02ee10d8d472be74",
       "monitor_proposal_sha256": "64e6e427dac3c8b0c07289d6625540ce10893b071b20cf7268190219fe597d59",
       "wrapper_blob": "ae6b585035dfd50d2ad9d5a3b4ca018e4b93bbb0",
@@ -3828,7 +3832,23 @@
         "RECOVERY-EXAMPLES"
       ],
       "proposed_functional_cap_seconds": 3600,
-      "proposed_functional_budget_authorized": false
+      "proposed_functional_budget_authorized": false,
+      "review_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7309353060",
+      "review_status": "CHANGES_REQUESTED",
+      "review_comment_sha256": "3dd2158d935f8737ef19cecc21684f8e4fe95582f0cabc3ec36a6f13a381482e",
+      "previous_adapter_sha256": "0bdcc9dd7aae679d0ce91b6f255c7a3982397ed536c0d049a68897966174b689",
+      "correction_evidence_archive_sha256": "d373ea26323abbb31fd59edab29219015298cbded9db20f6ffe1dd02ea9c1381",
+      "prior_synthetic_results": {
+        "executor_historical": "10/10",
+        "independent_historical": "7/10",
+        "parser_independent": "4 tests including 33 negative mutations",
+        "unresolved_tests": [
+          "test_deadline_initiates_one_cancellation",
+          "test_deadline_preserves_first_cause_and_does_not_kill",
+          "test_exit_race_preserves_pending_stop"
+        ]
+      },
+      "recovery_authorized_cycles": 1
     }
   ],
   "acceptance_matrix": {
