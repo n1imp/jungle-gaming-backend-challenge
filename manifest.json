@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "committed_revision": "pcm-000178",
+  "committed_revision": "pcm-000179",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000177",
-  "checkpoint_pointer": "checkpoints/val001-readiness-recovery-prep-r1-authorized.json",
+  "parent_revision": "pcm-000178",
+  "checkpoint_pointer": "checkpoints/val001-readiness-r1-time-blocked-recovery-pending.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/val001-readiness-recovery-prep-r1-authorized.json",
+  "handoff_pointer": "handoffs/val001-readiness-r1-time-blocked-recovery-pending.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -751,7 +751,10 @@
     "handoffs/val001-read-a00-documentary-pass-owner-gate.json",
     "events/val001-readiness-recovery-prep-r1-authorized.jsonl",
     "checkpoints/val001-readiness-recovery-prep-r1-authorized.json",
-    "handoffs/val001-readiness-recovery-prep-r1-authorized.json"
+    "handoffs/val001-readiness-recovery-prep-r1-authorized.json",
+    "events/val001-readiness-r1-time-blocked-recovery-pending.jsonl",
+    "checkpoints/val001-readiness-r1-time-blocked-recovery-pending.json",
+    "handoffs/val001-readiness-r1-time-blocked-recovery-pending.json"
   ],
   "parallel_workstreams": [
     {
