@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "revision": "pcm-000177",
+  "revision": "pcm-000178",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -188,7 +188,8 @@
     "PCM-000174: prior immutable checkpoint/index/dashboard rehashed; R3 final review f7f7b7929e8da9314a73ab634fbe7581743ad4bad3d1c4db97a51f1e6e43bfea https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330481469; owner exit arithmetic, 32 archive entries, 30 canonical bodies, 12 PCM indexed delta files, binding and ledger independently checked.",
     "PCM-000175: prior immutable checkpoint/index/dashboard rehashed; budget decision 7f855659923f09ee595a8fb826a266fe5fa35b60b823bcc4d008a27f483339ea https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330575125; consolidated readiness proposal 6f9103c9e91d4d618496e08a25888a641f00e560d1786dd08d2b8462b4730089 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330690475; operative contract precedence and available source/diff/evidence reconciliation documented; no local execution or functional promotion.",
     "PCM-000176: previous immutable checkpoint/index/dashboard rehashed; READ-A00 supplement e687a73afa4221ab133723d081fcfdda9ee1358d43d43867d57045b27fad4b6f https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7331219041; 87+8 indexed entries, four historical stage boundaries and timing records, 267 ordered dependency tree hash lines and log counts checked.",
-    "PCM-000177: previous 8 relevant indexed paths rehashed; canonical contract/authority/supplement digests matched. READ-A00 final supplement 319664aa4d55972acad8a64a95a7eb2cbd1d35cb2d153c9e457920d7efed2210 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7331879607; exact recovered verifier SHA256 72a2ce9a941015ae776fd200151b8019548f483862b6ac9023793afd26849738, 6703 bytes, full static review, no execution. Historical provenance operator-reported and output algorithm compatibility, not contemporaneous source digest."
+    "PCM-000177: previous 8 relevant indexed paths rehashed; canonical contract/authority/supplement digests matched. READ-A00 final supplement 319664aa4d55972acad8a64a95a7eb2cbd1d35cb2d153c9e457920d7efed2210 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7331879607; exact recovered verifier SHA256 72a2ce9a941015ae776fd200151b8019548f483862b6ac9023793afd26849738, 6703 bytes, full static review, no execution. Historical provenance operator-reported and output algorithm compatibility, not contemporaneous source digest.",
+    "PCM-000178: prior relevant checkpoint hashes verified, owner exact readiness contract and supplement digests matched; authorization 58a9eec4a0578f837bddb8fb3a562b505919df92dd115f77861a4ae54d578d56 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7331988798 for one <=1200s session, >=420s closure; no functional authority, no launch or new budget."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -386,7 +387,7 @@
     "Owner manually launches Codex under exact authorization 7329965732, workspace-write/on-request; first verify effective profile and no surviving R2 session/workload. Reuse verified unbound adapter, fresh two-placeholder binding, all readiness gates, one VAL-R5 and one conditional selective wrapper, zero retries, <=3370s including owner entry/exit. Stop on failed gate or for independent evidence review.",
     "Owner decides proposed additional nominal 2100s and documentary preparation strategy in comment 7330481469 SHA256 f7f7b7929e8da9314a73ab634fbe7581743ad4bad3d1c4db97a51f1e6e43bfea. Coordinator completes immutable reconciliation and prepares exact readiness-only contract; no local preparation/functional authorization until applicable owner approval.",
     "READ-A00: owner supplies existing archives VAL-001-FINAL-CONSOLIDATED-EXEC-R2-review.tar.gz SHA256 61e13d95a31582046b9b863918a666d6cfb41abfb9ff930b053e565cbb017b20 and VAL-001-CONSOLIDATED-PREP-R1-review.tar.gz SHA256 46a48db9330877f1c89f31c06f56d18db88e6fde2d287c0d7557623b8f5161c4 (or exact original verifier if absent). Coordinator reviews raw four-stage evidence and verifier, pins supplement before any new local authorization. No Codex launch.",
-    "Owner explicitly authorizes READ-A01–A04 readiness-only contract 7330690475 plus final READ-A00 supplement 7331879607, <=1200s incl >=420s closure. No local launch or functional authority until separate approval."
+    "Owner manually launches one READ-A01–A04 readiness-only Codex session under exact contract/supplement and authorization 7331988798; native workspace-write/on-request; <=1200s incl >=420s closure, substantive <=780s; local gates mandatory. Stop for independent review; no VAL-R5 or functional execution."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }

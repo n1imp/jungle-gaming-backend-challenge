@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000177`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000178`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 temporal qualification remains blocked; deterministic PG evidence accepted with limits, SQS NOT_READY; global completion unknown.**
 
@@ -696,3 +696,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## VAL-001 READ-A00 documentary PASS / owner gate
 
 [Final supplement](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7331879607): exact recovered verifier SHA256 `72a2ce9a941015ae776fd200151b8019548f483862b6ac9023793afd26849738`, static review only, provenance limitation retained; 95 archived entries reviewed, current dependency verification NOT_RUN. Residual4260.341838957s unchanged; owner readiness-only approval required, no local or functional authority. [Handoff](handoffs/val001-read-a00-documentary-pass-owner-gate.json).
+
+## VAL-001 READ-A01–A04 readiness-only authorized
+
+[Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7331988798): one <=1200s active session, >=420s closure, native workspace-write/on-request, owner launch pending. Residual4260.341838957s before launch, no additional nominal budget, no VAL-R5, wrapper, Docker project, functional execution, retries or integration. [Handoff](handoffs/val001-readiness-recovery-prep-r1-authorized.json).
