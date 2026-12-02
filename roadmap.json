@@ -5825,8 +5825,8 @@
       "regression_guard": "PARTIAL",
       "external_acquisition_authorized": false,
       "task_id": "VAL-001-FINAL-READINESS-RECOVERY-PREP-R1",
-      "status": "AUTHORIZED",
-      "authorization": "OWNER_DIRECTED_ONE_A1_READINESS_ONLY_CONTINUATION_NO_ADMINISTRATIVE_CEILING",
+      "status": "PARTIAL",
+      "authorization": "A1_READINESS_CONTINUATION_CONSUMED; NO_FUNCTIONAL_AUTHORITY",
       "acceptance_status": "BLOCKED",
       "implementation_status": "NOT_STARTED",
       "dependencies": [
@@ -5834,20 +5834,17 @@
       ],
       "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7342314792",
       "blockers": [
-        "Local installed dependency identity and transitive proof pending",
         "E3/E6, RECOVERY-EXAMPLES, DOC-01/SCP-04 unresolved",
-        "Canonical references, incremental PCM and prior process ownership pending"
+        "A1 actual owner exit and closure accounting pending; final functional authorization separate"
       ],
       "contract_revision": "VAL-001-FINAL-READINESS-RECOVERY-PREP-R1-A1",
       "contract_comment_sha256": "b497d6f6ad3eea2cf0996b215b5311bcc3ce2c5e97391c8e64205abf436f0cf6",
       "risk": "R3",
       "objective": "Fresh monitored FINAL-RUNTIME and RECOVERY-EXAMPLES only, conditional historical reuse of four earlier stages, no functional acceptance before review.",
-      "readiness": "OWNER_LAUNCH_PENDING_LOCAL_GATES",
-      "allowlist": [
-        "One owner-launched READ-A01–A04 readiness-only continuation under inherited contract and exact A1 amendment"
-      ],
-      "next_action": "Owner manually launches one A1 readiness-only continuation under exact inherited contracts and owner-directed amendment 7342314792; no administrative session limit, actual accounting retained; native workspace-write/on-request and local gates mandatory. Resume READ-A01, then A02–A04, stop for independent review; no VAL-R5 or functional execution.",
-      "review_status": "READ_A00_PASS_DOCUMENTARY; PRIOR_READ_A01_BLOCKED_REVIEWED_ARCHIVE",
+      "readiness": "TECHNICAL_READINESS_ACCEPTED_WITH_LIMITATIONS_EXIT_PENDING",
+      "allowlist": [],
+      "next_action": "Owner supplies A1 entry/exit records and existing export receipt if available, without Codex launch. Coordinator reconciles actual charge and closure, then prepares separate final selective functional authorization; fresh VAL-R5 and final runtime/recovery mandatory.",
+      "review_status": "READ_A01_A03_ACCEPTED_FROM_EVIDENCE; READ_A04_PARTIAL_OWNER_EXIT_PENDING",
       "budget_ledger": {
         "source_mission": "VAL-001-FINAL-CONSOLIDATED-EXEC-R2",
         "source_original_seconds": 9900,
@@ -5870,7 +5867,7 @@
         "wrapper_attempts_authorized": 0,
         "projects_authorized": 0,
         "retries_authorized": 0,
-        "remaining_authority": "ONE_A1_READINESS_ONLY_CONTINUATION_NO_ADMINISTRATIVE_CAP; HISTORICAL_NOMINAL_LEDGER_ACCOUNTING_ONLY_FOR_A1; NO_FUNCTIONAL_AUTHORITY",
+        "remaining_authority": "A1_LAUNCH_CONSUMED; ACTUAL_A1_CHARGE_PENDING; NO_FUNCTIONAL_AUTHORITY",
         "latest_additional_nominal_seconds": 2100
       },
       "proposed_phases": [
@@ -5897,7 +5894,7 @@
         "protected_main_comparison": "25_OF_34_MATCH_MAIN_NINE_TEST_PATH_DIFFERENCES_LOCAL_TRANSITIVE_PROOF_PENDING",
         "dependency_log_sha256": "902534a042949bc5cb828a46813bc5f444154a03647884049898b449a1fe716c",
         "historical_ledger_sha256": "3f49242d1499e3054d3d1aeab4558bb3e7de47b52c479b98ec49035f0908f8cd",
-        "local_readiness": "PRIOR_READ_A01_BLOCKED_REVIEWED; A1_NOT_RUN",
+        "local_readiness": "A1_READ_A01_A03_TECHNICAL_EVIDENCE_ACCEPTED_WITH_LIMITATIONS_READ_A04_PARTIAL",
         "documentary_supplement": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7331219041",
         "documentary_supplement_sha256": "e687a73afa4221ab133723d081fcfdda9ee1358d43d43867d57045b27fad4b6f",
         "consolidated_r2_archive_sha256": "61e13d95a31582046b9b863918a666d6cfb41abfb9ff930b053e565cbb017b20",
@@ -5932,7 +5929,19 @@
         "readiness_r1_archive_review_sha256": "b497d6f6ad3eea2cf0996b215b5311bcc3ce2c5e97391c8e64205abf436f0cf6",
         "readiness_a1_contract": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7342314792",
         "readiness_a1_contract_sha256": "b497d6f6ad3eea2cf0996b215b5311bcc3ce2c5e97391c8e64205abf436f0cf6",
-        "local_evidence_limitations": "Prior archive summary and authority hashes only; no raw command logs or final process inventory; no local readiness PASS"
+        "local_evidence_limitations": "Static transitive graph, no independent live host or functional execution; R2 Bun version/revision only, verifier limitations retained; Docker raw inventory compare executor-reported; actual exit pending",
+        "readiness_a1_review": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7343530758",
+        "readiness_a1_review_sha256": "2604d179c1afd8f3798e39f068acdd612b38e7656e5b459b0612540a2438fe10",
+        "readiness_a1_archive_sha256": "5f25c87b103c5d475de575f5200dc9bdce8c57687a2c5f21173a9a64aed56ce2",
+        "readiness_a1_archive_index_sha256": "8f050bb66ea7ed9f6f47204ef6940ff4ef391459771087a8501f84b706fc74c1",
+        "readiness_a1_verified_entries": 64,
+        "readiness_a1_preseal_seconds": 2242.1360388,
+        "readiness_a1_reported_export_seconds": 2395.04,
+        "readiness_a1_actual_charge": "UNKNOWN_PENDING_OWNER_EXIT",
+        "historical_reuse": "FOUR_STAGES_CONDITIONALLY_ELIGIBLE_REVALIDATE_BEFORE_FUNCTIONAL_EXECUTION",
+        "current_functional_ledger": "74_NOT_RUN_NO_PROMOTION",
+        "readiness_a1_verifier": "FULL_STDOUT_SHA256_IDENTICAL_R2_267_PACKAGES_616_EDGES_10330_OCCURRENCES",
+        "readiness_a1_tests": "TYPECHECK_EXIT0_ORIGINAL84_435_FULL198_798_ONCE_EACH_EXECUTOR_LOGS_INDEPENDENTLY_REVIEWED"
       },
       "proposed_unbound_adapter_sha256": "d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15"
     }

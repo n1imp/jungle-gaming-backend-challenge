@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000181`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000182`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 temporal qualification remains blocked; deterministic PG evidence accepted with limits, SQS NOT_READY; global completion unknown.**
 
@@ -712,3 +712,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## VAL-001 readiness R1 archive reviewed / A1 owner-directed resumption
 
 [Review and A1](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7342314792): prior archive exact digest, 3/3 indexed entries; READ-A01 blocked, no local readiness PASS. One owner-launched readiness continuation without administrative session ceiling; actual accounting and technical gates retained. Historical nominal residual2583.350989215s; no functional authority. [Handoff](handoffs/val001-readiness-r1-a1-owner-directed-resumption.json).
+
+## VAL-001 A1 technical readiness reviewed / actual exit pending
+
+[Independent evidence review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7343530758): archive 64/64, reconstructed Git trees and four historical stage graphs, verifier output identical R2, strict typecheck and 84/198 unit tests recorded PASS. READ-A01–A03 accepted with limitations, READ-A04 partial pending actual exit. Four historical stages conditionally eligible; functional 74 NOT_RUN, no new launch authority. [Handoff](handoffs/val001-readiness-r1-a1-reviewed-exit-pending.json).
