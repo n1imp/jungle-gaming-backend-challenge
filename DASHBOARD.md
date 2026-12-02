@@ -1,6 +1,6 @@
 # Jungle Gaming — PCM dashboard
 
-Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000174`
+Read-only derived projection | Source main: `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac` | Logical revision: `pcm-000175`
 
 **12 verified documentary tasks including TL-003 and ARC-007; IMP-001–007 integrated verified. IMP-007 runtime and independent review PASS per recorded evidence. Final VAL-001 temporal qualification remains blocked; deterministic PG evidence accepted with limits, SQS NOT_READY; global completion unknown.**
 
@@ -684,3 +684,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## Runtime selective R3 blocked / recovery strategy proposed
 
 [Final review and proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330481469): readiness ceiling, zero workload/VAL-R5/wrapper/projects/retries, archive32/32, 30 canonical body hashes and exact binding verified. Charge1213.681963757s, cumulative9299.658161043s, residual2160.341838957s below minimum functional window. Proposed +2100s, readiness-only1200s and later functional3060s, separate approvals; no local execution authority. [Handoff](handoffs/val001-selective-r3-blocked-recovery-proposed.json).
+
+## VAL-001 recovery budget approved / readiness contract proposed
+
+[Owner decision](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330575125): +2100s nominal, cap13560s, consumed9299.658161043s, residual4260.341838957s; documentary preparation only. [Consolidated contract](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330690475): static/diff/evidence reconciliation, READ-A00 pending original consolidated R2 raw archive and original dependency verifier source. Proposed readiness-only1200s and later functional3060s are not authorized to run. [Handoff](handoffs/val001-recovery-budget-approved-readiness-contract-proposed.json).
