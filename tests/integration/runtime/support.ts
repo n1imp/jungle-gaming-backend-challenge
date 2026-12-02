@@ -78,7 +78,7 @@ export type RestartDelivery = {
 export type AcceptanceStep = "runtime-acceptance" | "legacy-close" | "restart-entry" | "restart-readiness" |
   "held-receive" | "durable-checks" | "restart-interrupt" | "replacement-readiness" |
   "native-redelivery" | "reconciliation" | "restart-close" | "final-cleanup" |
-  "broker-close" | "actor-signal" | "outbox-journal" | "actor-directory-removal";
+  "broker-close" | "actor-signal" | "outbox-journal" | "actor-directory-removal" | FocusedWait;
 
 export type FixtureStep = "configuration" | "outbox-observation" | "receive" | "hold-ack" |
   "redelivery-ack" | "before-work" | "commit-barrier" | "runtime";
@@ -170,6 +170,81 @@ export async function eventually<T>(description: string, check: () => T | Promis
   throw new WaitTimeout("Timed out waiting for " + description);
 }
 
+export type FocusedWait = "outbox-backlog-before-sqs-stop" | "publisher-metrics-before-sqs-stop";
+
+export async function diagnoseFocusedWait<T>(step: FocusedWait, wait: () => Promise<T>,
+  observe: () => Promise<object>): Promise<T> {
+  const started = performance.now();
+  console.log("runtime focused wait", step, "begin");
+  let result: T;
+  try {
+    result = await wait();
+  } catch (reason) {
+    if (reason instanceof WaitTimeout) {
+      try {
+        console.error("runtime focused timeout", step, JSON.stringify({ elapsedMs: Math.round(performance.now() - started) }));
+        console.error("runtime focused observation", step, JSON.stringify(await observe()));
+      } catch {
+        // The original wait error is the primary failure even if diagnostics fail.
+      }
+    }
+    throw reason;
+  }
+  console.log("runtime focused wait", step, "pass");
+  return result;
+}
+
+const publisherOutcomes = ["claimed", "published", "retry", "stale", "exhausted", "claim-unknown",
+  "send-unknown", "mark-unknown", "poll-failed"];
+
+export async function focusedOutboxState() {
+  const db = new Client({ connectionString, connectionTimeoutMillis: 350, statement_timeout: 350,
+    options: "-c default_transaction_read_only=on" });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const unavailable = { status: "unavailable" };
+  const snapshot = async () => {
+    await db.connect();
+    const { rows: [row] } = await db.query<Record<string, string>>(`
+      WITH stamp AS MATERIALIZED (SELECT clock_timestamp() AS at),
+      pending AS MATERIALIZED (
+        SELECT attempts, total_claims, retry_generation, exhausted_at, lease_until, next_attempt_at, stamp.at
+        FROM jungle.outbox_messages CROSS JOIN stamp WHERE published_at IS NULL
+      ), counters AS (
+        SELECT counter, value, count(*)::text AS n
+        FROM pending CROSS JOIN LATERAL (VALUES
+          ('attempts', attempts::bigint), ('total_claims', total_claims), ('retry_generation', retry_generation)
+        ) AS values_by_counter(counter, value) GROUP BY counter, value
+      ), buckets AS (
+        SELECT counter, value, n, row_number() OVER (PARTITION BY counter ORDER BY value) AS position FROM counters
+      )
+      SELECT count(*)::text AS pending,
+        count(*) FILTER (WHERE exhausted_at IS NOT NULL)::text AS exhausted,
+        count(*) FILTER (WHERE lease_until > at)::text AS leased,
+        count(*) FILTER (WHERE lease_until <= at)::text AS expired_leases,
+        count(*) FILTER (WHERE exhausted_at IS NULL AND next_attempt_at <= at
+          AND (lease_until IS NULL OR lease_until <= at))::text AS due,
+        count(*) FILTER (WHERE exhausted_at IS NULL AND next_attempt_at > at)::text AS deferred,
+        floor(extract(epoch FROM min(lease_until - at) FILTER (WHERE lease_until > at)) * 1000)::text AS next_lease_expiry_ms,
+        floor(extract(epoch FROM min(next_attempt_at - at) FILTER (WHERE exhausted_at IS NULL)) * 1000)::text AS earliest_retry_offset_ms,
+        (SELECT coalesce(jsonb_agg(jsonb_build_array(counter, value::text, n) ORDER BY counter, value)
+          FILTER (WHERE position <= 16), '[]') FROM buckets)::text AS counter_distribution,
+        (SELECT count(*) FILTER (WHERE position > 16)::text FROM buckets) AS omitted_buckets
+      FROM pending`);
+    return { status: "observed", ...row, counter_distribution: JSON.parse(row.counter_distribution) as unknown };
+  };
+  try {
+    return await Promise.race([snapshot(), new Promise(resolve => {
+      timer = setTimeout(resolve, 750, unavailable);
+    })]);
+  } catch {
+    return unavailable;
+  } finally {
+    clearTimeout(timer);
+    // An active pg query makes end() destroy the socket. Cleanup need not wait for the server.
+    void db.end().catch(() => {});
+  }
+}
+
 export class Actor {
   readonly logs: RecordLine[] = [];
   readonly raw: string[] = [];
@@ -181,6 +256,7 @@ export class Actor {
   private interrupted = false;
   private held = false;
   private readonly fixtureMode: string;
+  private focusedMetrics?: { count: number; lastIndex: number | null; receivedAt: number | null };
 
   constructor(readonly role: string, extras: Record<string, string> = {}, fixture = false) {
     this.fixtureMode = fixture ? extras.JUNGLE_RUNTIME_FIXTURE_MODE ?? "unknown" : "direct";
@@ -208,6 +284,28 @@ export class Actor {
 
   wait(description: string, condition: (line: RecordLine) => boolean, since = 0, timeout?: number) {
     return eventually(this.role + " " + description, () => this.logs.slice(since).find(condition), timeout);
+  }
+
+  observeFocusedMetrics(): void {
+    this.focusedMetrics = { count: 0, lastIndex: null, receivedAt: null };
+  }
+
+  focusedPublisherState(since: number) {
+    const { exitCode, signalCode } = this.child;
+    const recent = this.logs.slice(-128);
+    const metrics = this.focusedMetrics;
+    return {
+      running: exitCode === null && signalCode === null,
+      exitCode: Number.isSafeInteger(exitCode) ? exitCode : null,
+      signalled: signalCode !== null,
+      state: recent.filter(line => line?.event === "runtime_state" && runtimeStates.includes(line.state)).at(-1)?.state ?? null,
+      recentOutcomes: recent.filter(line => line?.event === "publisher" && publisherOutcomes.includes(line.outcome))
+        .slice(-12).map(line => line.outcome),
+      boundaryIndex: since,
+      lastMetricsIndex: metrics?.lastIndex ?? null,
+      metricsCount: metrics?.count ?? 0,
+      metricsAgeMs: metrics?.receivedAt == null ? null : Math.round(performance.now() - metrics.receivedAt),
+    };
   }
 
   observeHeldDelivery(): void {
@@ -268,7 +366,12 @@ export class Actor {
         buffered = lines.pop() ?? "";
         for (const line of lines) {
           this.raw.push(line);
-          try { this.logs.push(JSON.parse(line)); } catch { /* Assert all lines are JSON after shutdown. */ }
+          try { this.logs.push(JSON.parse(line)); } catch { /* Assert all lines are JSON after shutdown. */ continue; }
+          if (this.focusedMetrics && this.logs.at(-1)?.event === "metrics_snapshot") {
+            this.focusedMetrics.count++;
+            this.focusedMetrics.lastIndex = this.logs.length - 1;
+            this.focusedMetrics.receivedAt = performance.now();
+          }
         }
       }
       if (buffered) this.raw.push(buffered);
@@ -482,6 +585,33 @@ export type OutboxTraceEntry = { at: number } & (
   { kind: "disposition"; id: string; attempt: number; outcome: "published" | "send-unknown" } |
   { kind: "duration"; component: string; outcome: string; seconds: number }
 );
+
+export function focusedOutboxTrace(trace: readonly OutboxTraceEntry[]) {
+  const tail = trace.slice(-24);
+  return tail.flatMap((entry): object[] => {
+    if (!entry || !Number.isFinite(entry.at)) return [];
+    const offsetMs = Math.round(entry.at - tail[0].at);
+    if (entry.kind === "write_start") return [{ kind: "write_start", offsetMs }];
+    if (entry.kind === "write_end") {
+      const result = entry.result?.kind;
+      if (result === "claim" && Array.isArray(entry.result.claims)) {
+        return [{ kind: "write_end", offsetMs, result, claims: entry.result.claims.length }];
+      }
+      if (result === "marked" || result === "sweep" || result === "other") return [{ kind: "write_end", offsetMs, result }];
+    }
+    if (entry.kind === "send" && typeof entry.acknowledged === "boolean") {
+      return [{ kind: "send", offsetMs, acknowledged: entry.acknowledged }];
+    }
+    if (entry.kind === "disposition" && (entry.outcome === "published" || entry.outcome === "send-unknown") &&
+        Number.isSafeInteger(entry.attempt)) {
+      return [{ kind: "disposition", offsetMs, outcome: entry.outcome, attempt: entry.attempt }];
+    }
+    if (entry.kind === "duration" && (entry.outcome === "confirmed" || entry.outcome === "unknown") && Number.isFinite(entry.seconds)) {
+      return [{ kind: "duration", offsetMs, outcome: entry.outcome, durationMs: Math.round(entry.seconds * 1000) }];
+    }
+    return [];
+  });
+}
 
 export function outboxTimings(trace: readonly OutboxTraceEntry[], series: { role: string; processSeries: string },
   from: number, to: number) {

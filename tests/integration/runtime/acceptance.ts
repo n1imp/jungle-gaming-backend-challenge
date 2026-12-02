@@ -9,7 +9,8 @@ import { inspectWallet } from "../val001-oracle";
 import {
   actors, allActors, Actor as OwnedActor, assertOutboxDurations, assertRuntimeEnvironment, assertStableBrokerDepth, brokerOracle, client,
   closeActors, diagnosticFailure, finishAcceptance, command, counter, counterDelta, durationDelta, eventually, findLockRetrySnapshot, latestMetrics, outboxTimings,
-  query, setDependency, type AcceptanceStep, type OutboxTraceEntry, type RestartDelivery,
+  diagnoseFocusedWait, focusedOutboxState, focusedOutboxTrace, query, setDependency,
+  type AcceptanceStep, type OutboxTraceEntry, type RestartDelivery,
 } from "./support";
 
 let step: AcceptanceStep = "runtime-acceptance";
@@ -62,6 +63,7 @@ const root = await mkdtemp("/tmp/jungle-imp007-actors-");
 const outboxTraceDir = join(root, "outbox-timing");
 const outboxTraceFile = Bun.file(join(outboxTraceDir, "outbox-trace.json"));
 let outboxTraceReported = false;
+let focusedTimeout = false;
 const broker = await brokerOracle(endpoint);
 let origin: string;
 let walletId: string;
@@ -638,6 +640,7 @@ async function legacyRuntimeAcceptance() {
   publisher = new Actor("outbox-publisher", {
     JUNGLE_RUNTIME_FIXTURE_BARRIER: outboxTraceDir, JUNGLE_RUNTIME_FIXTURE_MODE: "outbox-timing",
   }, true);
+  publisher.observeFocusedMetrics();
   const [apiReady, initialConsumerReady, , publisherReady] = await Promise.all([
     api.state("ready"), consumer.state("ready"), reference.state("ready"), publisher.state("ready"),
   ]);
@@ -877,9 +880,20 @@ async function legacyRuntimeAcceptance() {
   phaseEvidence("consumer-ready-before-sqs-stop", consumer, beforePgStop, consumerReady.ready);
   phaseEvidence("consumer-sampled-after-postgres-recovery", consumer, consumerPgRecovery, consumerReady.snapshot, "broker");
 
-  await eventually("published backlog clear before sole SQS outage stimulus", async () =>
-    (await query("SELECT count(*) AS n FROM jungle.outbox_messages WHERE published_at IS NULL"))[0].n === "0");
-  const beforeOutagePublisher = await metrics(publisher, () => true, publisher.logs.length);
+  step = "outbox-backlog-before-sqs-stop";
+  const backlogBoundary = publisher.logs.length;
+  await diagnoseFocusedWait(step, () => eventually("published backlog clear before sole SQS outage stimulus", async () =>
+    (await query("SELECT count(*) AS n FROM jungle.outbox_messages WHERE published_at IS NULL"))[0].n === "0"), async () => {
+    focusedTimeout = true;
+    return { publisher: publisher.focusedPublisherState(backlogBoundary), outbox: await focusedOutboxState() };
+  });
+  step = "publisher-metrics-before-sqs-stop";
+  const metricsBoundary = publisher.logs.length;
+  const beforeOutagePublisher = await diagnoseFocusedWait(step, () => metrics(publisher, () => true, publisher.logs.length), async () => {
+    focusedTimeout = true;
+    return { publisher: publisher.focusedPublisherState(metricsBoundary) };
+  });
+  step = "runtime-acceptance";
   const beforeSqs = consumer.logs.length;
   await setDependency("localstack", "stop");
   const sqsOutage = consumer.logs.length;
@@ -1156,11 +1170,16 @@ await finishAcceptance(async () => {
   }
   await attempt("outbox-journal", async () => {
     if (!outboxTraceReported && await outboxTraceFile.exists()) {
-      const journal = await outboxTraceFile.json() as { pid: number; failed: boolean; snapshots: unknown[]; trace: unknown[] };
+      const journal = await outboxTraceFile.json() as { pid: number; failed: boolean; snapshots: unknown[]; trace: OutboxTraceEntry[] };
       console.log("A05 outbox source journal summary", JSON.stringify({
         pid: Number.isSafeInteger(journal.pid) ? journal.pid : null, failed: journal.failed === true,
         snapshots: journal.snapshots.length, entries: journal.trace.length,
       }));
+      if (focusedTimeout) {
+        try {
+          console.log("runtime focused publisher trace", JSON.stringify(focusedOutboxTrace(journal.trace)));
+        } catch { /* The existing summary remains available if the trace cannot be projected. */ }
+      }
     }
   });
   await attempt("actor-directory-removal", () => rm(root, { recursive: true, force: true }));
