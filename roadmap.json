@@ -6437,14 +6437,14 @@
       "mode": "EVIDENCE_ONLY",
       "validation_status": "PARTIAL",
       "integration_authorized": false,
-      "functional_execution_authorized": false,
+      "functional_execution_authorized": true,
       "regression_guard": "PARTIAL",
       "external_acquisition_authorized": false,
       "task_id": "VAL-001-E3-E6-COMPLETION-R1",
-      "status": "PROPOSED",
-      "authorization": "OWNER_APPROVAL_PENDING",
+      "status": "AUTHORIZED",
+      "authorization": "ONE_OWNER_LAUNCH_E3_E6_COMPLETION_NO_ADMINISTRATIVE_CEILING",
       "acceptance_status": "NOT_RUN",
-      "implementation_status": "NOT_STARTED",
+      "implementation_status": "OWNER_LAUNCH_PENDING",
       "dependencies": [
         "VAL-001-SPLIT-VALIDATION-R1"
       ],
@@ -6458,27 +6458,29 @@
       "contract_comment_sha256": "949a8118b76fbcd87c2f9f9dbff5276a07742def0ba20865481cdf52082a954b",
       "risk": "R3",
       "objective": "Fix reproduced stale BunFile reader in test and validate E3/E6 via unchanged legacy fixture construction in one original runtime stage; reuse examples and other stage evidence conditionally.",
-      "readiness": "OWNER_RESERVED_GATE",
+      "readiness": "CONDITIONAL_FRESH_REQUIRED_GATES",
       "allowlist": [
         "tests/integration/runtime/acceptance.ts"
       ],
-      "next_action": "Owner approves exact proposed contract; no launch until separate authority. One local test-only commit and one original temporal runtime stage, no unrelated repeat.",
+      "next_action": "Owner manually launches one session. Fix only shared readDelivery Bun.file polling in acceptance.ts, validate exact minimal diff and focused controls; one VAL-R5 and original FINAL-RUNTIME stage to establish exact live E3/E6 fixture. No RECOVERY-EXAMPLES repeat, no retries. Return indexed review evidence and actual exit.",
       "review_status": "PENDING",
       "budget_ledger": {
         "nominal_cap_seconds": 19560,
         "cumulative_consumed_seconds": 18192.808967147,
         "nominal_residual_seconds": 1367.191032853,
         "proposed_administrative_session_ceiling": null,
-        "owner_exception": "PROPOSED_ONLY",
+        "owner_exception": "ONE_NARROW_SESSION_MAY_EXCEED_NOMINAL_LEDGER_NO_RESET_OR_RETROACTIVE_FORGIVENESS",
         "e3_e6_technical_seconds": 1200,
         "term_seconds": 45,
         "cleanup_seconds_per_project": 180,
         "passive_port_observation_seconds": 120,
         "started": false,
-        "attempts_per_scope": 0,
-        "projects_authorized": 0,
+        "attempts_per_scope": 1,
+        "projects_authorized": 1,
         "retries_authorized": 0,
-        "remaining_authority": "NONE_PENDING_OWNER"
+        "remaining_authority": "ONE_CONDITIONAL_MANUAL_LAUNCH",
+        "administrative_session_ceiling": null,
+        "val_r5_attempts_authorized": 1
       },
       "proposed_phases": [
         "FINAL-RUNTIME"
@@ -6488,8 +6490,8 @@
       "wrapper_blob": "090fe83fb6ba2974d1c21da4f68170ec533a74c9",
       "wrapper_sha256": "b1687a64eee28b6229f1fa2d9ea1536a25a3f68c9c6c5cefce5a0c42c784424f",
       "proposed_expected_projects": 1,
-      "authorization_evidence": null,
-      "authorization_comment_sha256": null,
+      "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7346055925",
+      "authorization_comment_sha256": "959949df9da47a1a80cd5067e738f4bf9f3843c1e11cc15cf98baa4d4e45cdc2",
       "review_evidence": null,
       "review_comment_sha256": null,
       "evidence": {
@@ -6589,7 +6591,9 @@
         "split_examples_port_quiescence_seconds": 58.223728235,
         "split_e3_e6_diagnosis": "STALE_BUNFILE_REPRODUCED_SYNTHETICALLY_NOT_PROVEN_HISTORICAL_CAUSE",
         "completion_contract": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345989735",
-        "completion_contract_sha256": "949a8118b76fbcd87c2f9f9dbff5276a07742def0ba20865481cdf52082a954b"
+        "completion_contract_sha256": "949a8118b76fbcd87c2f9f9dbff5276a07742def0ba20865481cdf52082a954b",
+        "completion_authorization": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7346055925",
+        "completion_authorization_sha256": "959949df9da47a1a80cd5067e738f4bf9f3843c1e11cc15cf98baa4d4e45cdc2"
       },
       "proposed_unbound_adapter_sha256": "d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15"
     }

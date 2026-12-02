@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "revision": "pcm-000185",
+  "revision": "pcm-000186",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -196,7 +196,8 @@
     "PCM-000182: relevant previous checkpoint/index checks matched; A1 review 2604d179c1afd8f3798e39f068acdd612b38e7656e5b459b0612540a2438fe10 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7343530758; exact archive 64/64 indexed entries rehashed, reconstructed Git trees and four stage graphs reconciled, complete installed output hash matches R2, unit log counts and names independently parsed; technical readiness accepted with limitations, actual exit pending; no functional promotion.",
     "PCM-000182 incremental integrity: eight changed/new indexed paths independently rehashed; 555 index entries reconciled against prior 552; nine changed blobs incl checksum index, unchanged modes/blob/index comparison, 16 Git-only blobs incl index preserved. A1/R4 exit accounting reconciled; focused owner authorization read back.",
     "PCM-000183 incremental integrity: eight changed/new indexed paths rehashed, 558 entries reconciled against 555 predecessor; nine changed blobs incl checksum index, unchanged blob/mode/index proof. FOCUS exit and review reconciled; split owner authorization read back.",
-    "PCM-000184 incremental integrity: eight changed/new indexed paths rehashed, 561 entries reconciled against 558 predecessor; nine changed blobs incl checksum index, unchanged blob/mode/index proof. Split archive55/55 rehashed, closure accounting reconciled, examples accepted from reviewed logs."
+    "PCM-000184 incremental integrity: eight changed/new indexed paths rehashed, 561 entries reconciled against 558 predecessor; nine changed blobs incl checksum index, unchanged blob/mode/index proof. Split archive55/55 rehashed, closure accounting reconciled, examples accepted from reviewed logs.",
+    "PCM-000185 incremental integrity: eight changed/new indexed paths rehashed, 564 entries reconciled against 561 predecessor; nine changed blobs incl checksum index; unchanged blob/mode/index proof. Owner authorization for E3/E6 completion read back."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
