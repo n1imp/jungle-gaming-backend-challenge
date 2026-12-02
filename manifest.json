@@ -5,12 +5,12 @@
   "development_repo": "n1imp/jungle-gaming-backend-challenge",
   "visibility": "private",
   "canonical_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "committed_revision": "pcm-000180",
+  "committed_revision": "pcm-000181",
   "revision_kind": "logical PCM revision; exact Git commit SHA is resolved from refs/heads/pcm/state and verified on read-back (self-referential SHA cannot be embedded)",
-  "parent_revision": "pcm-000179",
-  "checkpoint_pointer": "checkpoints/val001-readiness-r1-exit-reconciled-archive-pending.json",
+  "parent_revision": "pcm-000180",
+  "checkpoint_pointer": "checkpoints/val001-readiness-r1-a1-owner-directed-resumption.json",
   "checkpoint_status": "COMMITTED_IF_REF_AND_READBACK_VERIFY",
-  "handoff_pointer": "handoffs/val001-readiness-r1-exit-reconciled-archive-pending.json",
+  "handoff_pointer": "handoffs/val001-readiness-r1-a1-owner-directed-resumption.json",
   "topology": {
     "preferred_branch": "pcm/state",
     "status": "OWNER_AUTHORIZED",
@@ -757,7 +757,10 @@
     "handoffs/val001-readiness-r1-time-blocked-recovery-pending.json",
     "events/val001-readiness-r1-exit-reconciled-archive-pending.jsonl",
     "checkpoints/val001-readiness-r1-exit-reconciled-archive-pending.json",
-    "handoffs/val001-readiness-r1-exit-reconciled-archive-pending.json"
+    "handoffs/val001-readiness-r1-exit-reconciled-archive-pending.json",
+    "events/val001-readiness-r1-a1-owner-directed-resumption.jsonl",
+    "checkpoints/val001-readiness-r1-a1-owner-directed-resumption.json",
+    "handoffs/val001-readiness-r1-a1-owner-directed-resumption.json"
   ],
   "parallel_workstreams": [
     {
