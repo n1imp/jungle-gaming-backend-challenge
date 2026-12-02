@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "revision": "pcm-000186",
+  "revision": "pcm-000187",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -197,7 +197,8 @@
     "PCM-000182 incremental integrity: eight changed/new indexed paths independently rehashed; 555 index entries reconciled against prior 552; nine changed blobs incl checksum index, unchanged modes/blob/index comparison, 16 Git-only blobs incl index preserved. A1/R4 exit accounting reconciled; focused owner authorization read back.",
     "PCM-000183 incremental integrity: eight changed/new indexed paths rehashed, 558 entries reconciled against 555 predecessor; nine changed blobs incl checksum index, unchanged blob/mode/index proof. FOCUS exit and review reconciled; split owner authorization read back.",
     "PCM-000184 incremental integrity: eight changed/new indexed paths rehashed, 561 entries reconciled against 558 predecessor; nine changed blobs incl checksum index, unchanged blob/mode/index proof. Split archive55/55 rehashed, closure accounting reconciled, examples accepted from reviewed logs.",
-    "PCM-000185 incremental integrity: eight changed/new indexed paths rehashed, 564 entries reconciled against 561 predecessor; nine changed blobs incl checksum index; unchanged blob/mode/index proof. Owner authorization for E3/E6 completion read back."
+    "PCM-000185 incremental integrity: eight changed/new indexed paths rehashed, 564 entries reconciled against 561 predecessor; nine changed blobs incl checksum index; unchanged blob/mode/index proof. Owner authorization for E3/E6 completion read back.",
+    "PCM-000186 incremental integrity: eight changed/new indexed paths rehashed, 567 entries reconciled against 564 predecessor; nine changed blobs incl checksum index, unchanged blob/mode/index proof. Completion archive65/65 rehashed, exit reconciled; minimal test diff accepted, original VAL-R5 failure preserved."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -398,7 +399,8 @@
     "Owner supplies A1 entry/exit records and existing export receipt if available, without Codex launch. Coordinator reconciles actual charge and closure, then prepares separate final selective functional authorization; fresh VAL-R5 and final runtime/recovery mandatory.",
     "Focused diagnosis: exact timeout predicate unknown; preserve R4 failure, no production edits, review exact local diagnostic diff and selective execution evidence before acceptance.",
     "Split validation: preserve FOCUS failure and TIME-WAIT gate failure; actual independent examples and E3/E6 evidence, conditional legacy equivalence, fresh final port probes and independent review required.",
-    "E3/E6 completion owner gate; preserve exact legacy fixture, temporal/financial oracles and prior failures, no new authority or matrix promotion."
+    "E3/E6 completion owner gate; preserve exact legacy fixture, temporal/financial oracles and prior failures, no new authority or matrix promotion.",
+    "R2 requires explicit owner policy exception; distinct modified preflight result, retain original failure and all financial/temporal oracles, no matrix promotion."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }
