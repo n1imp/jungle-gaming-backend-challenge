@@ -724,3 +724,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## VAL-001 focused failure / split validation authorized
 
 [FOCUS review and split contract](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345345498): legacy PG/SQS recovery observations passed; E3/E6 held-receive failed, examples NOT_RUN; final port probe incomplete. Actual charge1317.307939678s; cumulative17179.566558747s. [Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345427444): one independent split session without administrative cutoff; technical timeouts unchanged, one attempt per scope, zero retries. [Handoff](handoffs/val001-split-validation-r1-authorized.json).
+
+## VAL-001 split review / E3/E6 completion proposed
+
+[Split review and proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345989735): RECOVERY-EXAMPLES accepted from reviewed evidence; E3/E6 NOT_RUN due fixture gate, stale BunFile reproduced synthetically. Actual charge1013.242408400s; cumulative18192.808967147s. One original runtime stage proposed, no new authority. [Handoff](handoffs/val001-e3-e6-completion-r1-proposed.json).

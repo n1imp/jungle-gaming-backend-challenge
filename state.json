@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000184",
+  "state_revision": "pcm-000185",
   "status": "PARTIAL",
-  "phase": "VAL-001-SPLIT-VALIDATION-R1",
-  "focus": "FOCUS legacy runtime recovery evidence preserved conditionally; E3/E6 held-receive failure, RECOVERY-EXAMPLES NOT_RUN, final port probe incomplete. Split validation authorized, one session without administrative cutoff; technical bounds unchanged; no matrix promotion.",
+  "phase": "VAL-001-E3-E6-COMPLETION-R1",
+  "focus": "RECOVERY-EXAMPLES accepted from reviewed logs; E3/E6 not run due to fixture gate; stale BunFile defect reproduced synthetically. One original FINAL-RUNTIME stage proposed after minimal test-only correction, owner approval pending; no matrix promotion.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -179,7 +179,8 @@
     "SELECTIVE-EXEC-R2 blocked permissions; owner confirmed cause, SIGTERM exit, no workloads; 72/72 archive reviewed, exact adapter preserved. R3 proposal pending approval. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7329848311",
     "SELECTIVE-EXEC-R3 blocked readiness, archive32/32 and 30 archived authority bodies verified; actual closure365.198164426s; no functional evidence promotion. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330481469",
     "R4 failed after PG recovery, closure reconciled; focused diagnostic and conditional validation authorized. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7344666444",
-    "FOCUS E3/E6 failed, exit reconciled; split validation authorized, final port eligibility proof pending. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345427444"
+    "FOCUS E3/E6 failed, exit reconciled; split validation authorized, final port eligibility proof pending. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345427444",
+    "Split examples accepted, E3/E6 fixture gate blocked; completion proposed, no execution authority. https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345989735"
   ],
   "blockers": [
     "Rulesets 403 (plan restriction); branch protection read 403 (integration restriction)",
@@ -188,7 +189,7 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner manually launches one session. Run RECOVERY-EXAMPLES independently first; then inspect and validate E3/E6 when safe, retaining timing qualification if required. No full legacy rerun, one attempt each, no retries, actual elapsed retained.",
+  "next_eligible_action": "Owner approves exact proposed contract; no launch until separate authority. One local test-only commit and one original temporal runtime stage, no unrelated repeat.",
   "active_delivery": {
     "phase": "VAL",
     "priority": null,
@@ -203,71 +204,66 @@
     "mode": "EVIDENCE_ONLY",
     "validation_status": "PARTIAL",
     "integration_authorized": false,
-    "functional_execution_authorized": true,
+    "functional_execution_authorized": false,
     "regression_guard": "PARTIAL",
     "external_acquisition_authorized": false,
-    "task_id": "VAL-001-SPLIT-VALIDATION-R1",
-    "status": "AUTHORIZED",
-    "authorization": "ONE_OWNER_LAUNCH_SPLIT_VALIDATION_NO_ADMINISTRATIVE_CEILING",
+    "task_id": "VAL-001-E3-E6-COMPLETION-R1",
+    "status": "PROPOSED",
+    "authorization": "OWNER_APPROVAL_PENDING",
     "acceptance_status": "NOT_RUN",
-    "implementation_status": "OWNER_LAUNCH_PENDING",
+    "implementation_status": "NOT_STARTED",
     "dependencies": [
-      "VAL-001-RUNTIME-FOCUSED-DIAG-R1"
+      "VAL-001-SPLIT-VALIDATION-R1"
     ],
-    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345345498",
+    "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345989735",
     "blockers": [
-      "Generic Error at held-receive; secondary grace_expired, no root cause established",
-      "RECOVERY-EXAMPLES NOT_RUN; final port probe NOT_RUN after TIME-WAIT",
-      "E3/E6, DOC-01/SCP-04, regression guard unresolved"
+      "E3/E6 not run: exact legacy live fixture cannot be reconstructed from retained evidence",
+      "Reproduced stale BunFile test defect; historical primary exception not proven",
+      "DOC-01/SCP-04 and final regression guard pending"
     ],
-    "contract_revision": "VAL-001-SPLIT-VALIDATION-R1",
-    "contract_comment_sha256": "2d10a0094f90c0844d7feda16abfa9de469e6c478d403927aca452cea357108c",
+    "contract_revision": "VAL-001-E3-E6-COMPLETION-R1",
+    "contract_comment_sha256": "949a8118b76fbcd87c2f9f9dbff5276a07742def0ba20865481cdf52082a954b",
     "risk": "R3",
-    "objective": "Validate remaining scenarios independently; reuse legacy evidence conditionally; isolate held-receive cause without weakening oracles.",
-    "readiness": "CONDITIONAL_FRESH_REQUIRED_GATES",
+    "objective": "Fix reproduced stale BunFile reader in test and validate E3/E6 via unchanged legacy fixture construction in one original runtime stage; reuse examples and other stage evidence conditionally.",
+    "readiness": "OWNER_RESERVED_GATE",
     "allowlist": [
-      "tests/integration/runtime/acceptance.ts",
-      "tests/integration/runtime/support.ts",
-      "tests/integration/runtime/actor.ts",
-      "tests/integration/runtime/run.sh"
+      "tests/integration/runtime/acceptance.ts"
     ],
-    "next_action": "Owner manually launches one session. Run RECOVERY-EXAMPLES independently first; then inspect and validate E3/E6 when safe, retaining timing qualification if required. No full legacy rerun, one attempt each, no retries, actual elapsed retained.",
+    "next_action": "Owner approves exact proposed contract; no launch until separate authority. One local test-only commit and one original temporal runtime stage, no unrelated repeat.",
     "review_status": "PENDING",
     "budget_ledger": {
       "nominal_cap_seconds": 19560,
-      "cumulative_consumed_seconds": 17179.566558747,
-      "nominal_residual_seconds": 2380.433441253,
-      "administrative_session_ceiling": null,
-      "owner_exception": "ONE_NARROW_SESSION_MAY_EXCEED_NOMINAL_LEDGER; NO_RESET_OR_RETROACTIVE_FORGIVENESS",
-      "examples_technical_seconds": 480,
+      "cumulative_consumed_seconds": 18192.808967147,
+      "nominal_residual_seconds": 1367.191032853,
+      "proposed_administrative_session_ceiling": null,
+      "owner_exception": "PROPOSED_ONLY",
       "e3_e6_technical_seconds": 1200,
       "term_seconds": 45,
       "cleanup_seconds_per_project": 180,
       "passive_port_observation_seconds": 120,
       "started": false,
-      "attempts_per_scope": 1,
-      "projects_authorized": 2,
+      "attempts_per_scope": 0,
+      "projects_authorized": 0,
       "retries_authorized": 0,
-      "remaining_authority": "ONE_CONDITIONAL_MANUAL_LAUNCH"
+      "remaining_authority": "NONE_PENDING_OWNER"
     },
     "proposed_phases": [
-      "RECOVERY-EXAMPLES",
-      "E3/E6"
+      "FINAL-RUNTIME"
     ],
     "conditional_historical_reuse": true,
     "approved_unbound_adapter_sha256": "d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15",
     "wrapper_blob": "090fe83fb6ba2974d1c21da4f68170ec533a74c9",
     "wrapper_sha256": "b1687a64eee28b6229f1fa2d9ea1536a25a3f68c9c6c5cefce5a0c42c784424f",
-    "proposed_expected_projects": 2,
-    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345427444",
-    "authorization_comment_sha256": "c38bb06ae8b0dedaf041b671a9425acf686460442d0f4d2aae406ab8339c8854",
+    "proposed_expected_projects": 1,
+    "authorization_evidence": null,
+    "authorization_comment_sha256": null,
     "review_evidence": null,
     "review_comment_sha256": null,
     "evidence": {
       "prior_review": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330481469",
       "prior_archive_sha256": "f43e70af05bbf85389081607fc1689776eb2b85e097280260c52fa9570294157",
       "adapter_compatibility": "STATIC_SYNTHETIC_ACCEPTED",
-      "functional_execution": "SPLIT_NOT_STARTED",
+      "functional_execution": "COMPLETION_NOT_STARTED",
       "documentary_contract": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330690475",
       "documentary_contract_sha256": "6f9103c9e91d4d618496e08a25888a641f00e560d1786dd08d2b8462b4730089",
       "source_reconstruction": "REVERSED_R1_AND_APPLIED_DIAGNOSTIC_DIFF_FIVE_BLOBS_MATCH",
@@ -319,7 +315,7 @@
       "readiness_a1_reported_export_seconds": 2395.04,
       "readiness_a1_actual_charge": 3393.818718928,
       "historical_reuse": "FOUR_STAGES_CONDITIONALLY_ELIGIBLE_REVALIDATE_BEFORE_FUNCTIONAL_EXECUTION",
-      "current_functional_ledger": "6_PARTIAL_68_NOT_RUN_NO_PROMOTION",
+      "current_functional_ledger": "11_PARTIAL_63_NOT_RUN_NO_PROMOTION",
       "readiness_a1_verifier": "FULL_STDOUT_SHA256_IDENTICAL_R2_267_PACKAGES_616_EDGES_10330_OCCURRENCES",
       "readiness_a1_tests": "TYPECHECK_EXIT0_ORIGINAL84_435_FULL198_798_ONCE_EACH_EXECUTOR_LOGS_INDEPENDENTLY_REVIEWED",
       "readiness_a1_owner_exit_code": 0,
@@ -349,7 +345,18 @@
       "focused_bound_adapter_sha256": "9da6a8e79f7404ca8d33bf9612a53ee37b6198eb8868dc20b84def42baa11db7",
       "split_contract": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345345498",
       "split_authorization": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345427444",
-      "split_authorization_sha256": "c38bb06ae8b0dedaf041b671a9425acf686460442d0f4d2aae406ab8339c8854"
+      "split_authorization_sha256": "c38bb06ae8b0dedaf041b671a9425acf686460442d0f4d2aae406ab8339c8854",
+      "split_review": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345989735",
+      "split_archive_sha256": "52502f47901c2fa3e8378c6355d9508be15611cf0000a061447bfbf6c38caf77",
+      "split_archive_verified_entries": 55,
+      "split_owner_exit_code": 0,
+      "split_examples_exit_code": 0,
+      "split_examples_elapsed_seconds": 44.311038897,
+      "split_examples_closure": "PASS_ALL_7_EXIT_CODES_0",
+      "split_examples_port_quiescence_seconds": 58.223728235,
+      "split_e3_e6_diagnosis": "STALE_BUNFILE_REPRODUCED_SYNTHETICALLY_NOT_PROVEN_HISTORICAL_CAUSE",
+      "completion_contract": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345989735",
+      "completion_contract_sha256": "949a8118b76fbcd87c2f9f9dbff5276a07742def0ba20865481cdf52082a954b"
     },
     "proposed_unbound_adapter_sha256": "d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15"
   },
