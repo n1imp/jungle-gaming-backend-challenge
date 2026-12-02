@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000176",
+  "state_revision": "pcm-000177",
   "status": "PARTIAL",
   "phase": "VAL-001 READ-A00 verifier recovery",
-  "focus": "READ-A00: both original archives recovered and 95 indexed entries rehashed; four historical stages reviewed, dependency reference logs match; exact verifier source pending. Residual4260.341838957s, no local or functional authority.",
+  "focus": "READ-A00 PASS_DOCUMENTARY: 95 archive entries and recovered verifier source reviewed; 267 historical hash lines match. Owner readiness-only gate; residual4260.341838957s, no local or functional authority.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -186,7 +186,7 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "READ-A00: recover exact historical dependency verifier source from preserved private prep/execution directories, using read-only search; supply source and SHA256, no script execution or Codex launch. Coordinator pins reviewed verifier supplement before separate readiness-only authorization.",
+  "next_eligible_action": "Owner explicitly authorizes READ-A01–A04 readiness-only contract 7330690475 plus final READ-A00 supplement 7331879607, <=1200s incl >=420s closure. No local launch or functional authority until separate approval.",
   "active_delivery": {
     "phase": "VAL",
     "priority": null,
@@ -214,7 +214,6 @@
     ],
     "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330690475",
     "blockers": [
-      "READ-A00 original dependency verifier source not contained in recovered archives",
       "Local installed dependency identity and transitive proof pending",
       "Separate owner readiness-only authorization required",
       "E3/E6, RECOVERY-EXAMPLES, DOC-01/SCP-04 unresolved"
@@ -223,10 +222,10 @@
     "contract_comment_sha256": "6f9103c9e91d4d618496e08a25888a641f00e560d1786dd08d2b8462b4730089",
     "risk": "R3",
     "objective": "Fresh monitored FINAL-RUNTIME and RECOVERY-EXAMPLES only, conditional historical reuse of four earlier stages, no functional acceptance before review.",
-    "readiness": "NOT_READY_READ_A00_VERIFIER_SOURCE_REQUIRED",
+    "readiness": "NOT_READY_OWNER_READINESS_AUTHORIZATION_REQUIRED",
     "allowlist": [],
-    "next_action": "READ-A00: recover exact historical dependency verifier source from preserved private prep/execution directories, using read-only search; supply source and SHA256, no script execution or Codex launch. Coordinator pins reviewed verifier supplement before separate readiness-only authorization.",
-    "review_status": "DOCUMENTARY_RAW_ARCHIVES_REVIEWED_VERIFIER_SOURCE_PENDING",
+    "next_action": "Owner explicitly authorizes READ-A01–A04 readiness-only contract 7330690475 plus final READ-A00 supplement 7331879607, <=1200s incl >=420s closure. No local launch or functional authority until separate approval.",
+    "review_status": "READ_A00_PASS_DOCUMENTARY_WITH_PROVENANCE_LIMITATION",
     "budget_ledger": {
       "source_mission": "VAL-001-FINAL-CONSOLIDATED-EXEC-R2",
       "source_original_seconds": 9900,
@@ -284,7 +283,13 @@
       "archives_verified_entries": 95,
       "raw_stage_evidence": "FOUR_HISTORICAL_STAGE_EXIT0_REVIEWED_CONDITIONAL_REUSE_ONLY",
       "dependency_reference_comparison": "267_ORDERED_HASH_LINES_MATCH_616_EDGE_RECORDS_267_INSTALLED_RECORDS",
-      "dependency_verifier_source": "NOT_RECOVERED"
+      "dependency_verifier_source": "RECOVERED_STATIC_REVIEWED_OPERATOR_PROVENANCE",
+      "dependency_verifier_sha256": "72a2ce9a941015ae776fd200151b8019548f483862b6ac9023793afd26849738",
+      "dependency_verifier_path": "$HOME/projects/jungle-gaming/val-001-consolidated-prep-r1.KDIkr3Va/verify-dependencies.mjs",
+      "read_a00_final_supplement": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7331879607",
+      "read_a00_final_supplement_sha256": "319664aa4d55972acad8a64a95a7eb2cbd1d35cb2d153c9e457920d7efed2210",
+      "read_a00": "PASS_DOCUMENTARY",
+      "dependency_verifier_limitations": "No contemporaneous source digest, SRI syntax only, hidden paths not fully inventoried, symlink text not dereferenced; fresh exact installed-mode evidence required"
     },
     "proposed_unbound_adapter_sha256": "d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15"
   },
