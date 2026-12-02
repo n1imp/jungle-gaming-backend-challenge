@@ -716,3 +716,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## VAL-001 A1 technical readiness reviewed / actual exit pending
 
 [Independent evidence review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7343530758): archive 64/64, reconstructed Git trees and four historical stage graphs, verifier output identical R2, strict typecheck and 84/198 unit tests recorded PASS. READ-A01–A03 accepted with limitations, READ-A04 partial pending actual exit. Four historical stages conditionally eligible; functional 74 NOT_RUN, no new launch authority. [Handoff](handoffs/val001-readiness-r1-a1-reviewed-exit-pending.json).
+
+## VAL-001 R4 failure / focused diagnosis authorized
+
+[R4 review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7344534399) and [exit](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7344582627): VAL-R5 PASS; FINAL-RUNTIME timeout; RECOVERY-EXAMPLES NOT_RUN. Cumulative15862.258619069s. [Focused contract](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7344644021) and [authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7344666444): one <=3600s conditional session; nominal cap19560s; diagnostic-only two test files, no production edits or retries. [Handoff](handoffs/val001-runtime-focused-diag-r1-authorized.json).
