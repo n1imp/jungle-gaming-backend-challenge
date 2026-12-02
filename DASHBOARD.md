@@ -720,3 +720,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## VAL-001 R4 failure / focused diagnosis authorized
 
 [R4 review](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7344534399) and [exit](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7344582627): VAL-R5 PASS; FINAL-RUNTIME timeout; RECOVERY-EXAMPLES NOT_RUN. Cumulative15862.258619069s. [Focused contract](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7344644021) and [authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7344666444): one <=3600s conditional session; nominal cap19560s; diagnostic-only two test files, no production edits or retries. [Handoff](handoffs/val001-runtime-focused-diag-r1-authorized.json).
+
+## VAL-001 focused failure / split validation authorized
+
+[FOCUS review and split contract](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345345498): legacy PG/SQS recovery observations passed; E3/E6 held-receive failed, examples NOT_RUN; final port probe incomplete. Actual charge1317.307939678s; cumulative17179.566558747s. [Owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7345427444): one independent split session without administrative cutoff; technical timeouts unchanged, one attempt per scope, zero retries. [Handoff](handoffs/val001-split-validation-r1-authorized.json).
