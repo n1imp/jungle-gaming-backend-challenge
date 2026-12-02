@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000179",
+  "state_revision": "pcm-000180",
   "status": "PARTIAL",
   "phase": "VAL-001 READ-A00 verifier recovery",
-  "focus": "READ-A01 blocked by reported administrative overrun; actual charge and archive review pending. Owner directs no administrative time ceiling for resumed readiness; no functional authority.",
+  "focus": "READ-A01 blocked; owner-reported exit reconciled: charged1676.990849742s, cumulative10976.649010785s, historical nominal residual2583.350989215s. Sealed archive not located by limited search; review pending.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -186,7 +186,7 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner exports existing sealed readiness evidence and actual owner entry/exit records; coordinator independently reviews, reconciles actual charge, then binds revised readiness-only contract reflecting explicit owner direction to remove administrative session ceilings. No launch yet.",
+  "next_eligible_action": "Owner locates and exports existing sealed archive by exact SHA256, then coordinator reviews evidence and binds revised readiness-only contract without administrative duration ceiling. No new launch yet.",
   "active_delivery": {
     "phase": "VAL",
     "priority": null,
@@ -216,7 +216,7 @@
     "blockers": [
       "Local installed dependency identity and transitive proof pending",
       "E3/E6, RECOVERY-EXAMPLES, DOC-01/SCP-04 unresolved",
-      "READ-A01 time overrun, actual exit and sealed evidence pending",
+      "READ-A01 time overrun; sealed archive retrieval and review pending",
       "Canonical references, incremental PCM and prior process ownership pending"
     ],
     "contract_revision": "VAL-001-FINAL-READINESS-RECOVERY-PREP-R1",
@@ -225,15 +225,15 @@
     "objective": "Fresh monitored FINAL-RUNTIME and RECOVERY-EXAMPLES only, conditional historical reuse of four earlier stages, no functional acceptance before review.",
     "readiness": "BLOCKED_READ_A01_EVIDENCE_PENDING",
     "allowlist": [],
-    "next_action": "Owner exports existing sealed readiness evidence and actual owner entry/exit records; coordinator independently reviews, reconciles actual charge, then binds revised readiness-only contract reflecting explicit owner direction to remove administrative session ceilings. No launch yet.",
+    "next_action": "Owner locates and exports existing sealed archive by exact SHA256, then coordinator reviews evidence and binds revised readiness-only contract without administrative duration ceiling. No new launch yet.",
     "review_status": "READ_A00_PASS_DOCUMENTARY_WITH_PROVENANCE_LIMITATION",
     "budget_ledger": {
       "source_mission": "VAL-001-FINAL-CONSOLIDATED-EXEC-R2",
       "source_original_seconds": 9900,
       "authorized_additional_active_seconds": 3660,
       "source_nominal_cap_seconds": 13560,
-      "source_cumulative_consumed_seconds": 9299.658161043,
-      "source_nominal_residual_seconds": 4260.341838957,
+      "source_cumulative_consumed_seconds": 10976.649010785,
+      "source_nominal_residual_seconds": 2583.350989215,
       "proposed_additional_active_seconds": 2100,
       "proposed_nominal_cap_seconds": 13560,
       "proposed_nominal_residual_seconds": 4260.341838957,
@@ -249,7 +249,7 @@
       "wrapper_attempts_authorized": 0,
       "projects_authorized": 0,
       "retries_authorized": 0,
-      "remaining_authority": "PRIOR_LAUNCH_CONSUMED; ACTUAL_CHARGE_UNKNOWN; PRIOR_RESIDUAL_IS_PRE_LAUNCH_ONLY",
+      "remaining_authority": "PRIOR_LAUNCH_CONSUMED; HISTORICAL_CHARGE_RECONCILED_FROM_OWNER_RECORDS; NO_NEW_LAUNCH",
       "latest_additional_nominal_seconds": 2100
     },
     "proposed_phases": [
@@ -298,8 +298,14 @@
       "blocked_review_sha256": "aa33d17d29f3afd84843c5b72b97a59738a843e18bf8aac72b424b57426ed417",
       "reported_last_monotonic_seconds": 1287.415,
       "reported_archive_sha256": "ae010783352e35f406a53d2af113b2bd8e39de78a6db05482e19ef6d1c88fbaf",
-      "actual_charge": "UNKNOWN_PENDING_OWNER_EXIT",
-      "owner_time_policy": "REMOVE_ADMINISTRATIVE_SESSION_LIMIT_PROSPECTIVELY_READINESS_ONLY; ACTUAL_TIME_ACCOUNTING_RETAINED; FUNCTIONAL_GATES_UNCHANGED"
+      "actual_charge": "RECOMPUTED_FROM_OWNER_TERMINAL_RECORDS",
+      "owner_time_policy": "REMOVE_ADMINISTRATIVE_SESSION_LIMIT_PROSPECTIVELY_READINESS_ONLY; ACTUAL_TIME_ACCOUNTING_RETAINED; FUNCTIONAL_GATES_UNCHANGED",
+      "owner_exit_reconciliation": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7342196848",
+      "owner_exit_reconciliation_sha256": "765de0f33b845f7b260803891a78350f1db18af4e03d075981d7282afeb2834b",
+      "actual_charged_seconds": 1676.990849742,
+      "overrun_seconds": 476.990849742,
+      "owner_exit_code": 0,
+      "archive_retrieval": "LIMITED_SEARCH_NO_MATCH; NOT_PROOF_OF_ABSENCE"
     },
     "proposed_unbound_adapter_sha256": "d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15"
   },
