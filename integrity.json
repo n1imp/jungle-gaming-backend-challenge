@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "revision": "pcm-000187",
+  "revision": "pcm-000188",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -198,7 +198,8 @@
     "PCM-000183 incremental integrity: eight changed/new indexed paths rehashed, 558 entries reconciled against 555 predecessor; nine changed blobs incl checksum index, unchanged blob/mode/index proof. FOCUS exit and review reconciled; split owner authorization read back.",
     "PCM-000184 incremental integrity: eight changed/new indexed paths rehashed, 561 entries reconciled against 558 predecessor; nine changed blobs incl checksum index, unchanged blob/mode/index proof. Split archive55/55 rehashed, closure accounting reconciled, examples accepted from reviewed logs.",
     "PCM-000185 incremental integrity: eight changed/new indexed paths rehashed, 564 entries reconciled against 561 predecessor; nine changed blobs incl checksum index; unchanged blob/mode/index proof. Owner authorization for E3/E6 completion read back.",
-    "PCM-000186 incremental integrity: eight changed/new indexed paths rehashed, 567 entries reconciled against 564 predecessor; nine changed blobs incl checksum index, unchanged blob/mode/index proof. Completion archive65/65 rehashed, exit reconciled; minimal test diff accepted, original VAL-R5 failure preserved."
+    "PCM-000186 incremental integrity: eight changed/new indexed paths rehashed, 567 entries reconciled against 564 predecessor; nine changed blobs incl checksum index, unchanged blob/mode/index proof. Completion archive65/65 rehashed, exit reconciled; minimal test diff accepted, original VAL-R5 failure preserved.",
+    "PCM-000187 incremental integrity: eight changed/new indexed paths rehashed, 570 entries reconciled against 567 predecessor; nine changed blobs incl checksum index; unchanged blob/mode/index proof. Owner authorization for R2 one-mission I/O PSI advisory policy read back."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",

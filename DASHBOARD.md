@@ -736,3 +736,7 @@ VAL1-A01 BLOCKED: original monitor compatibility. [Block and owner authorization
 ## VAL-001 E3/E6 completion review / R2 proposed
 
 [Review and proposal](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7346771773): minimal correction accepted, original VAL-R5 fails I/O PSI13.49%, runtime NOT_RUN. Actual charge1086.733294878s; cumulative19279.542262025s. One mission-specific I/O advisory qualification proposed, no new authority. [Handoff](handoffs/val001-e3-e6-runtime-r2-proposed.json).
+
+## VAL-001 E3/E6 runtime R2 authorized
+
+[Contract](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7346771773) and [owner authorization](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7346863044): unchanged corrected candidate, one distinct I/O-only advisory qualification and one original FINAL-RUNTIME; all other gates and active monitor unchanged, no RECOVERY-EXAMPLES repeat, no tracked edits or retries, no administrative ceiling for this session. [Handoff](handoffs/val001-e3-e6-runtime-r2-authorized.json).

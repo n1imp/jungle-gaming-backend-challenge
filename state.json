@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000187",
+  "state_revision": "pcm-000188",
   "status": "PARTIAL",
   "phase": "VAL-001-E3-E6-RUNTIME-R2",
-  "focus": "E3/E6 minimal test correction accepted; original VAL-R5 blocked on first I/O PSI sample; runtime NOT_RUN. One mission-specific I/O advisory preflight with all other qualification conditions and runtime oracles preserved proposed; owner approval pending.",
+  "focus": "Minimal test correction accepted; R2 authorized: one mission-specific I/O advisory preflight and one original FINAL-RUNTIME on unchanged candidate. Original VAL-R5 failure preserved, all other hard conditions and temporal/financial oracles unchanged; examples evidence preserved; no administrative cutoff for this session.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -190,7 +190,7 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "Owner approves exact contract and I/O PSI policy exception; no launch until separate authorization. One modified-policy preflight, one original FINAL-RUNTIME, no tracked changes or unrelated repeat.",
+  "next_eligible_action": "Owner manually launches one session. Preserve exact clean candidate; minimal external preflight I/O-only advisory policy and single-stage binding with required negative checks, one fresh VAL-R5-IO-ADVISORY-R1 qualification and one original FINAL-RUNTIME. No RECOVERY-EXAMPLES repeat or retries. Return indexed archive and actual exit.",
   "active_delivery": {
     "phase": "VAL",
     "priority": null,
@@ -205,14 +205,14 @@
     "mode": "EVIDENCE_ONLY",
     "validation_status": "PARTIAL",
     "integration_authorized": false,
-    "functional_execution_authorized": false,
+    "functional_execution_authorized": true,
     "regression_guard": "PARTIAL",
     "external_acquisition_authorized": false,
     "task_id": "VAL-001-E3-E6-RUNTIME-R2",
-    "status": "PROPOSED",
-    "authorization": "OWNER_APPROVAL_PENDING",
+    "status": "AUTHORIZED",
+    "authorization": "ONE_OWNER_LAUNCH_IO_PSI_ADVISORY_RUNTIME_R2",
     "acceptance_status": "NOT_RUN",
-    "implementation_status": "NO_TRACKED_CHANGES_PROPOSED",
+    "implementation_status": "NO_TRACKED_CHANGES_AUTHORIZED",
     "dependencies": [
       "VAL-001-E3-E6-COMPLETION-R1"
     ],
@@ -225,25 +225,27 @@
     "contract_comment_sha256": "ee7da15b722cfd527c8d825766d7a860ed59f4276b637930c65ddbb065b31665",
     "risk": "R3",
     "objective": "Finish original FINAL-RUNTIME/E3/E6 on corrected candidate with one explicitly scoped I/O PSI advisory preflight; retain all other hard qualification and active temporal/runtime oracles.",
-    "readiness": "OWNER_RESERVED_GATE",
+    "readiness": "CONDITIONAL_FRESH_REQUIRED_GATES",
     "allowlist": [],
-    "next_action": "Owner approves exact contract and I/O PSI policy exception; no launch until separate authorization. One modified-policy preflight, one original FINAL-RUNTIME, no tracked changes or unrelated repeat.",
+    "next_action": "Owner manually launches one session. Preserve exact clean candidate; minimal external preflight I/O-only advisory policy and single-stage binding with required negative checks, one fresh VAL-R5-IO-ADVISORY-R1 qualification and one original FINAL-RUNTIME. No RECOVERY-EXAMPLES repeat or retries. Return indexed archive and actual exit.",
     "review_status": "PENDING",
     "budget_ledger": {
       "nominal_cap_seconds": 19560,
       "cumulative_consumed_seconds": 19279.542262025,
       "nominal_residual_seconds": 280.457737975,
       "proposed_administrative_session_ceiling": null,
-      "owner_exception": "PROPOSED_ONLY",
+      "owner_exception": "ONE_NARROW_SESSION_MAY_EXCEED_NOMINAL_LEDGER_NO_RESET_OR_RETROACTIVE_FORGIVENESS",
       "e3_e6_technical_seconds": 1200,
       "term_seconds": 45,
       "cleanup_seconds_per_project": 180,
       "passive_port_observation_seconds": 120,
       "started": false,
-      "attempts_per_scope": 0,
-      "projects_authorized": 0,
+      "attempts_per_scope": 1,
+      "projects_authorized": 1,
       "retries_authorized": 0,
-      "remaining_authority": "NONE_PENDING_OWNER"
+      "remaining_authority": "ONE_CONDITIONAL_MANUAL_LAUNCH",
+      "administrative_session_ceiling": null,
+      "modified_preflight_attempts_authorized": 1
     },
     "proposed_phases": [
       "FINAL-RUNTIME"
@@ -253,8 +255,8 @@
     "wrapper_blob": "090fe83fb6ba2974d1c21da4f68170ec533a74c9",
     "wrapper_sha256": "b1687a64eee28b6229f1fa2d9ea1536a25a3f68c9c6c5cefce5a0c42c784424f",
     "proposed_expected_projects": 1,
-    "authorization_evidence": null,
-    "authorization_comment_sha256": null,
+    "authorization_evidence": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7346863044",
+    "authorization_comment_sha256": "5018ef24acfbd4af75fb00954437b7db88b49c2eb4a697843eef238b21bc59c4",
     "review_evidence": null,
     "review_comment_sha256": null,
     "evidence": {
@@ -368,7 +370,10 @@
       "completion_adapter_sha256": "545210bb57cc571702395bf9210e88c50c4fc6eaf454851f22bfe3f659909dad",
       "completion_dispatch_sha256": "3a95241d0da58c456f3e5fef9861f1ef4efd01c6f7bf0500d554c8487616def2",
       "r2_contract": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7346771773",
-      "r2_contract_sha256": "ee7da15b722cfd527c8d825766d7a860ed59f4276b637930c65ddbb065b31665"
+      "r2_contract_sha256": "ee7da15b722cfd527c8d825766d7a860ed59f4276b637930c65ddbb065b31665",
+      "r2_authorization": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7346863044",
+      "r2_authorization_sha256": "5018ef24acfbd4af75fb00954437b7db88b49c2eb4a697843eef238b21bc59c4",
+      "qualification_policy": "VAL-R5-IO-ADVISORY-R1_ONLY_IO_PSI_SOME_AVG10_ADVISORY_OTHER_HARD_GATES_UNCHANGED"
     },
     "proposed_unbound_adapter_sha256": "d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15"
   },
