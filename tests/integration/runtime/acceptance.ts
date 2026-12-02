@@ -5,11 +5,53 @@ import { join } from "node:path";
 import { createPostgresPersistence } from "../../../src/bootstrap/postgres";
 import { validateWagerCommand } from "../../../src/financial/application/wager-command";
 import { digest } from "../messaging/broker";
+import { inspectWallet } from "../val001-oracle";
 import {
-  actors, allActors, Actor, assertOutboxDurations, assertRuntimeEnvironment, assertStableBrokerDepth, brokerOracle, client,
-  command, counter, counterDelta, durationDelta, eventually, findLockRetrySnapshot, latestMetrics, outboxTimings,
-  query, setDependency, type OutboxTraceEntry,
+  actors, allActors, Actor as OwnedActor, assertOutboxDurations, assertRuntimeEnvironment, assertStableBrokerDepth, brokerOracle, client,
+  closeActors, diagnosticFailure, finishAcceptance, command, counter, counterDelta, durationDelta, eventually, findLockRetrySnapshot, latestMetrics, outboxTimings,
+  diagnoseFocusedWait, focusedOutboxState, focusedOutboxTrace, query, setDependency,
+  type AcceptanceStep, type OutboxTraceEntry, type RestartDelivery,
 } from "./support";
+
+let step: AcceptanceStep = "runtime-acceptance";
+function checkpoint(next: AcceptanceStep): void {
+  step = next;
+  console.log("runtime diagnostic checkpoint", next);
+}
+
+class Actor extends OwnedActor {
+  override async close(expected = 0): Promise<void> {
+    try {
+      await super.close(expected);
+    } catch (reason) {
+      // Observe the already-owned subprocess without modifying its wait, signal or ownership rules.
+      const role = /^(api|sqs-consumer|reference-worker|outbox-publisher)$/.test(this.role) ? this.role : "unknown";
+      const detail = reason instanceof assert.AssertionError ? {
+        [this.role + " stderr"]: "stderr-nonempty",
+        [this.role + " process exit"]: "unexpected-exit",
+        [this.role + " interrupted process must exit"]: "interrupted-exit-timeout",
+        [this.role + " restart signal"]: "unexpected-restart-signal",
+      }[reason.message.split("\n", 1)[0]] ?? "assertion" : "close-rejected";
+      const failure = this.closeDiagnostic(detail, reason);
+      if (detail === "stderr-nonempty" && reason instanceof assert.AssertionError && typeof reason.actual === "string") {
+        for (const line of reason.actual.split("\n")) {
+          const prefix = `actor fixture diagnostic: pid=${this.pid} `;
+          if (line.startsWith(prefix) &&
+              /^(configuration|outbox-observation|receive|hold-ack|redelivery-ack|before-work|commit-barrier|runtime): (timeout|assertion|error|rejection)( code=(ERR_ASSERTION|ECONNREFUSED|ETIMEDOUT|55P03|57014))?( frame=tests\/integration\/runtime\/(acceptance|actor|support)\.ts:[0-9]{1,6})?$/.test(line.slice(prefix.length))) {
+            console.error(line);
+          }
+          if (line.startsWith(`actor fixture cleanup: mode=outbox-timing pid=${this.pid} reason=`) &&
+              /reason=(transaction-restore|send-restore|log-restore|flush-restore|duration-restore|journal-write)$/.test(line)) {
+            const step = line.slice(line.lastIndexOf("=") + 1);
+            console.error(`actor fixture cleanup: role=${role} pid=${this.pid} reason=${step}`);
+          }
+        }
+      }
+      console.error(failure.message);
+      throw failure;
+    }
+  }
+}
 
 assertRuntimeEnvironment();
 
@@ -21,6 +63,7 @@ const root = await mkdtemp("/tmp/jungle-imp007-actors-");
 const outboxTraceDir = join(root, "outbox-timing");
 const outboxTraceFile = Bun.file(join(outboxTraceDir, "outbox-trace.json"));
 let outboxTraceReported = false;
+let focusedTimeout = false;
 const broker = await brokerOracle(endpoint);
 let origin: string;
 let walletId: string;
@@ -29,7 +72,7 @@ let consumer: Actor;
 let reference: Actor;
 let publisher: Actor;
 
-function wager(id: string, kind: "BET" | "REFUND" = "BET", referenceExternalTransactionId?: string) {
+function wager(id: string, kind: "BET" | "REFUND" | "WIN" = "BET", referenceExternalTransactionId?: string) {
   return {
     externalTransactionId: id, idempotencyKey: "key-" + id, providerId, walletId, playerId,
     roundId: "imp7-round", gameId: "imp7-game", kind, money: { amount: "10.00", currency: "BRL" },
@@ -131,7 +174,452 @@ function phaseEvidence(phase: string, actor: Actor, since: number, { index, line
   }));
 }
 
-try {
+async function finalRestartScenario() {
+  checkpoint("restart-entry");
+  const db = client();
+  await db.connect();
+  try {
+    // The legacy runtime leaves an intentional mismatch in its own disposable fixture.
+    const mismatch = await inspectWallet(db, walletId);
+    assert.equal(mismatch.consistent, false);
+    assert.equal(mismatch.stored, 6_001n);
+    assert.equal(mismatch.calculated, 6_000n);
+    assert.equal((await query("SELECT balance_minor FROM jungle.wallets WHERE id = $1", [walletId]))[0].balance_minor, "6001");
+  } finally {
+    await db.end();
+  }
+
+  checkpoint("restart-readiness");
+  const directory = join(root, "val001-restart");
+  await mkdir(directory);
+  const beforeWork = { JUNGLE_RUNTIME_FIXTURE_BARRIER: directory, JUNGLE_RUNTIME_FIXTURE_MODE: "val001-before-work" };
+  const before = {
+    api: new Actor("api"),
+    reference: new Actor("reference-worker", beforeWork, true),
+    publisher: new Actor("outbox-publisher", beforeWork, true),
+  };
+  const [apiReady, referenceReady, publisherReady] = await Promise.all(Object.values(before).map(actor => actor.state("ready")));
+  origin = "http://127.0.0.1:" + apiReady.port;
+  assert.ok(await health("ready", 200));
+  await Promise.all([before.reference, before.publisher].map(actor => {
+    const marker = Bun.file(join(directory, actor.role));
+    return eventually(actor.role + " ready before first claim", async () =>
+      await marker.exists() && (await marker.text()) === String(actor.pid));
+  }));
+
+  const dlqBefore = await brokerDepth();
+  assert.equal((await broker.attrs(broker.source)).VisibilityTimeout, "60");
+  // The legacy fixture intentionally leaves SQL debt. Only its known event identities may share this broker observation.
+  const legacyEvents = new Map((await query("SELECT id, payload FROM jungle.outbox_messages"))
+    .map(row => [row.id as string, row.payload as unknown]));
+  const player = "val001-restart-player";
+  const opened = await request("/wallets", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ playerId: player, initialBalance: { amount: "100.00", currency: "BRL" } }),
+  });
+  assert.equal(opened.status, 201);
+  const { id } = await opened.json() as { id: string };
+  assert.equal(typeof id, "string");
+  const bet = { ...wager("val001-restart-bet"), walletId: id, playerId: player };
+  const win = { ...wager("val001-restart-win", "WIN", bet.externalTransactionId), walletId: id, playerId: player,
+    money: { amount: "15.00", currency: "BRL" } };
+  const initialResponse = await submit(win);
+  assert.equal(initialResponse.status, 202);
+  const initial = await initialResponse.json();
+  const pendingId: string = initial.transactionId;
+  assert.equal(typeof pendingId, "string");
+  assert.deepEqual(initial, { transactionId: pendingId, status: "PENDING_REFERENCE",
+    balance: { amount: "100.00", currency: "BRL" }, idempotentReplay: false });
+
+  const winMessage = "val001-restart-win-delivery";
+  const betMessage = "val001-restart-bet-delivery";
+  const winBody = body(winMessage, win);
+  const betBody = body(betMessage, bet);
+  const bodyHash = digest(winBody);
+  const fixture = { JUNGLE_RUNTIME_FIXTURE_BARRIER: directory, JUNGLE_VAL001_BODY_HASH: bodyHash };
+  const heldConsumer = new Actor("sqs-consumer", { ...fixture, JUNGLE_RUNTIME_FIXTURE_MODE: "val001-before-ack" }, true);
+  const running = [before.api, heldConsumer, before.reference, before.publisher];
+  const ready = [apiReady, await heldConsumer.state("ready"), referenceReady, publisherReady];
+  assert.equal(new Set(running.map(actor => actor.pid)).size, 4);
+  checkpoint("held-receive");
+  const interruptDeadline = performance.now() + 25_000;
+  const sentWin = await broker.send(winBody, id);
+  assert.ok(sentWin.MessageId);
+  function readDelivery(filename: string, actor: Actor, count: number) {
+    return eventually(filename + " delivery evidence", async () => {
+      const marker = Bun.file(join(directory, filename));
+      if (!await marker.exists()) return;
+      const row = await marker.json() as RestartDelivery;
+      assert.ok(row.pid === actor.pid && row.queue === broker.source && row.messageId === sentWin.MessageId
+        && row.bodyHash === bodyHash && /^[a-f0-9]{64}$/.test(row.receiptHash) && row.count === count,
+      "Restart delivery identity, receipt and receive count must match");
+      return row;
+    });
+  }
+  const held = await readDelivery("before-ack", heldConsumer, 1);
+  heldConsumer.observeHeldDelivery();
+  const sentBet = await broker.send(betBody, id);
+  assert.ok(sentBet.MessageId && sentWin.MessageId !== sentBet.MessageId);
+
+  checkpoint("durable-checks");
+  const inboxSql = `SELECT consumer_name, message_id, payload_hash, disposition, outcome_code, transaction_id,
+      received_at::text, processed_at::text FROM jungle.inbox_messages
+    WHERE message_id = ANY($1::text[]) OR transaction_id = ANY($2::text[]) ORDER BY message_id`;
+  const jobSql = `SELECT j.transaction_id, j.pending_since::text, j.expires_at::text, j.attempts::text,
+      j.completed_at, j.blocked_at, j.lease_token, j.lease_until
+    FROM jungle.pending_reference_jobs j JOIN jungle.wager_transactions w ON w.id = j.transaction_id
+    WHERE w.requested_wallet_id = $1`;
+  const outboxSql = `SELECT id, event_type, payload, dedup_id, published_at, exhausted_at, lease_token, lease_until
+    FROM jungle.outbox_messages WHERE aggregate_id = $1 OR payload #>> '{data,transactionId}' IN (
+      SELECT id FROM jungle.wager_transactions WHERE requested_wallet_id = $1) ORDER BY id`;
+  const inboxParams = [[winMessage, betMessage], [pendingId]];
+  const [savedInbox, jobs, pendingOutbox, wagers] = await Promise.all([
+    query(inboxSql, inboxParams), query(jobSql, [id]), query(outboxSql, [id]),
+    query("SELECT kind, status, initial_result FROM jungle.wager_transactions WHERE requested_wallet_id = $1 ORDER BY kind", [id]),
+  ]);
+  assert.equal(savedInbox.length, 1);
+  assert.equal(savedInbox[0].message_id, winMessage);
+  assert.equal(savedInbox[0].transaction_id, pendingId);
+  assert.equal(savedInbox[0].payload_hash, digest(winBody));
+  assert.equal(savedInbox[0].disposition, "ACK");
+  assert.equal(savedInbox[0].outcome_code, "PENDING_REFERENCE");
+  assert.equal(jobs.length, 1);
+  const [job] = jobs;
+  assert.equal(job.transaction_id, pendingId);
+  assert.ok(job.pending_since && job.expires_at);
+  assert.equal(job.completed_at, null);
+  assert.equal(job.blocked_at, null);
+  assert.equal(job.attempts, "0");
+  assert.equal(pendingOutbox.length, 3);
+  assert.ok(pendingOutbox.every(row => row.published_at === null && row.lease_token === null));
+  assert.deepEqual(wagers.map(row => [row.kind, row.status]), [["OPENING", "PROCESSED"], ["WIN", "PENDING_REFERENCE"]]);
+  await eventually("source receipt still in flight at restart", async () =>
+    (await broker.attrs(broker.source)).ApproximateNumberOfMessagesNotVisible === "1", 5_000);
+  // The marker is only published from the irreversible hold path. Recheck it and the owned process at the kill.
+  checkpoint("restart-interrupt");
+  const active = await readDelivery("before-ack", heldConsumer, 1);
+  assert.ok(active.receiptHash === held.receiptHash && performance.now() < interruptDeadline,
+    "The original before-ACK barrier must still be held within its parent deadline");
+  heldConsumer.interruptForRestart(active);
+  for (const actor of running) actor.signal();
+  await closeActors(running, "restart-interrupt");
+
+  checkpoint("replacement-readiness");
+  const replacements = running.map(actor => actor === heldConsumer
+    ? new Actor(actor.role, { ...fixture, JUNGLE_RUNTIME_FIXTURE_MODE: "val001-redelivery" }, true)
+    : new Actor(actor.role));
+  const restartedConsumer = replacements[1];
+  const restarted = await Promise.all(replacements.map(actor => actor.state("ready")));
+  assert.equal(new Set(replacements.map(actor => actor.pid)).size, 4);
+  restarted.forEach((line, index) => assert.notEqual(line.processSeries, ready[index].processSeries));
+  origin = "http://127.0.0.1:" + restarted[0].port;
+  assert.ok(await health("ready", 200));
+  checkpoint("native-redelivery");
+  await restartedConsumer.wait("native redelivery ACK for the committed inbox row", line =>
+    line.event === "consumer" && line.outcome === "ack" && line.messageId === winMessage && line.attempt === 2, 0, 90_000);
+  const redelivery = await readDelivery("redelivery-ack", restartedConsumer, 2);
+  assert.ok(redelivery.receiptHash !== held.receiptHash, "Native redelivery must have a new receipt");
+  assert.ok(restartedConsumer.logs.some(line => line.event === "duplicate" && line.messageId === winMessage));
+  await restartedConsumer.wait("acknowledged the original queued BET", line =>
+    line.event === "consumer" && line.outcome === "ack" && line.messageId === betMessage && line.attempt === 1);
+  await eventually("pending WIN completed by the restarted worker", async () =>
+    (await query(jobSql, [id]))[0]?.completed_at, 30_000);
+
+  checkpoint("reconciliation");
+  const replay = await submit(win);
+  assert.equal(replay.status, 202);
+  assert.deepEqual(await replay.json(), { ...initial, idempotentReplay: true });
+  const get = await request("/wagering/transactions/" + pendingId);
+  assert.equal(get.status, 200);
+  const terminal = await get.json();
+  assert.equal(terminal.transactionId, pendingId);
+  assert.equal(terminal.status, "PROCESSED");
+  assert.deepEqual(terminal.balance, { amount: "105.00", currency: "BRL" });
+  const external = await request(`/providers/${win.providerId}/wagering/transactions/${win.externalTransactionId}`);
+  assert.equal(external.status, 200);
+  assert.deepEqual(await external.json(), terminal);
+
+  const events = new Map<string, unknown>();
+  let legacyDeliveries = 0;
+  function isLegacyEvent(event: { eventId: string }) {
+    if (!legacyEvents.has(event.eventId)) return false;
+    assert.deepEqual(event, legacyEvents.get(event.eventId));
+    legacyDeliveries++;
+    return true;
+  }
+  const queueEmpty = (attributes: Awaited<ReturnType<typeof broker.attrs>>) =>
+    (["ApproximateNumberOfMessages", "ApproximateNumberOfMessagesNotVisible", "ApproximateNumberOfMessagesDelayed"] as const)
+      .every(key => attributes[key] === "0");
+  await eventually("expected restart events delivered and scoped outbox published", async () => {
+    const message = await broker.read(broker.events);
+    if (message) {
+      const event = JSON.parse(message.Body!);
+      await broker.remove(broker.events, message);
+      if (!isLegacyEvent(event)) {
+        assert.ok(!events.has(event.eventId), "Duplicate broker event in restart fixture");
+        events.set(event.eventId, event);
+      }
+      return false;
+    }
+    const outbox = await query(outboxSql, [id]);
+    assert.ok(events.size <= 7, "Unexpected broker event count in restart fixture");
+    return events.size === 7 && outbox.length === 7 && outbox.every(row => row.published_at);
+  }, 30_000);
+
+  async function reconcile() {
+    const observer = client();
+    await observer.connect();
+    let durable: unknown;
+    try {
+      const wallet = await inspectWallet(observer, id, async snapshot => {
+        const finalWagers = (await snapshot.query(`SELECT id, kind, status, provider_id, external_transaction_id,
+          idempotency_key, initial_result, terminal_result, reference_transaction_id FROM jungle.wager_transactions
+          WHERE requested_wallet_id = $1 ORDER BY kind`, [id])).rows;
+        assert.deepEqual(finalWagers.map(row => [row.kind, row.status]), [
+          ["BET", "PROCESSED"], ["OPENING", "PROCESSED"], ["WIN", "PROCESSED"],
+        ]);
+        const [finalBet, opening, finalWin] = finalWagers;
+        for (const [row, input] of [[finalBet, bet], [finalWin, win]] as const) {
+          assert.equal(row.provider_id, input.providerId);
+          assert.equal(row.external_transaction_id, input.externalTransactionId);
+          assert.equal(row.idempotency_key, input.idempotencyKey);
+        }
+        assert.equal(finalWin.id, pendingId);
+        assert.equal(finalWin.reference_transaction_id, finalBet.id);
+        assert.deepEqual(finalWin.initial_result, wagers[1].initial_result);
+        assert.deepEqual(finalWin.terminal_result.balance, terminal.balance);
+
+        const persistedInbox = (await snapshot.query(inboxSql, [[winMessage, betMessage], [pendingId, finalBet.id]])).rows;
+        assert.equal(persistedInbox.length, 2);
+        const [betInbox, winInbox] = persistedInbox;
+        assert.deepEqual(winInbox, savedInbox[0]);
+        assert.equal(winInbox.consumer_name, "wager-transaction-requested-v1");
+        assert.deepEqual([betInbox.consumer_name, betInbox.message_id, betInbox.payload_hash, betInbox.disposition,
+          betInbox.outcome_code, betInbox.transaction_id],
+        [winInbox.consumer_name, betMessage, digest(betBody), "ACK", "PROCESSED", finalBet.id]);
+        assert.ok(betInbox.processed_at && winInbox.processed_at);
+
+        const completedJobs = (await snapshot.query(jobSql, [id])).rows;
+        assert.equal(completedJobs.length, 1);
+        const [completed] = completedJobs;
+        assert.equal(completed.transaction_id, pendingId);
+        assert.equal(completed.pending_since, job.pending_since);
+        assert.equal(completed.expires_at, job.expires_at);
+        assert.ok(completed.completed_at && BigInt(completed.attempts) > 0n);
+        assert.deepEqual([completed.blocked_at, completed.lease_token, completed.lease_until], [null, null, null]);
+
+        const published = (await snapshot.query(outboxSql, [id])).rows;
+        assert.equal(published.length, 7);
+        const processed = ["WagerTransactionProcessed", "WalletBalanceChanged"];
+        for (const [transaction, types] of [[opening, processed], [finalBet, processed],
+          [finalWin, [...processed, "WagerTransactionPendingReference"]]] as const) {
+          assert.deepEqual(published.filter(row => row.payload.data.transactionId === transaction.id)
+            .map(row => row.event_type).sort(), [...types].sort());
+        }
+        for (const row of published) {
+          assert.ok(row.published_at);
+          assert.deepEqual([row.exhausted_at, row.lease_token, row.lease_until], [null, null, null]);
+          assert.equal(row.dedup_id, digest(row.id));
+          assert.deepEqual(row.payload, events.get(row.id));
+        }
+        for (const row of pendingOutbox) assert.deepEqual(published.find(event => event.id === row.id)?.payload, row.payload);
+        durable = { finalWagers, persistedInbox, completedJobs, published };
+      });
+      assert.deepEqual(wallet, { stored: 10_500n, calculated: 10_500n, consistent: true, version: 3n, transactions: 3,
+        effects: [{ kind: "OPENING", direction: "CREDIT", amount: 10_000n, version: 1n },
+          { kind: "BET", direction: "DEBIT", amount: 1_000n, version: 2n },
+          { kind: "WIN", direction: "CREDIT", amount: 1_500n, version: 3n }] });
+      assert.ok(durable);
+      return { wallet, durable };
+    } finally {
+      await observer.end();
+    }
+  }
+  checkpoint("restart-close");
+  const beforeStop = await reconcile();
+  for (const actor of replacements) actor.signal();
+  await closeActors(replacements, "restart-close");
+
+  // Direct deliveries are definitive. Approximate counts corroborate the bounded receive window.
+  let postStopSamples = 0;
+  for (let sample = 0; postStopSamples < 3 && sample < 12; sample++) {
+    const [sourceMessage, eventMessage] = await Promise.all([broker.read(broker.source, 2), broker.read(broker.events, 2)]);
+    if (eventMessage) {
+      await broker.remove(broker.events, eventMessage);
+      const event = JSON.parse(eventMessage.Body!);
+      if (!isLegacyEvent(event)) {
+        assert.fail(events.has(event.eventId) ? "Duplicate scoped broker event after role shutdown" :
+          "Unexpected broker event after role shutdown");
+      }
+    }
+    assert.ok(!sourceMessage, "Unexpected source broker delivery after role shutdown");
+    const [source, outgoing] = await Promise.all([broker.attrs(broker.source), broker.attrs(broker.events)]);
+    postStopSamples = !eventMessage && queueEmpty(source) && queueEmpty(outgoing) ? postStopSamples + 1 : 0;
+  }
+  assert.equal(postStopSamples, 3, "No stable post-stop sample of visible, in-flight and delayed queue depth");
+  assert.equal(await brokerDepth(), dlqBefore);
+  assert.deepEqual(await reconcile(), beforeStop, "Scoped durable reconciliation changed across role shutdown");
+  console.log("VAL-001 E3/E6", JSON.stringify({ previous: running.map((actor, index) => ({
+    role: actor.role, pid: actor.pid, series: ready[index].processSeries,
+  })), restarted: replacements.map((actor, index) => ({
+    role: actor.role, pid: actor.pid, series: restarted[index].processSeries,
+  })), restartDelivery: { messageId: winMessage, countBefore: held.count, countAfter: redelivery.count,
+    signal: "SIGKILL", newReceipt: true }, postStopSamples, legacyDeliveries,
+  inbox: 2, outbox: events.size, referenceJobs: 1, walletVersion: 3, mismatchDetected: true }));
+}
+
+async function recoveryExamples() {
+  const running = [new Actor("api"), new Actor("sqs-consumer"), new Actor("reference-worker"), new Actor("outbox-publisher")];
+  const [listener] = await Promise.all(running.map(actor => actor.state("ready")));
+  assert.equal(new Set(running.map(actor => actor.pid)).size, 4);
+  origin = "http://127.0.0.1:" + listener.port;
+  const read = async (path: string, status: number, init?: RequestInit) => {
+    const response = await fetch(origin + path, { ...init, signal: AbortSignal.timeout(12_000) });
+    assert.equal(response.status, status, path);
+    return response.json();
+  };
+  for (const path of ["/health/live", "/health/ready"]) {
+    const response = await read(path, 200);
+    assert.deepEqual(response, { status: "ok", correlationId: response.correlationId });
+    assert.match(response.correlationId, /^[0-9a-f-]{36}$/);
+  }
+  const money = (amount: string) => ({ amount, currency: "BRL" });
+  const post = (path: string, status: number, body: unknown, key?: string) => read(path, status, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...(key && { "Idempotency-Key": key }) },
+    body: JSON.stringify(body),
+  });
+  const opened = await post("/wallets", 201, { playerId: "player-1", initialBalance: money("100.00") });
+  const id: string = opened.id;
+  assert.ok(typeof id === "string" && id.length > 0);
+  assert.deepEqual(opened, { id, playerId: "player-1", balance: money("100.00"), version: 1 });
+  const bet = {
+    providerId: "provider-a", externalTransactionId: "bet-1", playerId: "player-1", walletId: id,
+    roundId: "round-1", gameId: "game-1", kind: "BET", money: money("25.00"),
+  };
+  const betPath = "/wagering/transactions";
+  const first = await post(betPath, 200, bet, "provider-a:bet-1");
+  assert.ok(typeof first.transactionId === "string" && first.transactionId.length > 0);
+  assert.deepEqual(first, {
+    transactionId: first.transactionId, status: "PROCESSED", balance: money("75.00"), idempotentReplay: false,
+  });
+  const walletPath = "/wallets/" + encodeURIComponent(id);
+  const providerPath = "/providers/provider-a/wagering/transactions/";
+  const envelope = {
+    messageId: "msg-2", type: "WagerTransactionRequested", occurredAt: "2026-11-30T00:00:00.000Z",
+    data: {
+      providerId: "provider-a", externalTransactionId: "bet-2", idempotencyKey: "provider-a:bet-2",
+      playerId: "player-1", walletId: id, roundId: "round-1", gameId: "game-1", kind: "BET", money: money("10.00"),
+    },
+  };
+  const sourceBody = JSON.stringify(envelope);
+  const group = "wallet:" + digest(id);
+  const sent = await broker.send(sourceBody, id, group, digest(sourceBody));
+  assert.ok(sent.MessageId && sent.SequenceNumber);
+  const inboxRows = await eventually("documented SQS BET durable ACK", async () => {
+    const rows = await query(`SELECT message_id, disposition, outcome_code, transaction_id, payload_hash, hash_version
+      FROM jungle.inbox_messages WHERE message_id=$1`, [envelope.messageId]);
+    return rows.length > 0 ? rows : undefined;
+  });
+  assert.equal(inboxRows.length, 1);
+  const [inbox] = inboxRows;
+  assert.deepEqual(inbox, {
+    message_id: envelope.messageId, disposition: "ACK", outcome_code: "PROCESSED",
+    transaction_id: inbox.transaction_id, payload_hash: digest(sourceBody), hash_version: 1,
+  });
+  assert.ok(inbox.transaction_id && inbox.transaction_id !== first.transactionId);
+
+  assert.deepEqual(await post(betPath, 200, bet, "provider-a:bet-1"), { ...first, idempotentReplay: true });
+  assert.deepEqual(await read(walletPath, 200), { id, playerId: "player-1", balance: money("65.00"), version: 3 });
+  const ledger = await read(walletPath + "/ledger?limit=50", 200);
+  assert.equal(ledger.walletId, id);
+  assert.equal(ledger.highWaterVersion, 3);
+  assert.equal(ledger.nextCursor, null);
+  assert.deepEqual(ledger.entries.map((row: { walletVersion: number; direction: string; money: unknown }) =>
+    [row.walletVersion, row.direction, row.money]), [[3, "DEBIT", money("10.00")], [2, "DEBIT", money("25.00")],
+    [1, "CREDIT", money("100.00")]]);
+  const firstRead = await read(betPath + "/" + encodeURIComponent(first.transactionId), 200);
+  assert.equal(firstRead.transactionId, first.transactionId);
+  assert.equal(firstRead.status, "PROCESSED");
+  assert.deepEqual(firstRead.balance, money("75.00"));
+  assert.deepEqual(await read(providerPath + "bet-1", 200), firstRead);
+  const secondRead = await read(providerPath + "bet-2", 200);
+  assert.equal(secondRead.transactionId, inbox.transaction_id);
+  assert.equal(secondRead.status, "PROCESSED");
+  assert.deepEqual(secondRead.balance, money("65.00"));
+  assert.deepEqual(await read(walletPath + "/reconciliation", 200, { method: "POST" }), {
+    walletId: id, storedBalance: money("65.00"), calculatedBalance: money("65.00"), difference: money("0.00"),
+    consistent: true, checkedEntries: 3,
+  });
+
+  await eventually("all six example outbox events published", async () =>
+    (await query("SELECT count(*) AS n FROM jungle.outbox_messages WHERE published_at IS NOT NULL"))[0].n === "6", 15_000);
+  const observer = client();
+  await observer.connect();
+  async function snapshot() {
+    const durable: Record<string, unknown> = {};
+    const wallet = await inspectWallet(observer, id, async db => {
+      for (const [name, sql] of Object.entries({
+        wagers: "SELECT id, provider_id, external_transaction_id, status FROM jungle.wager_transactions ORDER BY id",
+        inbox: "SELECT message_id, payload_hash, disposition, transaction_id FROM jungle.inbox_messages ORDER BY message_id",
+        outbox: "SELECT id, aggregate_id, event_type, payload, destination, dedup_id, published_at FROM jungle.outbox_messages ORDER BY id",
+        jobs: "SELECT transaction_id FROM jungle.pending_reference_jobs ORDER BY transaction_id",
+      })) durable[name] = (await db.query(sql)).rows;
+    });
+    return { wallet, durable };
+  }
+  try {
+    const before = await snapshot();
+    assert.deepEqual(before.wallet, { stored: 6_500n, calculated: 6_500n, consistent: true, version: 3n, transactions: 3,
+      effects: [{ kind: "OPENING", direction: "CREDIT", amount: 10_000n, version: 1n },
+        { kind: "BET", direction: "DEBIT", amount: 2_500n, version: 2n },
+        { kind: "BET", direction: "DEBIT", amount: 1_000n, version: 3n }] });
+    assert.deepEqual(Object.fromEntries(Object.entries(before.durable).map(([table, rows]) =>
+      [table, (rows as unknown[]).length])), { wagers: 3, inbox: 1, outbox: 6, jobs: 0 });
+    assert.equal(await brokerDepth(), 0);
+    const source = await eventually("valid control leaves source FIFO empty", async () => {
+      const attrs = await broker.attrs(broker.source);
+      const empty = attrs.ApproximateNumberOfMessages === "0" && attrs.ApproximateNumberOfMessagesNotVisible === "0" &&
+        attrs.ApproximateNumberOfMessagesDelayed === "0";
+      return empty ? attrs : undefined;
+    });
+    assert.equal(source.VisibilityTimeout, "60");
+    assert.equal(source.ContentBasedDeduplication, "false");
+    assert.equal(Number(JSON.parse(source.RedrivePolicy!).maxReceiveCount), 5);
+    // Keep the valid BET fields and change only the provider within the command.
+    // The fresh transport identity permits direct matching of the native DLQ body.
+    const invalid = { ...envelope, messageId: "invalid-provider-message",
+      data: { ...envelope.data, providerId: "provider/a" } };
+    const invalidBody = JSON.stringify(invalid);
+    const receipt = await broker.send(invalidBody, id, group, digest(invalidBody));
+    assert.ok(receipt.MessageId && receipt.SequenceNumber);
+    const dead = await eventually("invalid provider reaches native DLQ", () => broker.read(broker.dlq, 2), 35_000);
+    assert.ok(dead.Body === invalidBody, "Unexpected DLQ body for invalid provider");
+    await broker.remove(broker.dlq, dead);
+    running.forEach(actor => actor.signal());
+    await Promise.all(running.map(actor => actor.close()));
+    const poison = running[1].logs.filter(line => line.event === "poison");
+    assert.equal(poison.length, 5);
+    assert.ok(poison.every(line => line.classification === "invalid_envelope"));
+    for (const queue of [broker.source, broker.dlq]) {
+      assert.equal(await broker.read(queue, 2), undefined);
+      const facts = await broker.attrs(queue);
+      assert.equal(facts.ApproximateNumberOfMessages, "0");
+      assert.equal(facts.ApproximateNumberOfMessagesNotVisible, "0");
+      assert.equal(facts.ApproximateNumberOfMessagesDelayed, "0");
+    }
+    assert.deepEqual(await snapshot(), before, "Invalid provider changed durable state");
+    console.log("VAL-001 RECOVERY-EXAMPLES", JSON.stringify({
+      httpRoutes: 9, bet1Minor: 7_500, bet2Minor: 6_500, checkedEntries: 3, replay: true,
+      sourceBodySha256: digest(sourceBody), invalidBodySha256: digest(invalidBody), poisonAttempts: poison.length,
+      nativeDlq: true, durableStateUnchanged: true, shutdown: running.map(actor => ({ role: actor.role, pid: actor.pid })),
+    }));
+  } finally {
+    await observer.end();
+  }
+}
+
+async function legacyRuntimeAcceptance() {
   for (const [args, errorCode] of [
     [["api", "reference-worker"], "INVALID_ROLE"],
     [["api"], "INVALID_DATABASE_URL"],
@@ -152,6 +640,7 @@ try {
   publisher = new Actor("outbox-publisher", {
     JUNGLE_RUNTIME_FIXTURE_BARRIER: outboxTraceDir, JUNGLE_RUNTIME_FIXTURE_MODE: "outbox-timing",
   }, true);
+  publisher.observeFocusedMetrics();
   const [apiReady, initialConsumerReady, , publisherReady] = await Promise.all([
     api.state("ready"), consumer.state("ready"), reference.state("ready"), publisher.state("ready"),
   ]);
@@ -391,9 +880,20 @@ try {
   phaseEvidence("consumer-ready-before-sqs-stop", consumer, beforePgStop, consumerReady.ready);
   phaseEvidence("consumer-sampled-after-postgres-recovery", consumer, consumerPgRecovery, consumerReady.snapshot, "broker");
 
-  await eventually("published backlog clear before sole SQS outage stimulus", async () =>
-    (await query("SELECT count(*) AS n FROM jungle.outbox_messages WHERE published_at IS NULL"))[0].n === "0");
-  const beforeOutagePublisher = await metrics(publisher, () => true, publisher.logs.length);
+  step = "outbox-backlog-before-sqs-stop";
+  const backlogBoundary = publisher.logs.length;
+  await diagnoseFocusedWait(step, () => eventually("published backlog clear before sole SQS outage stimulus", async () =>
+    (await query("SELECT count(*) AS n FROM jungle.outbox_messages WHERE published_at IS NULL"))[0].n === "0"), async () => {
+    focusedTimeout = true;
+    return { publisher: publisher.focusedPublisherState(backlogBoundary), outbox: await focusedOutboxState() };
+  });
+  step = "publisher-metrics-before-sqs-stop";
+  const metricsBoundary = publisher.logs.length;
+  const beforeOutagePublisher = await diagnoseFocusedWait(step, () => metrics(publisher, () => true, publisher.logs.length), async () => {
+    focusedTimeout = true;
+    return { publisher: publisher.focusedPublisherState(metricsBoundary) };
+  });
+  step = "runtime-acceptance";
   const beforeSqs = consumer.logs.length;
   await setDependency("localstack", "stop");
   const sqsOutage = consumer.logs.length;
@@ -620,8 +1120,20 @@ try {
   }
   console.log("A05/A06 exact C2, SQL retries, mismatch, poison, uncertainty, fenced update and independent shared-gauge oracles verified");
 
+  checkpoint("legacy-close");
   for (const actor of [...actors]) actor.signal();
-  await Promise.all([...actors].map(actor => actor.close()));
+  await closeActors([...actors], "legacy-close");
+  if (process.env.JUNGLE_VAL001_FINAL_RUNTIME === "1") await finalRestartScenario();
+}
+
+await finishAcceptance(async () => {
+  const examples = process.env.JUNGLE_VAL001_RECOVERY_EXAMPLES;
+  if (examples === undefined) await legacyRuntimeAcceptance();
+  else {
+    assert.equal(examples, "1");
+    assert.equal(process.env.JUNGLE_VAL001_FINAL_RUNTIME, undefined);
+    await recoveryExamples();
+  }
   for (const actor of allActors) {
     assert.equal(actor.raw.length, actor.logs.length, actor.role + " line format");
     for (const row of actor.logs) {
@@ -641,13 +1153,35 @@ try {
       }
     }
   }
-  console.log("A01–A07 local runtime acceptance completed");
-} finally {
-  broker.close();
+  if (examples === undefined) console.log("A01–A07 local runtime acceptance completed");
+  else console.log("VAL-001 RECOVERY-EXAMPLES completed");
+}, async () => {
+  checkpoint("final-cleanup");
+  const failures: Error[] = [];
+  async function attempt(step: AcceptanceStep, effect: () => unknown) {
+    try { await effect(); } catch (reason) { failures.push(diagnosticFailure(step, reason)); }
+  }
   const remaining = [...actors];
-  remaining.forEach(actor => actor.signal());
+  await attempt("broker-close", () => broker.close());
+  await Promise.all(remaining.map(actor => attempt("actor-signal", () => actor.signal())));
   const cleanup = await Promise.allSettled(remaining.map(actor => actor.close()));
-  if (!outboxTraceReported && await outboxTraceFile.exists()) console.log("A05 outbox source journal", await outboxTraceFile.text());
-  await rm(root, { recursive: true, force: true });
-  assert.ok(cleanup.every(result => result.status === "fulfilled"), "owned actor cleanup");
-}
+  for (const result of cleanup) if (result.status === "rejected") {
+    failures.push(diagnosticFailure("final-cleanup", result.reason));
+  }
+  await attempt("outbox-journal", async () => {
+    if (!outboxTraceReported && await outboxTraceFile.exists()) {
+      const journal = await outboxTraceFile.json() as { pid: number; failed: boolean; snapshots: unknown[]; trace: OutboxTraceEntry[] };
+      console.log("A05 outbox source journal summary", JSON.stringify({
+        pid: Number.isSafeInteger(journal.pid) ? journal.pid : null, failed: journal.failed === true,
+        snapshots: journal.snapshots.length, entries: journal.trace.length,
+      }));
+      if (focusedTimeout) {
+        try {
+          console.log("runtime focused publisher trace", JSON.stringify(focusedOutboxTrace(journal.trace)));
+        } catch { /* The existing summary remains available if the trace cannot be projected. */ }
+      }
+    }
+  });
+  await attempt("actor-directory-removal", () => rm(root, { recursive: true, force: true }));
+  return failures;
+}, () => step);

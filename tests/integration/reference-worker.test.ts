@@ -6,7 +6,9 @@ import { validateWagerCommand } from "../../src/financial/application/wager-comm
 import type { ReferenceJob, ReferenceRepositories, ReferenceUpdate } from "../../src/messaging/application/reference-persistence";
 import { ReferenceWorker, type ReferenceDiagnostic } from "../../src/messaging/application/reference-worker";
 import type { TransactionBoundary } from "../../src/shared/infrastructure/persistence/postgres-database";
-import { insertWallet, newClient, sqlViolation, waitForLock } from "./fixtures";
+import { OpenWallet } from "../../src/financial/application/open-wallet";
+import { amount, insertWallet, newClient, sqlViolation, waitForLock } from "./fixtures";
+import { inspectWallet } from "./val001-oracle";
 
 type Persistence = Awaited<ReturnType<typeof createPostgresPersistence>>;
 type Kind = "BET" | "WIN" | "LOSS" | "REFUND" | "ROLLBACK";
@@ -386,7 +388,7 @@ test("IMP4 DB-clock M7 handles strict target timestamp boundaries after delayed 
 test("IMP4 bounded application TTL, scope and terminal-invalid precedence, and nonterminal recheck vs expiry", async () => {
   const wallet = "rw-ttl";
   const other = "rw-ttl-other";
-  await insertWallet(observer, wallet, "1000");
+  await openExpiryWallet(wallet);
   await insertWallet(observer, other, "1000");
   const configured = await instance({ pendingReferenceTtlMs: 30_000 });
   const waitingTarget = await pending(command(wallet, "nested-target", "WIN", "nonexistent-bet"), configured, false);
@@ -417,17 +419,17 @@ test("IMP4 bounded application TTL, scope and terminal-invalid precedence, and n
     }
   }
   await historic(wallet, "rw-expired-absent", "WIN", "other-provider", now - 1000);
-  expect(await worker.runOnce()).toBe("rejected");
-  expect(await oracle("rw-expired-absent")).toMatchObject({ failure_code: "REFERENCE_NOT_FOUND", movements: 0 });
-  const expired = await oracle("rw-expired-absent");
-  await submit(command(wallet, "other-provider", "BET"));
-  expect(await oracle("rw-expired-absent")).toMatchObject({
-    status: expired.status, failure_code: expired.failure_code, terminal_result: expired.terminal_result,
-    completed_at: expired.completed_at, movements: 0,
+  const expired = await assertExpiry(worker, wallet, "rw-expired-absent", "REFERENCE_NOT_FOUND", 1000n, 3n);
+  await assertLateBet(worker, wallet, "other-provider", "rw-expired-absent", expired);
+  const lateTerminal = await oracle("rw-expired-absent");
+  expect(lateTerminal).toMatchObject({
+    status: expired.terminal.status, failure_code: expired.terminal.failure_code,
+    terminal_result: expired.terminal.terminal_result, movements: 0,
   });
+  expect(lateTerminal.completed_at).toEqual(expired.terminal.completed_at);
   await historic(wallet, "rw-expired-pending", "ROLLBACK", "nested-target", now - 1000);
-  expect(await worker.runOnce()).toBe("rejected");
-  expect(await oracle("rw-expired-pending")).toMatchObject({ failure_code: "REFERENCE_NOT_PROCESSED_TIMEOUT", movements: 0 });
+  const expiredPending = await assertExpiry(worker, wallet, "rw-expired-pending",
+    "REFERENCE_NOT_PROCESSED_TIMEOUT", 900n, 4n);
 
   for (const [kind, ref] of [["ROLLBACK", "nested-target"], ["WIN", "not-here"]] as const) {
     const id = "rw-recheck-" + kind;
@@ -441,6 +443,121 @@ test("IMP4 bounded application TTL, scope and terminal-invalid precedence, and n
     expect(await oracle(id)).toMatchObject({ status: "PENDING_REFERENCE", movements: 0, terminal_result: null });
     expect(await events(id, wallet)).toHaveLength(1);
   }
+
+  expect(await submit(command(wallet, "nonexistent-bet", "BET"))).toMatchObject({ status: "PROCESSED" });
+  await due(waitingTarget.transactionId);
+  expect(await worker.runOnce()).toBe("processed");
+  expect(await oracle(waitingTarget.transactionId)).toMatchObject({ status: "PROCESSED", movements: 1 });
+  await assertNotRevived(worker, wallet, "rw-expired-pending", expiredPending, [
+    { kind: "BET", direction: "DEBIT", amount: 100n, version: 5n },
+    { kind: "WIN", direction: "CREDIT", amount: 100n, version: 6n },
+  ], 900n);
+});
+
+async function openExpiryWallet(wallet: string) {
+  let sequence = 0;
+  const opening = new OpenWallet(db.unitOfWork, () => sequence++ === 0 ? wallet : `${wallet}-opening-${sequence}`);
+  await opening.execute({ playerId: wallet, initialBalance: amount("10.00") });
+}
+
+function logExpiryEvidence(evidence: object) {
+  console.log("VAL-001 C7 " + JSON.stringify(evidence, (_key, value) =>
+    typeof value === "bigint" ? value.toString() : value));
+}
+
+async function assertExpiry(
+  worker: ReferenceWorker, wallet: string, id: string,
+  failureCode: "REFERENCE_NOT_FOUND" | "REFERENCE_NOT_PROCESSED_TIMEOUT", balance: bigint, version: bigint,
+) {
+  const pendingResult = await oracle(id);
+  expect(pendingResult).toMatchObject({
+    status: "PENDING_REFERENCE", failure_code: null, terminal_result: null, completed_at: null, movements: 0,
+  });
+  const pendingEvents = await events(id, wallet);
+  expect(pendingEvents).toMatchObject([{
+    event_type: "WagerTransactionPendingReference", valid_group: true, valid_dedup: true,
+    payload: { data: { transactionId: id, status: "PENDING_REFERENCE" } },
+  }]);
+  const expiry = +(await readJob(id)).expires_at;
+  expect(await dbNow()).toBeGreaterThanOrEqual(expiry);
+  const before = await inspectWallet(observer, wallet);
+  const outcome = await worker.runOnce();
+  const after = await inspectWallet(observer, wallet);
+  expect(outcome).toBe("rejected");
+  expect(before).toMatchObject({ consistent: true, stored: balance, calculated: balance, version });
+  expect(before.effects).toHaveLength(Number(version));
+  expect(before.effects[0]).toEqual({ kind: "OPENING", direction: "CREDIT", amount: 1000n, version: 1n });
+  expect(after).toEqual(before);
+
+  const terminal = await oracle(id);
+  expect(terminal).toMatchObject({
+    status: "REJECTED", failure_code: failureCode, reference_transaction_id: null,
+    terminal_result: { snapshotVersion: 1, transactionId: id, status: "REJECTED", result: "BUSINESS_REJECTION", failureCode },
+    initial_result: pendingResult.initial_result, processed_at: null,
+    blocked_at: null, lease_token: null, attempts: "1", movements: 0,
+  });
+  // Bun replaces fields matched by expect.any in toMatchObject with the matcher itself.
+  expect(terminal.completed_at).toBeInstanceOf(Date);
+  const completedAt = Date.prototype.getTime.call(terminal.completed_at);
+  expect(Number.isFinite(completedAt)).toBe(true);
+  expect(completedAt).toBeGreaterThanOrEqual(expiry);
+  const outbox = await events(id, wallet);
+  expect(outbox).toHaveLength(2);
+  expect(outbox[0]).toEqual(pendingEvents[0]);
+  expect(outbox[1]).toMatchObject({
+    event_type: "WagerTransactionRejected", valid_group: true, valid_dedup: true,
+    payload: { data: { transactionId: id, status: "REJECTED", failureCode } },
+  });
+  logExpiryEvidence({
+    id, before, after, ledgerCount: after.effects.length, outcome, expiry, completedAt: terminal.completed_at,
+    status: terminal.status, terminalResult: terminal.terminal_result, movements: terminal.movements,
+    events: outbox.map(row => row.event_type), attempts: terminal.attempts,
+  });
+  return { terminal, outbox, after };
+}
+
+async function assertNotRevived(
+  worker: ReferenceWorker, wallet: string, id: string, expired: Awaited<ReturnType<typeof assertExpiry>>,
+  lateEffects: typeof expired.after.effects, lateBalance: bigint,
+) {
+  expect(await worker.runOnce()).toBe("idle");
+  const { balance, version, ...terminal } = await oracle(id);
+  expect({ ...terminal, balance: expired.terminal.balance, version: expired.terminal.version }).toEqual(expired.terminal);
+  expect(await events(id, wallet)).toEqual(expired.outbox);
+  const afterLateReference = await inspectWallet(observer, wallet);
+  expect(afterLateReference).toMatchObject({
+    consistent: true, stored: lateBalance, calculated: lateBalance,
+    version: expired.after.version + BigInt(lateEffects.length),
+    effects: [...expired.after.effects, ...lateEffects],
+  });
+  expect(afterLateReference.effects).toHaveLength(expired.after.effects.length + lateEffects.length);
+  expect(balance).toBe(lateBalance.toString());
+  expect(version).toBe(afterLateReference.version.toString());
+  logExpiryEvidence({
+    id, afterLateReference, lateEffects, status: terminal.status, terminalResult: terminal.terminal_result,
+    movements: terminal.movements, completedAt: terminal.completed_at, attempts: terminal.attempts,
+    events: expired.outbox.map(row => row.event_type),
+  });
+}
+
+async function assertLateBet(
+  worker: ReferenceWorker, wallet: string, reference: string, id: string, expired: Awaited<ReturnType<typeof assertExpiry>>,
+) {
+  expect(await submit(command(wallet, reference, "BET"))).toMatchObject({ status: "PROCESSED" });
+  await assertNotRevived(worker, wallet, id, expired, [
+    { kind: "BET", direction: "DEBIT", amount: 100n, version: expired.after.version + 1n },
+  ], expired.after.stored - 100n);
+}
+
+test("VAL-001 C7 REFUND absent reference expiry reconciles wallet", async () => {
+  const wallet = "val-c7-refund";
+  const id = "val-c7-expired-refund";
+  const reference = "val-c7-late-bet";
+  await openExpiryWallet(wallet);
+  await historic(wallet, id, "REFUND", reference, await dbNow() - 1000);
+  const worker = new ReferenceWorker(db.unitOfWork);
+  const expired = await assertExpiry(worker, wallet, id, "REFERENCE_NOT_FOUND", 1000n, 1n);
+  await assertLateBet(worker, wallet, reference, id, expired);
 });
 
 test("IMP4 competing REFUND and ROLLBACK workers serialize while an independent wallet and ingress progress", async () => {
@@ -1179,3 +1296,49 @@ test.each([
     expect(await events(id, wallet)).toEqual(durableEvents);
   },
 );
+
+test.each([
+  ["WIN", "BET", 10000n],
+  ["REFUND", "BET", 10000n],
+  ["ROLLBACK", "BET", 10000n],
+  ["ROLLBACK", "WIN", 10000n],
+  ["ROLLBACK", "REFUND", 9900n],
+] as const)("VAL-001 %s of %s uses the persisted target instant at the strict deadline", async (kind, targetKind, finalBalance) => {
+  for (const [relation, delta] of [["before", 1], ["equal", 0], ["after", -1]] as const) {
+    const wallet = `val-ref-${kind}-${targetKind}-${relation}`;
+    let sequence = 0;
+    const opening = new OpenWallet(db.unitOfWork, () => sequence++ === 0 ? wallet : `${wallet}-${sequence}`);
+    await opening.execute({ playerId: wallet, initialBalance: amount("100.00") });
+    if (targetKind === "REFUND") await submit(command(wallet, "bet", "BET"));
+    const targetInput = command(wallet, "target", targetKind, targetKind === "REFUND" ? "bet" : undefined);
+    const target = await submit(targetInput);
+    const processedAt = (await db.reads.getWager(target.transactionId))?.transaction.processedAt;
+    if (processedAt === undefined) throw new Error("Expected persisted target instant");
+    const expiry = processedAt + delta;
+    const initialWallet = await inspectWallet(observer, wallet);
+    const continuation = wallet + "-pending";
+    await historic(wallet, continuation, kind, "target", expiry);
+    expect(await dbNow()).toBeGreaterThan(expiry);
+    const worker = new ReferenceWorker(db.unitOfWork);
+    const resolves = relation === "before";
+    expect(await worker.runOnce()).toBe(resolves ? "processed" : "rejected");
+    expect(+(await readJob(continuation)).expires_at).toBe(expiry);
+    const terminal = await oracle(continuation);
+    expect(terminal).toMatchObject({
+      status: resolves ? "PROCESSED" : "REJECTED",
+      failure_code: resolves ? null : "REFERENCE_NOT_PROCESSED_TIMEOUT",
+      movements: resolves ? 1 : 0,
+      completed_at: expect.any(Date),
+    });
+    const durable = await inspectWallet(observer, wallet);
+    expect(durable).toMatchObject({
+      consistent: true, stored: resolves ? finalBalance : initialWallet.stored,
+      version: initialWallet.version + (resolves ? 1n : 0n), transactions: initialWallet.transactions + 1,
+    });
+    if (!resolves) expect(durable.effects).toEqual(initialWallet.effects);
+    expect((await submit(targetInput)).transactionId).toBe(target.transactionId);
+    await worker.runOnce();
+    expect(await oracle(continuation)).toEqual(terminal);
+    expect(await inspectWallet(observer, wallet)).toEqual(durable);
+  }
+}, 30_000);

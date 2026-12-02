@@ -6,13 +6,18 @@ import { ackFailure, databaseOutage, lockTimeoutAndFailure } from "./recovery-ch
 import { heartbeatR2, uncertaintyR2 } from "./review-r2-checks";
 import { TestProcesses } from "./support";
 
+const valPhases = ["VAL-CONSUMERS", "VAL-DEDUP-WINDOW"];
+const selected = new Set(process.argv.slice(2));
+if (valPhases.some(id => selected.has(id)) && selected.size !== 1) {
+  throw new Error("Run each VAL phase in its own disposable project");
+}
+
 const { endpoint, runtimeUrl } = disposableEnvironment();
 const db = new Client({ connectionString: runtimeUrl, statement_timeout: 5_000 });
 await db.connect();
 let failed = false;
-const selected = new Set(process.argv.slice(2));
 const available = new Set(["TECH-D01", "INBOX", "CONSUMERS", "C8", "ACK-FAILURE", "OUTAGE", "CROSS",
-  "PUBLISHERS", "REARM", "CLAIM", "SEND-MARK", "R2-RECOVERY", "R2-HEARTBEAT"]);
+  "PUBLISHERS", "REARM", "CLAIM", "SEND-MARK", "R2-RECOVERY", "R2-HEARTBEAT", ...valPhases]);
 if ([...selected].some(id => !available.has(id))) {
   await db.end();
   throw new Error("Unknown messaging acceptance phase");
@@ -80,6 +85,15 @@ try {
     await run("REARM", "IMP6-A04/A05 fencing, exhaustion, audited rearm and lost mark response", workers => exhaustionAndRearm(db, broker, workers), broker);
     await run("CLAIM", "IMP6-A04 uncertain claim recovery", () => uncertainClaim(db, broker), broker);
     await run("SEND-MARK", "IMP6-A04 uncertain send, immutable bytes and fenced mark retry", () => uncertainSendAndMark(db, broker), broker);
+    if (selected.has("VAL-CONSUMERS")) {
+      const { valConsumers } = await import("./val001-checks");
+      await run("VAL-CONSUMERS", "VAL-001 three overlapping consumers and shared financial identity",
+        workers => valConsumers(db, broker, workers), broker);
+    }
+    if (selected.has("VAL-DEDUP-WINDOW")) {
+      const { valDedupWindow } = await import("./val001-checks");
+      await run("VAL-DEDUP-WINDOW", "VAL-001 native source and events deduplication window", () => valDedupWindow(db, broker), broker);
+    }
   } finally { broker.close(); }
 } finally { await db.end(); }
 if (failed) process.exitCode = 1;

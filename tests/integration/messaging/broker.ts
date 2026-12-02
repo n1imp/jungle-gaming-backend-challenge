@@ -47,12 +47,16 @@ export async function provisionBroker(endpoint: string) {
     const dlq = await create("wager-transactions-dlq.fifo", "1209600");
     const source = await create("wager-transactions.fifo", "345600", dlq.arn);
     const events = await create("wager-events.fifo", "1209600");
+    async function sendTo(url: string, body: string, group: string, dedup: string) {
+      assert.ok(url === source.url || url === events.url, "Expected an owned source or event queue");
+      return await client.send(new SendMessageCommand({
+        QueueUrl: url, MessageBody: body, MessageGroupId: group, MessageDeduplicationId: dedup,
+      }), { abortSignal: AbortSignal.timeout(5_000) });
+    }
     return {
-      source: source.url, dlq: dlq.url, events: events.url, attrs, close: () => client.destroy(),
+      source: source.url, dlq: dlq.url, events: events.url, attrs, sendTo, close: () => client.destroy(),
       async send(body: string, walletId: string, group = "wallet:" + digest(walletId), dedup = digest(body)) {
-        return await client.send(new SendMessageCommand({
-          QueueUrl: source.url, MessageBody: body, MessageGroupId: group, MessageDeduplicationId: dedup,
-        }), { abortSignal: AbortSignal.timeout(5_000) });
+        return await sendTo(source.url, body, group, dedup);
       },
       async read(url: string, wait = 0): Promise<Message | undefined> {
         return (await client.send(new ReceiveMessageCommand({ QueueUrl: url, MaxNumberOfMessages: 1,

@@ -71,6 +71,89 @@ export class PhaseObservations {
 export const actors = new Set<Actor>();
 export const allActors: Actor[] = [];
 
+export type RestartDelivery = {
+  pid: number; queue: string; messageId: string; bodyHash: string; receiptHash: string; count: number;
+};
+
+export type AcceptanceStep = "runtime-acceptance" | "legacy-close" | "restart-entry" | "restart-readiness" |
+  "held-receive" | "durable-checks" | "restart-interrupt" | "replacement-readiness" |
+  "native-redelivery" | "reconciliation" | "restart-close" | "final-cleanup" |
+  "broker-close" | "actor-signal" | "outbox-journal" | "actor-directory-removal" | FocusedWait;
+
+export type FixtureStep = "configuration" | "outbox-observation" | "receive" | "hold-ack" |
+  "redelivery-ack" | "before-work" | "commit-barrier" | "runtime";
+
+class DiagnosticError extends Error {}
+class WaitTimeout extends Error {}
+class CloseFailures extends AggregateError {}
+
+export function diagnosticFailure(step: AcceptanceStep | FixtureStep, reason: unknown): Error {
+  if (reason instanceof DiagnosticError || reason instanceof CloseFailures) return reason;
+  const code = reason instanceof Error && "code" in reason ? reason.code : undefined;
+  const allowedCode = code === "ERR_ASSERTION" || code === "ECONNREFUSED" ||
+    code === "ETIMEDOUT" || code === "55P03" || code === "57014" ? code : undefined;
+  const kind = reason instanceof WaitTimeout ? "timeout" : reason instanceof assert.AssertionError ? "assertion"
+    : reason instanceof Error ? "error" : "rejection";
+  const frame = reason instanceof Error && typeof reason.stack === "string"
+    ? reason.stack.match(/^\s+at [^\n]*[\/\\]tests[\/\\]integration[\/\\]runtime[\/\\](acceptance|actor|support)\.ts:([0-9]{1,6}):[0-9]{1,6}\)?$/m)
+    : null;
+  return new DiagnosticError(`${step}: ${kind}${allowedCode ? ` code=${allowedCode}` : ""}${
+    frame ? ` frame=tests/integration/runtime/${frame[1]}.ts:${frame[2]}` : ""}`);
+}
+
+export async function closeActors(owned: readonly { close(): Promise<void> }[], step: AcceptanceStep) {
+  const results = await Promise.allSettled(owned.map(async actor => actor.close()));
+  const failures = results.flatMap(result =>
+    result.status === "rejected" ? [diagnosticFailure(step, result.reason)] : []);
+  if (failures.length) throw new CloseFailures(failures, step + ": actor close failures");
+}
+
+export async function finishAcceptance(run: () => Promise<void>, cleanup: () => Promise<Error[]>,
+  step: () => AcceptanceStep) {
+  let primary: Error | undefined;
+  try {
+    await run();
+  } catch (reason) {
+    primary = diagnosticFailure(step(), reason);
+  }
+  let secondary: Error[];
+  try {
+    secondary = await cleanup();
+  } catch (reason) {
+    secondary = [diagnosticFailure("final-cleanup", reason)];
+  }
+  if (primary && secondary.length) throw new AggregateError([primary, ...secondary], "Runtime acceptance and cleanup failed");
+  if (primary) throw primary;
+  if (secondary.length) throw new AggregateError(secondary, "Runtime cleanup failed");
+}
+
+const fixtureModes = ["consumer", "publisher", "outbox-timing", "val001-before-ack", "val001-redelivery", "val001-before-work"];
+const runtimeStates = ["starting", "ready", "unavailable", "draining", "stopped", "grace_expired", "startup_failed"];
+const roles = ["api", "sqs-consumer", "reference-worker", "outbox-publisher"];
+
+export function actorDiagnostic(identity: {
+  role: string; fixture: string; pid: number; exitCode: number | null; signalCode: string | null;
+}, logs: readonly RecordLine[], held: boolean, interrupted: boolean) {
+  const role = roles.includes(identity.role) ? identity.role : "unknown";
+  let last: RecordLine | undefined;
+  for (let i = logs.length - 1; i >= 0 && role !== "unknown"; i--) {
+    const line = logs[i];
+    if (line && line.event === "runtime_state" && line.role === role && runtimeStates.includes(line.state) &&
+        typeof line.processSeries === "string" &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(line.processSeries)) {
+      last = line;
+      break;
+    }
+  }
+  const { pid, exitCode, signalCode } = identity;
+  const restart = interrupted ? "interrupt-requested" : held ? "held-without-interrupt" : "hold-not-observed";
+  return { role, fixture: identity.fixture === "direct" || fixtureModes.includes(identity.fixture) ? identity.fixture : "unknown",
+    pid: Number.isSafeInteger(pid) && pid > 0 ? pid : null, exitCode: Number.isSafeInteger(exitCode) ? exitCode : null,
+    signalCode: signalCode === "SIGTERM" || signalCode === "SIGKILL" || signalCode === "SIGINT" ||
+      signalCode === "SIGABRT" || signalCode === "SIGSEGV" ? signalCode : signalCode === null ? null : "other",
+    restart, state: last?.state ?? null, processSeries: last?.processSeries ?? null };
+}
+
 let verifyRestartedBinding: (() => Promise<void>) | undefined;
 
 export async function eventually<T>(description: string, check: () => T | Promise<T>, timeout = 10_000): Promise<NonNullable<T>> {
@@ -84,7 +167,82 @@ export async function eventually<T>(description: string, check: () => T | Promis
     if (result) return result;
     await Bun.sleep(30);
   } while (performance.now() < deadline);
-  throw new Error("Timed out waiting for " + description);
+  throw new WaitTimeout("Timed out waiting for " + description);
+}
+
+export type FocusedWait = "outbox-backlog-before-sqs-stop" | "publisher-metrics-before-sqs-stop";
+
+export async function diagnoseFocusedWait<T>(step: FocusedWait, wait: () => Promise<T>,
+  observe: () => Promise<object>): Promise<T> {
+  const started = performance.now();
+  console.log("runtime focused wait", step, "begin");
+  let result: T;
+  try {
+    result = await wait();
+  } catch (reason) {
+    if (reason instanceof WaitTimeout) {
+      try {
+        console.error("runtime focused timeout", step, JSON.stringify({ elapsedMs: Math.round(performance.now() - started) }));
+        console.error("runtime focused observation", step, JSON.stringify(await observe()));
+      } catch {
+        // The original wait error is the primary failure even if diagnostics fail.
+      }
+    }
+    throw reason;
+  }
+  console.log("runtime focused wait", step, "pass");
+  return result;
+}
+
+const publisherOutcomes = ["claimed", "published", "retry", "stale", "exhausted", "claim-unknown",
+  "send-unknown", "mark-unknown", "poll-failed"];
+
+export async function focusedOutboxState() {
+  const db = new Client({ connectionString, connectionTimeoutMillis: 350, statement_timeout: 350,
+    options: "-c default_transaction_read_only=on" });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const unavailable = { status: "unavailable" };
+  const snapshot = async () => {
+    await db.connect();
+    const { rows: [row] } = await db.query<Record<string, string>>(`
+      WITH stamp AS MATERIALIZED (SELECT clock_timestamp() AS at),
+      pending AS MATERIALIZED (
+        SELECT attempts, total_claims, retry_generation, exhausted_at, lease_until, next_attempt_at, stamp.at
+        FROM jungle.outbox_messages CROSS JOIN stamp WHERE published_at IS NULL
+      ), counters AS (
+        SELECT counter, value, count(*)::text AS n
+        FROM pending CROSS JOIN LATERAL (VALUES
+          ('attempts', attempts::bigint), ('total_claims', total_claims), ('retry_generation', retry_generation)
+        ) AS values_by_counter(counter, value) GROUP BY counter, value
+      ), buckets AS (
+        SELECT counter, value, n, row_number() OVER (PARTITION BY counter ORDER BY value) AS position FROM counters
+      )
+      SELECT count(*)::text AS pending,
+        count(*) FILTER (WHERE exhausted_at IS NOT NULL)::text AS exhausted,
+        count(*) FILTER (WHERE lease_until > at)::text AS leased,
+        count(*) FILTER (WHERE lease_until <= at)::text AS expired_leases,
+        count(*) FILTER (WHERE exhausted_at IS NULL AND next_attempt_at <= at
+          AND (lease_until IS NULL OR lease_until <= at))::text AS due,
+        count(*) FILTER (WHERE exhausted_at IS NULL AND next_attempt_at > at)::text AS deferred,
+        floor(extract(epoch FROM min(lease_until - at) FILTER (WHERE lease_until > at)) * 1000)::text AS next_lease_expiry_ms,
+        floor(extract(epoch FROM min(next_attempt_at - at) FILTER (WHERE exhausted_at IS NULL)) * 1000)::text AS earliest_retry_offset_ms,
+        (SELECT coalesce(jsonb_agg(jsonb_build_array(counter, value::text, n) ORDER BY counter, value)
+          FILTER (WHERE position <= 16), '[]') FROM buckets)::text AS counter_distribution,
+        (SELECT count(*) FILTER (WHERE position > 16)::text FROM buckets) AS omitted_buckets
+      FROM pending`);
+    return { status: "observed", ...row, counter_distribution: JSON.parse(row.counter_distribution) as unknown };
+  };
+  try {
+    return await Promise.race([snapshot(), new Promise(resolve => {
+      timer = setTimeout(resolve, 750, unavailable);
+    })]);
+  } catch {
+    return unavailable;
+  } finally {
+    clearTimeout(timer);
+    // An active pg query makes end() destroy the socket. Cleanup need not wait for the server.
+    void db.end().catch(() => {});
+  }
 }
 
 export class Actor {
@@ -95,8 +253,13 @@ export class Actor {
   private readonly output;
   private readonly errors;
   private signaled = false;
+  private interrupted = false;
+  private held = false;
+  private readonly fixtureMode: string;
+  private focusedMetrics?: { count: number; lastIndex: number | null; receivedAt: number | null };
 
   constructor(readonly role: string, extras: Record<string, string> = {}, fixture = false) {
+    this.fixtureMode = fixture ? extras.JUNGLE_RUNTIME_FIXTURE_MODE ?? "unknown" : "direct";
     this.child = Bun.spawn([process.execPath, fixture ? "tests/integration/runtime/actor.ts" : "src/main.ts", role], {
       env: { ...process.env, JUNGLE_HTTP_PORT: "0", JUNGLE_WORKER_SLOTS: "1",
         JUNGLE_OBSERVE_SHARED: role === "sqs-consumer" || role === "outbox-publisher" ? "1" : "0", ...extras },
@@ -123,7 +286,49 @@ export class Actor {
     return eventually(this.role + " " + description, () => this.logs.slice(since).find(condition), timeout);
   }
 
+  observeFocusedMetrics(): void {
+    this.focusedMetrics = { count: 0, lastIndex: null, receivedAt: null };
+  }
+
+  focusedPublisherState(since: number) {
+    const { exitCode, signalCode } = this.child;
+    const recent = this.logs.slice(-128);
+    const metrics = this.focusedMetrics;
+    return {
+      running: exitCode === null && signalCode === null,
+      exitCode: Number.isSafeInteger(exitCode) ? exitCode : null,
+      signalled: signalCode !== null,
+      state: recent.filter(line => line?.event === "runtime_state" && runtimeStates.includes(line.state)).at(-1)?.state ?? null,
+      recentOutcomes: recent.filter(line => line?.event === "publisher" && publisherOutcomes.includes(line.outcome))
+        .slice(-12).map(line => line.outcome),
+      boundaryIndex: since,
+      lastMetricsIndex: metrics?.lastIndex ?? null,
+      metricsCount: metrics?.count ?? 0,
+      metricsAgeMs: metrics?.receivedAt == null ? null : Math.round(performance.now() - metrics.receivedAt),
+    };
+  }
+
+  observeHeldDelivery(): void {
+    this.held = true;
+  }
+
+  protected closeDiagnostic(detail: string, reason: unknown): Error {
+    const { exitCode, signalCode } = this.child;
+    const status = actorDiagnostic({ role: this.role, fixture: this.fixtureMode, pid: this.pid, exitCode, signalCode },
+      this.logs, this.held, this.interrupted);
+    const error = diagnosticFailure("runtime", reason);
+    return new DiagnosticError(`actor close: ${JSON.stringify(status)} reason=${detail}; ${error.message}`);
+  }
+
+  interruptForRestart(marker: RestartDelivery): void {
+    assert.equal(marker.pid, this.pid, "barrier belongs to the owned consumer");
+    assert.ok(this.role === "sqs-consumer" && this.child.exitCode === null && this.child.signalCode === null);
+    this.interrupted = true;
+    this.child.kill("SIGKILL");
+  }
+
   signal(): void {
+    if (this.interrupted) return;
     if (!this.signaled && this.child.exitCode === null) this.child.kill("SIGTERM");
     this.signaled = true;
   }
@@ -141,7 +346,12 @@ export class Actor {
     actors.delete(this);
     await this.output;
     assert.equal(await this.errors, "", this.role + " stderr");
-    assert.equal(status, expected, this.role + " process exit");
+    if (this.interrupted) {
+      assert.notEqual(status, undefined, this.role + " interrupted process must exit");
+      assert.equal(this.child.signalCode, "SIGKILL", this.role + " restart signal");
+    } else {
+      assert.equal(status, expected, this.role + " process exit");
+    }
   }
 
   private async readOutput() {
@@ -156,7 +366,12 @@ export class Actor {
         buffered = lines.pop() ?? "";
         for (const line of lines) {
           this.raw.push(line);
-          try { this.logs.push(JSON.parse(line)); } catch { /* Assert all lines are JSON after shutdown. */ }
+          try { this.logs.push(JSON.parse(line)); } catch { /* Assert all lines are JSON after shutdown. */ continue; }
+          if (this.focusedMetrics && this.logs.at(-1)?.event === "metrics_snapshot") {
+            this.focusedMetrics.count++;
+            this.focusedMetrics.lastIndex = this.logs.length - 1;
+            this.focusedMetrics.receivedAt = performance.now();
+          }
         }
       }
       if (buffered) this.raw.push(buffered);
@@ -234,9 +449,9 @@ export async function brokerOracle(endpoint: string) {
         const { Attributes } = await sqs.send(new GetQueueAttributesCommand({ QueueUrl: url, AttributeNames: ["All"] }), request());
         return Attributes ?? {};
       },
-      async read(url: string) {
-        return (await sqs.send(new ReceiveMessageCommand({ QueueUrl: url, MaxNumberOfMessages: 1, WaitTimeSeconds: 0 }),
-          request())).Messages?.[0];
+      async read(url: string, wait = 0) {
+        return (await sqs.send(new ReceiveMessageCommand({ QueueUrl: url, MaxNumberOfMessages: 1, WaitTimeSeconds: wait }),
+          { abortSignal: AbortSignal.timeout((wait + 5) * 1_000) })).Messages?.[0];
       },
       async remove(url: string, message: Message) {
         assert.ok(message.ReceiptHandle);
@@ -370,6 +585,33 @@ export type OutboxTraceEntry = { at: number } & (
   { kind: "disposition"; id: string; attempt: number; outcome: "published" | "send-unknown" } |
   { kind: "duration"; component: string; outcome: string; seconds: number }
 );
+
+export function focusedOutboxTrace(trace: readonly OutboxTraceEntry[]) {
+  const tail = trace.slice(-24);
+  return tail.flatMap((entry): object[] => {
+    if (!entry || !Number.isFinite(entry.at)) return [];
+    const offsetMs = Math.round(entry.at - tail[0].at);
+    if (entry.kind === "write_start") return [{ kind: "write_start", offsetMs }];
+    if (entry.kind === "write_end") {
+      const result = entry.result?.kind;
+      if (result === "claim" && Array.isArray(entry.result.claims)) {
+        return [{ kind: "write_end", offsetMs, result, claims: entry.result.claims.length }];
+      }
+      if (result === "marked" || result === "sweep" || result === "other") return [{ kind: "write_end", offsetMs, result }];
+    }
+    if (entry.kind === "send" && typeof entry.acknowledged === "boolean") {
+      return [{ kind: "send", offsetMs, acknowledged: entry.acknowledged }];
+    }
+    if (entry.kind === "disposition" && (entry.outcome === "published" || entry.outcome === "send-unknown") &&
+        Number.isSafeInteger(entry.attempt)) {
+      return [{ kind: "disposition", offsetMs, outcome: entry.outcome, attempt: entry.attempt }];
+    }
+    if (entry.kind === "duration" && (entry.outcome === "confirmed" || entry.outcome === "unknown") && Number.isFinite(entry.seconds)) {
+      return [{ kind: "duration", offsetMs, outcome: entry.outcome, durationMs: Math.round(entry.seconds * 1000) }];
+    }
+    return [];
+  });
+}
 
 export function outboxTimings(trace: readonly OutboxTraceEntry[], series: { role: string; processSeries: string },
   from: number, to: number) {

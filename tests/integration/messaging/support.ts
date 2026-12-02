@@ -5,7 +5,7 @@ import type { provisionBroker } from "./broker";
 
 export type Broker = Awaited<ReturnType<typeof provisionBroker>>;
 type WorkerMode = "consumer" | "consumer-paused" | "consumer-crash" | "consumer-redelivery" | "consumer-shutdown" | "consumer-ack-loss"
-  | "reference" | "publisher" | "publisher-crash" | "publisher-claim-crash" | "publisher-mark-loss";
+  | "consumer-val-overlap" | "reference" | "publisher" | "publisher-crash" | "publisher-claim-crash" | "publisher-mark-loss";
 
 export class TestProcesses {
   private readonly owned = new Set<ReturnType<TestProcesses["spawn"]>>();

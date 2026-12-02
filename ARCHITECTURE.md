@@ -1,8 +1,59 @@
-# Arquitetura proposta
+# Arquitetura
 
-> Estado: proposta da Issue [#9 (ARC-001)](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/9), aguardando revisão do Tech Lead e do proprietário. Este documento descreve uma arquitetura-alvo; não afirma que o sistema, a estrutura ou os adaptadores estejam implementados ou que sua compatibilidade tenha sido verificada.
+## Implementação atual
 
-Esta arquitetura estabelece boundaries e fluxos macro antes da implementação. As regras de domínio continuam em [DOMAIN-RULES.md](docs/DOMAIN-RULES.md), a baseline em [REQUIREMENTS.md](docs/REQUIREMENTS.md) e o estado das questões em [OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md). A decisão correspondente está na [ADR 0001](docs/adr/0001-modular-monolith-hexagonal-architecture.md).
+O processador é um monólito modular executado em quatro processos Bun.
+NestJS 11.1.6 compõe as dependências e serve HTTP na role `api`.
+TypeScript 5.9.3 usa configuração strict. As outras roles são
+`sqs-consumer`, `reference-worker` e `outbox-publisher`.
+Os entrypoints e a composição ficam em `src/bootstrap`. `src/financial`
+contém domínio puro, casos de uso e adaptadores HTTP/SQL. `src/messaging`
+coordena transporte SQS e trabalho durável. `src/shared` reúne a infraestrutura
+compartilhada, incluindo configuração de banco, persistência, wire e observabilidade.
+
+PostgreSQL 16.14 concentra o estado financeiro e a coordenação durável. MikroORM
+6.6.2 e o driver pg 8.16.3 usam Knex 3.1.0 nas consultas de lock
+parametrizadas. Money guarda centavos em `bigint` e cruza o wire em decimal
+de escala dois. O banco armazena centavos em `NUMERIC` com restrições de
+integralidade e faixa. Migrations versionadas e reversíveis são aplicadas com
+um papel separado do papel de runtime.
+
+Uma escrita financeira usa `READ COMMITTED`, lock `FOR NO KEY UPDATE` por
+wallet e releitura com `refresh: true`. A mesma transação grava o efeito,
+o ledger imutável, as identidades e os registros duráveis aplicáveis. A
+unicidade de chave idempotente e de identidade externa por provider mantém
+replays vinculados ao snapshot inicial. As consultas podem mostrar o estado
+atual. A reconciliação lê wallet e ledger em `REPEATABLE READ READ ONLY` e
+sinaliza divergência sem corrigir os dados. Contenção na mesma wallet aumenta
+a espera. Wallets independentes podem progredir em paralelo.
+
+O AWS SDK SQS 3.922.0 conecta as roles ao broker. O ambiente local usa
+LocalStack 4.8.1 com filas FIFO. O consumidor confirma o recebimento após
+commit durável. Redelivery e falhas na confirmação são tratadas pela inbox.
+A fila DLQ recebe mensagens classificadas pela política de redrive. O publisher
+envia eventos registrados na outbox após commit e usa `SKIP LOCKED`, leases e
+fencing ao atualizar o estado da entrega. Falha entre o envio e a marcação pode
+produzir nova entrega. Consumidores downstream podem deduplicar por `eventId`.
+Jobs de referência mantêm o deadline original no relógio PostgreSQL e
+retomam pendências com claims protegidos por lease e fencing. Backoff e
+exhaustion preservam estado para recuperação e auditoria.
+
+A API oferece liveness de processo e readiness que depende do PostgreSQL e da
+topologia SQS. As roles drenam trabalho ativo no SIGTERM dentro da janela de
+grace. Logs JSON e métricas por processo registram falhas e recuperação.
+As rotas abertas e a topologia loopback são destinadas a desenvolvimento e
+testes locais. As observações temporais se limitam à configuração executada
+e à janela medida. [Setup](README.md) · [Contratos](docs/COMMUNICATION-CONTRACTS.md) · [Matriz de aceitação](docs/ACCEPTANCE-MATRIX.md)
+
+## Histórico das decisões de arquitetura
+
+Os blocos a seguir preservam a arquitetura-alvo da Issue
+[#9 (ARC-001)](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/9)
+e seus registros de desenho. As regras de domínio estão em
+[DOMAIN-RULES.md](docs/DOMAIN-RULES.md), a baseline em
+[REQUIREMENTS.md](docs/REQUIREMENTS.md) e o histórico das questões em
+[OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md). A decisão correspondente está na
+[ADR 0001](docs/adr/0001-modular-monolith-hexagonal-architecture.md).
 
 ## Decisão em resumo
 
@@ -356,5 +407,11 @@ Os registros anteriores descrevem suas respectivas revisões históricas. A deci
 - Q-11: Bun 1.4.5, NestJS 11.1.6, TypeScript 5.9.3, MikroORM 6.6.2, Knex 3.1.0, pg 8.16.3, PostgreSQL 16.14, LocalStack 4.8.1 e AWS SDK SQS 3.922.0. Fixar versões e lockfile nas entregas pertinentes; imagens pelos digests do [compose do ensaio](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244030951): `postgres@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777`, `localstack/localstack@sha256:8c9756bddc44625cd6e890f5e4bcc29b045eebe108b268482b848f4f832ec153`. TypeORM/MiniStack não executados. Money em centavos bigint, conversão exata string/NUMERIC sem typmod, checks de faixa e integralidade; lock parametrizado FOR NO KEY UPDATE pelo Knex no mesmo contexto transacional READ COMMITTED e releitura explícita findOneOrFail(..., { refresh: true }) após o lock. O caminho em.refresh falhou no ensaio e não deve ser usado como garantia. Preservar REPEATABLE READ READ ONLY para reconciliação e validar adapters/schema finais em integração real. Configuração trust do ensaio é descartável, não configuração de produção.
 - TECH-D01: expiração natural da visibilidade após extensão na fila de origem não confirmada; liberação explícita na origem, redrive nativo e expiração natural na fila de eventos observados. Gate obrigatório IMP-006 e VAL-001: comprovar redelivery natural na origem após extensão, crash/timeout/SIGTERM e retry/DLQ; registrar falha e avaliar correção ou fallback autorizado se necessário. Sem garantia de latência, retenção ou paridade AWS, sem enfraquecer M1–M10/MSG/TST/ELIM/§13.
 - Q-13: sem restrições externas de uso de IA segundo o proprietário; 48h restantes na declaração de 28/11/2026, sem horário exato de entrega informado. Alocação aprovada: 2h TECH-001, 18h IMP-001–004, 12h IMP-005–007, 10h VAL-001, 6h reserva. É orçamento de planejamento, não previsão nem reinício do prazo. GOV-002, TLOP, autorização por missão e integração expressa permanecem.
+
+O registro TECH-D01 acima descreve o ensaio de seleção. Na validação posterior,
+o agregado de mensageria confirmou redelivery natural após extensão na fila de
+origem, e o runtime final confirmou redelivery após interrupção do consumidor e
+reinício sobre o mesmo estado. O escopo observado é a topologia LocalStack
+fixada para o desafio. [Agregado revisto](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7319999621) · [Runtime final revisto](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7347558700)
 
 TECH-A01–A08 aceitos no escopo de compatibilidade; 13 fontes e lockfile verificados independentemente por checksum, execução local reportada pelo executor. Matriz do produto permanece inalterada (74 IDs, 82 linhas NOT_IMPLEMENTED incluindo oito rubricas); produção NOT_RUN. PLN-001 aprovado; IMP-001 depende de autorização específica. Nenhuma alteração de configuração ou AI_ENV.
