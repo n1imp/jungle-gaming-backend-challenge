@@ -2,7 +2,7 @@
   "schema": "pcm.integrity.v1",
   "status": "PARTIAL",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "revision": "pcm-000175",
+  "revision": "pcm-000176",
   "verified": [
     "Private repository metadata reports push/admin; actual branch protection read unavailable",
     "Eight branches inspected; all trees untruncated; no workflows or PCM files",
@@ -186,7 +186,8 @@
     "PCM-000172: prior immutable checkpoint/index/dashboard rehashed; R2 final review readback 87be4507ada6a74f14576e2ca456942f4463d3885fa63f22bafa396302373149 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7329848311; owner exit arithmetic independently reconciled, 349.353170835s conservative charge; no functional acceptance promoted.",
     "PCM-000173: prior immutable checkpoint/index/dashboard rehashed; exact owner authorization readback SHA256 35ab49e6cfa22ba20681e1da44c4c26604e827d445434661e27e11a0fcd56112 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7329965732; no functional acceptance promoted.",
     "PCM-000174: prior immutable checkpoint/index/dashboard rehashed; R3 final review f7f7b7929e8da9314a73ab634fbe7581743ad4bad3d1c4db97a51f1e6e43bfea https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330481469; owner exit arithmetic, 32 archive entries, 30 canonical bodies, 12 PCM indexed delta files, binding and ledger independently checked.",
-    "PCM-000175: prior immutable checkpoint/index/dashboard rehashed; budget decision 7f855659923f09ee595a8fb826a266fe5fa35b60b823bcc4d008a27f483339ea https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330575125; consolidated readiness proposal 6f9103c9e91d4d618496e08a25888a641f00e560d1786dd08d2b8462b4730089 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330690475; operative contract precedence and available source/diff/evidence reconciliation documented; no local execution or functional promotion."
+    "PCM-000175: prior immutable checkpoint/index/dashboard rehashed; budget decision 7f855659923f09ee595a8fb826a266fe5fa35b60b823bcc4d008a27f483339ea https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330575125; consolidated readiness proposal 6f9103c9e91d4d618496e08a25888a641f00e560d1786dd08d2b8462b4730089 https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330690475; operative contract precedence and available source/diff/evidence reconciliation documented; no local execution or functional promotion.",
+    "PCM-000176: previous immutable checkpoint/index/dashboard rehashed; READ-A00 supplement e687a73afa4221ab133723d081fcfdda9ee1358d43d43867d57045b27fad4b6f https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7331219041; 87+8 indexed entries, four historical stage boundaries and timing records, 267 ordered dependency tree hash lines and log counts checked."
   ],
   "owner_attestation": {
     "producer": "repository owner (chat)",
@@ -320,7 +321,8 @@
     "No full historical byte rehash; prior process/workload absence and live local permission/dependency/clock/ports readiness pending. No new execution authorized.",
     "Effective local permission profile, prior session absence, dependency/clock/ports, fresh binding and functional results pending; full historical byte rehash not performed.",
     "Full historical byte rehash, semantic/transitive historical equivalence, native local readiness, prior process ownership, functional acceptance pending.",
-    "READ-A00 original consolidated R2 raw archive and original dependency verifier source not recovered in current session. Full local transitive dependency equivalence, installed tree, readiness, functional acceptance and full historical PCM rehash pending."
+    "READ-A00 original consolidated R2 raw archive and original dependency verifier source not recovered in current session. Full local transitive dependency equivalence, installed tree, readiness, functional acceptance and full historical PCM rehash pending.",
+    "Exact original dependency verifier source remains missing; current installed dependency bytes, local transitive equivalence, readiness and functional acceptance not verified; full PCM historical rehash pending."
   ],
   "recovery_obligations": [
     "Verify PCM publication with expected-head and read-back; main unchanged",
@@ -382,7 +384,8 @@
     "Owner explicitly approves proposed SELECTIVE-EXEC-R3 contract 7329848311 SHA256 87be4507ada6a74f14576e2ca456942f4463d3885fa63f22bafa396302373149 with <=3370s and native on-request, grouped related authorized requests where supported; no execution before exact new authorization and readiness.",
     "Owner manually launches Codex under exact authorization 7329965732, workspace-write/on-request; first verify effective profile and no surviving R2 session/workload. Reuse verified unbound adapter, fresh two-placeholder binding, all readiness gates, one VAL-R5 and one conditional selective wrapper, zero retries, <=3370s including owner entry/exit. Stop on failed gate or for independent evidence review.",
     "Owner decides proposed additional nominal 2100s and documentary preparation strategy in comment 7330481469 SHA256 f7f7b7929e8da9314a73ab634fbe7581743ad4bad3d1c4db97a51f1e6e43bfea. Coordinator completes immutable reconciliation and prepares exact readiness-only contract; no local preparation/functional authorization until applicable owner approval.",
-    "READ-A00: owner supplies existing archives VAL-001-FINAL-CONSOLIDATED-EXEC-R2-review.tar.gz SHA256 61e13d95a31582046b9b863918a666d6cfb41abfb9ff930b053e565cbb017b20 and VAL-001-CONSOLIDATED-PREP-R1-review.tar.gz SHA256 46a48db9330877f1c89f31c06f56d18db88e6fde2d287c0d7557623b8f5161c4 (or exact original verifier if absent). Coordinator reviews raw four-stage evidence and verifier, pins supplement before any new local authorization. No Codex launch."
+    "READ-A00: owner supplies existing archives VAL-001-FINAL-CONSOLIDATED-EXEC-R2-review.tar.gz SHA256 61e13d95a31582046b9b863918a666d6cfb41abfb9ff930b053e565cbb017b20 and VAL-001-CONSOLIDATED-PREP-R1-review.tar.gz SHA256 46a48db9330877f1c89f31c06f56d18db88e6fde2d287c0d7557623b8f5161c4 (or exact original verifier if absent). Coordinator reviews raw four-stage evidence and verifier, pins supplement before any new local authorization. No Codex launch.",
+    "READ-A00: recover exact historical dependency verifier source from preserved private prep/execution directories, using read-only search; supply source and SHA256, no script execution or Codex launch. Coordinator pins reviewed verifier supplement before separate readiness-only authorization."
   ],
   "publication_verification": "Publication only valid after exact ref and immutable read-back checksum verification; logical revision is not Git SHA."
 }

@@ -2,10 +2,10 @@
   "schema": "pcm.state.v1",
   "project_id": "jungle-gaming-backend-challenge",
   "source_revision": "9f13ec208be3e8f23bc7036e3b3a0134e79f9fac",
-  "state_revision": "pcm-000175",
+  "state_revision": "pcm-000176",
   "status": "PARTIAL",
-  "phase": "VAL-001 documentary recovery READ-A00",
-  "focus": "Owner approved +2100s nominal and documentary preparation only; cap13560s, residual4260.341838957s. Readiness contract proposed; READ-A00 two historical archives and verifier source pending before local authorization. No workload.",
+  "phase": "VAL-001 READ-A00 verifier recovery",
+  "focus": "READ-A00: both original archives recovered and 95 indexed entries rehashed; four historical stages reviewed, dependency reference logs match; exact verifier source pending. Residual4260.341838957s, no local or functional authority.",
   "requirements": {
     "source": {
       "path": "docs/REQUIREMENTS.md",
@@ -186,7 +186,7 @@
     "Original ARC-004 execution authorization not independently established historically; explicit owner integration authorization received and executed for PR #16 only",
     "External applications' configuration cannot be inspected directly; isolation relies on owner attestation and absence of observed workflows/checks"
   ],
-  "next_eligible_action": "READ-A00: owner supplies existing archives VAL-001-FINAL-CONSOLIDATED-EXEC-R2-review.tar.gz SHA256 61e13d95a31582046b9b863918a666d6cfb41abfb9ff930b053e565cbb017b20 and VAL-001-CONSOLIDATED-PREP-R1-review.tar.gz SHA256 46a48db9330877f1c89f31c06f56d18db88e6fde2d287c0d7557623b8f5161c4 (or exact original verifier if absent). Coordinator reviews raw four-stage evidence and verifier, pins supplement before any new local authorization. No Codex launch.",
+  "next_eligible_action": "READ-A00: recover exact historical dependency verifier source from preserved private prep/execution directories, using read-only search; supply source and SHA256, no script execution or Codex launch. Coordinator pins reviewed verifier supplement before separate readiness-only authorization.",
   "active_delivery": {
     "phase": "VAL",
     "priority": null,
@@ -214,19 +214,19 @@
     ],
     "evidence_ref": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7330690475",
     "blockers": [
-      "READ-A00 original consolidated R2 raw archive and original consolidated preparation verifier source unavailable in current attachments",
-      "Local readiness/installed dependencies and transitive proof remain pending",
-      "Separate exact owner authorization required before readiness-only local execution",
+      "READ-A00 original dependency verifier source not contained in recovered archives",
+      "Local installed dependency identity and transitive proof pending",
+      "Separate owner readiness-only authorization required",
       "E3/E6, RECOVERY-EXAMPLES, DOC-01/SCP-04 unresolved"
     ],
     "contract_revision": "VAL-001-FINAL-READINESS-RECOVERY-PREP-R1",
     "contract_comment_sha256": "6f9103c9e91d4d618496e08a25888a641f00e560d1786dd08d2b8462b4730089",
     "risk": "R3",
     "objective": "Fresh monitored FINAL-RUNTIME and RECOVERY-EXAMPLES only, conditional historical reuse of four earlier stages, no functional acceptance before review.",
-    "readiness": "NOT_READY_READ_A00_EXTERNAL_RESULT_REQUIRED",
+    "readiness": "NOT_READY_READ_A00_VERIFIER_SOURCE_REQUIRED",
     "allowlist": [],
-    "next_action": "READ-A00: owner supplies existing archives VAL-001-FINAL-CONSOLIDATED-EXEC-R2-review.tar.gz SHA256 61e13d95a31582046b9b863918a666d6cfb41abfb9ff930b053e565cbb017b20 and VAL-001-CONSOLIDATED-PREP-R1-review.tar.gz SHA256 46a48db9330877f1c89f31c06f56d18db88e6fde2d287c0d7557623b8f5161c4 (or exact original verifier if absent). Coordinator reviews raw four-stage evidence and verifier, pins supplement before any new local authorization. No Codex launch.",
-    "review_status": "DOCUMENTARY_CONTRACT_CONSOLIDATED_SUPPLEMENT_PENDING",
+    "next_action": "READ-A00: recover exact historical dependency verifier source from preserved private prep/execution directories, using read-only search; supply source and SHA256, no script execution or Codex launch. Coordinator pins reviewed verifier supplement before separate readiness-only authorization.",
+    "review_status": "DOCUMENTARY_RAW_ARCHIVES_REVIEWED_VERIFIER_SOURCE_PENDING",
     "budget_ledger": {
       "source_mission": "VAL-001-FINAL-CONSOLIDATED-EXEC-R2",
       "source_original_seconds": 9900,
@@ -276,7 +276,15 @@
       "protected_main_comparison": "25_OF_34_MATCH_MAIN_NINE_TEST_PATH_DIFFERENCES_LOCAL_TRANSITIVE_PROOF_PENDING",
       "dependency_log_sha256": "902534a042949bc5cb828a46813bc5f444154a03647884049898b449a1fe716c",
       "historical_ledger_sha256": "3f49242d1499e3054d3d1aeab4558bb3e7de47b52c479b98ec49035f0908f8cd",
-      "local_readiness": "NOT_RUN"
+      "local_readiness": "NOT_RUN",
+      "documentary_supplement": "https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7331219041",
+      "documentary_supplement_sha256": "e687a73afa4221ab133723d081fcfdda9ee1358d43d43867d57045b27fad4b6f",
+      "consolidated_r2_archive_sha256": "61e13d95a31582046b9b863918a666d6cfb41abfb9ff930b053e565cbb017b20",
+      "consolidated_prep_r1_archive_sha256": "46a48db9330877f1c89f31c06f56d18db88e6fde2d287c0d7557623b8f5161c4",
+      "archives_verified_entries": 95,
+      "raw_stage_evidence": "FOUR_HISTORICAL_STAGE_EXIT0_REVIEWED_CONDITIONAL_REUSE_ONLY",
+      "dependency_reference_comparison": "267_ORDERED_HASH_LINES_MATCH_616_EDGE_RECORDS_267_INSTALLED_RECORDS",
+      "dependency_verifier_source": "NOT_RECOVERED"
     },
     "proposed_unbound_adapter_sha256": "d507c0af470cfec686be24553768c98babaaaf2d48527649aa6a8be1c0e67b15"
   },
