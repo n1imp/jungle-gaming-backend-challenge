@@ -246,8 +246,8 @@ async function finalRestartScenario() {
   const sentWin = await broker.send(winBody, id);
   assert.ok(sentWin.MessageId);
   function readDelivery(filename: string, actor: Actor, count: number) {
-    const marker = Bun.file(join(directory, filename));
     return eventually(filename + " delivery evidence", async () => {
+      const marker = Bun.file(join(directory, filename));
       if (!await marker.exists()) return;
       const row = await marker.json() as RestartDelivery;
       assert.ok(row.pid === actor.pid && row.queue === broker.source && row.messageId === sentWin.MessageId
