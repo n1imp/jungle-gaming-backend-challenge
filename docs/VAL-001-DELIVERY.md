@@ -1,4 +1,12 @@
-# VAL-001 — guia suplementar de entrega
+# VAL-001 — guia suplementar de entrega (histórico)
+
+> **Registro histórico.** Recorte de 30 de novembro de 2026, vinculado ao contrato de recuperação e à base IMP-007 integrada `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac`.
+> As falhas, os estados `NOT_RUN` e os comandos futuros pertencem às etapas
+> descritas abaixo. O aceite consolidado na base
+> `7b280f19f9412643e4efc191354f524ee6a09146` está na
+> [matriz canônica](ACCEPTANCE-MATRIX.md) e no
+> [parecer pós-integração da DEL-001 de 2 de dezembro de 2026](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/46#issuecomment-7352321262).
+> Para a execução local de avaliação, use o [quickstart](../README.md#quickstart-local).
 
 Preparação estática `VAL-001-FINAL-RECOVERY-R1` sobre a IMP-007 integrada. No candidato anterior, TECH-D01 natural passou em 62,041 s e a etapa de deduplicação falhou antes do primeiro envio de evento. A janela real das duas filas e E3/E6 seguem **NOT_RUN** no candidato de recuperação. A execução requer revisão independente, nova autorização de runtime vinculada ao contrato e ambiente aprovado. [Contrato de recuperação](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7287870961)
 

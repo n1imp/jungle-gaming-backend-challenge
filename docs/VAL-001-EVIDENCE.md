@@ -1,4 +1,12 @@
-# VAL-001 — mapa e registro de evidências
+# VAL-001 — mapa e registro de evidências (histórico)
+
+> **Registro histórico.** Recorte da preparação e da recuperação de 30 de novembro de 2026, sobre a base IMP-007 integrada `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac`.
+> As falhas, os estados `NOT_RUN` e os comandos futuros pertencem às etapas
+> descritas abaixo. O aceite consolidado na base
+> `7b280f19f9412643e4efc191354f524ee6a09146` está na
+> [matriz canônica](ACCEPTANCE-MATRIX.md) e no
+> [parecer pós-integração da DEL-001 de 2 de dezembro de 2026](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/46#issuecomment-7352321262).
+> Para a execução local de avaliação, use o [quickstart](../README.md#quickstart-local).
 
 Preparação estática `VAL-001-FINAL-PREP-R1` sobre a base IMP-007 integrada `9f13ec208be3e8f23bc7036e3b3a0134e79f9fac`. Os 74 IDs abaixo seguem as atribuições de PLN-001, com 40 primários da VAL, incluindo oito cenários §13 e oito critérios eliminatórios. Nomes curtos de testes referem-se a arquivos em `tests/unit` ou `tests/integration`. Nomes em maiúsculas também identificam fases do harness de mensageria. Cada rota indica onde coletar evidência. As oito rubricas constam na matriz. [Contrato da preparação](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7284558042) · [Matriz canônica](ACCEPTANCE-MATRIX.md)
 
