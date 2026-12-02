@@ -6,10 +6,32 @@ O processador é um monólito modular executado em quatro processos Bun.
 NestJS 11.1.6 compõe as dependências e serve HTTP na role `api`.
 TypeScript 5.9.3 usa configuração strict. As outras roles são
 `sqs-consumer`, `reference-worker` e `outbox-publisher`.
-Os entrypoints e a composição ficam em `src/bootstrap`. `src/financial`
+O entrypoint `src/main.ts` seleciona a role, e `src/bootstrap` compõe suas
+dependências. `src/financial`
 contém domínio puro, casos de uso e adaptadores HTTP/SQL. `src/messaging`
 coordena transporte SQS e trabalho durável. `src/shared` reúne a infraestrutura
 compartilhada, incluindo configuração de banco, persistência, wire e observabilidade.
+
+```mermaid
+flowchart LR
+  HTTP["Cliente HTTP"] --> API["api"]
+  SQ["SQS · wager-transactions.fifo"] --> C["sqs-consumer"]
+  C -->|"ack após commit"| SQ
+  SQ -->|"redrive"| DLQ["SQS · wager-transactions-dlq.fifo"]
+  API --> USE["financial / application"]
+  C --> USE
+  R["reference-worker"] --> USE
+  USE --> DOM["financial / domain"]
+  USE -->|"commit atômico dos registros aplicáveis"| DB[("PostgreSQL · fonte de verdade<br/>wallet, ledger, transações<br/>inbox, outbox, jobs de referência")]
+  DB -->|"jobs pendentes"| R
+  DB -->|"outbox após commit"| P["outbox-publisher"]
+  P -->|"publica evento"| EV["SQS · wager-events.fifo"]
+  P -->|"registra entrega"| DB
+```
+
+O consumidor lê comandos da fila de origem e só confirma a entrega depois
+do commit. A fila de eventos recebe publicações da outbox. PostgreSQL
+coordena os jobs de referência, sem uma fila SQS adicional.
 
 PostgreSQL 16.14 concentra o estado financeiro e a coordenação durável. MikroORM
 6.6.2 e o driver pg 8.16.3 usam Knex 3.1.0 nas consultas de lock
@@ -47,9 +69,9 @@ e à janela medida. [Setup](README.md) · [Contratos](docs/COMMUNICATION-CONTRAC
 
 ## Histórico das decisões de arquitetura
 
-Os blocos a seguir preservam a arquitetura-alvo da Issue
+Os blocos a seguir registram as decisões de desenho e a arquitetura-alvo da Issue
 [#9 (ARC-001)](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/9)
-e seus registros de desenho. As regras de domínio estão em
+na época da proposta. A seção Implementação atual descreve as roles, módulos e filas em uso. As regras de domínio estão em
 [DOMAIN-RULES.md](docs/DOMAIN-RULES.md), a baseline em
 [REQUIREMENTS.md](docs/REQUIREMENTS.md) e o histórico das questões em
 [OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md). A decisão correspondente está na
@@ -400,9 +422,9 @@ Os diagramas acima separam dependências de código dos fluxos de execução e d
 
 Rastreabilidade ARC-006 para os blocos A4/A8/A9: wire contracts em [COMMUNICATION-CONTRACTS.md](docs/COMMUNICATION-CONTRACTS.md); alternativa/trade-offs em [ADR 0006](docs/adr/0006-http-and-event-contracts.md). ARC-005 está integrada e define Q-08/Q-12 no nível de desenho; Q-11 exige compatibilidade real, Q-13 aguarda confirmação do proprietário. ARC-006 não declara implementação ou verificação operacional.
 
-## Status vigente — TECH-001 e PLN-001 (Q-11/Q-13)
+## Decisões de stack e escopo — TECH-001 e PLN-001 (Q-11/Q-13)
 
-Os registros anteriores descrevem suas respectivas revisões históricas. A decisão vigente do proprietário consta na [Issue #30, aceite e autorização](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244148348), após [revisão técnica](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244087111) do [ensaio de compatibilidade](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244055494). Q-11 está resolvida para seleção da stack; Q-13 está resolvida por declaração do proprietário na [Issue #29](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7243783960). Não se reabrem decisões BR/P/C/M/H/V nem se afirma implementação ou aceite funcional do produto.
+Os registros anteriores descrevem suas respectivas revisões históricas. A decisão vigente do proprietário consta na [Issue #30, aceite e autorização](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244148348), após [revisão técnica](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244087111) do [ensaio de compatibilidade](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244055494). Q-11 está resolvida para seleção da stack; Q-13 está resolvida por declaração do proprietário na [Issue #29](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/29#issuecomment-7243783960). As decisões BR/P/C/M/H/V continuam aplicáveis. O [parecer pós-integração da DEL-001](https://github.com/n1imp/jungle-gaming-backend-challenge/pull/46#issuecomment-7352321262) registra o aceite funcional posterior.
 
 - Q-11: Bun 1.4.5, NestJS 11.1.6, TypeScript 5.9.3, MikroORM 6.6.2, Knex 3.1.0, pg 8.16.3, PostgreSQL 16.14, LocalStack 4.8.1 e AWS SDK SQS 3.922.0. Fixar versões e lockfile nas entregas pertinentes; imagens pelos digests do [compose do ensaio](https://github.com/n1imp/jungle-gaming-backend-challenge/issues/30#issuecomment-7244030951): `postgres@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777`, `localstack/localstack@sha256:8c9756bddc44625cd6e890f5e4bcc29b045eebe108b268482b848f4f832ec153`. TypeORM/MiniStack não executados. Money em centavos bigint, conversão exata string/NUMERIC sem typmod, checks de faixa e integralidade; lock parametrizado FOR NO KEY UPDATE pelo Knex no mesmo contexto transacional READ COMMITTED e releitura explícita findOneOrFail(..., { refresh: true }) após o lock. O caminho em.refresh falhou no ensaio e não deve ser usado como garantia. Preservar REPEATABLE READ READ ONLY para reconciliação e validar adapters/schema finais em integração real. Configuração trust do ensaio é descartável, não configuração de produção.
 - TECH-D01: expiração natural da visibilidade após extensão na fila de origem não confirmada; liberação explícita na origem, redrive nativo e expiração natural na fila de eventos observados. Gate obrigatório IMP-006 e VAL-001: comprovar redelivery natural na origem após extensão, crash/timeout/SIGTERM e retry/DLQ; registrar falha e avaliar correção ou fallback autorizado se necessário. Sem garantia de latência, retenção ou paridade AWS, sem enfraquecer M1–M10/MSG/TST/ELIM/§13.
